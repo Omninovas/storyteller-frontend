@@ -32,6 +32,8 @@ function NewFooterNavFc(props: Props) {
         <p>
           <Link to="/">{t('coreUi.footerNav.textToSpeech')}</Link>
           &nbsp;|
+          <Link to="/pricing">{t('coreUi.footerNav.pricing')}</Link>
+          &nbsp;|
           <Link to="/video">{t('coreUi.footerNav.video')}</Link>
           &nbsp;|
           <Link to="/contribute">{t('coreUi.footerNav.upload')}</Link>
