@@ -27,6 +27,11 @@ export interface TtsResult {
 
   file_size_bytes: number,
   duration_millis: number,
+
+  generated_by_worker: string,
+
+  is_debug_request: boolean,
+
   created_at: string,
   updated_at: string,
 

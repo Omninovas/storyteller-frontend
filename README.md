@@ -10,6 +10,7 @@ Here are the websites contained:
 - [FakeYou.com](https://fakeyou.com), our social deepfaking website
 - [Storyteller.io](https://storyteller.io), our investor relations website and eventual home of our production software
 - [Storyteller.stream](https://storyteller.stream), a Twitch TTS platform
+  - [Obs.Storyteller.stream](https://obs.storyteller.stream), a subdomain for streamers to integrate with OBS.
 
 
 Here are some static websites contained:
@@ -18,9 +19,11 @@ Here are some static websites contained:
 - [the.storyteller.company](https://the.storyteller.company), DEPRECATED investor website. Used to get into *Founder Friendly Labs*.
 
 
+In the future, it will be worth updating this structure to match Netlify's recommended monorepo practices: 
+https://docs.netlify.com/configure-builds/monorepos/
+
 Development
 -----------
-
 
 ### Development environment setup
 
@@ -37,7 +40,7 @@ yarn install
 
 # Start one or more of the several frontends (Linux/Mac)
 yarn start-fakeyou
-yarn start-storyteller
+yarn start-storyteller-home
 ```
 
 ### Develop locally without CORS:
@@ -90,7 +93,6 @@ Our websites are deployed on Netlify.
 ### Netlify notes
 
 The `.node-version` file controls which version of node Netlify uses to build!
-
 
 Design and brand notes
 ----------------------

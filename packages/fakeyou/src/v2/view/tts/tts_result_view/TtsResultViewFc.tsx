@@ -73,6 +73,17 @@ function TtsResultViewFc(props: Props) {
 
   //const currentlyDeleted = !!ttsInferenceResult?.maybe_moderator_fields?.mod_deleted_at || !!ttsInferenceResult?.maybe_moderator_fields?.user_deleted_at;
 
+  let debugRows = null;
+
+  if (ttsInferenceResult?.is_debug_request) {
+    debugRows = (
+      <tr>
+        <th>Was Debug Mode?</th>
+        <td>true</td>
+      </tr>
+    );
+  }
+
   let moderatorRows = null;
 
   if (props.sessionWrapper.canDeleteOtherUsersTtsResults() || props.sessionWrapper.canDeleteOtherUsersTtsModels()) {
@@ -272,6 +283,20 @@ function TtsResultViewFc(props: Props) {
             <th>Vocoder used</th>
             <td>{vocoderUsed}</td>
           </tr>
+          <tr>
+            <td colSpan={2}>
+              <br />
+              <h4 className="subtitle is-4">Worker Details</h4>
+            </td>
+          </tr>
+          <tr>
+            <th>Worker</th>
+            <td>
+              {ttsInferenceResult.generated_by_worker}
+            </td>
+          </tr>
+
+          {debugRows}
       
           {moderatorRows}
 
