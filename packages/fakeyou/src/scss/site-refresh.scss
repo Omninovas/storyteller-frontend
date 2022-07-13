@@ -54,6 +54,26 @@ styles with important tags:
     box-shadow: none !important;
   }
 
+  thead,
+  tbody {
+    border-color: rgba($white, 0.2) !important;
+  }
+
+  th {
+    color: $white;
+    font-weight: 700;
+    vertical-align: text-top;
+  }
+
+  td {
+    color: rgba($white, 0.8);
+    font-weight: 400;
+  }
+
+  .rounded {
+    border-radius: 8px !important;
+  }
+
   code {
     color: $primary;
     background-color: rgba($white, 0.06);
@@ -85,7 +105,7 @@ styles with important tags:
 
   .py-6 {
     padding-top: 1.6rem !important;
-    padding-bottom: 0rem !important;
+    padding-bottom: 0.4rem !important;
   }
 
   .lead {
@@ -113,9 +133,11 @@ styles with important tags:
     border: 2.5px solid;
     border-color: $primary !important;
     transition: 0.2s;
+    color: $white;
   }
   .btn-primary:hover {
     background-color: lighten($primary, 5%) !important;
+    color: $white;
   }
 
   .btn-secondary,
@@ -259,7 +281,19 @@ styles with important tags:
   list-style-type: none;
   padding: 0;
   margin: 0;
+
+ul.patrons-list {
+  columns: 1;
+  list-style: none;
 }
+
+.panel-border {
+  box-sizing: border-box;
+  box-shadow: inset 0px 0px 0px 4px lighten($primary, 5%);
+}
+
+ul.pricing-list {
+  list-style: none;
 
 @media (min-width: 992px) {
   .fakeyou-refresh {
@@ -302,5 +336,9 @@ styles with important tags:
     .panel {
       border-radius: 8px;
     }
+  }
+
+  ul.patrons-list {
+    columns: 3;
   }
 }
