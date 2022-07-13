@@ -277,6 +277,11 @@ styles with important tags:
   }
 }
 
+.firehose-ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+
 ul.patrons-list {
   columns: 1;
   list-style: none;
@@ -289,7 +294,6 @@ ul.patrons-list {
 
 ul.pricing-list {
   list-style: none;
-}
 
 @media (min-width: 992px) {
   .fakeyou-refresh {
