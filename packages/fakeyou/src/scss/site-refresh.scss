@@ -281,6 +281,7 @@ styles with important tags:
   list-style-type: none;
   padding: 0;
   margin: 0;
+}
 
 ul.patrons-list {
   columns: 1;
@@ -294,6 +295,7 @@ ul.patrons-list {
 
 ul.pricing-list {
   list-style: none;
+}
 
 @media (min-width: 992px) {
   .fakeyou-refresh {
