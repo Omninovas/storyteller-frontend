@@ -54,8 +54,8 @@ function NewTopNavFc(props: Props) {
     return (
       <>
         <nav className="navbar is-transparent padding-bottom-1em">
-          <div className="navbar-brand">
-            <Link className="navbar-item" to="/">
+          <div  className="navbar-brand">
+            <Link  className="navbar-item" to="/">
               <img src="/fakeyou/fakeyou-nav-logo-mascot.webp" alt="FakeYou: Cartoon and Celebrity Text to Speech" />
             </Link>
             <div className={navbarBurgerClasses} data-target="navbarExampleTransparentExample" onClick={() => toggleHamburger()}>
@@ -232,7 +232,7 @@ function NewTopNavFc(props: Props) {
             aria-labelledby="offcanvasNavbar2Label"
           >
             <div className="offcanvas-header">
-              <Link className="navbar-brand me-5 pr-8" to="/">
+              <Link data-bs-toggle="offcanvas" className="navbar-brand me-5 pr-8" to="/">
                 <img
                   src="fakeyou/FakeYou-Logo.png"
                   alt="FakeYou: Cartoon and Celebrity Text to Speech"
@@ -249,7 +249,7 @@ function NewTopNavFc(props: Props) {
             </div>
             <div className="offcanvas-body">
               <ul className="navbar-nav justify-content-start align-items-lg-center flex-grow-1 gap-2 gap-lg-0">
-                <li className="nav-item">
+                <li data-bs-toggle="offcanvas" className="nav-item">
                   <Link
                     to={FrontendUrlConfig.cloneRequestPage()}
                     className="nav-link"
@@ -276,13 +276,13 @@ function NewTopNavFc(props: Props) {
                     className="dropdown-menu"
                     aria-labelledby="offcanvasNavbarLgDropdown"
                   >
-                    <li>
+                    <li data-bs-toggle="offcanvas">
                       <Link className="dropdown-item" to="/">
                         <FontAwesomeIcon icon={faVolumeUp} className="me-2" />
                         TTS
                       </Link>
                     </li>
-                    <li>
+                    <li data-bs-toggle="offcanvas">
                       <Link className="dropdown-item" to="/video">
                         <FontAwesomeIcon icon={faVideo} className="me-2" />
                         Video
@@ -307,26 +307,26 @@ function NewTopNavFc(props: Props) {
                     className="dropdown-menu"
                     aria-labelledby="offcanvasNavbarLgDropdown"
                   >
-                    <li>
+                    <li data-bs-toggle="offcanvas">
                       <Link className="dropdown-item" to="/contribute">
                         <FontAwesomeIcon icon={faUpload} className="me-2" />
                         Contribute/Upload
                       </Link>
                     </li>
-                    <li>
+                    <li data-bs-toggle="offcanvas">
                       <Link className="dropdown-item" to="/leaderboard">
                         <FontAwesomeIcon icon={faTrophy} className="me-2" />
                         Leaderboard
                       </Link>
                     </li>
-                    <li>
+                    <li data-bs-toggle="offcanvas">
                       <Link className="dropdown-item" to="/patrons">
                         <FontAwesomeIcon icon={faPatreon} className="me-2" />
                         Patrons
                       </Link>
                     </li>
-                    <li>
-                      <Link className="dropdown-item" to="/firehose">
+                    <li data-bs-toggle="offcanvas">
+                      <Link  className="dropdown-item" to="/firehose">
                         <FontAwesomeIcon icon={faList} className="me-2" />
                         Feed
                       </Link>
@@ -334,7 +334,7 @@ function NewTopNavFc(props: Props) {
                     <li>
                       <div className="dropdown-divider"></div>
                     </li>
-                    <li>
+                    <li data-bs-toggle="offcanvas">
                       <Link className="dropdown-item" to="/profile">
                         <FontAwesomeIcon icon={faUser} className="me-2" />
                         My Data
@@ -343,13 +343,13 @@ function NewTopNavFc(props: Props) {
                   </ul>
                 </li>
 
-                <li className="nav-item d-lg-none">
+                <li data-bs-toggle="offcanvas" className="nav-item d-lg-none">
                   <Link className="nav-link" aria-current="page" to="/about">
                     About
                   </Link>
                 </li>
 
-                <li className="nav-item d-lg-none">
+                <li data-bs-toggle="offcanvas" className="nav-item d-lg-none">
                   <Link className="nav-link" aria-current="page" to="/terms">
                     Terms of Use
                   </Link>
@@ -385,10 +385,10 @@ function NewTopNavFc(props: Props) {
                 </li>
               </ul>
               <div className="d-grid gap-2 d-flex justify-content-start align-items-center pt-4 ps-3 pt-lg-0 ps-lg-0">
-                <Link className="nav-login me-3" to="/login">
+                <Link data-bs-toggle="offcanvas" className="nav-login me-3" to="/login">
                   Login
                 </Link>
-                <Link to="/signup">
+                <Link data-bs-toggle="offcanvas" to="/signup">
                   <button type="button" className="btn btn-primary btn-lg">
                     Sign up
                   </button>
