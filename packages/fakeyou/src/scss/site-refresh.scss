@@ -288,6 +288,14 @@ ul.patrons-list {
   list-style: none;
 }
 
+.form-check-input:checked {
+  background-color: $primary;
+  border-color: $primary;
+}
+
+.form-check-input:focus {
+  box-shadow: none;
+  
 .panel-border {
   box-sizing: border-box;
   box-shadow: inset 0px 0px 0px 4px lighten($primary, 5%);
