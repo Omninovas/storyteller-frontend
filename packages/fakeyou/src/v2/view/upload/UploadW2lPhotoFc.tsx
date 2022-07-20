@@ -7,6 +7,8 @@ import { v4 as uuidv4 } from 'uuid';
 import { SessionW2lTemplateUploadResultListFc } from '../_common/SessionW2lTemplateUploadResultsListFc';
 import { BackLink } from '../_common/BackLink';
 import { FrontendUrlConfig } from '../../../common/FrontendUrlConfig';
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPencil, faLink, faUpload } from "@fortawesome/free-solid-svg-icons";
 
 interface W2lTemplateUploadJobResponsePayload {
   success: boolean,
@@ -90,7 +92,9 @@ function UploadW2lPhotoFc(props: Props) {
 
   return (
     <div>
-      <h1 className="title is-1"> Upload Photo (w2l template) </h1>
+      <div className="container py-5">
+        <div className="d-flex flex-column">
+      <h1 className="display-5 fw-bold mb-3"> Upload Photo (w2l template) </h1>
 
       <p>
         The photos you upload can be used for lipsyncing with audio using the Wav2Lip model.
@@ -98,12 +102,20 @@ function UploadW2lPhotoFc(props: Props) {
       </p>
 
       <br />
-
+      </div>
+      </div>
+      
       <form onSubmit={handleFormSubmit}>
+      <div className="container-panel">
+        <div className="panel p-3 p-lg-4 load-hidden mt-lg-0">
+          <div>
+            <div className="d-flex flex-column gap-4">
         <div className="field">
-          <label className="label">Title, eg. "Dr. Phil stares into your soul"</label>
+          <label className="sub-title">Title, eg. "Dr. Phil stares into your soul"</label>
           <div className="control has-icons-left has-icons-right">
-            <input className="input" type="text" placeholder="Title" value={title} onChange={handleTitleChange} />
+          <div className="form-group input-icon">
+            <input className="form-control" type="text" placeholder="Title" value={title} onChange={handleTitleChange} />
+            <FontAwesomeIcon icon={faPencil} className="class form-control-feedback " />
             <span className="icon is-small is-left">
               <i className="fas fa-user"></i>
             </span>
@@ -113,14 +125,19 @@ function UploadW2lPhotoFc(props: Props) {
           </div>
           <p className="help">{titleInvalidReason}</p>
         </div>
+        </div>
+        
+        
 
         {/* 
         https://drive.google.com/file/d/{TOKEN}/view?usp=sharing
         */}
         <div className="field">
-          <label className="label">Download URL, eg. <code>https://i.imgur.com/lKaQ4Er.jpg</code></label>
+          <label className="sub-title">Download URL, eg. <code>https://i.imgur.com/lKaQ4Er.jpg</code></label>
           <div className="control has-icons-left has-icons-right">
-            <input className="input" type="text" placeholder="Download URL" value={downloadUrl} onChange={handleDownloadUrlChange} />
+          <div className="form-group input-icon">
+            <input className="form-control" type="text" placeholder="Download URL" value={downloadUrl} onChange={handleDownloadUrlChange} />
+            <FontAwesomeIcon icon={faLink} className="class form-control-feedback " />
             <span className="icon is-small is-left">
               <i className="fas fa-envelope"></i>
             </span>
@@ -130,28 +147,36 @@ function UploadW2lPhotoFc(props: Props) {
           </div>
           <p className="help">{downloadUrlInvalidReason}</p>
         </div>
+        </div>
 
-        <br />
+        
 
-        <button className="button is-link is-large is-fullwidth">Upload</button>
+        <button className="btn btn-primary btn-lg w-100">
+        <i><FontAwesomeIcon icon={faUpload} className="class form-control-feedback " /></i> Upload</button>
         {/*<div className="field is-grouped">
           <div className="control">
             <button className="button is-link is-large is-fullwidth">Upload</button>
           </div>
         </div>*/}
+        </div>
+        </div>
+        </div>
+        </div>
+        
       </form>
+      <div className="container pt-4 pb-5">
 
-      <br />
+      
 
       <BackLink link={FrontendUrlConfig.contributePage()} text="Back to contribute page" />
       
-      <br />
-      <br />
+      
 
       <SessionW2lTemplateUploadResultListFc
         w2lTemplateUploadJobs={props.w2lTemplateUploadJobs}
         />
 
+      </div>
     </div>
   )
 }

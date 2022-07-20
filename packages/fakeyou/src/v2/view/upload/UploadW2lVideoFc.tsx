@@ -7,6 +7,8 @@ import { useHistory } from "react-router-dom";
 import { v4 as uuidv4 } from 'uuid';
 import { BackLink } from '../_common/BackLink';
 import { FrontendUrlConfig } from '../../../common/FrontendUrlConfig';
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPencil, faLink, faUpload } from "@fortawesome/free-solid-svg-icons";
 
 interface W2lTemplateUploadJobResponsePayload {
   success: boolean,
@@ -91,21 +93,30 @@ function UploadW2lVideoFc(props: Props) {
 
   return (
     <div>
-      <h1 className="title is-1"> Upload Video (w2l template) </h1>
+      <div className="container py-5">
+        <div className="d-flex flex-column">
+      <h1 className="display-5 fw-bold mb-3"> Upload Video (w2l template) </h1>
 
       <p>
         The videos you upload can be used for lipsyncing with audio using the Wav2Lip model.
       </p>
-
+      </div>
+      </div>
       <br />
 
       <form onSubmit={handleFormSubmit}>
+      <div className="container-panel">
+        <div className="panel p-3 p-lg-4 load-hidden mt-lg-0">
+          <div>
+            <div className="d-flex flex-column gap-4">
         <div className="field">
-          <label className="label">Title, eg. "Morshu tells you things"</label>
-          <div className="control has-icons-left has-icons-right">
-            <input className="input" type="text" placeholder="Title" value={title} onChange={handleTitleChange} />
+          <label className="sub-title">Title, eg. "Morshu tells you things"</label>
+          
+          <div className="form-group input-icon">
+            <input className="form-control" type="text" placeholder="Title" value={title} onChange={handleTitleChange} />
+            <FontAwesomeIcon icon={faPencil} className="class form-control-feedback " />
             <span className="icon is-small is-left">
-              <i className="fas fa-user"></i>
+              <i className="fas fa-envelope"></i>
             </span>
             <span className="icon is-small is-right">
               <i className="fas fa-check"></i>
@@ -113,14 +124,17 @@ function UploadW2lVideoFc(props: Props) {
           </div>
           <p className="help">{titleInvalidReason}</p>
         </div>
-
+        </div>
+        
+<br />
         {/* 
         https://drive.google.com/file/d/{TOKEN}/view?usp=sharing
         */}
         <div className="field">
-          <label className="label">Download URL, eg. Google Drive link</label>
-          <div className="control has-icons-left has-icons-right">
-            <input className="input" type="text" placeholder="Download URL" value={downloadUrl} onChange={handleDownloadUrlChange} />
+          <label className="sub-title">Download URL, eg. Google Drive link</label>
+          <div className="form-group input-icon">
+            <input className="form-control" type="text" placeholder="Download URL" value={downloadUrl} onChange={handleDownloadUrlChange} />
+            <FontAwesomeIcon icon={faLink} className="class form-control-feedback " />
             <span className="icon is-small is-left">
               <i className="fas fa-envelope"></i>
             </span>
@@ -133,21 +147,25 @@ function UploadW2lVideoFc(props: Props) {
 
         <br />
 
-        <button className="button is-link is-large is-fullwidth">Upload</button>
+        <button className="btn btn-primary btn-lg w-100">
+          <i><FontAwesomeIcon icon={faUpload} className="class form-control-feedback " /></i> Upload</button>
+        
         {/*<div className="field is-grouped">
           <div className="control">
             <button className="button is-link is-large is-fullwidth">Upload</button>
           </div>
         </div>*/}
+        </div>
+        </div>
+        </div>
+      
       </form>
 
-      <br />
-      <br />
-
+      
+      <div className="container pt-4 pb-5">
       <BackLink link={FrontendUrlConfig.contributePage()} text="Back to contribute page" />
-
-      <br />
-      <br />
+      </div>
+      
 
       <SessionW2lTemplateUploadResultListFc
         w2lTemplateUploadJobs={props.w2lTemplateUploadJobs}

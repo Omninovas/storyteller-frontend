@@ -8,6 +8,8 @@ import { useHistory } from "react-router-dom";
 import { v4 as uuidv4 } from 'uuid';
 import { BackLink } from '../_common/BackLink';
 import { FrontendUrlConfig } from '../../../common/FrontendUrlConfig';
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPencil, faLink, faUpload } from "@fortawesome/free-solid-svg-icons";
 
 interface Props {
   sessionWrapper: SessionWrapper,
@@ -92,21 +94,26 @@ function UploadTtsModelFc(props: Props) {
 
   return (
     <div>
-      <h1 className="title is-1"> Upload Voice (TTS Model) </h1>
-      <h1 className="subtitle is-3">This works just like YouTube!</h1>
+      <div className="container py-5">
+        <div className="d-flex flex-column">
+      <h1 className="display-5 fw-bold"> Upload Voice (TTS Model) </h1>
+      <h3 className="mb-4">This works just like YouTube!</h3>
 
-      <div className="notification is-info is-light">
+      <div className="alert alert-primary mb-4">
         <strong>Content Creator Rewards!</strong> 
+        <br>
+        </br>
         {/*<p>You can help FakeYou grow by uploading Tacotron2 models. 
         The person that uploads the most models will get $100, 
         the person that uploads the most popular model will get $100,
         and a number of other lucky winners will be chosen at random to 
         recieve cash prizes. Uploaders will also get queue priority!</p>*/}
-        <p>
+        
           As you upload and help us grow, you'll earn unique perks such as featured 
           roles in Discord, queue priority, and more!
-        </p>
+        
       </div>
+      
 
       <p>
         If you're new to voice cloning, join our <DiscordLink /> to get started. We have a friendly 
@@ -121,7 +128,7 @@ function UploadTtsModelFc(props: Props) {
         architectures.
       </p>*/}
 
-      <br />
+      
 
       <p>
         Once your voice is successfully uploaded, you'll be able to start using it and sharing it 
@@ -129,21 +136,27 @@ function UploadTtsModelFc(props: Props) {
         if you typo something.
       </p>
 
-      <br />
+      
 
       {/* TODO TEMP (2022-03-08) <p>
         Please do not upload voices that you didn't train yourself or voices of individuals
         who wish to not be voice cloned. We'll post a list of banned voices soon.
       </p>*/}
 
-      <br />
-
+      
+      </div>
+      </div>
       <form onSubmit={handleFormSubmit}>
+      <div className="container-panel">
+        <div className="panel p-3 p-lg-4 load-hidden mt-lg-0">
         <div className="field">
-          <label className="label">Title, eg. "Goku (Sean Schemmel)"</label>
-          <div className="control has-icons-left has-icons-right">
-            <input className="input" type="text" placeholder="Title" value={title} onChange={handleTitleChange} />
+          <label className="sub-title">Title, eg. "Goku (Sean Schemmel)"</label>
+          <div className="form-group input-icon">
+            
+            <input className="form-control" type="text" placeholder="Title" value={title} onChange={handleTitleChange}  />
+            <FontAwesomeIcon icon={faPencil} className="class form-control-feedback " />
             <span className="icon is-small is-left">
+              
               <i className="fas fa-user"></i>
             </span>
             <span className="icon is-small is-right">
@@ -152,14 +165,16 @@ function UploadTtsModelFc(props: Props) {
           </div>
           <p className="help">{titleInvalidReason}</p>
         </div>
+       <br />
 
         {/* 
         https://drive.google.com/file/d/{TOKEN}/view?usp=sharing
         */}
         <div className="field">
-          <label className="label">Download URL, eg. Google Drive link</label>
-          <div className="control has-icons-left has-icons-right">
-            <input className="input" type="text" placeholder="Download URL" value={downloadUrl} onChange={handleDownloadUrlChange} />
+          <label className="sub-title">Download URL, eg. Google Drive link</label>
+          <div className="form-group input-icon">
+            <input className="form-control" type="text" placeholder="Download URL" value={downloadUrl} onChange={handleDownloadUrlChange} />
+            <FontAwesomeIcon icon={faLink} className="class form-control-feedback " />
             <span className="icon is-small is-left">
               <i className="fas fa-envelope"></i>
             </span>
@@ -169,22 +184,27 @@ function UploadTtsModelFc(props: Props) {
           </div>
           <p className="help">{downloadUrlInvalidReason}</p>
         </div>
-
+        
         <br />
-
-        <button className="button is-link is-large is-fullwidth">Upload</button>
+        <div className="d-flex flex-column flex-lg-row w-100 gap-3 mt-2">
+      
+        <button type="button" className="tn btn-primary btn-lg w-100">
+          <i><FontAwesomeIcon icon={faUpload} className="class form-control-feedback" /></i> Upload</button>
         {/*<div className="field is-grouped">
           <div className="control">
             <button className="button is-link is-large is-fullwidth">Upload</button>
           </div>
         </div>*/}
+        </div>
+        </div>
+        </div>
+        
       </form>
       <br />
-
+      <div className="container pt-4 pb-5">
       <BackLink link={FrontendUrlConfig.contributePage()} text="Back to contribute page" />
-
-      <br />
-      <br />
+      </div>
+      
 
       <SessionTtsModelUploadResultListFc
         modelUploadJobs={props.ttsModelUploadJobs}
