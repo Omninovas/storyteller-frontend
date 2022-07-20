@@ -391,22 +391,27 @@ function TtsModelViewFc(props: Props) {
   }
 
   return (
+    <div className="container hero-section">
+          <div className="col-lg-6">
     <div className="content">
       <h1 className="title is-1"> {title} </h1>
       
-      <p>
-        <BackLink link="/" text="Back to all models" />
-      </p>
+
       
       {modelDescription}
 
       {modelCategoriesSection}
 
+
+      </div>
+      </div>
+      <div className="container-panel pt-4 pb-5">
+        <div className="panel p-3 p-lg-4 load-hidden mt-5 mt-lg-0">
       <table className="table is-fullwidth">
         <tbody>
           <tr>
             <td colSpan={2}>
-              <h4 className="subtitle is-4"> Model Details </h4>
+              <h1 className="panel-title "> Model Details </h1>
             </td>
           </tr>
           <tr>
@@ -458,6 +463,8 @@ function TtsModelViewFc(props: Props) {
 
         </tbody>
       </table>
+      </div>
+      </div>
 
       {editModelButton}
 
@@ -465,25 +472,41 @@ function TtsModelViewFc(props: Props) {
 
       <br />
 
-      <h4 className="title is-4"> Use Model </h4>
+      
 
       <form onSubmit={handleFormSubmit}>
+      <div className="container-panel pt-4 pb-5">
+       <div className="panel p-3 p-lg-4 load-hidden mt-5 mt-lg-0">
+       
+       <h1 className="panel-title"> Use Model </h1>
         <textarea 
             onChange={handleChangeText}
             value={props.textBuffer}
-            className="textarea is-large" 
-            placeholder="Textual shenanigans go here..."></textarea>
+            className="form-control fs-5 " 
+            placeholder="Textual shenanigans go here..."
+            style={{ height: "160px" }}
+            ></textarea>
+
 
         <div className="button-group">
           <div className="columns is-mobile">
             <div className="column has-text-centered">
-              <button className="button is-info is-large" >Speak</button>
+            <div className="d-flex flex-column  w-100 gap-3 mt-2">
+              <button className="btn btn-primary btn-lg w-100" >Speak</button>
             </div>
             <div className="column has-text-centered">
-              <button className="button is-info is-light is-large" onClick={handleClearClick}>Clear</button>
+              <div className="d-flex flex-column  w-100 gap-3 mt-2">
+
+              <button className="btn btn-destructive btn-lg w-100" onClick={handleClearClick}>Clear</button>
             </div>
           </div>
         </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        
+        
       </form>
 
       <br />
