@@ -21,6 +21,8 @@ import { CategoryBreadcrumb } from '../../_common/CategoryBreadcrumb';
 import { DiscordLink } from '@storyteller/components/src/elements/DiscordLink';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faDiscord, faTwitch } from '@fortawesome/free-brands-svg-icons';
+import { faPencil, faLink, faTrash, faVolumeHigh} from "@fortawesome/free-solid-svg-icons";
+
 
 interface Props {
   sessionWrapper: SessionWrapper,
@@ -491,20 +493,19 @@ function TtsModelViewFc(props: Props) {
         <div className="button-group">
           <div className="columns is-mobile">
             <div className="column has-text-centered">
-            <div className="d-flex flex-column  w-100 gap-3 mt-2">
-              <button className="btn btn-primary btn-lg w-100" >Speak</button>
-            </div>
-            <div className="column has-text-centered">
-              <div className="d-flex flex-column  w-100 gap-3 mt-2">
+            <div className="d-flex flex-row w-100 gap-3 mt-2 justify-content-between">
+              
+              <button className="btn btn-primary btn-lg col-5 w-49">Speak</button>
 
-              <button className="btn btn-destructive btn-lg w-100" onClick={handleClearClick}>Clear</button>
+              <button className="btn btn-destructive btn-lg col-5 w-49" onClick={handleClearClick}>Clear</button>
+              
             </div>
           </div>
         </div>
         </div>
         </div>
         </div>
-        </div>
+        
         
         
       </form>
