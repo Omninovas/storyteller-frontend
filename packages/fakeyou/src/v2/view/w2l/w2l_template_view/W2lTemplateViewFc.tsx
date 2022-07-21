@@ -308,33 +308,45 @@ function W2lTemplateViewFc(props: Props) {
 
   return (
     <div>
-      <h1 className="title is-1"> Video lip sync template </h1>
+      <div className="container py-5">
+        <div className="d-flex flex-column px-md-0 px-lg-5 px-xl-0">
+      <h1 className="title is-1"> Video Lipsync template </h1>
 
       <div className="content">
         <p>
           <BackLink link={FrontendUrlConfig.w2lListPage()} text="Back to all templates" />
         </p>
       </div>
-
+      </div>
+      </div>
       <div className="content is-size-4">
+      <div className="container-panel pt-2 pb-5">
+        <div className="panel p-3 p-lg-4 load-hidden">
+          <h1 className="panel-title">Upload Audio</h1>
+          <div className="py-6">
+            <div className="d-flex flex-column flex-lg-row gap-5">
+              <div className="d-flex flex-column gap-4 w-100 w-lg-50">
         <p>
           Upload audio from FakeYou or any other source (eg. music), 
           then submit. You'll get a beautifully lipsynced video. 
         </p>
-      </div>
-
-      <form onSubmit={handleInferenceFormSubmit}>
+        <form onSubmit={handleInferenceFormSubmit}>
 
         <div className="upload-box">
           <div className="file has-name is-large">
             <label className="file-label">
+            <label className="form-label sub-title"
+                    >Select an audio file </label>
+                  
               <input 
                 type="file" 
                 name="audio" 
-                className="file-input" 
+                id="formFileLg"
+                className="form-control form-control-lg" 
                 onChange={ (e) => handleAudioFileChange(e.target.files) }
                 />
               <span className="file-cta">
+                <br />
                 <UploadIcon />&nbsp;
                 <span className="file-label">
                   Choose audio file&hellip;
@@ -347,25 +359,35 @@ function W2lTemplateViewFc(props: Props) {
           </div>
         </div>
 
-        <button className="button is-large is-fullwidth is-success">Submit</button>
+        <button className="btn btn-primary w-100">Submit</button>
 
       </form>
+      </div>
+      <div className="d-flex w-100 w-lg-50 justify-content-center">
+        <img className="img-fluid rounded" src={url} alt="template preview" />
+      </div>
 
-      <br />
-
-      <div className="template-preview">
-        <img src={url} alt="template preview" />
+      
+      </div>
+      </div>
+      </div>
+      </div>
       </div>
 
       <br />
 
-      {templateDescription}
 
+
+      <br />
+
+      {templateDescription}
+      <div className="container-panel pt-3 pb-5">
+        <div className="panel p-3 p-lg-4 load-hidden">
       <table className="table is-fullwidth">
         <tbody>
           <tr>
             <td colSpan={2}>
-              <h4 className="subtitle is-4"> Template Details </h4>
+              <h2 className="panel-title"> Template Details </h2>
             </td>
           </tr>
           <tr>
@@ -390,10 +412,20 @@ function W2lTemplateViewFc(props: Props) {
             <th>Is public listing approved?</th>
             <td>{modApprovalStatus}</td>
           </tr>
-          <tr>
+          
+          </tbody>
+      </table>
+      </div>
+      </div>
+      <div className="container-panel pt-3 pb-5">
+        <div className="panel p-3 p-lg-4 load-hidden">
+      <table className="table is-fullwidth">
+        <tbody>
+        <tr>
+      
             <td colSpan={2}>
               <br />
-              <h4 className="subtitle is-4"> Media Details </h4>
+              <h2 className="panel-title"> Media Details </h2>
             </td>
           </tr>
           <tr>
@@ -421,6 +453,8 @@ function W2lTemplateViewFc(props: Props) {
 
         </tbody>
       </table>
+      </div>
+      
 
       {editButton}
 
@@ -440,6 +474,8 @@ function W2lTemplateViewFc(props: Props) {
       <br />
       <ReportDiscordLinkFc />
     </div>
+    </div>
+     
   )
 }
 
