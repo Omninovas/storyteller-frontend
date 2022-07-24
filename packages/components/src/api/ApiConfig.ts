@@ -1,4 +1,4 @@
-wheeexport interface ListTtsInferenceResultsForUserArgs {
+export interface ListTtsInferenceResultsForUserArgs {
   username: string;
   cursor?: string;
   cursor_is_reversed?: boolean;
