@@ -2,6 +2,11 @@ import React, { useState, useEffect } from "react";
 import { ApiConfig } from "@storyteller/components";
 import { Link } from "react-router-dom";
 import { formatDistance } from "date-fns";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faArrowLeft,
+  faArrowRight,
+} from "@fortawesome/free-solid-svg-icons";
 
 interface TtsModelListResponsePayload {
   success: boolean;
@@ -46,14 +51,26 @@ function ProfileTtsModelListFc(props: Props) {
 
         setTtsModels(modelsResponse.models);
       })
-      .catch((e) => {});
-  }, [props.username]); // NB: Empty array dependency sets to run ONLY on mount
+      .catch((e) => { });
+  }, [props.username]);
+  // NB: Empty array dependency sets to run ONLY on mount
 
   const now = new Date();
 
   let rows: Array<JSX.Element> = [];
 
-  ttsModels.slice(0, 10).forEach((model) => {
+  const pages = Math.ceil(ttsModels.length / 10)
+  let currentPage = 1
+  let startingPoint = 0
+  let previousCursor = false
+  let nextCursor = true
+  let prevDisabled = !previousCursor && rows.length !== 0;
+  let nextDisabled = !nextCursor && rows.length !== 0;
+
+  ttsModels.slice(startingPoint, 10).forEach((model) => {
+    rows = []
+    startingPoint = (startingPoint + 10) - 1
+
     const modelTitle =
       model.title.length < 5 ? `Model: ${model.title}` : model.title;
 
@@ -74,6 +91,34 @@ function ProfileTtsModelListFc(props: Props) {
     );
   });
 
+  const getPage = (direction: string) => {
+    if (currentPage < 1) {
+      currentPage = 1
+      previousCursor = false
+    } else previousCursor = true
+
+    if (currentPage > pages) {
+      currentPage = pages
+      nextCursor = false
+    } else nextCursor = true
+
+    if (direction === 'back') prevPage()
+
+    if (direction === 'next') nextPage()
+  }
+
+  const prevPage = () => {
+    if (currentPage > 1) {
+      currentPage--
+    }
+  }
+
+  const nextPage = () => {
+    if (currentPage < pages) {
+      currentPage++
+    }
+  }
+
   return (
     <div>
       <table className="table">
@@ -89,8 +134,23 @@ function ProfileTtsModelListFc(props: Props) {
         </thead>
         <tbody>{rows}</tbody>
       </table>
-      <div className="text-center">ADD OLDER/NEWER PAGINATION BUTTON HERE</div>
-    </div>
+      <div className="d-flex justify-content-center gap-3">
+        <button
+          className="btn btn-secondary"
+          onClick={() => getPage('back')}
+          disabled={prevDisabled}
+        >
+          <FontAwesomeIcon icon={faArrowLeft} className="me-2" /> Get newer
+        </button>
+        <button
+          className="btn btn-secondary"
+          onClick={() => getPage('next')}
+          disabled={nextDisabled}
+        >
+          Get older <FontAwesomeIcon icon={faArrowRight} className="ms-2" />
+        </button>
+      </div>
+    </div >
   );
 }
 

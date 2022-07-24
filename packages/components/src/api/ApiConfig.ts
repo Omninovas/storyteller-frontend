@@ -1,4 +1,4 @@
-export interface ListTtsInferenceResultsForUserArgs {
+wheeexport interface ListTtsInferenceResultsForUserArgs {
   username: string;
   cursor?: string;
   cursor_is_reversed?: boolean;
@@ -43,6 +43,7 @@ class ApiConfig {
       // NB: Local dev.
       domain = Domain.JungleHorse;
       useSsl = document.location.protocol === "https:";
+      // useSsl = true;
     } else if (document.location.host.includes("vo.codes")) {
       domain = Domain.Vocodes;
     } else if (document.location.host.includes("fakeyou.com")) {
@@ -137,9 +138,8 @@ class ApiConfig {
   listTtsInferenceResultsForUser(
     params: ListTtsInferenceResultsForUserArgs
   ): string {
-    const base_url = `${this.getScheme()}://${this.getNewApiHost()}/user/${
-      params.username
-    }/tts_results`;
+    const base_url = `${this.getScheme()}://${this.getNewApiHost()}/user/${params.username
+      }/tts_results`;
 
     let query = "";
     let query_prepend = "?";
@@ -252,9 +252,8 @@ class ApiConfig {
   listW2lInferenceResultsForUser(
     params: ListTtsInferenceResultsForUserArgs
   ): string {
-    const base_url = `${this.getScheme()}://${this.getNewApiHost()}/user/${
-      params.username
-    }/w2l_results`;
+    const base_url = `${this.getScheme()}://${this.getNewApiHost()}/user/${params.username
+      }/w2l_results`;
 
     let query = "";
     let query_prepend = "?";
