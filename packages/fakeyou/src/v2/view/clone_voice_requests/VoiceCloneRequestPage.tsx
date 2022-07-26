@@ -282,7 +282,7 @@ function VoiceCloneRequestPage(props: Props) {
                   delay={delay}
                 >
                   <img
-                    src="/mascot/kitsune_pose4.png"
+                    src="/mascot/kitsune_pose4.webp"
                     className="ani4 load-hidden img-fluid"
                     width="560"
                     loading="lazy"
