@@ -449,7 +449,7 @@ class NewVocodesContainer extends React.Component<Props, State> {
               />
             </Route>
 
-            <Redirect to="/404" />
+            {/* <Redirect to="/404" /> */}
 
           </Switch>
 
