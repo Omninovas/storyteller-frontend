@@ -442,7 +442,7 @@ class NewVocodesContainer extends React.Component<Props, State> {
               />
             </Route>
 
-            <Route path="/404" >
+            <Route path="*" >
               <PricingPage
                 querySessionCallback={() => { }}
                 sessionWrapper={this.props.sessionWrapper}
