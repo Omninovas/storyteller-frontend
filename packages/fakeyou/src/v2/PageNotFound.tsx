@@ -10,11 +10,11 @@ interface Props {
 function PageNotFound(props: Props) {
   return (
     <div>
-      <div className="d-flex flex-column justify-content-center align-items-center min-vh-100 pb-5">
+      <div className="d-flex flex-column align-items-center py-5 mb-5">
         <img
           src="mascot/kitsune_pose1.png"
           className="img-fluid"
-          width="400"
+          width="380"
           alt="FakeYou Mascot"
         />
         <h1 className="display-5 fw-bold mb-3">Oops! Where are we?</h1>
