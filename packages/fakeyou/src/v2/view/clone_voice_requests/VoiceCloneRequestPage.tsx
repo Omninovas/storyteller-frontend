@@ -291,7 +291,7 @@ function VoiceCloneRequestPage(props: Props) {
               </div>
             </div>
             <div className="col-lg-6 px-3 px-md-2 px-lg-5 px-xl-2">
-              <Fade bottom cascade distance={distance} duration={duration}>
+              <Fade bottom cascade distance={distance} delay={"100"} duration={duration}>
                 <div className="text-center text-lg-start">
                   <h1 className="display-5 fw-bold lh-1">
                     Professionally Clone Your Voice

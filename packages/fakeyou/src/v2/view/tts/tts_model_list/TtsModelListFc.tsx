@@ -458,7 +458,7 @@ function TtsModelListFc(props: Props) {
             </div>
           </div>
           <div className="col-lg-6 px-md-2 px-lg-5 px-xl-2">
-            <Fade bottom cascade duration={duration} distance={distance}>
+            <Fade bottom cascade duration={duration} delay={"100"} distance={distance}>
               <div>
                 <h1 className="display-3 fw-bold lh-1 mb-3 text-center text-lg-start">
                   Text to Speech

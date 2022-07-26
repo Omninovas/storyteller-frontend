@@ -288,7 +288,7 @@ function AboutPage(props: Props) {
             </div>
           </div>
           <div className="col-lg-6 px-md-2 ps-lg-5 ps-xl-2">
-            <Fade bottom cascade duration={duration} distance={distance}>
+            <Fade  bottom cascade duration={duration} delay={"100"} distance={distance}>
               <div className="text-center text-lg-start">
                 <div>
                   <h1 className="display-5 fw-bold lh-1 mb-4">
