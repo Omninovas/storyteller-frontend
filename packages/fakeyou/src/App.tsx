@@ -5,7 +5,7 @@ import {
   DetectLocaleIsOk,
 } from "@storyteller/components/src/api/locale/DetectLocale";
 import { Language } from "@storyteller/components/src/i18n/Language";
-import { BrowserRouter, Route, Switch, Redirect } from "react-router-dom";
+import { BrowserRouter, Route, Switch } from "react-router-dom";
 import { NewVocodesContainer } from "./v2/view/NewVocodesContainer";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import {
@@ -32,7 +32,7 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import ParticlesBG from "./Particles";
 import { USE_REFRESH } from "./Refresh";
-import { PageNotFound } from "./v2/PageNotFound";
+// import { PageNotFound } from "./v2/PageNotFound";
 
 i18n
   .use(initReactI18next) // passes i18n down to react-i18next
@@ -615,13 +615,13 @@ class App extends React.Component<Props, State> {
                   />
                 </Route>
 
-                <Route path="*"  >
+                {/* <Route path="*"  >
                   <PageNotFound
                     querySessionCallback={() => { }}
                   />
-                </Route>
+                </Route> */}
 
-                <Redirect to="/404" />
+                {/* <Redirect to="/404" /> */}
               </Switch>
             </div>
           </div>
