@@ -403,7 +403,7 @@ class NewVocodesContainer extends React.Component<Props, State> {
             </Route>
 
             <Route path="/old">
-              <VocodesPage/>
+              <VocodesPage />
             </Route>
 
             <Route path="/">
@@ -439,6 +439,13 @@ class NewVocodesContainer extends React.Component<Props, State> {
                 setSelectedCategories={this.props.setSelectedCategories}
                 maybeSelectedTtsModel={this.props.maybeSelectedTtsModel}
                 setMaybeSelectedTtsModel={this.props.setMaybeSelectedTtsModel}
+              />
+            </Route>
+
+            <Route path="/404" >
+              <PricingPage
+                querySessionCallback={() => { }}
+                sessionWrapper={this.props.sessionWrapper}
               />
             </Route>
 
