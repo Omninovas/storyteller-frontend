@@ -614,14 +614,6 @@ class App extends React.Component<Props, State> {
                     }
                   />
                 </Route>
-
-                {/* <Route path="*"  >
-                  <PageNotFound
-                    querySessionCallback={() => { }}
-                  />
-                </Route> */}
-
-                {/* <Redirect to="/404" /> */}
               </Switch>
             </div>
           </div>
