@@ -618,7 +618,6 @@ class App extends React.Component<Props, State> {
                 <Route path="*"  >
                   <PageNotFound
                     querySessionCallback={() => { }}
-                    sessionWrapper={ }
                   />
                 </Route>
 

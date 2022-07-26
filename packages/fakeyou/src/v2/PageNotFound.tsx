@@ -2,7 +2,7 @@ import React from "react";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 
 interface Props {
-  sessionWrapper: SessionWrapper;
+  sessionWrapper?: SessionWrapper;
   querySessionCallback: () => void;
 }
 
