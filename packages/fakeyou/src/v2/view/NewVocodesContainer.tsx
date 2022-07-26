@@ -407,7 +407,7 @@ class NewVocodesContainer extends React.Component<Props, State> {
               <VocodesPage />
             </Route>
 
-            <Route path="/">
+            <Route path="/home">
               <TtsModelListFc
                 sessionWrapper={this.props.sessionWrapper}
                 isShowingVocodesNotice={this.props.isShowingVocodesNotice}
