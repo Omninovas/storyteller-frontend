@@ -615,7 +615,7 @@ class App extends React.Component<Props, State> {
                   />
                 </Route>
 
-                <Route path="*"  >
+                <Route path="/404"  >
                   <PageNotFound />
                 </Route>
 
