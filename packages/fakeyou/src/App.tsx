@@ -562,7 +562,7 @@ class App extends React.Component<Props, State> {
 
             <div className="migrationComponentWrapper">
               <Switch>
-                <Route path="/home">
+                <Route path="/">
                   <NewVocodesContainer
                     sessionWrapper={this.state.sessionWrapper}
                     querySessionAction={this.querySession}
