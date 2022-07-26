@@ -54,6 +54,7 @@ import ScrollToTop from './_common/ScrollToTop';
 import { Language } from '@storyteller/components/src/i18n/Language';
 import { VoiceCloneRequestPage } from './clone_voice_requests/VoiceCloneRequestPage';
 import { VocodesPage } from './vocodes/VocodesPage';
+import { PageNotFound } from '../PageNotFound';
 
 interface Props {
   sessionWrapper: SessionWrapper,
@@ -442,14 +443,21 @@ class NewVocodesContainer extends React.Component<Props, State> {
               />
             </Route>
 
-            <Route path="/404" >
+            {/* <Route path="/404" >
               <PricingPage
+                querySessionCallback={() => { }}
+                sessionWrapper={this.props.sessionWrapper}
+              />
+            </Route> */}
+
+            <Route path="/404" >
+              <PageNotFound
                 querySessionCallback={() => { }}
                 sessionWrapper={this.props.sessionWrapper}
               />
             </Route>
 
-            {/* <Redirect to="/404" /> */}
+            <Redirect to="/404" />
 
           </Switch>
 

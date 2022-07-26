@@ -1,6 +1,12 @@
 import React from "react";
+import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 
-function PageNotFound() {
+interface Props {
+  sessionWrapper: SessionWrapper;
+  querySessionCallback: () => void;
+}
+
+function PageNotFound(props: Props) {
 
   return (
     <div>
