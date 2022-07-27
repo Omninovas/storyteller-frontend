@@ -183,12 +183,14 @@ class NewVocodesContainer extends React.Component<Props, State> {
               />
             </Route>
 
+            {/*
             <Route path="/pricing">
               <PricingPage
                 querySessionCallback={() => { }}
                 sessionWrapper={this.props.sessionWrapper}
               />
             </Route>
+            */}
 
             <Route path="/tts/result/:token/edit">
               <TtsResultEditFc
