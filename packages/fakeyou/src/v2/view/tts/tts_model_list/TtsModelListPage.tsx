@@ -221,8 +221,7 @@ function TtsModelListPage(props: Props) {
           See more details about the "
           <span className="fw-semibold">{{ modelName }}</span>" model by&nbsp;
           <span className="fw-semibold">{{ userName }}</span>&nbsp;
-        </Trans>
-        {" "}
+        </Trans>{" "}
         <Gravatar
           size={15}
           username={props.maybeSelectedTtsModel.creator_display_name}
@@ -258,10 +257,13 @@ function TtsModelListPage(props: Props) {
   const bootstrapLanguageNotice = props.isShowingBootstrapLanguageNotice ? (
     <GenericNotice
       title={t("notices.HelpBootstrapLanguage.title")}
-      body={<Trans i18nKey="notices.HelpBootstrapLanguage.body">
-        We don't have enough voices in this language yet. Please help us build your favorite characters. 
-        Join our <DiscordLink2 /> and we'll teach you how. We'll pay {dollars} you per voice, too!
-      </Trans>}
+      body={
+        <Trans i18nKey="notices.HelpBootstrapLanguage.body">
+          We don't have enough voices in this language yet. Please help us build
+          your favorite characters. Join our <DiscordLink2 /> and we'll teach
+          you how. We'll pay {dollars} you per voice, too!
+        </Trans>
+      }
       clearNotice={props.clearBootstrapLanguageNotice}
     />
   ) : undefined;
@@ -333,24 +335,12 @@ function TtsModelListPage(props: Props) {
       {twitchTtsNotice}
 
       <div className="container hero-section">
-        <div className="row gx-3 flex-lg-row-reverse align-items-center">
-          <div className="col-lg-6">
-            <div className="d-flex justify-content-center">
-              <Fade right distance={distance} delay={delay} duration={duration}>
-                <img
-                  src="mascot/kitsune_pose2.webp"
-                  className="img-fluid"
-                  width="560"
-                  alt="FakeYou Mascot"
-                />
-              </Fade>
-            </div>
-          </div>
+        <div className="row gx-3 flex-column-reverse flex-lg-row align-items-center">
           <div className="col-lg-6 px-md-2 px-lg-5 px-xl-2">
             <Fade bottom cascade duration={duration} distance={distance}>
               <div>
                 <h1 className="display-3 fw-bold lh-1 mb-3 text-center text-lg-start">
-                  {t('tts.TtsModelListPage.heroSection.title')}
+                  {t("tts.TtsModelListPage.heroSection.title")}
                 </h1>
                 <p className="lead mb-5 text-center text-lg-start pe-xl-2">
                   <Trans i18nKey="tts.TtsModelListPage.heroSection.subtitle">
@@ -371,6 +361,18 @@ function TtsModelListPage(props: Props) {
                 </Link>
               </div>
             </Fade>
+          </div>
+          <div className="col-lg-6">
+            <div className="d-flex justify-content-center">
+              <Fade right distance={distance} delay={delay} duration={duration}>
+                <img
+                  src="mascot/kitsune_pose2.webp"
+                  className="img-fluid"
+                  width="560"
+                  alt="FakeYou Mascot"
+                />
+              </Fade>
+            </div>
           </div>
         </div>
       </div>
