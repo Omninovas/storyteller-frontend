@@ -6,6 +6,12 @@ enum Language {
   Indonesian,
   German,
   Japanese,
+  French,
+  Vietnamese,
+  Hindi,
+  ChineseSimplified,
+  Korean,
+  Italian,
 }
 
 export { Language }
