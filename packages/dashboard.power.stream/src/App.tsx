@@ -27,6 +27,7 @@ import { TtsConfigsEditRulePage } from "./pages/tts_configs/TtsConfigsEditRulePa
 import { TtsConfigsReorderPage } from "./pages/tts_configs/TtsConfigsReorderPage";
 import { ObsConfigsPage } from "./pages/obs_configs/ObsConfigsPage";
 import { DashboardPage } from "./pages/dashboard/DashboardPage";
+import { SupportPage } from "./pages/support/SupportPage";
 import { Sidebar } from "./pages/dashboard/Sidebar";
 import { Feed } from "./pages/dashboard/components/Feed";
 
@@ -182,6 +183,10 @@ class App extends React.Component<Props, State> {
                   <Route exact={true} path="/dashboard">
                     <DashboardPage />
                   </Route>
+                  <Route exact={true} path="/support">
+                    <SupportPage />
+                  </Route>
+                  
 
                   <Route exact={true} path="/tts_configs">
                     <TtsConfigsIndexPage
