@@ -3,7 +3,7 @@ import "./App.scss";
 
 import React from "react";
 import { BrowserRouter, Route, Switch } from "react-router-dom";
-import { GitSha } from "@storyteller/components/src/elements/GitSha";
+// import { GitSha } from "@storyteller/components/src/elements/GitSha";
 import {
   ListTtsModels,
   TtsModelListItem,
@@ -18,17 +18,17 @@ import {
   DetectLocale,
   DetectLocaleIsOk,
 } from "@storyteller/components/src/api/locale/DetectLocale";
-import { IndexPage } from "./pages/index/IndexPage";
 import { STORYTELLER_MERGED_TRANSLATIONS } from "./_i18n/StorytellerTranslations";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
-import { TopNav } from "./layout/TopNav";
 import { initReactI18next } from "react-i18next";
 import { TtsConfigsCreateRulePage } from "./pages/tts_configs/TtsConfigsCreateRulePage";
 import { TtsConfigsDeleteRulePage } from "./pages/tts_configs/TtsConfigsDeleteRulePage";
 import { TtsConfigsEditRulePage } from "./pages/tts_configs/TtsConfigsEditRulePage";
 import { TtsConfigsReorderPage } from "./pages/tts_configs/TtsConfigsReorderPage";
 import { ObsConfigsPage } from "./pages/obs_configs/ObsConfigsPage";
-import { Dashboard } from "./pages/dashboard/Dashboard";
+import { DashboardPage } from "./pages/dashboard/DashboardPage";
+import { Sidebar } from "./pages/dashboard/Sidebar";
+import { Feed } from "./pages/dashboard/components/Feed";
 
 i18n
   .use(initReactI18next) // passes i18n down to react-i18next
@@ -121,74 +121,84 @@ class App extends React.Component<Props, State> {
   public render() {
     return (
       <BrowserRouter>
-        <div>
+        <div className="bg-gradient">
           <div id="viewable">
-            <TopNav
-              sessionWrapper={this.state.sessionWrapper}
-              querySessionCallback={this.querySession}
-            />
-
             <Switch>
-              <Route path="/stream">
-                <StreamPage />
-              </Route>
-              <Route path="/coming-soon">
-                <ComingSoonPage />
-              </Route>
-              <Route path="/signup">
-                <SignupPage
-                  sessionWrapper={this.state.sessionWrapper}
-                  querySessionCallback={this.querySession}
-                />
-              </Route>
-              <Route path="/login">
-                <LoginPage
-                  sessionWrapper={this.state.sessionWrapper}
-                  querySessionAction={this.querySession}
-                />
-              </Route>
-              <Route path="/tts_configs/create/:event_category">
-                <TtsConfigsCreateRulePage
-                  sessionWrapper={this.state.sessionWrapper}
-                  allTtsModels={this.state.allTtsModels}
-                  allTtsModelsByToken={this.state.allTtsModelsByToken}
-                />
-              </Route>
-              <Route path="/tts_configs/reorder/:event_category">
-                <TtsConfigsReorderPage
-                  sessionWrapper={this.state.sessionWrapper}
-                  allTtsModelsByToken={this.state.allTtsModelsByToken}
-                />
-              </Route>
-              <Route exact={true} path="/tts_configs/delete/:token">
-                <TtsConfigsDeleteRulePage
-                  sessionWrapper={this.state.sessionWrapper}
-                  allTtsModelsByToken={this.state.allTtsModelsByToken}
-                />
-              </Route>
-              <Route exact={true} path="/tts_configs/edit/:token">
-                <TtsConfigsEditRulePage
-                  sessionWrapper={this.state.sessionWrapper}
-                  allTtsModels={this.state.allTtsModels}
-                  allTtsModelsByToken={this.state.allTtsModelsByToken}
-                />
-              </Route>
-              <Route exact={true} path="/dashboard">
-                <Dashboard sessionWrapper={this.state.sessionWrapper} />
+              <Route path="/popout">
+                <div className="feed-panel-container-popout">
+                  <Feed />
+                </div>
               </Route>
 
-              <Route exact={true} path="/tts_configs">
-                <TtsConfigsIndexPage
-                  sessionWrapper={this.state.sessionWrapper}
-                  allTtsModelsByToken={this.state.allTtsModelsByToken}
-                />
-              </Route>
-              <Route exact={true} path="/obs_configs">
-                <ObsConfigsPage sessionWrapper={this.state.sessionWrapper} />
-              </Route>
-              <Route exact={true} path="/">
-                <IndexPage sessionWrapper={this.state.sessionWrapper} />
-              </Route>
+              <div className="container d-flex gap-lg-4 gap-xl-5">
+                <div className="d-none d-lg-flex py-4 sidebar-container">
+                  <Sidebar />
+                </div>
+                <div className="flex-grow-1 pt-4">
+                  <Route path="/stream">
+                    <StreamPage />
+                  </Route>
+                  <Route path="/coming-soon">
+                    <ComingSoonPage />
+                  </Route>
+                  <Route path="/signup">
+                    <SignupPage
+                      sessionWrapper={this.state.sessionWrapper}
+                      querySessionCallback={this.querySession}
+                    />
+                  </Route>
+                  <Route path="/login">
+                    <LoginPage
+                      sessionWrapper={this.state.sessionWrapper}
+                      querySessionAction={this.querySession}
+                    />
+                  </Route>
+                  <Route path="/tts_configs/create/:event_category">
+                    <TtsConfigsCreateRulePage
+                      sessionWrapper={this.state.sessionWrapper}
+                      allTtsModels={this.state.allTtsModels}
+                      allTtsModelsByToken={this.state.allTtsModelsByToken}
+                    />
+                  </Route>
+                  <Route path="/tts_configs/reorder/:event_category">
+                    <TtsConfigsReorderPage
+                      sessionWrapper={this.state.sessionWrapper}
+                      allTtsModelsByToken={this.state.allTtsModelsByToken}
+                    />
+                  </Route>
+                  <Route exact={true} path="/tts_configs/delete/:token">
+                    <TtsConfigsDeleteRulePage
+                      sessionWrapper={this.state.sessionWrapper}
+                      allTtsModelsByToken={this.state.allTtsModelsByToken}
+                    />
+                  </Route>
+                  <Route exact={true} path="/tts_configs/edit/:token">
+                    <TtsConfigsEditRulePage
+                      sessionWrapper={this.state.sessionWrapper}
+                      allTtsModels={this.state.allTtsModels}
+                      allTtsModelsByToken={this.state.allTtsModelsByToken}
+                    />
+                  </Route>
+                  <Route exact={true} path="/dashboard">
+                    <DashboardPage />
+                  </Route>
+
+                  <Route exact={true} path="/tts_configs">
+                    <TtsConfigsIndexPage
+                      sessionWrapper={this.state.sessionWrapper}
+                      allTtsModelsByToken={this.state.allTtsModelsByToken}
+                    />
+                  </Route>
+                  <Route exact={true} path="/obs_configs">
+                    <ObsConfigsPage
+                      sessionWrapper={this.state.sessionWrapper}
+                    />
+                  </Route>
+                  <Route exact={true} path="/">
+                    <DashboardPage />
+                  </Route>
+                </div>
+              </div>
             </Switch>
 
             {/* <footer className="footer">
