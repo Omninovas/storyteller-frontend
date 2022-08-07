@@ -30,7 +30,6 @@ import { TtsCategoryType } from "./AppWrapper";
 import { FAKEYOU_MERGED_TRANSLATIONS } from "./_i18n/FakeYouTranslations";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import ParticlesBG from "./Particles";
 import { USE_REFRESH } from "./Refresh";
 
 i18n
@@ -112,6 +111,8 @@ interface State {
 
   // Current text entered
   textBuffer: string;
+
+  lightMode: boolean;
 }
 
 function newVocodes() {
@@ -166,12 +167,28 @@ class App extends React.Component<Props, State> {
       w2lTemplateUploadJobs: [],
 
       textBuffer: "",
+
+      lightMode: true
     };
   }
 
   componentWillMount() {
     // Handle redesign
     console.log('componentWillMount', 'useRefresh?', USE_REFRESH);
+
+    // Check to see if there is a cookie for lightMode; 
+    if (!window.localStorage.getItem('lightMode')) {
+      // if not, set one to false to ensure we are defualting to dark mode.
+      window.localStorage.setItem('lightMode', 'false')
+    } else {
+      // otherwise, make sure our state matches the users preference
+      const currentView = window.localStorage.getItem('lightMode') === 'true' ? true : false
+
+      this.setState({
+        // lightMode: currentView
+        lightMode: true
+      })
+    }
 
     if (USE_REFRESH) {
       // Redesign-specific CSS
@@ -202,6 +219,11 @@ class App extends React.Component<Props, State> {
     setInterval(() => {
       this.pollJobs();
     }, 1000);
+
+    let DOM = document.getElementsByClassName('fakeyou-refresh')[0].className
+
+    DOM = this.state.lightMode ? `${DOM} light-mode` : `${DOM}`
+    console.log()
   }
 
   querySession = async () => {
@@ -218,7 +240,7 @@ class App extends React.Component<Props, State> {
       const hasChineseSimplified = locale.language_codes.indexOf("zh") > -1;
       const hasFrench = locale.language_codes.indexOf("fr") > -1;
       const hasGerman = locale.language_codes.indexOf("de") > -1;
-      const hasHindi= locale.language_codes.indexOf("hi") > -1;
+      const hasHindi = locale.language_codes.indexOf("hi") > -1;
       const hasIndonesian = locale.language_codes.indexOf("id") > -1;
       const hasItalian = locale.language_codes.indexOf("it") > -1;
       const hasJapanese = locale.language_codes.indexOf("ja") > -1;
@@ -273,16 +295,16 @@ class App extends React.Component<Props, State> {
       const showPleaseFollowNotice = hasSpanish || hasPortuguese;
 
       const showBootstrapLanguageNotice = (
-        hasJapanese 
+        hasJapanese
         || hasChineseSimplified
-        || hasFrench 
-        || hasGerman 
-        || hasHindi 
-        || hasIndonesian 
-        || hasItalian 
-        || hasKorean 
-        || hasTurkish 
-        || hasVietnamese 
+        || hasFrench
+        || hasGerman
+        || hasHindi
+        || hasIndonesian
+        || hasItalian
+        || hasKorean
+        || hasTurkish
+        || hasVietnamese
       );
 
       this.setState({
@@ -579,18 +601,30 @@ class App extends React.Component<Props, State> {
     this.setState({ textBuffer: "" });
   };
 
+
+
   public render() {
     // Redesign features
-    let mainClassNames = USE_REFRESH ? "bg-gradient" : "";
-    let particlesBg = <></>;
-    if (USE_REFRESH) {
-      particlesBg = <><ParticlesBG></ParticlesBG></>
-    }
+    let mainClassNames;
+
+    mainClassNames = USE_REFRESH ? "bg-gradient " : "";
+    mainClassNames = mainClassNames + (this.state.lightMode ? ' light-mode' : '')
 
     return (
       <BrowserRouter>
+
         <div id="main" className={mainClassNames}>
-          {particlesBg}
+          <div className="page-bg light-mode"></div>
+
+          <div className="animation-wrapper">
+            <div className="particle particle-1"></div>
+            <div className="particle particle-2"></div>
+            <div className="particle particle-3"></div>
+            <div className="particle particle-4"></div>
+          </div>
+          <div className="page-wrapper">
+          </div>
+
 
           <div id="viewable">
             {/* This is the old vocodes1.0-compatible username and version switch
@@ -601,7 +635,7 @@ class App extends React.Component<Props, State> {
               />
             */}
 
-            <div className="migrationComponentWrapper">
+            <div className="migrationComponentWrapper light-mode">
               <Switch>
                 <Route path="/">
                   <NewVocodesContainer
@@ -657,6 +691,7 @@ class App extends React.Component<Props, State> {
                     setMaybeSelectedTtsModel={
                       this.props.setMaybeSelectedTtsModel
                     }
+                    lightMode={this.state.lightMode}
                   />
                 </Route>
               </Switch>
