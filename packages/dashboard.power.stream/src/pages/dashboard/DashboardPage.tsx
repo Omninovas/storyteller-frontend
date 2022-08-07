@@ -26,7 +26,7 @@ function DashboardPage() {
     <div>
       <TopBar />
       <div className="parent d-flex flex-column">
-        <h1 className="mb-4 text-center text-md-start">
+        <h1 className="display-5 fw-bold mb-4 text-center text-md-start">
           <span className="word">Dashboard</span>
         </h1>
         <div className="d-flex flex-column gap-4">

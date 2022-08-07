@@ -121,7 +121,7 @@ class App extends React.Component<Props, State> {
   public render() {
     return (
       <BrowserRouter>
-        <div className="bg-gradient">
+        <div className="bg-pattern">
           <div id="viewable">
             <Switch>
               <Route path="/popout">
