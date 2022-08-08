@@ -125,9 +125,15 @@ class App extends React.Component<Props, State> {
           <div id="viewable">
             <Switch>
               <Route path="/popout">
-                <div className="feed-panel-container-popout">
+                <div className="feed-panel-container-popout bg-black">
                   <Feed />
                 </div>
+              </Route>
+              <Route path="/login">
+                <LoginPage
+                  sessionWrapper={this.state.sessionWrapper}
+                  querySessionAction={this.querySession}
+                />
               </Route>
 
               <div className="container d-flex gap-lg-4 gap-xl-5">
@@ -147,12 +153,7 @@ class App extends React.Component<Props, State> {
                       querySessionCallback={this.querySession}
                     />
                   </Route>
-                  <Route path="/login">
-                    <LoginPage
-                      sessionWrapper={this.state.sessionWrapper}
-                      querySessionAction={this.querySession}
-                    />
-                  </Route>
+
                   <Route path="/tts_configs/create/:event_category">
                     <TtsConfigsCreateRulePage
                       sessionWrapper={this.state.sessionWrapper}

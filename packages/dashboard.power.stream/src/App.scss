@@ -382,7 +382,7 @@ span.word:after {
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
 
   &.inner {
-    background-color: rgba(#574c55, 0.6);
+    background-color: rgba($white, 0.1);
     box-shadow: none;
     backdrop-filter: blur(0px);
     -webkit-backdrop-filter: blur(10px);
