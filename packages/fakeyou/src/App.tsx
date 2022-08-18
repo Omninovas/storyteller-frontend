@@ -626,9 +626,6 @@ class App extends React.Component<Props, State> {
         <div id="main" className="bg-gradient">
           <div className="animation-wrapper">
             <div className="particle particle-1"></div>
-            <div className="particle particle-2"></div>
-            <div className="particle particle-3"></div>
-            <div className="particle particle-4"></div>
           </div>
 
           <div id="viewable">
