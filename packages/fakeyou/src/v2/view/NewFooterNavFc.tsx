@@ -15,7 +15,7 @@ import {
   faTwitter,
   faFacebook,
 } from "@fortawesome/free-brands-svg-icons";
-import { USE_REFRESH } from "../../Refresh";
+import { ThirdPartyLinks } from "@storyteller/components/src/constants/ThirdPartyLinks";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -30,92 +30,6 @@ function NewFooterNavFc(props: Props) {
         <Link to={FrontendUrlConfig.moderationMain()}>
           <ModerationIcon /> Mod Controls
         </Link>
-      </div>
-    );
-  }
-
-  if (!USE_REFRESH) {
-    return (
-      <div>
-        <hr />
-        <div className="content has-text-centered">
-          <p>
-            <Link to="/">{t("coreUi.footerNav.textToSpeech")}</Link>
-            &nbsp;|
-            <Link to="/video">{t("coreUi.footerNav.video")}</Link>
-            &nbsp;|
-            <Link to="/contribute">{t("coreUi.footerNav.upload")}</Link>
-            &nbsp;|
-            <Link to="/leaderboard">{t("coreUi.footerNav.leaderboard")}</Link>
-            &nbsp;|
-            <Link to={FrontendUrlConfig.patronsPage()}>
-              {t("coreUi.footerNav.patrons")}
-            </Link>
-            &nbsp;|
-            <Link to="/firehose">{t("coreUi.footerNav.feed")}</Link>
-            &nbsp;|
-            <a href={FrontendUrlConfig.developerDocs()}>
-              {t("coreUi.footerNav.apiDocs")}
-            </a>
-            &nbsp;|
-            <Link to="/about">{t("coreUi.footerNav.aboutUs")}</Link>
-            &nbsp;|
-            <Link to="/terms">{t("coreUi.footerNav.termsOfUse")}</Link>
-          </p>
-
-          <div className="v2_social">
-            <a
-              href="https://discord.gg/H72KFXm"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="/social-icons/016-discord.png"
-                alt="Join us on Discord!"
-              />
-            </a>
-            <a
-              href="https://twitch.tv/FakeYouLabs"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src="/social-icons/094-twitch.png" alt="Twitch" />
-            </a>
-            <a
-              href="https://twitter.com/intent/follow?screen_name=FakeYouApp"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src="/social-icons/096-twitter.png" alt="Twitter" />
-            </a>
-            <a
-              href="https://facebook.com/vocodes"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src="/social-icons/024-facebook.png" alt="Facething" />
-            </a>
-            <a
-              href="https://www.patreon.com/FakeYou"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src="/social-icons/061-patreon.png" alt="Patreon" />
-            </a>
-          </div>
-
-          <p>
-            <Trans i18nKey="coreUi.footerNav.builtBy">
-              Built by <Link to="/profile/echelon">@echelon</Link> in Atlanta.
-            </Trans>
-          </p>
-
-          <p>
-            <GitSha />
-          </p>
-
-          {moderationLink}
-        </div>
       </div>
     );
   }
@@ -136,7 +50,7 @@ function NewFooterNavFc(props: Props) {
           <Link to="/pricing">{t('coreUi.footerNav.pricing')}</Link>
           */}
           &nbsp;|
-          <Link to="/video">{t('coreUi.footerNav.video')}</Link>
+          <Link to="/video">{t("coreUi.footerNav.video")}</Link>
           &nbsp;|
           <div>
             <Link to="/contribute">Upload</Link>
@@ -170,9 +84,10 @@ function NewFooterNavFc(props: Props) {
         <div className="d-flex justify-content-center gap-4">
           <a
             className="social-icon"
-            href="https://discord.gg/H72KFXm"
+            href={ThirdPartyLinks.FAKEYOU_DISCORD}
             target="_blank"
             rel="noopener noreferrer"
+            title="Join our Discord Server"
           >
             <FontAwesomeIcon icon={faDiscord} className="me-2" />
           </a>
@@ -181,14 +96,16 @@ function NewFooterNavFc(props: Props) {
             href="https://twitch.tv/FakeYouLabs"
             target="_blank"
             rel="noopener noreferrer"
+            title="Subscribe to our Twitch Channel"
           >
             <FontAwesomeIcon icon={faTwitch} className="me-2" />
           </a>
           <a
             className="social-icon"
-            href="https://twitter.com/intent/follow?screen_name=FakeYouApp"
+            href={ThirdPartyLinks.FAKEYOU_TWITTER_WITH_FOLLOW_INTENT}
             target="_blank"
             rel="noopener noreferrer"
+            title="Follow us on Twitter"
           >
             <FontAwesomeIcon icon={faTwitter} className="me-2" />
           </a>
@@ -197,14 +114,16 @@ function NewFooterNavFc(props: Props) {
             href="https://facebook.com/vocodes"
             target="_blank"
             rel="noopener noreferrer"
+            title="Like us on Facebook"
           >
             <FontAwesomeIcon icon={faFacebook} className="me-2" />
           </a>
           <a
             className="social-icon"
-            href="https://www.patreon.com/FakeYou"
+            href={ThirdPartyLinks.FAKEYOU_PATREON}
             target="_blank"
             rel="noopener noreferrer"
+            title="Support us by becoming a patreon"
           >
             <FontAwesomeIcon icon={faPatreon} className="me-2" />
           </a>

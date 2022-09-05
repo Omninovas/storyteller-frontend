@@ -1,3 +1,5 @@
+import "./AppNew.scss";
+
 import React from "react";
 import { ApiConfig } from "@storyteller/components";
 import {
@@ -30,7 +32,11 @@ import { TtsCategoryType } from "./AppWrapper";
 import { FAKEYOU_MERGED_TRANSLATIONS } from "./_i18n/FakeYouTranslations";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import { USE_REFRESH } from "./Refresh";
+import { VocoderUploadJob } from "@storyteller/components/src/jobs/VocoderUploadJobs";
+import {
+  GetRetrievalJobStatus,
+  GetRetrievalJobStatusIsOk,
+} from "@storyteller/components/src/api/retrieval/GetRetrievalJobStatus";
 
 i18n
   .use(initReactI18next) // passes i18n down to react-i18next
@@ -108,11 +114,10 @@ interface State {
   w2lInferenceJobs: Array<W2lInferenceJob>;
   ttsModelUploadJobs: Array<TtsModelUploadJob>;
   w2lTemplateUploadJobs: Array<W2lTemplateUploadJob>;
+  vocoderUploadJobs: Array<VocoderUploadJob>;
 
   // Current text entered
   textBuffer: string;
-
-  lightMode: boolean;
 }
 
 function newVocodes() {
@@ -165,47 +170,27 @@ class App extends React.Component<Props, State> {
       w2lInferenceJobs: [],
       ttsModelUploadJobs: [],
       w2lTemplateUploadJobs: [],
+      vocoderUploadJobs: [],
 
       textBuffer: "",
-
-      lightMode: true
     };
   }
 
   componentWillMount() {
-    // Handle redesign
-    console.log('componentWillMount', 'useRefresh?', USE_REFRESH);
-
-    // Check to see if there is a cookie for lightMode; 
-    if (!window.localStorage.getItem('lightMode')) {
+    // Check to see if there is a cookie for darkMode;
+    if (!window.localStorage.getItem("darkMode")) {
       // if not, set one to false to ensure we are defualting to dark mode.
-      window.localStorage.setItem('lightMode', 'false')
-    } else {
-      // otherwise, make sure our state matches the users preference
-      const currentView = window.localStorage.getItem('lightMode') === 'true' ? true : false
-
-      this.setState({
-        // lightMode: currentView
-        lightMode: true
-      })
+      window.localStorage.setItem("darkMode", "false");
     }
 
-    if (USE_REFRESH) {
-      // Redesign-specific CSS
-      // NB(echelon): Despite the branches here, scss is all combined together at compile time 
-      // in staging and production (not development). To handle those environments, styles are 
-      // additionally applied based on the root "fakeyou-refresh" class, which may have changed 
-      // some of the specificity rules of Bootstrap.
-      require("./AppNew.scss");
-    } else {
-      // Old design CSS
-      // NB(echelon): Despite the branches here, scss is all combined together at compile time
-      // in staging and production (not development). To handle those environments, styles are 
-      // additionally applied based on the root "fakeyou-old" class, which may have changed some 
-      // of the specificity rules of Bulma.
-      require("./AppOld.scss");
-      require("./v2/view/_css/footer.scss");
+    // Check to see if there is a cookie for lowSpec;
+    if (!window.localStorage.getItem("lowSpec")) {
+      // if not, set one to true to ensure we are defualting to low spec mode.
+      window.localStorage.setItem("lowSpec", "true");
     }
+
+    require("./AppOld.scss");
+    require("./v2/view/_css/footer.scss");
   }
 
   async componentDidMount() {
@@ -219,11 +204,6 @@ class App extends React.Component<Props, State> {
     setInterval(() => {
       this.pollJobs();
     }, 1000);
-
-    let DOM = document.getElementsByClassName('fakeyou-refresh')[0].className
-
-    DOM = this.state.lightMode ? `${DOM} light-mode` : `${DOM}`
-    console.log()
   }
 
   querySession = async () => {
@@ -294,18 +274,17 @@ class App extends React.Component<Props, State> {
       const showNotice = hasSpanish || hasPortuguese || hasTurkish;
       const showPleaseFollowNotice = hasSpanish || hasPortuguese;
 
-      const showBootstrapLanguageNotice = (
-        hasJapanese
-        || hasChineseSimplified
-        || hasFrench
-        || hasGerman
-        || hasHindi
-        || hasIndonesian
-        || hasItalian
-        || hasKorean
-        || hasTurkish
-        || hasVietnamese
-      );
+      const showBootstrapLanguageNotice =
+        hasJapanese ||
+        hasChineseSimplified ||
+        hasFrench ||
+        hasGerman ||
+        hasHindi ||
+        hasIndonesian ||
+        hasItalian ||
+        hasKorean ||
+        hasTurkish ||
+        hasVietnamese;
 
       this.setState({
         isShowingLanguageNotice: showNotice,
@@ -566,6 +545,40 @@ class App extends React.Component<Props, State> {
       });
   };
 
+  enqueueVocoderUploadJob = (jobToken: string) => {
+    const newJob = new VocoderUploadJob(jobToken);
+    let uploadJobs = this.state.vocoderUploadJobs.concat([newJob]);
+
+    this.setState({
+      vocoderUploadJobs: uploadJobs,
+    });
+  };
+
+  checkVocoderUploadJob = async (jobToken: string) => {
+    const lookupResult = await GetRetrievalJobStatus(jobToken);
+
+    if (GetRetrievalJobStatusIsOk(lookupResult)) {
+      let updatedJobs: Array<VocoderUploadJob> = [];
+
+      this.state.vocoderUploadJobs.forEach((existingJob) => {
+        if (
+          existingJob.jobToken !== lookupResult.state!.job_token ||
+          !jobStateCanChange(existingJob.jobState)
+        ) {
+          updatedJobs.push(existingJob);
+          return;
+        }
+
+        let updatedJob = VocoderUploadJob.fromResponse(lookupResult.state!);
+        updatedJobs.push(updatedJob);
+      });
+
+      this.setState({
+        vocoderUploadJobs: updatedJobs,
+      });
+    }
+  };
+
   pollJobs = () => {
     this.state.ttsInferenceJobs.forEach((job) => {
       if (jobStateCanChange(job.jobState)) {
@@ -587,6 +600,11 @@ class App extends React.Component<Props, State> {
         this.checkW2lTemplateUploadJob(job.jobToken);
       }
     });
+    this.state.vocoderUploadJobs.forEach((job) => {
+      if (jobStateCanChange(job.jobState)) {
+        this.checkVocoderUploadJob(job.jobToken);
+      }
+    });
   };
 
   setMigrationMode = (mode: MigrationMode) => {
@@ -601,30 +619,16 @@ class App extends React.Component<Props, State> {
     this.setState({ textBuffer: "" });
   };
 
-
-
   public render() {
-    // Redesign features
-    let mainClassNames;
-
-    mainClassNames = USE_REFRESH ? "bg-gradient " : "";
-    mainClassNames = mainClassNames + (this.state.lightMode ? ' light-mode' : '')
-
     return (
       <BrowserRouter>
-
-        <div id="main" className={mainClassNames}>
-          <div className="page-bg light-mode"></div>
-
+        <div id="main" className="bg-gradient">
           <div className="animation-wrapper">
             <div className="particle particle-1"></div>
             <div className="particle particle-2"></div>
             <div className="particle particle-3"></div>
             <div className="particle particle-4"></div>
           </div>
-          <div className="page-wrapper">
-          </div>
-
 
           <div id="viewable">
             {/* This is the old vocodes1.0-compatible username and version switch
@@ -635,7 +639,7 @@ class App extends React.Component<Props, State> {
               />
             */}
 
-            <div className="migrationComponentWrapper light-mode">
+            <div className="migrationComponentWrapper">
               <Switch>
                 <Route path="/">
                   <NewVocodesContainer
@@ -658,7 +662,9 @@ class App extends React.Component<Props, State> {
                     isShowingBootstrapLanguageNotice={
                       this.state.isShowingBootstrapLanguageNotice
                     }
-                    clearBootstrapLanguageNotice={this.clearBootstrapLanguageNotice}
+                    clearBootstrapLanguageNotice={
+                      this.clearBootstrapLanguageNotice
+                    }
                     enqueueTtsJob={this.enqueueTtsJob}
                     ttsInferenceJobs={this.state.ttsInferenceJobs}
                     enqueueW2lJob={this.enqueueW2lJob}
@@ -669,6 +675,8 @@ class App extends React.Component<Props, State> {
                       this.enqueueW2lTemplateUploadJob
                     }
                     w2lTemplateUploadJobs={this.state.w2lTemplateUploadJobs}
+                    enqueueVocoderUploadJob={this.enqueueVocoderUploadJob}
+                    vocoderUploadJobs={this.state.vocoderUploadJobs}
                     textBuffer={this.state.textBuffer}
                     setTextBuffer={this.setTextBuffer}
                     clearTextBuffer={this.clearTextBuffer}
@@ -691,7 +699,6 @@ class App extends React.Component<Props, State> {
                     setMaybeSelectedTtsModel={
                       this.props.setMaybeSelectedTtsModel
                     }
-                    lightMode={this.state.lightMode}
                   />
                 </Route>
               </Switch>

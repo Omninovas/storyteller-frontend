@@ -1,12 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { Link, useHistory } from "react-router-dom";
-import { MigrationTopNavSession } from "../../migration/MigrationTopNav_Session";
 import { FrontendUrlConfig } from "../../common/FrontendUrlConfig";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faGavel,
-  faGrinBeamSweat,
   faMicrophone,
   faVolumeUp,
   faPlus,
@@ -17,13 +14,30 @@ import {
   faUpload,
   faUser,
   faSignOutAlt,
+  faMoon,
+  faSun,
+  faComputer,
+  faLaptop,
 } from "@fortawesome/free-solid-svg-icons";
-import { faPatreon } from "@fortawesome/free-brands-svg-icons";
-import { t } from "i18next";
-import { USE_REFRESH } from "../../Refresh";
+import { faDiscord, faPatreon } from "@fortawesome/free-brands-svg-icons";
 import { Logout } from "@storyteller/components/src/api/session/Logout";
 import { Gravatar } from "@storyteller/components/src/elements/Gravatar";
-import { GetPendingTtsJobCount, GetPendingTtsJobCountIsOk, GetPendingTtsJobCountSuccessResponse } from "@storyteller/components/src/api/tts/GetPendingTtsJobCount";
+import {
+  GetPendingTtsJobCount,
+  GetPendingTtsJobCountIsOk,
+  GetPendingTtsJobCountSuccessResponse,
+} from "@storyteller/components/src/api/tts/GetPendingTtsJobCount";
+import {
+  container,
+  item,
+  panel,
+  image,
+  sessionItem,
+} from "@storyteller/fakeyou/src/data/animation";
+import Tippy from "@tippyjs/react";
+import "tippy.js/dist/tippy.css";
+import "tippy.js/animations/shift-away.css";
+import { ThirdPartyLinks } from "@storyteller/components/src/constants/ThirdPartyLinks";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -32,6 +46,17 @@ interface Props {
 }
 
 function NewTopNavFc(props: Props) {
+  const defaultColourView = window.localStorage.getItem("darkMode");
+  const defaultLowSpecView = window.localStorage.getItem("lowSpec");
+
+  const [darkModes, toggleDarkModes] = useState(
+    defaultColourView === "false" ? true : false
+  );
+
+  const [lowSpecView, toggleLowSpecs] = useState(
+    defaultLowSpecView === "false" ? true : false
+  );
+
   let history = useHistory();
 
   let myDataLink = "/signup";
@@ -43,18 +68,21 @@ function NewTopNavFc(props: Props) {
 
   // NB: The responses from the "job count" endpoint are cached in a distributed manner.
   // We use the timestamp as a vector clock to know when to update our view.
-  const [pendingTtsJobs, setPendingTtsJobs] = useState<GetPendingTtsJobCountSuccessResponse>({
-    success: true,
-    pending_job_count: 0,
-    cache_time: new Date(0), // NB: Epoch
-  });
+  const [pendingTtsJobs, setPendingTtsJobs] =
+    useState<GetPendingTtsJobCountSuccessResponse>({
+      success: true,
+      pending_job_count: 0,
+      cache_time: new Date(0), // NB: Epoch
+    });
 
   useEffect(() => {
     const fetch = async () => {
       const response = await GetPendingTtsJobCount();
       if (GetPendingTtsJobCountIsOk(response)) {
         console.log(response);
-        if (response.cache_time.getTime() > pendingTtsJobs.cache_time.getTime()) {
+        if (
+          response.cache_time.getTime() > pendingTtsJobs.cache_time.getTime()
+        ) {
           setPendingTtsJobs(response);
         }
       }
@@ -64,201 +92,49 @@ function NewTopNavFc(props: Props) {
     return () => clearInterval(interval);
   }, [pendingTtsJobs]);
 
-  const [mobileHamburgerIsActive, setMobileHamburgerIsActive] =
-    useState<boolean>(false);
+  const toggleDarkMode = () => {
+    window.localStorage.setItem("darkMode", darkModes ? "true" : "false");
 
-  const toggleHamburger = () => {
-    setMobileHamburgerIsActive(!mobileHamburgerIsActive);
+    toggleDarkModes(!darkModes);
   };
 
-  const closeHamburger = () => {
-    // TODO: This is an ergonomic hack.
-    // The hamburger ideally should close whenever it is no longer active.
-    setMobileHamburgerIsActive(false);
+  const toggleLowSpec = () => {
+    window.localStorage.setItem("lowSpec", lowSpecView ? "true" : "false");
+
+    toggleLowSpecs(!lowSpecView);
+
+    if (lowSpecView === false) {
+      image.hidden.opacity = 1;
+      image.hidden.x = 0;
+      panel.hidden.y = 0;
+      item.hidden.y = 0;
+      sessionItem.hidden.x = 0;
+      panel.hidden.opacity = 1;
+      item.hidden.opacity = 1;
+      container.hidden.opacity = 1;
+      sessionItem.hidden.opacity = 1;
+    } else {
+      image.hidden.opacity = 0;
+      image.hidden.x = 100;
+      panel.hidden.y = 50;
+      item.hidden.y = 50;
+      sessionItem.hidden.x = 50;
+      panel.hidden.opacity = 0;
+      item.hidden.opacity = 0;
+      container.hidden.opacity = 0;
+      sessionItem.hidden.opacity = 0;
+    }
   };
 
-  const navbarClasses = mobileHamburgerIsActive
-    ? "navbar-menu is-active"
-    : "navbar-menu";
-  const navbarBurgerClasses = mobileHamburgerIsActive
-    ? "navbar-burger is-active"
-    : "navbar-burger";
+  useEffect(() => {
+    // Logic for dark mode toggle
+    if (darkModes) document.getElementById("main")!.classList.add("dark-mode");
+    else document.getElementById("main")!.classList.remove("dark-mode");
 
-  if (!USE_REFRESH) {
-    return (
-      <>
-        <nav className="navbar is-transparent padding-bottom-1em">
-          <div className="navbar-brand">
-            <Link className="navbar-item" to="/">
-              <img
-                src="/fakeyou/fakeyou-nav-logo-mascot.webp"
-                alt="FakeYou: Cartoon and Celebrity Text to Speech"
-              />
-            </Link>
-            <div
-              className={navbarBurgerClasses}
-              data-target="navbarExampleTransparentExample"
-              onClick={() => toggleHamburger()}
-            >
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-          </div>
-
-          <div id="navbarExampleTransparentExample" className={navbarClasses}>
-            <div className="navbar-start">
-              <Link
-                to={FrontendUrlConfig.cloneRequestPage()}
-                className="navbar-item "
-                onClick={() => closeHamburger()}
-              >
-                Clone&nbsp;My&nbsp;Voice!
-              </Link>
-
-              {/* DROPDOWN: CREATE */}
-
-              <div className="navbar-item has-dropdown is-hoverable">
-                <Link
-                  to={FrontendUrlConfig.indexPage()}
-                  className="navbar-link"
-                  onClick={() => closeHamburger()}
-                >
-                  {t("coreUi.topNav.create")}
-                </Link>
-
-                <div className="navbar-dropdown is-boxed">
-                  {/* NB: There's an "is-active" class that looks nice. */}
-
-                  <Link
-                    to="/"
-                    className="navbar-item"
-                    onClick={() => closeHamburger()}
-                  >
-                    TTS
-                  </Link>
-
-                  <Link
-                    to="/video"
-                    className="navbar-item"
-                    onClick={() => closeHamburger()}
-                  >
-                    {t("coreUi.topNav.video")}
-                  </Link>
-                </div>
-              </div>
-
-              {/* DROPDOWN: COMMUNITY */}
-
-              <div className="navbar-item has-dropdown is-hoverable">
-                <Link
-                  to={myDataLink}
-                  className="navbar-link"
-                  onClick={() => closeHamburger()}
-                >
-                  {t("coreUi.topNav.community")}
-                </Link>
-
-                <div className="navbar-dropdown is-boxed">
-                  {/* NB: There's an "is-active" class that looks nice. */}
-
-                  <Link
-                    to="/contribute"
-                    className="navbar-item"
-                    onClick={() => closeHamburger()}
-                  >
-                    <FontAwesomeIcon icon={faUpload} />
-                    &nbsp;&nbsp;{t("coreUi.topNav.contributeUpload")}
-                  </Link>
-
-                  <Link
-                    to="/leaderboard"
-                    className="navbar-item"
-                    onClick={() => closeHamburger()}
-                  >
-                    <FontAwesomeIcon icon={faTrophy} />
-                    &nbsp;&nbsp;{t("coreUi.topNav.leaderboard")}
-                  </Link>
-
-                  <Link
-                    to={FrontendUrlConfig.patronsPage()}
-                    className="navbar-item"
-                    onClick={() => closeHamburger()}
-                  >
-                    <FontAwesomeIcon icon={faPatreon} />
-                    &nbsp;&nbsp;{t("coreUi.topNav.patrons")}
-                  </Link>
-
-                  <Link
-                    to="/firehose"
-                    className="navbar-item"
-                    onClick={() => closeHamburger()}
-                  >
-                    <FontAwesomeIcon icon={faList} />
-                    &nbsp;&nbsp;{t("coreUi.topNav.feed")}
-                  </Link>
-
-                  <hr className="navbar-divider" />
-
-                  <Link
-                    to={myDataLink}
-                    className="navbar-item"
-                    onClick={() => closeHamburger()}
-                  >
-                    <FontAwesomeIcon icon={faUser} />
-                    &nbsp;&nbsp;{t("coreUi.topNav.myData")}
-                  </Link>
-
-                  <hr className="navbar-divider" />
-
-                  <Link
-                    to={FrontendUrlConfig.aboutUsPage()}
-                    className="navbar-item"
-                    onClick={() => closeHamburger()}
-                  >
-                    <FontAwesomeIcon icon={faGrinBeamSweat} />
-                    &nbsp;&nbsp;{t("coreUi.topNav.aboutUs")}
-                  </Link>
-
-                  <Link
-                    to={FrontendUrlConfig.termsPage()}
-                    className="navbar-item"
-                    onClick={() => closeHamburger()}
-                  >
-                    <FontAwesomeIcon icon={faGavel} />
-                    &nbsp;&nbsp;{t("coreUi.topNav.terms")}
-                  </Link>
-                </div>
-              </div>
-
-              <a
-                href={FrontendUrlConfig.developerDocs()}
-                className="navbar-item"
-                onClick={() => closeHamburger()}
-              >
-                {t("coreUi.topNav.developers")}
-              </a>
-            </div>
-
-            <div className="navbar-end">
-              <div className="navbar-item">
-                <div className="field is-grouped">
-                  <p className="control">
-                    <MigrationTopNavSession
-                      sessionWrapper={props.sessionWrapper}
-                      enableAlpha={true}
-                      querySessionAction={props.querySessionCallback}
-                      closeHamburgerAction={() => closeHamburger()}
-                    />
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </nav>
-      </>
-    );
-  }
+    // Logic for the animation toggle
+    if (lowSpecView) document.getElementById("main")!.classList.add("low-spec");
+    else document.getElementById("main")!.classList.remove("low-spec");
+  });
 
   const logoutHandler = async () => {
     await Logout();
@@ -330,7 +206,7 @@ function NewTopNavFc(props: Props) {
   return (
     <div>
       <div className="top-bar d-none d-lg-flex">
-        <div className="container d-flex">
+        <div className="container d-flex align-items-center">
           <div className="d-flex gap-4 flex-grow-1">
             <Link className="top-bar-text" to="/about">
               About
@@ -345,16 +221,46 @@ function NewTopNavFc(props: Props) {
               Developers
             </a>
           </div>
-          <div className="d-flex gap-4">
+          <div className="d-flex gap-3 align-items-center">
             {/* <p className="top-bar-text">
               Online Users: <span className="fw-bold text-red">1,204</span>
             </p> */}
-            <p className="top-bar-text">
-              TTS Queued: <span className="fw-bold text-red">{pendingTtsJobs.pending_job_count}</span>
+
+            <Tippy
+              content={`${darkModes ? "Toggle Light Mode" : "Toggle Dark Mode"
+                }`}
+            >
+              <button
+                className={`btn btn-toggle ${darkModes ? "dark" : ""}`}
+                onClick={() => toggleDarkMode()}
+              >
+                <FontAwesomeIcon icon={darkModes ? faSun : faMoon} />
+              </button>
+            </Tippy>
+            <Tippy
+              content={`${lowSpecView ? "Turn on animations" : "Turn off animations"
+                }`}
+            >
+              <button
+                className={`btn btn-toggle  ${darkModes ? "dark" : ""}`}
+                onClick={() => toggleLowSpec()}
+              >
+                <FontAwesomeIcon
+                  icon={lowSpecView ? faComputer : faLaptop}
+                  className={`${lowSpecView ? "" : ""}`}
+                />
+              </button>
+            </Tippy>
+            <p className="top-bar-text ms-2">
+              TTS Queued:{" "}
+              <span className="fw-bold text-red">
+                {pendingTtsJobs.pending_job_count}
+              </span>
             </p>
           </div>
         </div>
       </div>
+
       <nav
         className="navbar navbar-expand-lg navbar-dark py-3"
         aria-label="Offcanvas navbar large"
@@ -364,7 +270,7 @@ function NewTopNavFc(props: Props) {
             <img
               src="/fakeyou/FakeYou-Logo.png"
               alt="FakeYou: Cartoon and Celebrity Text to Speech"
-              height="34"
+              height="38"
             />
           </Link>
           <button
@@ -391,7 +297,7 @@ function NewTopNavFc(props: Props) {
                 <img
                   src="/fakeyou/FakeYou-Logo.png"
                   alt="FakeYou: Cartoon and Celebrity Text to Speech"
-                  height="34"
+                  height="38"
                 />
               </Link>
 
@@ -419,7 +325,7 @@ function NewTopNavFc(props: Props) {
                   <a
                     className="nav-link dropdown-toggle"
                     href="/"
-                    id="offcanvasNavbarLgDropdown"
+                    id="offcanvasNavbarLgDropdown-tts"
                     role="button"
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
@@ -429,7 +335,7 @@ function NewTopNavFc(props: Props) {
                   </a>
                   <ul
                     className="dropdown-menu"
-                    aria-labelledby="offcanvasNavbarLgDropdown"
+                    aria-labelledby="offcanvasNavbarLgDropdown-tts"
                   >
                     <li data-bs-toggle="offcanvas">
                       <Link className="dropdown-item" to="/">
@@ -451,46 +357,55 @@ function NewTopNavFc(props: Props) {
                   <a
                     className="nav-link dropdown-toggle"
                     href="/"
-                    id="offcanvasNavbarLgDropdown"
+                    id="offcanvasNavbarLgDropdown-community"
                     role="button"
                     data-bs-toggle="dropdown"
+                    aria-label="Community dropdown"
                   >
                     <FontAwesomeIcon icon={faUsers} className="me-2" />
                     Community
                   </a>
                   <ul
                     className="dropdown-menu"
-                    aria-labelledby="offcanvasNavbarLgDropdown"
+                    aria-labelledby="offcanvasNavbarLgDropdown-community"
                   >
                     <li data-bs-toggle="offcanvas">
-                      <Link className="dropdown-item" to="/contribute">
+                      <Link className="dropdown-item" to="/contribute" title="to Upload page">
                         <FontAwesomeIcon icon={faUpload} className="me-2" />
                         Contribute/Upload
                       </Link>
                     </li>
                     <li data-bs-toggle="offcanvas">
-                      <Link className="dropdown-item" to="/leaderboard">
+                      <Link className="dropdown-item" to="/leaderboard" title="to leaderboard">
                         <FontAwesomeIcon icon={faTrophy} className="me-2" />
                         Leaderboard
                       </Link>
                     </li>
                     <li data-bs-toggle="offcanvas">
-                      <Link className="dropdown-item" to="/patrons">
+                      <a className="dropdown-item" 
+                          href={ThirdPartyLinks.FAKEYOU_DISCORD} 
+                          title="discord chat" 
+                          target="_blank" 
+                          rel="noopener noreferrer">
+                        <FontAwesomeIcon icon={faDiscord} className="me-2" />
+                        Discord Chat
+                      </a>
+                    </li>
+                    <li data-bs-toggle="offcanvas">
+                      <Link className="dropdown-item" to="/patrons" title="to patron list">
                         <FontAwesomeIcon icon={faPatreon} className="me-2" />
                         Patrons
                       </Link>
                     </li>
                     <li data-bs-toggle="offcanvas">
-                      <Link className="dropdown-item" to="/firehose">
+                      <Link className="dropdown-item" to="/firehose" title="to feed">
                         <FontAwesomeIcon icon={faList} className="me-2" />
                         Feed
                       </Link>
                     </li>
-                    <li>
-                      <div className="dropdown-divider"></div>
-                    </li>
+                    <hr className='dropdown-divider' />
                     <li data-bs-toggle="offcanvas">
-                      <Link className="dropdown-item" to={myDataLink}>
+                      <Link className="dropdown-item" to={myDataLink} title="my profile">
                         <FontAwesomeIcon icon={faUser} className="me-2" />
                         My Data
                       </Link>
@@ -499,25 +414,30 @@ function NewTopNavFc(props: Props) {
                 </li>
 
                 <li data-bs-toggle="offcanvas" className="nav-item d-lg-none">
-                  <Link className="nav-link" aria-current="page" to="/about">
+                  <Link className="nav-link" aria-current="page" to="/about" title="About Us">
                     About
                   </Link>
                 </li>
 
                 <li data-bs-toggle="offcanvas" className="nav-item d-lg-none">
-                  <Link className="nav-link" aria-current="page" to="/terms">
+                  <Link className="nav-link" aria-current="page" title="Terms of Use" to="/terms">
                     Terms of Use
                   </Link>
                 </li>
 
                 <li className="nav-item d-lg-none">
                   {/* TODO(echelon): Fix the build warnings about href not being accessible. */}
-                  <a className="nav-link" aria-current="page" href={FrontendUrlConfig.developerDocs()}>
+                  <a
+                    className="nav-link"
+                    aria-current="page"
+                    title="to API"
+                    href={FrontendUrlConfig.developerDocs()}
+                  >
                     Developers
                   </a>
                 </li>
                 <li className="d-lg-none">
-                  <div className="dropdown-divider dropdown-divider-white mt-3"></div>
+                  <hr className="dropdown-divider dropdown-divider-white" />
                 </li>
 
                 <li className="ps-3 d-lg-none">
@@ -526,33 +446,59 @@ function NewTopNavFc(props: Props) {
                       Online: <span className="fw-bold text-red">1,204</span>
                     </p> */}
                     <div className="top-bar-text mobile">
-                      TTS Queued: <span className="fw-bold text-red ">{pendingTtsJobs.pending_job_count}</span>
+                      TTS Queued:{" "}
+                      <span className="fw-bold text-red ">
+                        {pendingTtsJobs.pending_job_count}
+                      </span>
                     </div>
                   </div>
                 </li>
 
                 <li className="d-lg-none">
-                  <div className="dropdown-divider dropdown-divider-white"></div>
+                  <hr className="dropdown-divider dropdown-divider-white" />
+                </li>
+
+                <li className="ps-3 d-lg-none">
+                  <div className="d-flex gap-4 py-2">
+                    <div className="top-bar-text mobile">Options:</div>
+                    <Tippy
+                      content={`${darkModes ? "Toggle Light Mode" : "Toggle Dark Mode"
+                        }`}
+                    >
+                      <button
+                        className={`btn btn-toggle ${darkModes ? "dark" : ""}`}
+                        onClick={() => toggleDarkMode()}
+                      >
+                        <FontAwesomeIcon icon={darkModes ? faSun : faMoon} />
+                      </button>
+                    </Tippy>
+                    <Tippy
+                      content={`${lowSpecView
+                        ? "Turn on animations"
+                        : "Turn off animations"
+                        }`}
+                    >
+                      <button
+                        className={`btn btn-toggle  ${darkModes ? "dark" : ""}`}
+                        onClick={() => toggleLowSpec()}
+                      >
+                        <FontAwesomeIcon
+                          icon={lowSpecView ? faComputer : faLaptop}
+                          className={`${lowSpecView ? "" : ""}`}
+                        />
+                      </button>
+                    </Tippy>
+                  </div>
+                </li>
+
+                <li className="d-lg-none">
+                  <hr className="dropdown-divider dropdown-divider-white" />
                 </li>
               </ul>
               <div className="d-grid d-flex justify-content-start align-items-center pt-4 ps-3 pt-lg-0 ps-lg-0">
                 {userOrLoginButton}
                 {signupOrLogOutButton}
               </div>
-              {/* <div className="navbar-end">
-                <div className="navbar-item">
-                  <div className="field is-grouped">
-                    <p className="control">
-                      <MigrationTopNavSession
-                        sessionWrapper={props.sessionWrapper}
-                        enableAlpha={true}
-                        querySessionAction={props.querySessionCallback}
-                        closeHamburgerAction={() => closeHamburger()}
-                      />
-                    </p>
-                  </div>
-                </div>
-              </div> */}
             </div>
           </div>
         </div>
