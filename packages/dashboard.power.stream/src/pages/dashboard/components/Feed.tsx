@@ -10,7 +10,8 @@ import {
   faVolumeUp,
 } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
-
+import * as Streamlabs from '../Streamlabs';
+Streamlabs;
 function Feed() {
   // if (!props.sessionWrapper.isLoggedIn()) {
   //   return (
@@ -21,13 +22,12 @@ function Feed() {
   //     </div>
   //   );
   // }
-
   return (
     <div className="panel p-3 p-lg-4 d-flex flex-column gap-3 feed-panel">
       <div className="d-flex flex-column flex-md-row mb-2 gap-3">
         <h3 className="flex-grow-1 fw-bold">
           <FontAwesomeIcon icon={faList} className="me-3" />
-          TTS Activity Feed
+          TTS Activity Feedd
         </h3>
         <div className="d-flex flex-column flex-md-row gap-4">
           <div className="d-flex align-items-center">
@@ -35,9 +35,9 @@ function Feed() {
               <a href="/" className="fs-5">
                 <FontAwesomeIcon icon={faStop} />
               </a>
-              <a href="/" className="fs-5">
+              <button className="FeedButton" id="FeedButton">
                 <FontAwesomeIcon icon={faForward} />
-              </a>
+              </button>
               <a href="/" className="fs-5">
                 <FontAwesomeIcon icon={faArrowsRotate} />
               </a>

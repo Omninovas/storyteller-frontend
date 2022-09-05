@@ -1,6 +1,7 @@
 import { Feed } from "./components/Feed";
 import { TopBar } from "./components/TopBar";
 import { Footer } from "./components/Footer";
+import * as Streamlabs from './Streamlabs';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faChartLine,
@@ -10,7 +11,7 @@ import {
   faUser,
   faUsers,
 } from "@fortawesome/free-solid-svg-icons";
-
+Streamlabs;
 function DashboardPage() {
   // if (!props.sessionWrapper.isLoggedIn()) {
   //   return (
