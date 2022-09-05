@@ -179,16 +179,16 @@ class App extends React.Component<Props, State> {
   componentWillMount() {
     // Handle redesign
     console.log("componentWillMount");
-
+    const _isMobile = window.screen.width < 768
     // Check to see if there is a cookie for darkMode;
     if (!window.localStorage.getItem("darkMode")) {
       // if not, set one to false to ensure we are defualting to dark mode.
-      window.localStorage.setItem("darkMode", "false");
+      window.localStorage.setItem("darkMode", "true");
     }
 
     if (!window.localStorage.getItem("lowSpec")) {
-      // if not, set one to false to ensure we are defualting to dark mode.
-      window.localStorage.setItem("lowSpec", "false");
+      window.localStorage.setItem("lowSpec", (_isMobile ? "true" : "false"))
+     
     }
     require("./AppOld.scss");
     require("./v2/view/_css/footer.scss");
