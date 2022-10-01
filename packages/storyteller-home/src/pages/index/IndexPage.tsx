@@ -1,3 +1,4 @@
+import emailjs from '@emailjs/browser'
 import {
   faDiscord,
   faFacebook,
@@ -23,7 +24,7 @@ import { TtsComponent } from "./TtsComponent";
 import Tippy from "@tippyjs/react";
 import "tippy.js/dist/tippy.css";
 import AudioSample from "./AudioSample";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import SplitType from "split-type";
 import Scene from "./Scene";
@@ -32,8 +33,11 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import { Autoplay, Pagination } from "swiper";
+import { eventNames } from 'process';
 
 function IndexPage() {
+  emailjs.init('_VO-4EqqW-U1ssCVf')
+  const contact_form = useRef(null)
   // Title Animation
   useEffect(() => {
     const splitTitle = new SplitType("#hero-title", {
@@ -103,7 +107,38 @@ function IndexPage() {
       },
       0.4
     );
+
+
   }, []);
+
+  function handleSubmit(e: any) {
+    e.preventDefault()
+
+    const btn = document.getElementById('submit_email_button')
+
+    document.getElementById('contact')?.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      // btn.value = 'Sending...'
+
+      const serviceID = '';
+      const templateID = 'storyteller_contact_form';
+      console.log(this)
+
+      emailjs.sendForm(serviceID, templateID, this.contact_form)
+        .then(() => {
+          btn.value = 'Send Email';
+          alert('Sent');
+        }, (err) => {
+          btn.value = 'Send Email';
+          alert(JSON.stringify(err))
+        })
+    })
+  }
+
+
+
+
 
   return (
     <>
@@ -1018,7 +1053,99 @@ function IndexPage() {
             </Swiper>
           </div>
         </div>
-      </div>
+
+        <div id="contact" className="container bg-light section-2">
+          <form ref={contact_form} onSubmit={handleSubmit}>
+            {/* @submit.prevent="onSubmit" */}
+            <div className="form-group">
+              <div className="form-row">
+                <div className="form-group col-sm-6 pl-0">
+                  {/* v-model="form.name" */}
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Name*"
+                    className="textinput form-control"
+                    maxLength={256}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-row">
+                <div className="form-group col p-0">
+                  {/* v-model="form.email" */}
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Email*"
+                    className="textinput form-control"
+                    maxLength={256}
+                    required
+                  />
+                </div>
+
+                <div className="form-group col-sm-3" >
+                  <label htmlFor="select-miere" className="sr-only">
+                    Please do not fill out this field.
+                  </label>
+                  {/* v-model="form.miere" */}
+                  <select
+                    id="select-miere"
+                    name="select-miere"
+                    className="select form-control"
+                    tabIndex={-1}
+                    defaultValue="''"
+                  >
+                    <option
+                      value=""
+                      selected
+                      disabled
+                    >
+                      (Îți place mierea?)
+                    </option>
+                    <option value="da">
+                      Da, sunt un calculator
+                    </option>
+                    <option value="nu">
+                      Nu, sunt o persoană
+                    </option>
+                    <option value="nu-2">
+                      Da, pentru că sunt o albină
+                    </option>
+                    <option value="ce">
+                      What?
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="form-row">
+                <textarea
+                  cols={40}
+                  rows={4}
+                  name="message"
+                  placeholder="Please enter your message here."
+                  className="textarea form-control"
+                  required
+                />
+              </div>
+
+              <div className="form-row justify-content-between mt-5">
+                <input
+                  id="submit_email_button"
+                  className="btn btn-primary "
+                  title="Send message"
+                  type="submit"
+                  value="Send Email"
+
+                />
+                {/* <button className="btn btn-outline-primary" @click="clearForm">Clear</button> */}
+              </div>
+            </div>
+          </form >
+        </div >
+      </div >
     </>
   );
 }
