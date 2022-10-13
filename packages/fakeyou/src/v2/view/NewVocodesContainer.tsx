@@ -56,6 +56,7 @@ import { Language } from "@storyteller/components/src/i18n/Language";
 import { VoiceCloneRequestPage } from "./clone_voice_requests/VoiceCloneRequestPage";
 import { VocodesPage } from "./vocodes/VocodesPage";
 import { UploadVocoderPage } from "./upload/UploadVocoderPage";
+import { VCPage } from "./vc/VCPage";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -430,8 +431,12 @@ class NewVocodesContainer extends React.Component<Props, State> {
               />
             </Route>
 
+            <Route path="/vc">
+              <VCPage />
+            </Route>
+
             <Route path="/">
-              <IndexPage />
+              <IndexPage sessionWrapper={this.props.sessionWrapper} />
             </Route>
           </Switch>
 
