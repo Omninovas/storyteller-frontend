@@ -4,18 +4,9 @@ import { motion } from "framer-motion";
 import { container, item, panel } from "../../../data/animation";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { t } from "i18next";
-<<<<<<< HEAD
-<<<<<<< HEAD
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUsers } from "@fortawesome/free-solid-svg-icons";
 import { faDiscord, faTwitter } from "@fortawesome/free-brands-svg-icons";
-=======
->>>>>>> 0da836a (updated links and buttons)
-=======
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faUsers } from "@fortawesome/free-solid-svg-icons";
-import { faDiscord, faTwitter } from "@fortawesome/free-brands-svg-icons";
->>>>>>> 4d9eba9 (join community section)
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -131,7 +122,6 @@ function IndexPage(props: Props) {
             <br />
             Please join us in Discord if you have any questions.
           </p>
-<<<<<<< HEAD
           <div className="d-flex flex-column flex-lg-row gap-3 mt-3 align-items-center">
             <a
               href="https://twitter.com/intent/follow?screen_name=FakeYouApp"
@@ -153,17 +143,6 @@ function IndexPage(props: Props) {
                 Join our Discord
               </button>
             </a>
-=======
-          <div className="d-flex flex-column flex-lg-row gap-3 mt-3">
-            <button className="btn btn-secondary">
-              <FontAwesomeIcon icon={faTwitter} className="me-2" />
-              Follow on Twitter
-            </button>
-            <button className="btn btn-primary">
-              <FontAwesomeIcon icon={faDiscord} className="me-2" />
-              Join our Discord
-            </button>
->>>>>>> 4d9eba9 (join community section)
           </div>
         </div>
       </motion.div>
