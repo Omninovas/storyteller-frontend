@@ -1,11 +1,29 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { container, item, image, panel } from "../../../data/animation";
+import { container, item, panel } from "../../../data/animation";
+import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
+import { t } from "i18next";
 
-interface Props {}
+interface Props {
+  sessionWrapper: SessionWrapper;
+}
 
 function IndexPage(props: Props) {
+  let signUpButton = <></>;
+
+  if (!props.sessionWrapper.isLoggedIn()) {
+    signUpButton = (
+      <>
+        <Link to="/signup">
+          <button type="button" className="btn btn-primary w-100">
+            {t("tts.TtsModelListPage.heroSection.buttons.signUp")}
+          </button>
+        </Link>
+      </>
+    );
+  }
+
   return (
     <motion.div initial="hidden" animate="visible" variants={container}>
       <div className="container my-5 text-center d-flex flex-column align-items-center">
@@ -19,23 +37,19 @@ function IndexPage(props: Props) {
           </motion.h1>
         </div>
         <div>
-          <motion.p className="lead mw-lead" variants={item}>
+          <motion.p className="lead mw-lead mb-3" variants={item}>
             Use FakeYou deep fake technology to say stuff with your favorite
             characters.
           </motion.p>
         </div>
         <motion.div
-          className="d-flex flex-column flex-md-row gap-3 justify-content-center mt-5"
+          className="d-flex flex-column flex-md-row gap-3 justify-content-center justify-content-lg-start my-4"
           variants={item}
         >
-          <Link to="/clone">
-            <button type="button" className="btn btn-primary w-100">
-              Sign Up
-            </button>
-          </Link>
+          {signUpButton}
           <Link to="/clone">
             <button type="button" className="btn btn-secondary w-100">
-              Clone Your Voice
+              {t("tts.TtsModelListPage.heroSection.buttons.cloneVoice")}
             </button>
           </Link>
         </motion.div>
