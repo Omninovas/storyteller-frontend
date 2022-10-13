@@ -4,6 +4,9 @@ import { motion } from "framer-motion";
 import { container, item, panel } from "../../../data/animation";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { t } from "i18next";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faUsers } from "@fortawesome/free-solid-svg-icons";
+import { faDiscord, faTwitter } from "@fortawesome/free-brands-svg-icons";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -103,6 +106,31 @@ function IndexPage(props: Props) {
                 </h6>
               </div>
             </Link>
+          </div>
+        </div>
+      </motion.div>
+
+      <motion.div className="container-panel my-5 py-5" variants={panel}>
+        <div className="panel p-3 p-lg-4 d-flex flex-column align-items-center justify-content-center">
+          <h2 className="panel-title fw-bold">
+            <FontAwesomeIcon icon={faUsers} className="me-3" /> Join Our
+            Community
+          </h2>
+
+          <p className="text-center mt-3 mb-4">
+            We'd love to chat with you!
+            <br />
+            Please join us in Discord if you have any questions.
+          </p>
+          <div className="d-flex flex-column flex-lg-row gap-3 mt-3">
+            <button className="btn btn-secondary">
+              <FontAwesomeIcon icon={faTwitter} className="me-2" />
+              Follow on Twitter
+            </button>
+            <button className="btn btn-primary">
+              <FontAwesomeIcon icon={faDiscord} className="me-2" />
+              Join our Discord
+            </button>
           </div>
         </div>
       </motion.div>
