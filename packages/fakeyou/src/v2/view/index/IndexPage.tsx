@@ -4,9 +4,12 @@ import { motion } from "framer-motion";
 import { container, item, panel } from "../../../data/animation";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { t } from "i18next";
+<<<<<<< HEAD
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUsers } from "@fortawesome/free-solid-svg-icons";
 import { faDiscord, faTwitter } from "@fortawesome/free-brands-svg-icons";
+=======
+>>>>>>> 0da836a (updated links and buttons)
 
 interface Props {
   sessionWrapper: SessionWrapper;
