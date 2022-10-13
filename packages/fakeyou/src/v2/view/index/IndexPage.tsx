@@ -122,15 +122,27 @@ function IndexPage(props: Props) {
             <br />
             Please join us in Discord if you have any questions.
           </p>
-          <div className="d-flex flex-column flex-lg-row gap-3 mt-3">
-            <button className="btn btn-secondary">
-              <FontAwesomeIcon icon={faTwitter} className="me-2" />
-              Follow on Twitter
-            </button>
-            <button className="btn btn-primary">
-              <FontAwesomeIcon icon={faDiscord} className="me-2" />
-              Join our Discord
-            </button>
+          <div className="d-flex flex-column flex-lg-row gap-3 mt-3 align-items-center">
+            <a
+              href="https://twitter.com/intent/follow?screen_name=FakeYouApp"
+              rel="noreferrer"
+              target="_blank"
+            >
+              <button className="btn btn-secondary">
+                <FontAwesomeIcon icon={faTwitter} className="me-2" />
+                Follow on Twitter
+              </button>
+            </a>
+            <a
+              href="https://discord.gg/fakeyou"
+              rel="noreferrer"
+              target="_blank"
+            >
+              <button className="btn btn-primary">
+                <FontAwesomeIcon icon={faDiscord} className="me-2" />
+                Join our Discord
+              </button>
+            </a>
           </div>
         </div>
       </motion.div>
