@@ -30,7 +30,7 @@ function VCPage(props: Props) {
                   className="display-5 fw-bold lh-1 mb-4"
                   variants={item}
                 >
-                  Voice Conversion for PC
+                  FakeYou Recast for PC
                 </motion.h1>
               </div>
               <div>

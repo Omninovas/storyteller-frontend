@@ -558,12 +558,12 @@ styles with important tags:
   .img-product {
     &.img-tts {
       margin-top: -100px;
-      max-height: 300px;
+      max-height: 240px;
     }
 
     &.img-vc {
       margin-top: -100px;
-      max-height: 300px;
+      max-height: 240px;
     }
   }
 
@@ -702,6 +702,16 @@ input {
 
     .video-card {
       min-height: 220px;
+    }
+
+    .img-product {
+      &.img-tts {
+        max-height: 300px;
+      }
+
+      &.img-vc {
+        max-height: 300px;
+      }
     }
   }
 }
