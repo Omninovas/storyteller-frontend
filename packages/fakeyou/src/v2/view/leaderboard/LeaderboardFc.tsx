@@ -12,8 +12,6 @@ import {
   LeaderboardLookupError,
 } from "../../api/misc/GetLeaderboard";
 import { DiscordLink2 } from "@storyteller/components/src/elements/DiscordLink2";
-import { motion } from "framer-motion";
-import { container, item, panel } from "../../../data/animation";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -107,23 +105,19 @@ function LeaderboardFc(props: Props) {
   }
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       <div className="container py-5 px-md-4 px-lg-5 px-xl-3">
         <div className="d-flex flex-column">
-          <motion.h1 className="display-5 fw-bold" variants={item}>
-            Leaderboard
-          </motion.h1>
-          <motion.h3 className="mb-4" variants={item}>
-            Our most frequent contributors!
-          </motion.h3>
-          <motion.p className="lead" variants={item}>
+          <h1 className="display-5 fw-bold">Leaderboard</h1>
+          <h3 className="mb-4">Our most frequent contributors!</h3>
+          <p className="lead">
             Want to be on the leaderboard?{" "}
             <DiscordLink2>Join our Discord</DiscordLink2> and learn more!
-          </motion.p>
+          </p>
         </div>
       </div>
 
-      <motion.div className="container-panel pt-5 pb-5" variants={panel}>
+      <div className="container-panel pt-5 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">TTS Models Uploaded</h2>
           <div className="py-6">
@@ -132,9 +126,9 @@ function LeaderboardFc(props: Props) {
             </table>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">W2L Templates Uploaded</h2>
           <div className="py-6">
@@ -143,8 +137,8 @@ function LeaderboardFc(props: Props) {
             </table>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }
 

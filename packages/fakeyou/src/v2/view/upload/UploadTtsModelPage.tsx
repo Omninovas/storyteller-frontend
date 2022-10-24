@@ -9,8 +9,6 @@ import { v4 as uuidv4 } from "uuid";
 import { BackLink } from "../_common/BackLink";
 import { Link } from "react-router-dom";
 import { FrontendUrlConfig } from "../../../common/FrontendUrlConfig";
-import { motion } from "framer-motion";
-import { container, item, panel } from "../../../data/animation";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -110,23 +108,21 @@ function UploadTtsModelPage(props: Props) {
   };
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       <div className="container pt-5 pb-4 px-md-4 px-lg-5 px-xl-3">
         <div className="d-flex flex-column">
-          <motion.h1 className="display-5 fw-bold" variants={item}>
-            Upload Voice (TTS Model)
-          </motion.h1>
-          <motion.h4 variants={item}>This works just like YouTube!</motion.h4>
-          <motion.div className="my-3" variants={item}>
+          <h1 className="display-5 fw-bold">Upload Voice (TTS Model)</h1>
+          <h4>This works just like YouTube!</h4>
+          <div className="my-3">
             <BackLink
               link={FrontendUrlConfig.contributePage()}
               text="Back to contribute page"
             />
-          </motion.div>
+          </div>
         </div>
       </div>
 
-      <motion.div className="container px-md-4 px-lg-5 px-xl-3" variants={item}>
+      <div className="container px-md-4 px-lg-5 px-xl-3">
         <div className="alert alert-primary">
           <strong>Content Creator Rewards!</strong>
           {/*<p>You can help FakeYou grow by uploading Tacotron2 models. 
@@ -139,12 +135,9 @@ function UploadTtsModelPage(props: Props) {
             featured roles in Discord, queue priority, and more!
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div
-        className="container pt-3 d-flex flex-column gap-3 px-md-4 px-lg-5 px-xl-3"
-        variants={item}
-      >
+      <div className="container pt-3 d-flex flex-column gap-3 px-md-4 px-lg-5 px-xl-3">
         <p>
           If you're new to voice cloning, join our{" "}
           <span>
@@ -170,9 +163,9 @@ function UploadTtsModelPage(props: Props) {
         Please do not upload voices that you didn't train yourself or voices of individuals
         who wish to not be voice cloned. We'll post a list of banned voices soon.
       </p>*/}
-      </motion.div>
+      </div>
 
-      <motion.form onSubmit={handleFormSubmit} variants={panel}>
+      <form onSubmit={handleFormSubmit}>
         <div className="container-panel py-5">
           <div className="panel p-3 py-4 p-lg-4">
             <div className="d-flex flex-column gap-4">
@@ -220,15 +213,15 @@ function UploadTtsModelPage(props: Props) {
           </div>
         </div>
 
-        <motion.div className="container pb-5" variants={item}>
+        <div className="container pb-5">
           <button className="btn btn-primary w-100">Upload</button>
-        </motion.div>
-      </motion.form>
+        </div>
+      </form>
 
       <SessionTtsModelUploadResultListFc
         modelUploadJobs={props.ttsModelUploadJobs}
       />
-    </motion.div>
+    </div>
   );
 }
 

@@ -1,14 +1,16 @@
 import React, { useState } from "react";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { DiscordLink } from "@storyteller/components/src/elements/DiscordLink";
-import { EnqueueRetrieval, EnqueueRetrievalIsOk } from "@storyteller/components/src/api/retrieval/EnqueueRetrieval";
+import {
+  EnqueueRetrieval,
+  EnqueueRetrievalIsOk,
+} from "@storyteller/components/src/api/retrieval/EnqueueRetrieval";
 import { useHistory } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
 import { BackLink } from "../_common/BackLink";
 import { Link } from "react-router-dom";
 import { FrontendUrlConfig } from "../../../common/FrontendUrlConfig";
-import { motion } from "framer-motion";
-import { container, item, panel } from "../../../data/animation";
+
 import { VocoderUploadJob } from "@storyteller/components/src/jobs/VocoderUploadJobs";
 import { SessionVocoderUploadResultListFc } from "../_common/SessionVocoderUploadResultsListFc";
 
@@ -69,7 +71,7 @@ function UploadVocoderPage(props: Props) {
       idempotency_token: idempotencyToken,
       title: title,
       download_url: downloadUrl,
-      generic_download_type: 'hifigan',
+      generic_download_type: "hifigan",
     };
 
     const response = await EnqueueRetrieval(request);
@@ -83,26 +85,21 @@ function UploadVocoderPage(props: Props) {
   };
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       <div className="container pt-5 pb-4 px-md-4 px-lg-5 px-xl-3">
         <div className="d-flex flex-column">
-          <motion.h1 className="display-5 fw-bold" variants={item}>
-            Upload Vocoder Model
-          </motion.h1>
-          <motion.h4 variants={item}>Make your voice sound better!</motion.h4>
-          <motion.div className="my-3" variants={item}>
+          <h1 className="display-5 fw-bold">Upload Vocoder Model</h1>
+          <h4>Make your voice sound better!</h4>
+          <div className="my-3">
             <BackLink
               link={FrontendUrlConfig.contributePage()}
               text="Back to contribute page"
             />
-          </motion.div>
+          </div>
         </div>
       </div>
 
-      <motion.div
-        className="container pt-3 d-flex flex-column gap-3 px-md-4 px-lg-5 px-xl-3"
-        variants={item}
-      >
+      <div className="container pt-3 d-flex flex-column gap-3 px-md-4 px-lg-5 px-xl-3">
         <p>
           If you're new to voice cloning, join our{" "}
           <span>
@@ -113,24 +110,25 @@ function UploadVocoderPage(props: Props) {
         </p>
 
         <p>
-          Once your vocoder is successfully uploaded, you'll be able to
-          add it to your voice models. Others will be able to use it too, and 
-          you'll get credited.
+          Once your vocoder is successfully uploaded, you'll be able to add it
+          to your voice models. Others will be able to use it too, and you'll
+          get credited.
         </p>
 
         {/* TODO TEMP (2022-03-08) <p>
         Please do not upload voices that you didn't train yourself or voices of individuals
         who wish to not be voice cloned. We'll post a list of banned voices soon.
       </p>*/}
-      </motion.div>
+      </div>
 
-      <motion.form onSubmit={handleFormSubmit} variants={panel}>
+      <form onSubmit={handleFormSubmit}>
         <div className="container-panel py-5">
           <div className="panel p-3 py-4 p-lg-4">
             <div className="d-flex flex-column gap-4">
               <div>
                 <label className="sub-title">
-                  Vocoder Title, eg. "High Pitched Voices (trained on Powerpuff Girls, MLP, and various anime characters)"
+                  Vocoder Title, eg. "High Pitched Voices (trained on Powerpuff
+                  Girls, MLP, and various anime characters)"
                 </label>
                 <div className="form-group">
                   <input
@@ -163,19 +161,18 @@ function UploadVocoderPage(props: Props) {
                 <p className="help">{downloadUrlInvalidReason}</p>
               </div>
             </div>
-
           </div>
         </div>
 
-        <motion.div className="container pb-5" variants={item}>
+        <div className="container pb-5">
           <button className="btn btn-primary w-100">Upload</button>
-        </motion.div>
-      </motion.form>
+        </div>
+      </form>
 
       <SessionVocoderUploadResultListFc
         vocoderUploadJobs={props.vocoderUploadJobs}
       />
-    </motion.div>
+    </div>
   );
 }
 

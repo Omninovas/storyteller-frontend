@@ -8,8 +8,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUser, faEnvelope, faKey } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
-import { motion } from "framer-motion";
-import { container, panel } from "../../../data/animation";
 
 enum FieldTriState {
   EMPTY_FALSE,
@@ -282,11 +280,8 @@ function SignupPage(props: Props) {
   }
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
-      <motion.div
-        className="container-panel pb-5 pt-lg-5 my-lg-5 login-panel"
-        variants={panel}
-      >
+    <div>
+      <div className="container-panel pb-5 pt-lg-5 my-lg-5 login-panel">
         <div className="panel p-3 p-lg-4 load-hidden mt-5 mt-lg-0 px-md-4">
           <h1 className="panel-title fw-bold ">Sign Up</h1>
           <div className="py-6">
@@ -375,8 +370,8 @@ function SignupPage(props: Props) {
             </form>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }
 

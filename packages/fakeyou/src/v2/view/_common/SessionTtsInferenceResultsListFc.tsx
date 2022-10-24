@@ -9,8 +9,6 @@ import {
   faList,
   faMicrophone,
 } from "@fortawesome/free-solid-svg-icons";
-import { motion } from "framer-motion";
-import { container, item, sessionItem } from "../../../data/animation";
 
 interface Props {
   ttsInferenceJobs: Array<TtsInferenceJob>;
@@ -59,9 +57,7 @@ function SessionTtsInferenceResultListFc(props: Props) {
         <div key={job.jobToken}>
           <div>
             <div>
-              <motion.div className={cssStyle} variants={sessionItem}>
-                {stateDescription}
-              </motion.div>
+              <div className={cssStyle}>{stateDescription}</div>
             </div>
           </div>
         </div>
@@ -78,10 +74,7 @@ function SessionTtsInferenceResultListFc(props: Props) {
               <button className="delete" aria-label="delete"></button>
             </div>*/}
           <div>
-            <motion.div
-              className="panel py-4 p-3 p-lg-4 gap-4 d-flex flex-column"
-              variants={sessionItem}
-            >
+            <div className="panel py-4 p-3 p-lg-4 gap-4 d-flex flex-column">
               <div>
                 <h4>
                   <FontAwesomeIcon icon={faMicrophone} className="me-3" />
@@ -101,7 +94,7 @@ function SessionTtsInferenceResultListFc(props: Props) {
                   Permalink &amp; download
                 </Link>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       );
@@ -115,10 +108,10 @@ function SessionTtsInferenceResultListFc(props: Props) {
   let title = <span />;
   if (results.length !== 0) {
     title = (
-      <motion.h2 className="text-center text-lg-start fw-bold" variants={item}>
+      <h2 className="text-center text-lg-start fw-bold">
         <FontAwesomeIcon icon={faList} className="me-3" />
         Session TTS Results
-      </motion.h2>
+      </h2>
     );
   }
 
@@ -126,7 +119,7 @@ function SessionTtsInferenceResultListFc(props: Props) {
   results.reverse();
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       <div className="container-panel mb-5">
         <div className="d-flex flex-column gap-4">
           {title}
@@ -140,7 +133,7 @@ function SessionTtsInferenceResultListFc(props: Props) {
           <div className="d-flex flex-column gap-4">{results}</div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 

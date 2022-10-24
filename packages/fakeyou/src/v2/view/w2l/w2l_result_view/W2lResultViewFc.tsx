@@ -17,8 +17,6 @@ import {
 import { MetaTags } from "../../../../common/MetaTags";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDownload, faEdit, faTrash } from "@fortawesome/free-solid-svg-icons";
-import { motion } from "framer-motion";
-import { container, item, panel } from "../../../../data/animation";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -253,24 +251,21 @@ function W2lResultViewFc(props: Props) {
     );
   }
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       <div className="container py-5 px-md-4 px-lg-5 px-xl-3">
-        <motion.h1
-          className="display-5 fw-bold text-center text-lg-start"
-          variants={item}
-        >
+        <h1 className="display-5 fw-bold text-center text-lg-start">
           Lipsync Result
-        </motion.h1>
+        </h1>
       </div>
 
-      <motion.div className="container" variants={item}>
+      <div className="container">
         <video width="100%" height="auto" controls={true} className="rounded">
           <source src={videoLink} />
           Your device doesn't support video.
         </video>
-      </motion.div>
+      </div>
 
-      <motion.div className="container pt-4 pb-5" variants={item}>
+      <div className="container pt-4 pb-5">
         <a
           className="btn btn-primary w-100"
           href={videoLink}
@@ -280,9 +275,9 @@ function W2lResultViewFc(props: Props) {
           <FontAwesomeIcon icon={faDownload} className="me-2" />
           Download File
         </a>
-      </motion.div>
+      </div>
 
-      <motion.div className="container-panel pt-5 pb-5" variants={panel}>
+      <div className="container-panel pt-5 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">Result Details</h2>
           <div className="py-6">
@@ -304,9 +299,9 @@ function W2lResultViewFc(props: Props) {
             </table>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold"> Template Details </h2>
           <div className="py-6">
@@ -333,20 +328,20 @@ function W2lResultViewFc(props: Props) {
             </table>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div variants={panel}>{moderatorRows}</motion.div>
+      <div>{moderatorRows}</div>
 
-      <motion.div className="container pb-5" variants={item}>
+      <div className="container pb-5">
         <div className="d-flex gap-3 flex-column flex-md-row">
           {editButton}
           {deleteButton}
         </div>
-        <motion.div className="mt-4" variants={item}>
+        <div className="mt-4">
           <ReportDiscordLinkFc />
-        </motion.div>
-      </motion.div>
-    </motion.div>
+        </div>
+      </div>
+    </div>
   );
 }
 

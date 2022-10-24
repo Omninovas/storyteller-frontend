@@ -14,8 +14,6 @@ import {
   faEyeSlash,
 } from "@fortawesome/free-solid-svg-icons";
 
-const Fade = require("react-reveal/Fade");
-
 interface W2lInferenceResultListResponsePayload {
   success: boolean;
   results: Array<W2lInferenceResult>;
@@ -185,9 +183,8 @@ function ProfileW2lInferenceResultsListFc(props: Props) {
               </th>
             </tr>
           </thead>
-          <Fade cascade bottom duration="200" distance="10px">
-            <tbody>{rows}</tbody>
-          </Fade>
+
+          <tbody>{rows}</tbody>
         </table>
       </div>
 

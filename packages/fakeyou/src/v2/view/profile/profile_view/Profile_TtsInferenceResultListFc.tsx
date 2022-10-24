@@ -14,8 +14,6 @@ import {
   faEyeSlash,
 } from "@fortawesome/free-solid-svg-icons";
 
-const Fade = require("react-reveal/Fade");
-
 interface TtsInferenceResultListResponsePayload {
   success: boolean;
   results: Array<TtsInferenceResult>;
@@ -181,9 +179,8 @@ function ProfileTtsInferenceResultsListFc(props: Props) {
               </th>
             </tr>
           </thead>
-          <Fade cascade bottom duration="200" distance="10px">
-            <tbody>{rows}</tbody>
-          </Fade>
+
+          <tbody>{rows}</tbody>
         </table>
       </div>
 

@@ -44,8 +44,6 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { GenericNotice } from "./notices/GenericNotice";
 import { DiscordLink2 } from "@storyteller/components/src/elements/DiscordLink2";
-import { motion } from "framer-motion";
-import { container, item, image, panel } from "../../../../data/animation";
 
 export interface EnqueueJobResponsePayload {
   success: boolean;
@@ -333,7 +331,7 @@ function TtsModelListPage(props: Props) {
   }
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       {bootstrapLanguageNotice}
 
       {pleaseFollowNotice}
@@ -348,51 +346,41 @@ function TtsModelListPage(props: Props) {
         <div className="row gx-3 flex-lg-row-reverse align-items-center">
           <div className="col-lg-6">
             <div className="d-flex justify-content-center">
-              <motion.img
+              <img
                 src={randomImage}
                 className="img-fluid"
                 width="516"
                 height="508"
                 alt="FakeYou Mascot"
-                variants={image}
               />
             </div>
           </div>
           <div className="col-lg-6 px-md-2 px-lg-5 px-xl-2">
             <div>
-              <motion.h1
-                className="display-3 fw-bold lh-1 mb-3 text-center text-lg-start"
-                variants={item}
-              >
+              <h1 className="display-3 fw-bold lh-1 mb-3 text-center text-lg-start">
                 {t("tts.TtsModelListPage.heroSection.title")}
-              </motion.h1>
-              <motion.p
-                className="lead mb-5 text-center text-lg-start pe-xl-2"
-                variants={item}
-              >
+              </h1>
+              <p className="lead mb-5 text-center text-lg-start pe-xl-2">
                 <Trans i18nKey="tts.TtsModelListPage.heroSection.subtitle">
                   Use FakeYou's deepfake tech to say stuff with your favorite
                   characters.
                 </Trans>
-              </motion.p>
+              </p>
             </div>
 
-            <motion.div
-              className="d-flex flex-column flex-md-row gap-3 justify-content-center justify-content-lg-start mb-5 mb-lg-4"
-              variants={item}
-            >
+            <div className="d-flex flex-column flex-md-row gap-3 justify-content-center justify-content-lg-start mb-5 mb-lg-4">
               {signUpButton}
               <Link to="/clone">
                 <button type="button" className="btn btn-secondary w-100">
                   {t("tts.TtsModelListPage.heroSection.buttons.cloneVoice")}
                 </button>
               </Link>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
 
-      <motion.div className="container-panel pt-4 pb-5 mb-4" variants={panel}>
+      <div className="container-panel pt-4 pb-5 mb-4">
         <div className="panel p-3 p-lg-4 mt-5 mt-lg-0">
           <i className="fas fa-volume-high"></i>
           <h1 className="panel-title fw-bold">
@@ -465,7 +453,7 @@ function TtsModelListPage(props: Props) {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       <SessionTtsInferenceResultListFc
         ttsInferenceJobs={props.ttsInferenceJobs}
@@ -483,7 +471,7 @@ function TtsModelListPage(props: Props) {
         modelUploadJobs={props.ttsModelUploadJobs}
       />
       <br />
-    </motion.div>
+    </div>
   );
 }
 

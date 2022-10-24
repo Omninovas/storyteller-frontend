@@ -23,8 +23,7 @@ import { GetW2lTemplateUseCount } from "../../../api/w2l/GetW2lTemplateUseCount"
 import { BackLink } from "../../_common/BackLink";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEdit, faTrash } from "@fortawesome/free-solid-svg-icons";
-import { motion } from "framer-motion";
-import { container, item, panel } from "../../../../data/animation";
+
 import { ThirdPartyLinks } from "@storyteller/components/src/constants/ThirdPartyLinks";
 
 interface EnqueueJobResponsePayload {
@@ -217,7 +216,7 @@ function W2lTemplateViewFc(props: Props) {
   ) {
     moderatorRows = (
       <>
-        <motion.div className="container-panel pt-3 pb-5" variants={item}>
+        <div className="container-panel pt-3 pb-5">
           <div className="panel p-3 p-lg-4">
             <h2 className="panel-title fw-bold">Moderator Details</h2>
             <div className="py-6">
@@ -263,7 +262,7 @@ function W2lTemplateViewFc(props: Props) {
               </table>
             </div>
           </div>
-        </motion.div>
+        </div>
       </>
     );
   }
@@ -375,7 +374,7 @@ function W2lTemplateViewFc(props: Props) {
   if (!!w2lTemplate?.description_rendered_html) {
     templateDescription = (
       <>
-        <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+        <div className="container-panel pt-3 pb-5">
           <div className="panel p-3 p-lg-4">
             <h2 className="panel-title fw-bold">Model Description</h2>
             <div className="py-6">
@@ -387,7 +386,7 @@ function W2lTemplateViewFc(props: Props) {
               />
             </div>
           </div>
-        </motion.div>
+        </div>
       </>
     );
   }
@@ -404,21 +403,19 @@ function W2lTemplateViewFc(props: Props) {
     );
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       <div className="container py-5 px-md-4 px-lg-5 px-xl-3">
-        <motion.h1 className="display-5 fw-bold" variants={item}>
-          Video Lip Sync Template
-        </motion.h1>
-        <motion.h4 variants={item}>Template: {w2lTemplate?.title}</motion.h4>
-        <motion.div className="pt-3" variants={item}>
+        <h1 className="display-5 fw-bold">Video Lip Sync Template</h1>
+        <h4>Template: {w2lTemplate?.title}</h4>
+        <div className="pt-3">
           <BackLink
             link={FrontendUrlConfig.w2lListPage()}
             text="Back to all templates"
           />
-        </motion.div>
+        </div>
       </div>
 
-      <motion.form onSubmit={handleInferenceFormSubmit} variants={panel}>
+      <form onSubmit={handleInferenceFormSubmit}>
         <div className="container-panel pt-4 pb-5">
           <div className="panel p-3 p-lg-4">
             <h2 className="panel-title fw-bold">Upload Audio</h2>
@@ -454,11 +451,11 @@ function W2lTemplateViewFc(props: Props) {
             </div>
           </div>
         </div>
-      </motion.form>
+      </form>
 
-      <motion.div variants={panel}>{templateDescription}</motion.div>
+      <div>{templateDescription}</div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">Template Details</h2>
           <div className="py-6">
@@ -488,9 +485,9 @@ function W2lTemplateViewFc(props: Props) {
             </table>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">Media Details</h2>
           <div className="py-6">
@@ -522,28 +519,28 @@ function W2lTemplateViewFc(props: Props) {
             </table>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div variants={panel}>{moderatorRows}</motion.div>
+      <div>{moderatorRows}</div>
 
-      <motion.div className="container" variants={item}>
+      <div className="container">
         <div className="d-flex flex-column flex-lg-row gap-3">
           {editButton}
           {approveButton}
           {deleteButton}
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div variants={item}>
+      <div>
         <div className="container pt-4 pb-5">
           <ReportDiscordLinkFc />
         </div>
-      </motion.div>
+      </div>
 
       <SessionW2lInferenceResultListFc
         w2lInferenceJobs={props.w2lInferenceJobs}
       />
-    </motion.div>
+    </div>
   );
 }
 

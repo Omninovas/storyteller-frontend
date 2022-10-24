@@ -2,14 +2,12 @@ import React, { useState, useEffect } from "react";
 import { ApiConfig } from "@storyteller/components";
 import { Link } from "react-router-dom";
 import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
-import { distance, duration } from "../../../../data/animation";
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faChevronLeft,
   faChevronRight,
 } from "@fortawesome/free-solid-svg-icons";
-
-const Fade = require("react-reveal/Fade");
 
 const PER_PAGE = 8;
 
@@ -168,11 +166,10 @@ function ProfileW2lTemplateListFc(props: Props) {
 
   return (
     <div>
-      <Fade bottom cascade duration={duration} distance={distance}>
-        <div className="row gy-3 gx-3 gx-lg-4 gy-lg-4 w2l-ani">
-          {allRowsOfTemplateElements.map((el) => el)}
-        </div>
-      </Fade>
+      <div className="row gy-3 gx-3 gx-lg-4 gy-lg-4 w2l-ani">
+        {allRowsOfTemplateElements.map((el) => el)}
+      </div>
+
       <div>
         <div className="d-flex w-100 gap-3 mt-4">
           <button

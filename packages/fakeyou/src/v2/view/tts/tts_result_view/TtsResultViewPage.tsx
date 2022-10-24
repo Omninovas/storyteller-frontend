@@ -23,8 +23,6 @@ import {
   faEye,
   faEyeSlash,
 } from "@fortawesome/free-solid-svg-icons";
-import { motion } from "framer-motion";
-import { container, item, panel } from "../../../../data/animation";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -288,19 +286,16 @@ function TtsResultViewPage(props: Props) {
   }
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       <div className="container py-5">
         <div className="d-flex flex-column">
-          <motion.h1
-            className="display-5 fw-bold mb-4 text-center text-lg-start"
-            variants={item}
-          >
+          <h1 className="display-5 fw-bold mb-4 text-center text-lg-start">
             {headingTitle}
-          </motion.h1>
+          </h1>
         </div>
       </div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           {subtitle}
           <div className="py-6">
@@ -315,7 +310,7 @@ function TtsResultViewPage(props: Props) {
             </a>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Without wavesurfer, 
       <audio
@@ -325,14 +320,14 @@ function TtsResultViewPage(props: Props) {
             <code>audio</code> element.
       </audio>*/}
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">Spectrogram</h2>
           <SpectrogramFc spectrogramJsonLink={spectrogramLink} />
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">Result Details</h2>
           <div className="py-6">
@@ -360,9 +355,9 @@ function TtsResultViewPage(props: Props) {
             </table>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">Model Used</h2>
           <div className="py-6">
@@ -392,20 +387,20 @@ function TtsResultViewPage(props: Props) {
             </table>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div variants={panel}>{moderatorRows}</motion.div>
+      <div>{moderatorRows}</div>
 
-      <motion.div className="container pb-5" variants={item}>
+      <div className="container pb-5">
         <div className="d-flex flex-column flex-md-row gap-3 mb-4">
           {editButton}
           {deleteButton}
         </div>
-        <motion.p className="text-center text-lg-start" variants={item}>
+        <p className="text-center text-lg-start">
           <ReportDiscordLinkFc />
-        </motion.p>
-      </motion.div>
-    </motion.div>
+        </p>
+      </div>
+    </div>
   );
 }
 
