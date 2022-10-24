@@ -46,8 +46,6 @@ import {
   faVolumeHigh,
   faDeleteLeft,
 } from "@fortawesome/free-solid-svg-icons";
-import { motion } from "framer-motion";
-import { container, item, panel } from "../../../../data/animation";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -306,7 +304,7 @@ function TtsModelViewPage(props: Props) {
   if (!!ttsModel?.description_rendered_html) {
     modelDescription = (
       <>
-        <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+        <div className="container-panel pt-3 pb-5">
           <div className="panel p-3 p-lg-4">
             <h2 className="panel-title fw-bold">Model Description</h2>
             <div className="py-6">
@@ -317,7 +315,7 @@ function TtsModelViewPage(props: Props) {
               />
             </div>
           </div>
-        </motion.div>
+        </div>
       </>
     );
   }
@@ -378,7 +376,7 @@ function TtsModelViewPage(props: Props) {
 
     modelCategoriesSection = (
       <>
-        <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+        <div className="container-panel pt-3 pb-5">
           <div className="panel p-3 p-lg-4">
             <h2 className="panel-title fw-bold">Model Categories</h2>
             <div className="py-6">
@@ -386,7 +384,7 @@ function TtsModelViewPage(props: Props) {
               {editModelCategoriesButton}
             </div>
           </div>
-        </motion.div>
+        </div>
       </>
     );
   }
@@ -526,7 +524,9 @@ function TtsModelViewPage(props: Props) {
               email_hash={ttsModel.maybe_custom_vocoder.creator_gravatar_hash}
             />
             &nbsp;
-            <Link to={vocoderCreatorUrl}>{ttsModel.maybe_custom_vocoder.creator_display_name}</Link>
+            <Link to={vocoderCreatorUrl}>
+              {ttsModel.maybe_custom_vocoder.creator_display_name}
+            </Link>
           </td>
         </tr>
       </>
@@ -543,7 +543,6 @@ function TtsModelViewPage(props: Props) {
         break;
     }
 
-
     vocoderRows = (
       <>
         <tr>
@@ -555,15 +554,12 @@ function TtsModelViewPage(props: Props) {
   }
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       <div className="container py-5">
         <div className="d-flex flex-column">
-          <motion.h1
-            className="display-5 fw-bold mb-4  text-center text-lg-start"
-            variants={item}
-          >
+          <h1 className="display-5 fw-bold mb-4  text-center text-lg-start">
             {title}
-          </motion.h1>
+          </h1>
         </div>
       </div>
 
@@ -571,7 +567,7 @@ function TtsModelViewPage(props: Props) {
 
       <div>{modelCategoriesSection}</div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">TTS Model Details</h2>
           <div className="py-6">
@@ -620,31 +616,29 @@ function TtsModelViewPage(props: Props) {
             </table>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">Vocoder Details</h2>
           <div className="py-6">
             <table className="table">
-              <tbody>
-                {vocoderRows}
-              </tbody>
+              <tbody>{vocoderRows}</tbody>
             </table>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div variants={panel}>{moderatorRows}</motion.div>
+      <div>{moderatorRows}</div>
 
-      <motion.div className="container pb-4" variants={panel}>
+      <div className="container pb-4">
         <div className="d-flex flex-column flex-md-row gap-3">
           {editModelButton}
           {deleteModelButton}
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div className="container-panel py-5" variants={panel}>
+      <div className="container-panel py-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">Use Model</h2>
           <div className="py-6">
@@ -673,16 +667,16 @@ function TtsModelViewPage(props: Props) {
             </form>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div className="container pb-5" variants={item}>
+      <div className="container pb-5">
         <BackLink link="/" text="Back to all models" />
-      </motion.div>
+      </div>
 
       <SessionTtsInferenceResultListFc
         ttsInferenceJobs={props.ttsInferenceJobs}
       />
-    </motion.div>
+    </div>
   );
 }
 

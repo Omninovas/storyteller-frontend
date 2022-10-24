@@ -8,8 +8,6 @@ import {
   faChevronRight,
 } from "@fortawesome/free-solid-svg-icons";
 
-const Fade = require("react-reveal/Fade");
-
 const PER_PAGE = 10;
 
 interface TtsModelListResponsePayload {
@@ -115,9 +113,8 @@ function ProfileTtsModelListFc(props: Props) {
             </th>
           </tr>
         </thead>
-        <Fade cascade bottom duration="200" distance="10px">
-          <tbody>{rows}</tbody>
-        </Fade>
+
+        <tbody>{rows}</tbody>
       </table>
       <div className="d-flex w-100 gap-3 mt-4">
         <button

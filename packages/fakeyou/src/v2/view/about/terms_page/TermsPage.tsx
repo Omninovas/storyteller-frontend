@@ -1,27 +1,24 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { container, item, panel } from "../../../../data/animation";
+
 import { ThirdPartyLinks } from "@storyteller/components/src/constants/ThirdPartyLinks";
 
 interface Props {}
 
 function TermsPage(props: Props) {
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       <div className="container pt-5 pb-0 pb-lg-5 text-center text-lg-start">
         <div className="d-flex flex-column">
           <div>
-            <motion.h1 className="display-5 fw-bold" variants={item}>
-              Terms and Conditions
-            </motion.h1>
-            <motion.h4 className="mb-4 text-light" variants={item}>
+            <h1 className="display-5 fw-bold">Terms and Conditions</h1>
+            <h4 className="mb-4 text-light">
               Please use this technology responsibly.
-            </motion.h4>
+            </h4>
           </div>
         </div>
       </div>
 
-      <motion.div className="container-panel pt-4 pb-5" variants={panel}>
+      <div className="container-panel pt-4 pb-5">
         <div className="panel p-3 p-lg-4 load-hidden mt-5 mt-lg-0">
           <h1 className="panel-title fw-bold">Terms of Use</h1>
           <div className="py-6 d-flex flex-column gap-4">
@@ -78,8 +75,8 @@ function TermsPage(props: Props) {
             </div>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }
 

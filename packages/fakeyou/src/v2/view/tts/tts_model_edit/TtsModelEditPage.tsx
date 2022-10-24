@@ -34,8 +34,6 @@ import {
   TEXT_PIPELINE_NAMES,
   TEXT_PIPELINE_NAMES_FOR_MODERATORS,
 } from "@storyteller/components/src/constants/TextPipeline";
-import { motion } from "framer-motion";
-import { container, item, panel } from "../../../../data/animation";
 
 const DEFAULT_VISIBILITY = "public";
 
@@ -73,7 +71,9 @@ function TtsModelEditPage(props: Props) {
     useState("");
 
   // Vocoder config (modern)
-  const [maybeCustomVocoderToken, setMaybeCustomVocoderToken] = useState<string | null>(null);
+  const [maybeCustomVocoderToken, setMaybeCustomVocoderToken] = useState<
+    string | null
+  >(null);
 
   // Vocoder config (legacy)
   const [defaultPretrainedVocoder, setDefaultPretrainedVocoder] = useState(
@@ -116,7 +116,6 @@ function TtsModelEditPage(props: Props) {
     }
   }, []);
 
-
   const listVocoderModels = useCallback(async () => {
     const models = await ListVocoderModels();
 
@@ -124,7 +123,6 @@ function TtsModelEditPage(props: Props) {
       setVocoderModels(models.vocoders);
     }
   }, []);
-
 
   useEffect(() => {
     getModel(token);
@@ -172,7 +170,6 @@ function TtsModelEditPage(props: Props) {
   ) => {
     setMaybeCustomVocoderToken((ev.target as HTMLSelectElement).value);
   };
-
 
   const handleIsFrontPageFeaturedChange = (
     ev: React.FormEvent<HTMLSelectElement>
@@ -224,7 +221,10 @@ function TtsModelEditPage(props: Props) {
       text_pipeline_type: textPipelineType,
     };
 
-    if (!!maybeCustomVocoderToken && maybeCustomVocoderToken !== UNSET_CUSTOM_VOCODER_SENTINEL) {
+    if (
+      !!maybeCustomVocoderToken &&
+      maybeCustomVocoderToken !== UNSET_CUSTOM_VOCODER_SENTINEL
+    ) {
       request.maybe_custom_vocoder_token = maybeCustomVocoderToken;
     }
 
@@ -352,15 +352,12 @@ function TtsModelEditPage(props: Props) {
     );
   }
 
-  let customVocoderOptions = vocoderModels.map((vocoder) =>  {
+  let customVocoderOptions = vocoderModels.map((vocoder) => {
     return (
-      <option
-        key={vocoder.vocoder_token}
-        value={vocoder.vocoder_token}
-        >
+      <option key={vocoder.vocoder_token} value={vocoder.vocoder_token}>
         {vocoder.title} (by {vocoder.creator_display_name})
       </option>
-    )
+    );
   });
 
   let usableTextPipelines = isModerator
@@ -373,19 +370,17 @@ function TtsModelEditPage(props: Props) {
     visibility === "public" ? <VisibleIconFc /> : <HiddenIconFc />;
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       <div className="container py-5 pb-4 px-lg-5 px-xl-3">
         <div className="d-flex flex-column">
-          <motion.h1 className="display-5 fw-bold mb-3" variants={item}>
-            Edit Model
-          </motion.h1>
-          <motion.p variants={item}>
+          <h1 className="display-5 fw-bold mb-3">Edit Model</h1>
+          <p>
             <BackLink link={modelLink} text="Back to model" />
-          </motion.p>
+          </p>
         </div>
       </div>
 
-      <motion.form onSubmit={handleFormSubmit} variants={panel}>
+      <form onSubmit={handleFormSubmit}>
         <fieldset disabled={isDisabled}>
           <div className="container-panel pt-4 pb-5">
             <div className="panel p-3 py-4 p-lg-4">
@@ -529,12 +524,12 @@ function TtsModelEditPage(props: Props) {
             </div>
           </div>
 
-          <motion.div className="container pb-5" variants={item}>
+          <div className="container pb-5">
             <button className="btn btn-primary w-100">Update</button>
-          </motion.div>
+          </div>
         </fieldset>
-      </motion.form>
-    </motion.div>
+      </form>
+    </div>
   );
 }
 

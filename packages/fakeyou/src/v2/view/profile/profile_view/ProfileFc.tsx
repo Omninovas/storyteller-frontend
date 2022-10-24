@@ -35,11 +35,10 @@ import {
 } from "../../../api/user/GetUserByUsername";
 import { format } from "date-fns";
 import { FrontendUrlConfig } from "../../../../common/FrontendUrlConfig";
-import { container, item, panel } from "../../../../data/animation";
+
 import Tippy from "@tippyjs/react";
 import "tippy.js/dist/tippy.css";
 import "tippy.js/animations/shift-away.css";
-import { motion } from "framer-motion";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -152,9 +151,8 @@ function ProfileFc(props: Props) {
 
   if (!!userData.profile_rendered_html) {
     profileDesc = (
-      <motion.div
+      <div
         className="container content mb-5 mb-lg-5 text-center text-lg-start px-4 px-md-5 px-lg-5 px-xl-3"
-        variants={item}
         dangerouslySetInnerHTML={{
           __html: userData.profile_rendered_html || "",
         }}
@@ -285,12 +283,9 @@ function ProfileFc(props: Props) {
   }
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       <div className="container pt-5 pb-4 px-lg-5 px-xl-3">
-        <motion.div
-          className="d-flex flex-column flex-lg-row align-items-center"
-          variants={item}
-        >
+        <div className="d-flex flex-column flex-lg-row align-items-center">
           <div className="mb-3 me-lg-4 mb-lg-0">
             <Gravatar
               size={45}
@@ -307,23 +302,20 @@ function ProfileFc(props: Props) {
               {editProfileButton}
             </div>
           </div>
-        </motion.div>
-        <motion.div
-          className="d-flex flex-column flex-lg-row gap-4 gap-lg-3 mt-3"
-          variants={item}
-        >
+        </div>
+        <div className="d-flex flex-column flex-lg-row gap-4 gap-lg-3 mt-3">
           {profileJoinDate}
           <div className="d-flex justify-content-center gap-4 gap-lg-3 profile-social-icons">
             {profileRows}
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {profileDesc}
 
       {profileButtonsMobile}
 
-      <motion.div className="container-panel py-5" variants={panel}>
+      <div className="container-panel py-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">
             <FontAwesomeIcon icon={faAward} className="me-3" />
@@ -332,9 +324,9 @@ function ProfileFc(props: Props) {
           </h2>
           <div className="py-6">{badges}</div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">
             <FontAwesomeIcon icon={faVolumeHigh} className="me-3" />
@@ -344,9 +336,9 @@ function ProfileFc(props: Props) {
             <ProfileTtsInferenceResultsListFc username={userData.username} />
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">
             <FontAwesomeIcon icon={faVideo} className="me-3" />
@@ -356,26 +348,26 @@ function ProfileFc(props: Props) {
             <ProfileW2lInferenceResultsListFc username={userData.username} />
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">Uploaded TTS Models </h2>
           <div className="py-6">
             <ProfileTtsModelListFc username={userData.username} />
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div className="container-panel pt-3 pb-5" variants={panel}>
+      <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
           <h2 className="panel-title fw-bold">Uploaded Templates </h2>
           <div className="py-6">
             <ProfileW2lTemplateListFc username={userData.username} />
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }
 
