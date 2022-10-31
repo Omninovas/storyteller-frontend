@@ -263,7 +263,7 @@ styles with important tags:
     transition: 0.1s;
 
     &:hover {
-      background-color: darken($secondary, 6%);
+      background-color: lighten($secondary, 15%);
     }
   }
 
