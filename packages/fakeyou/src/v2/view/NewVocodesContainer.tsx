@@ -62,6 +62,7 @@ import { CheckoutSuccessPage } from "./premium/CheckoutSuccessPage";
 import { CheckoutCancelPage } from "./premium/CheckoutCancelPage";
 import { PortalSuccessPage } from "./premium/PortalSuccessPage";
 import { PrivacyPage } from "./about/privacy_page/PrivacyPage";
+import { VcModelListPage } from "./vc/vc_model_list/VcModelListPage";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -144,7 +145,9 @@ class NewVocodesContainer extends React.Component<Props, State> {
             logoutHandler={this.logout}
             sessionWrapper={this.props.sessionWrapper}
             querySessionCallback={this.props.querySessionAction}
-            querySessionSubscriptionsCallback={this.props.querySessionSubscriptionsAction}
+            querySessionSubscriptionsCallback={
+              this.props.querySessionSubscriptionsAction
+            }
           />
 
           <ScrollToTop />
@@ -162,7 +165,9 @@ class NewVocodesContainer extends React.Component<Props, State> {
               <LoginPage
                 sessionWrapper={this.props.sessionWrapper}
                 querySessionAction={this.props.querySessionAction}
-                querySessionSubscriptionsAction={this.props.querySessionSubscriptionsAction}
+                querySessionSubscriptionsAction={
+                  this.props.querySessionSubscriptionsAction
+                }
               />
             </Route>
 
@@ -425,6 +430,15 @@ class NewVocodesContainer extends React.Component<Props, State> {
 
             <Route path="/old">
               <VocodesPage />
+            </Route>
+
+            <Route path="/vc">
+              <VcModelListPage
+                sessionWrapper={this.props.sessionWrapper}
+                sessionSubscriptionsWrapper={
+                  this.props.sessionSubscriptionsWrapper
+                }
+              />
             </Route>
 
             <Route path="/">
