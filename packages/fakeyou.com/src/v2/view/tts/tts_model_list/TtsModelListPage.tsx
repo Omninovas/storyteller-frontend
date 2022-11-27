@@ -6,8 +6,8 @@ import { SessionW2lInferenceResultListFc } from "../../_common/SessionW2lInferen
 import { SessionW2lTemplateUploadResultListFc } from "../../_common/SessionW2lTemplateUploadResultsListFc";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { Gravatar } from "@storyteller/components/src/elements/Gravatar";
+import { UploadJob } from "@storyteller/components/src/jobs/UploadJobs";
 import { TtsInferenceJob } from "@storyteller/components/src/jobs/TtsInferenceJobs";
-import { TtsModelUploadJob } from "@storyteller/components/src/jobs/TtsModelUploadJobs";
 import { W2lInferenceJob } from "@storyteller/components/src/jobs/W2lInferenceJobs";
 import { W2lTemplateUploadJob } from "@storyteller/components/src/jobs/W2lTemplateUploadJobs";
 import { v4 as uuidv4 } from "uuid";
@@ -77,7 +77,7 @@ interface Props {
 
   enqueueTtsJob: (jobToken: string) => void;
   ttsInferenceJobs: Array<TtsInferenceJob>;
-  ttsModelUploadJobs: Array<TtsModelUploadJob>;
+  ttsModelUploadJobs: Array<UploadJob>;
   w2lInferenceJobs: Array<W2lInferenceJob>;
   w2lTemplateUploadJobs: Array<W2lTemplateUploadJob>;
   textBuffer: string;

@@ -1,19 +1,19 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { JobState } from "@storyteller/components/src/jobs/JobStates";
-import { TtsModelUploadJob } from "@storyteller/components/src/jobs/TtsModelUploadJobs";
+import { UploadJob } from "@storyteller/components/src/jobs/UploadJobs";
 import { motion } from "framer-motion";
 import { container, sessionItem, item } from "../../../data/animation";
 
 interface Props {
-  modelUploadJobs: Array<TtsModelUploadJob>;
+  modelUploadJobs: Array<UploadJob>;
 }
 
 function SessionTtsModelUploadResultListFc(props: Props) {
   let results: Array<JSX.Element> = [];
 
   props.modelUploadJobs.forEach((job) => {
-    if (!job.maybeModelToken) {
+    if (!job.maybeDownloadedEntityToken) {
       let stateDescription = "Pending...";
 
       switch (job.jobState) {
@@ -49,7 +49,7 @@ function SessionTtsModelUploadResultListFc(props: Props) {
         </div>
       );
     } else {
-      let ttsPermalink = `/tts/${job.maybeModelToken}`;
+      let ttsPermalink = `/tts/${job.maybeDownloadedEntityToken}`;
 
       results.push(
         <div key={job.jobToken}>

@@ -2,7 +2,7 @@ import { RetrievalJobStatus } from "../api/retrieval/GetRetrievalJobStatus";
 import { JobState, jobStateFromString } from "./JobStates";
 
 
-export class VocoderUploadJob {
+export class UploadJob {
   jobToken: string;
   maybeDownloadedEntityType: string | undefined | null;
   maybeDownloadedEntityToken: string | undefined | null;
@@ -30,8 +30,8 @@ export class VocoderUploadJob {
     }
   }
 
-  static fromResponse(response: RetrievalJobStatus) :  VocoderUploadJob {
-    return new VocoderUploadJob(
+  static fromResponse(response: RetrievalJobStatus) :  UploadJob {
+    return new UploadJob(
       response.job_token,
       response.status,
       response.maybe_extra_status_description || null,
@@ -42,12 +42,12 @@ export class VocoderUploadJob {
   }
 }
 
-export interface VocoderUploadJobStateResponsePayload {
+export interface UploadJobStateResponsePayload {
   success: boolean,
-  state?: VocoderUploadJobState,
+  state?: UploadJobState,
 }
 
-export interface VocoderUploadJobState {
+export interface UploadJobState {
   job_token: string,
   status: string,
   maybe_extra_status_description: string | null,

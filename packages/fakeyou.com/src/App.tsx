@@ -20,10 +20,6 @@ import {
   W2lInferenceJobStateResponsePayload,
 } from "@storyteller/components/src/jobs/W2lInferenceJobs";
 import {
-  TtsModelUploadJob,
-  TtsModelUploadJobStateResponsePayload,
-} from "@storyteller/components/src/jobs/TtsModelUploadJobs";
-import {
   W2lTemplateUploadJob,
   W2lTemplateUploadJobStateResponsePayload,
 } from "@storyteller/components/src/jobs/W2lTemplateUploadJobs";
@@ -33,7 +29,7 @@ import { TtsCategoryType } from "./AppWrapper";
 import { FAKEYOU_MERGED_TRANSLATIONS } from "./_i18n/FakeYouTranslations";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import { VocoderUploadJob } from "@storyteller/components/src/jobs/VocoderUploadJobs";
+import { UploadJob } from "@storyteller/components/src/jobs/UploadJobs";
 import {
   GetRetrievalJobStatus,
   GetRetrievalJobStatusIsOk,
@@ -114,9 +110,9 @@ interface State {
   // Jobs enqueued during this browser session.
   ttsInferenceJobs: Array<TtsInferenceJob>;
   w2lInferenceJobs: Array<W2lInferenceJob>;
-  ttsModelUploadJobs: Array<TtsModelUploadJob>;
+  ttsModelUploadJobs: Array<UploadJob>;
   w2lTemplateUploadJobs: Array<W2lTemplateUploadJob>;
-  vocoderUploadJobs: Array<VocoderUploadJob>;
+  vocoderUploadJobs: Array<UploadJob>;
 
   // Current text entered
   textBuffer: string;
@@ -404,7 +400,7 @@ class App extends React.Component<Props, State> {
   };
 
   enqueueTtsModelUploadJob = (jobToken: string) => {
-    const newJob = new TtsModelUploadJob(jobToken);
+    const newJob = new UploadJob(jobToken);
     let modelUploadJobs = this.state.ttsModelUploadJobs.concat([newJob]);
 
     this.setState({
@@ -412,46 +408,29 @@ class App extends React.Component<Props, State> {
     });
   };
 
-  checkTtsModelUploadJob = (jobToken: string) => {
-    const api = new ApiConfig();
-    const endpointUrl = api.getTtsModelUploadJobState(jobToken);
+  checkTtsModelUploadJob = async (jobToken: string) => {
+    const lookupResult = await GetRetrievalJobStatus(jobToken);
 
-    fetch(endpointUrl, {
-      method: "GET",
-      credentials: "include",
-      headers: {
-        Accept: "application/json",
-      },
-    })
-      .then((res) => res.json())
-      .then((response) => {
-        const jobResponse: TtsModelUploadJobStateResponsePayload = response;
+    if (GetRetrievalJobStatusIsOk(lookupResult)) {
+      let updatedJobs: Array<UploadJob> = [];
 
-        if (jobResponse === undefined || jobResponse.state === undefined) {
+      this.state.ttsModelUploadJobs.forEach((existingJob) => {
+        if (
+          existingJob.jobToken !== lookupResult.state!.job_token ||
+          !jobStateCanChange(existingJob.jobState)
+        ) {
+          updatedJobs.push(existingJob);
           return;
         }
 
-        let updatedJobs: Array<TtsModelUploadJob> = [];
-        this.state.ttsModelUploadJobs.forEach((existingJob) => {
-          if (
-            existingJob.jobToken !== jobResponse.state!.job_token ||
-            !jobStateCanChange(existingJob.jobState)
-          ) {
-            updatedJobs.push(existingJob);
-            return;
-          }
-
-          let updatedJob = TtsModelUploadJob.fromResponse(jobResponse.state!);
-          updatedJobs.push(updatedJob);
-        });
-
-        this.setState({
-          ttsModelUploadJobs: updatedJobs,
-        });
-      })
-      .catch((e) => {
-        /* Ignore. */
+        let updatedJob = UploadJob.fromResponse(lookupResult.state!);
+        updatedJobs.push(updatedJob);
       });
+
+      this.setState({
+        ttsModelUploadJobs: updatedJobs,
+      });
+    }
   };
 
   enqueueW2lJob = (jobToken: string) => {
@@ -560,7 +539,7 @@ class App extends React.Component<Props, State> {
   };
 
   enqueueVocoderUploadJob = (jobToken: string) => {
-    const newJob = new VocoderUploadJob(jobToken);
+    const newJob = new UploadJob(jobToken);
     let uploadJobs = this.state.vocoderUploadJobs.concat([newJob]);
 
     this.setState({
@@ -572,7 +551,7 @@ class App extends React.Component<Props, State> {
     const lookupResult = await GetRetrievalJobStatus(jobToken);
 
     if (GetRetrievalJobStatusIsOk(lookupResult)) {
-      let updatedJobs: Array<VocoderUploadJob> = [];
+      let updatedJobs: Array<UploadJob> = [];
 
       this.state.vocoderUploadJobs.forEach((existingJob) => {
         if (
@@ -583,7 +562,7 @@ class App extends React.Component<Props, State> {
           return;
         }
 
-        let updatedJob = VocoderUploadJob.fromResponse(lookupResult.state!);
+        let updatedJob = UploadJob.fromResponse(lookupResult.state!);
         updatedJobs.push(updatedJob);
       });
 

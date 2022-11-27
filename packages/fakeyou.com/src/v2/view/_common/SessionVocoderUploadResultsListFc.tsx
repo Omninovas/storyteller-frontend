@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import { JobState } from "@storyteller/components/src/jobs/JobStates";
 import { motion } from "framer-motion";
 import { container, sessionItem, item } from "../../../data/animation";
-import { VocoderUploadJob } from "@storyteller/components/src/jobs/VocoderUploadJobs";
+import { UploadJob } from "@storyteller/components/src/jobs/UploadJobs";
 
 interface Props {
-  vocoderUploadJobs: Array<VocoderUploadJob>;
+  vocoderUploadJobs: Array<UploadJob>;
 }
 
 function SessionVocoderUploadResultListFc(props: Props) {

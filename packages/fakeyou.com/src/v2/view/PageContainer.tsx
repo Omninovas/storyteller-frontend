@@ -18,8 +18,7 @@ import { TermsPage } from "./about/terms_page/TermsPage";
 import { TtsInferenceJob, W2lInferenceJob } from "../../App";
 import { TtsModelDeletePage } from "./tts/tts_model_delete/TtsModelDeletePage";
 import { TtsModelEditPage } from "./tts/tts_model_edit/TtsModelEditPage";
-import { TtsModelUploadJob } from "@storyteller/components/src/jobs/TtsModelUploadJobs";
-import { VocoderUploadJob } from "@storyteller/components/src/jobs/VocoderUploadJobs";
+import { UploadJob } from "@storyteller/components/src/jobs/UploadJobs";
 import { TtsModelViewPage } from "./tts/tts_model_view/TtsModelViewPage";
 import { TtsResultDeletePage } from "./tts/tts_result_delete/TtsResultDeletePage";
 import { TtsResultViewPage } from "./tts/tts_result_view/TtsResultViewPage";
@@ -96,13 +95,13 @@ interface Props {
   w2lInferenceJobs: Array<W2lInferenceJob>;
 
   enqueueTtsModelUploadJob: (jobToken: string) => void;
-  ttsModelUploadJobs: Array<TtsModelUploadJob>;
+  ttsModelUploadJobs: Array<UploadJob>;
 
   enqueueW2lTemplateUploadJob: (jobToken: string) => void;
   w2lTemplateUploadJobs: Array<W2lTemplateUploadJob>;
 
   enqueueVocoderUploadJob: (jobToken: string) => void;
-  vocoderUploadJobs: Array<VocoderUploadJob>;
+  vocoderUploadJobs: Array<UploadJob>;
 
   textBuffer: string;
   setTextBuffer: (textBuffer: string) => void;

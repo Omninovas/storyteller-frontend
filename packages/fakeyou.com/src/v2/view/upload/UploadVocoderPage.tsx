@@ -9,13 +9,13 @@ import { Link } from "react-router-dom";
 import { FrontendUrlConfig } from "../../../common/FrontendUrlConfig";
 import { motion } from "framer-motion";
 import { container, item, panel } from "../../../data/animation";
-import { VocoderUploadJob } from "@storyteller/components/src/jobs/VocoderUploadJobs";
+import { UploadJob } from "@storyteller/components/src/jobs/UploadJobs";
 import { SessionVocoderUploadResultListFc } from "../_common/SessionVocoderUploadResultsListFc";
 
 interface Props {
   sessionWrapper: SessionWrapper;
   enqueueVocoderUploadJob: (jobToken: string) => void;
-  vocoderUploadJobs: Array<VocoderUploadJob>;
+  vocoderUploadJobs: Array<UploadJob>;
 }
 
 function UploadVocoderPage(props: Props) {
@@ -63,10 +63,8 @@ function UploadVocoderPage(props: Props) {
   const handleFormSubmit = async (ev: React.FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
 
-    let idempotencyToken = uuidv4();
-
     const request = {
-      idempotency_token: idempotencyToken,
+      idempotency_token: uuidv4(),
       title: title,
       download_url: downloadUrl,
       generic_download_type: 'hifigan',

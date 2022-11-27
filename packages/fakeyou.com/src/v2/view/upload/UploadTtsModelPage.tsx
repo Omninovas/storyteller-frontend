@@ -1,8 +1,7 @@
 import React, { useState } from "react";
-import { ApiConfig } from "@storyteller/components";
 import { SessionTtsModelUploadResultListFc } from "../_common/SessionTtsModelUploadResultsListFc";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
-import { TtsModelUploadJob } from "@storyteller/components/src/jobs/TtsModelUploadJobs";
+import { UploadJob } from "@storyteller/components/src/jobs/UploadJobs";
 import { DiscordLink } from "@storyteller/components/src/elements/DiscordLink";
 import { useHistory } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
@@ -11,16 +10,12 @@ import { Link } from "react-router-dom";
 import { FrontendUrlConfig } from "../../../common/FrontendUrlConfig";
 import { motion } from "framer-motion";
 import { container, item, panel } from "../../../data/animation";
+import { EnqueueRetrieval, EnqueueRetrievalIsOk } from "@storyteller/components/src/api/retrieval/EnqueueRetrieval";
 
 interface Props {
   sessionWrapper: SessionWrapper;
   enqueueTtsModelUploadJob: (jobToken: string) => void;
-  ttsModelUploadJobs: Array<TtsModelUploadJob>;
-}
-
-interface TtsModelUploadJobResponsePayload {
-  success: boolean;
-  job_token?: string;
+  ttsModelUploadJobs: Array<UploadJob>;
 }
 
 function UploadTtsModelPage(props: Props) {
@@ -65,46 +60,22 @@ function UploadTtsModelPage(props: Props) {
     return false;
   };
 
-  const handleFormSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
+  const handleFormSubmit = async (ev: React.FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
 
-    const api = new ApiConfig();
-    const endpointUrl = api.uploadTts();
-
-    let idempotencyToken = uuidv4();
-
     const request = {
-      idempotency_token: idempotencyToken,
+      idempotency_token: uuidv4(),
       title: title,
       download_url: downloadUrl,
+      generic_download_type: 'tacotron2',
     };
 
-    fetch(endpointUrl, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      credentials: "include",
-      body: JSON.stringify(request),
-    })
-      .then((res) => res.json())
-      .then((res) => {
-        let response: TtsModelUploadJobResponsePayload = res;
+    const response = await EnqueueRetrieval(request);
 
-        if (!response.success || response.job_token === undefined) {
-          return;
-        }
-
-        console.log("enqueuing...");
-
-        props.enqueueTtsModelUploadJob(response.job_token);
-
-        history.push("/");
-      })
-      .catch((e) => {
-        //this.props.onSpeakErrorCallback();
-      });
+    if (EnqueueRetrievalIsOk(response)) {
+      props.enqueueTtsModelUploadJob(response.job_token);
+      history.push("/");
+    }
 
     return false;
   };
