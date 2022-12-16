@@ -18,13 +18,20 @@ interface Props {
   vocoderUploadJobs: Array<UploadJob>;
 }
 
+enum VocoderType {
+  HifiGan = "hifigan",
+  HifiGanRocketVc = "hifigan_rocket_vc",
+}
+
 function UploadVocoderPage(props: Props) {
   let history = useHistory();
 
+  const [idempotencyToken, setIdempotencyToken] = useState(uuidv4());
   const [downloadUrl, setDownloadUrl] = useState("");
   const [title, setTitle] = useState("");
   const [downloadUrlInvalidReason] = useState("");
   const [titleInvalidReason] = useState("");
+  const [vocoderType, setVocoderType] = useState(VocoderType.HifiGan);
 
   if (!props.sessionWrapper.isLoggedIn()) {
     return (
@@ -46,10 +53,15 @@ function UploadVocoderPage(props: Props) {
     );
   }
 
+  const regenerateIdempotencyToken = () => {
+    setIdempotencyToken(uuidv4());
+  }
+
   const handleDownloadUrlChange = (ev: React.FormEvent<HTMLInputElement>) => {
     ev.preventDefault();
     const downloadUrlValue = (ev.target as HTMLInputElement).value;
     setDownloadUrl(downloadUrlValue);
+    regenerateIdempotencyToken();
     return false;
   };
 
@@ -57,6 +69,16 @@ function UploadVocoderPage(props: Props) {
     ev.preventDefault();
     const titleValue = (ev.target as HTMLInputElement).value;
     setTitle(titleValue);
+    regenerateIdempotencyToken();
+    return false;
+  };
+
+  const handleVocoderTypeChange = (ev: React.FormEvent<HTMLSelectElement>) => {
+    ev.preventDefault();
+    const input : string = (ev.target as HTMLSelectElement).value;
+    const vocoderType : VocoderType = input as VocoderType || VocoderType.HifiGan;
+    setVocoderType(vocoderType);
+    regenerateIdempotencyToken();
     return false;
   };
 
@@ -64,10 +86,10 @@ function UploadVocoderPage(props: Props) {
     ev.preventDefault();
 
     const request = {
-      idempotency_token: uuidv4(),
+      idempotency_token: idempotencyToken,
       title: title,
       download_url: downloadUrl,
-      generic_download_type: 'hifigan',
+      generic_download_type: vocoderType.toString(),
     };
 
     const response = await EnqueueRetrieval(request);
@@ -160,6 +182,29 @@ function UploadVocoderPage(props: Props) {
                 </div>
                 <p className="help">{downloadUrlInvalidReason}</p>
               </div>
+
+              <div>
+                <label className="sub-title">
+                  Vocoder Type
+                </label>
+                <div className="form-group">
+                  <select
+                    name="preferred_tts_result_visibility"
+                    onChange={handleVocoderTypeChange}
+                    value={vocoderType}
+                    className="form-select"
+                  >
+                    <option value={VocoderType.HifiGan}>
+                      HifiGan (Tacotron TTS)
+                    </option>
+                    <option value={VocoderType.HifiGanRocketVc}>
+                      HifiGan (Hanashi VC)
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+
             </div>
 
           </div>
