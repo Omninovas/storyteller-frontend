@@ -417,13 +417,19 @@ class ApiConfig {
     return `${this.getScheme()}://${this.getNewApiHost()}/retrieval/job_status/${jobToken}`;
   }
 
+  // =============== Voice Conversion (Web) ===============
+
+  enqueueVoiceConversion(): string {
+    return `${this.getScheme()}://${this.getNewApiHost()}/v1/voice_conversion/inference`;
+  }
+
   // =============== Media uploads ===============
 
   uploadMedia(): string {
     return `${this.getScheme()}://${this.getNewApiHost()}/v1/media_uploads/upload`;
   }
 
-  // =============== Storyteller-specific ===============
+  // =============== PowerStream-specific ===============
 
   listTwitchEventRules(): string {
     return `${this.getScheme()}://${this.getNewApiHost()}/twitch/event_rule/list`;
