@@ -417,6 +417,12 @@ class ApiConfig {
     return `${this.getScheme()}://${this.getNewApiHost()}/retrieval/job_status/${jobToken}`;
   }
 
+  // =============== Media uploads ===============
+
+  uploadMedia(): string {
+    return `${this.getScheme()}://${this.getNewApiHost()}/v1/media_uploads/upload`;
+  }
+
   // =============== Storyteller-specific ===============
 
   listTwitchEventRules(): string {

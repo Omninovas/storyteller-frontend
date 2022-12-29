@@ -1,4 +1,5 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
+import axios from "axios";
 import { Link } from "react-router-dom";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { t } from "i18next";
@@ -10,9 +11,11 @@ import {
   faVolumeUp,
 } from "@fortawesome/free-solid-svg-icons";
 import { motion } from "framer-motion";
+import { v4 as uuidv4 } from "uuid";
 import { container, item, image, panel } from "../../../../data/animation";
 import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
 import { BackLink } from "../../_common/BackLink";
+import { ApiConfig } from "@storyteller/components";
 
 export interface EnqueueJobResponsePayload {
   success: boolean;
@@ -24,7 +27,56 @@ interface Props {
   sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
 }
 
-function VcModelListPage(props: Props) {
+function VoiceConversionMainPage(props: Props) {
+
+  const [file, setFile] = useState<File | undefined>(undefined);
+  const [idempotencyToken, setIdempotencyToken] = useState<string>(uuidv4());
+
+  const handleFileChange = (fileList: FileList | null) => {
+    if (fileList === null || fileList === undefined || fileList.length < 1) {
+      setFile(undefined);
+    }
+
+    let file = fileList![0];
+    setFile(file);
+    setIdempotencyToken(uuidv4());
+  };
+
+  const handleFormSubmit = (
+    ev: React.FormEvent<HTMLFormElement>
+  ): boolean => {
+    ev.preventDefault();
+
+    if (file === undefined) {
+      return false;
+    }
+
+    //const templateToken = w2lTemplate!.template_token;
+
+    let formData = new FormData();
+    formData.append("file", file!);
+    formData.append("uuid_idempotency_token", idempotencyToken);
+
+    const endpointUrl = new ApiConfig().uploadMedia();
+
+    // NB: Using 'axios' because 'fetch' was having problems with form-multipart
+    // and then interpreting the resultant JSON. Maybe I didn't try hard enough?
+    axios
+      .post(endpointUrl, formData, { withCredentials: true })
+      .then((res) => res.data)
+      .then((res) => {
+        console.log("w2l submitted");
+        let response: EnqueueJobResponsePayload = res;
+        if (!response.success || response.inference_job_token === undefined) {
+          return;
+        }
+        console.log("w2l enqueueing");
+        //props.enqueueW2lJob(response.inference_job_token);
+      });
+
+    return false;
+  };
+
   const randomImage = useMemo(() => {
     const images = ["mascot/vc.webp"];
 
@@ -121,24 +173,42 @@ function VcModelListPage(props: Props) {
           </h1>
           <div className="py-6">
             <div className="d-flex flex-column gap-4">
-              <div>
-                <label className="sub-title">Output Voice</label>
-                <div className="form-group input-icon w-100">
-                  {/* NB: See note above about this library. */}
-                  <span className="form-control-feedback">
-                    <FontAwesomeIcon icon={faMicrophone} />
-                  </span>
-                  <select className="form-select">
-                    <option value="">Dummy Model</option>
-                  </select>
+        
+              <motion.form onSubmit={handleFormSubmit} variants={panel}>
+
+                <div>
+                  <label className="sub-title">Output Voice</label>
+                  <div className="form-group input-icon w-100">
+                    {/* NB: See note above about this library. */}
+                    <span className="form-control-feedback">
+                      <FontAwesomeIcon icon={faMicrophone} />
+                    </span>
+                    <select className="form-select">
+                      <option value="">Dummy Model</option>
+                    </select>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <label className="sub-title">Audio Input</label>
-                <audio className="w-100" src="test.wav">
-                  Your browser does not support the<code>audio</code> element.
-                </audio>
-              </div>
+
+                <br />
+                <br />
+                <br />
+
+                <div>
+                  <label className="sub-title">Select an audio or video file</label>
+
+                  <input
+                    id="formFileLg"
+                    type="file"
+                    name="audio"
+                    className="form-control form-control-lg"
+                    onChange={(e) => handleFileChange(e.target.files)}
+                  />
+
+                  <button className="btn btn-primary w-100 mt-3">Submit</button>
+                </div>
+
+              </motion.form>
+
             </div>
           </div>
         </div>
@@ -151,4 +221,4 @@ function VcModelListPage(props: Props) {
   );
 }
 
-export { VcModelListPage };
+export { VoiceConversionMainPage };
