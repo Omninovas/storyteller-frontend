@@ -3,6 +3,7 @@
 @import "./scss/colours.scss";
 @import "./scss/site-refresh.scss";
 @import "./scss/CSSParticles.scss";
+@import "./scss/fireworks.scss";
 
 $page-width: 700px;
 
@@ -84,6 +85,11 @@ $headings-font-family: "Merriweather", serif;
     overflow: hidden;
 
     &.low-spec {
+      .animation-wrapper {
+        visibility: hidden;
+        content-visibility: hidden;
+      }
+
       .particle-1 {
         animation: animParticle $time-1 linear infinite;
         @include particles(0);

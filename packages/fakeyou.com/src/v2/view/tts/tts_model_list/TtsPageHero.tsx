@@ -24,10 +24,14 @@ export function TtsPageHero(props: Props) {
       // "mascot/kitsune_pose2.webp",
       // "mascot/kitsune_wizard.webp",
 
-      "mascot/xmas_1.webp",
-      "mascot/xmas_2.webp",
-      "mascot/xmas_3.webp",
-      "mascot/xmas_4.webp",
+      // Christmas Images
+      // "mascot/xmas_1.webp",
+      // "mascot/xmas_2.webp",
+      // "mascot/xmas_3.webp",
+      // "mascot/xmas_4.webp",
+
+      // New Year Images
+      "mascot/newyear_1.webp",
     ];
 
     return images[Math.floor(Math.random() * images.length)];
