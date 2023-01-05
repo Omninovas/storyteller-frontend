@@ -643,13 +643,11 @@ class App extends React.Component<Props, State> {
             {/* Original Particles */}
             <div className="particle particle-1"></div>
             <div className="particle particle-2"></div>
-            <div className="particle particle-3"></div>
-            <div className="particle particle-4"></div>
             {/* Firework Particles */}
-            <div className="pyro">
+            {/* <div className="pyro">
               <div className="before"></div>
               <div className="after"></div>
-            </div>
+            </div> */}
           </div>
 
           <div id="viewable">
