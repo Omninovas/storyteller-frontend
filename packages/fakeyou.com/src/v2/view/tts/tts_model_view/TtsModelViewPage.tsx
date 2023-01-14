@@ -155,7 +155,7 @@ function TtsModelViewPage(props: Props) {
   ]);
 
   //TTS Results Sharing Link
-  const [shareLink, setShareLink] = useState(
+  const [shareLink] = useState(
     `https://fakeyou.com${FrontendUrlConfig.ttsModelPage(token)}`
   );
   const handleCopyLink = () => {
