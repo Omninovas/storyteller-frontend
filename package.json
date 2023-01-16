@@ -26,5 +26,8 @@
   "devDependencies": {
     "craco": "^0.0.3",
     "lerna": "^4.0.0"
+  },
+  "dependencies": {
+    "react-select": "^5.7.0"
   }
 }
