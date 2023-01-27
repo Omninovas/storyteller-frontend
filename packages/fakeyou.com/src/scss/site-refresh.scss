@@ -30,6 +30,11 @@ styles with important tags:
     }
   }
 
+  ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
   .btn-link {
     color: $primary;
     text-decoration: none;
@@ -844,6 +849,15 @@ styles with important tags:
     transition-property: none !important;
     transition: all 0.4s !important;
     transition-timing-function: ease !important;
+  }
+
+  .feed-panel {
+    user-select: none;
+    -webkit-user-drag: none;
+
+    &:hover {
+      background-color: lighten($panel, 1%);
+    }
   }
 }
 
