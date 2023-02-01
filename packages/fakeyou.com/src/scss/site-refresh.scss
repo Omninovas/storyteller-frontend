@@ -261,9 +261,13 @@ styles with important tags:
     position: relative;
     width: 100%;
     background-color: $panel;
-    border-color: #ffffff12 !important;
+    border-color: #ffffff15 !important;
     border: 1px solid;
     border-radius: 0px;
+    box-shadow: 0 0 0 1px rgba(0 0 0 / 30%), 0 70px 65px rgb(0 0 0 / 10%),
+      0 30px 30px rgb(0 0 0 / 8%), 0 15px 15px rgb(0 0 0 / 6%),
+      0 10px 8px rgb(0 0 0 / 4%), 0 4px 4px rgb(0 0 0 / 2%),
+      0 2px 2px rgb(0 0 0 / 1%) !important;
 
     .panel-inner {
       background-color: lighten($panel, 4%);
