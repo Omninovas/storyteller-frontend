@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
 import { container, item } from "../../../../data/animation";
 import { usePrefixedDocumentTitle } from "../../../../common/UsePrefixedDocumentTitle";
-import { TwitchPlayer, TwitchChat } from "react-twitch-embed";
+// import { TwitchPlayer, TwitchChat } from "react-twitch-embed";
 //import axios from "axios";
 import { Link } from "react-router-dom";
 import { WebUrl } from "../../../../common/WebUrl";
@@ -39,7 +39,7 @@ interface Props {
 //  },
 //});
 
-const TWITCH_CHANNEL = "FakeYouLabs";
+// const TWITCH_CHANNEL = "FakeYouLabs";
 const YT_LIVESTREAM = "https://www.youtube.com/embed/jfKfPfyJRdk?&autoplay=1";
 const YT_CHAT =
   "https://www.youtube.com/live_chat?v=jfKfPfyJRdk&embed_domain=https://fakeyou.com";
