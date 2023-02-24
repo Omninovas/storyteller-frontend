@@ -40,6 +40,9 @@ interface Props {
 //});
 
 const TWITCH_CHANNEL = "FakeYouLabs";
+const YT_LIVESTREAM = "https://www.youtube.com/embed/jfKfPfyJRdk?&autoplay=1";
+const YT_CHAT =
+  "https://www.youtube.com/live_chat?v=jfKfPfyJRdk&embed_domain=https://fakeyou.com";
 
 function NewsPage(props: Props) {
   usePrefixedDocumentTitle("AI News");
@@ -102,10 +105,12 @@ function NewsPage(props: Props) {
     );
 
     subscribeButton = (
-      <Link to="/pricing" className="btn btn-primary w-100">
-        <FontAwesomeIcon icon={faStar} className="me-2" />
-        Subscribe to FakeYou
-      </Link>
+      <div className="mx-3 mx-md-0">
+        <Link to="/pricing" className="btn btn-primary w-100">
+          <FontAwesomeIcon icon={faStar} className="me-2" />
+          Subscribe to FakeYou
+        </Link>
+      </div>
     );
   }
 
@@ -122,14 +127,25 @@ function NewsPage(props: Props) {
 
             {/* Feed Content */}
             <motion.div variants={item} className="d-flex flex-column gap-3">
-              <TwitchPlayer
+              {/* <TwitchPlayer
                 channel={TWITCH_CHANNEL}
                 width="100%"
                 height="100%"
                 autoplay
                 muted={false}
-                className="twitch-video-container"
-              />
+                className="live-video-container"
+              /> */}
+
+              <iframe
+                width="100%"
+                height="100%"
+                src={YT_LIVESTREAM}
+                title="YouTube Livestream"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="live-video-container"
+              ></iframe>
+
               {/*
               <div className="row align-items-center px-3 px-md-0">
                 <div className="col-12 col-lg-9 d-flex gap-3">
@@ -180,12 +196,19 @@ function NewsPage(props: Props) {
 
           {/* Side column */}
           <div className="col-12 col-lg-4 flex-column gap-3">
-            <TwitchChat
+            {/* <TwitchChat
               channel={TWITCH_CHANNEL}
               darkMode
               width="100%"
               className="twitch-chat-container"
-            />
+            /> */}
+
+            <iframe
+              width="100%"
+              height="100%"
+              src={YT_CHAT}
+              className="live-chat-container"
+            ></iframe>
           </div>
         </div>
       </div>
