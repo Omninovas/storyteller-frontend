@@ -1034,7 +1034,7 @@ function IndexPage() {
             <div className="col-6 col-md-3">
               <img
                 src="/images/team/placeholder-pfp.jpg"
-                className="img-fluid img-team mb-3 opacity-50"
+                className="img-fluid img-team mb-3"
                 alt=""
               />
               <p className="fw-semibold opacity-100 mb-0">Brandon</p>
@@ -1043,7 +1043,7 @@ function IndexPage() {
             <div className="col-6 col-md-3">
               <img
                 src="/images/team/placeholder-pfp.jpg"
-                className="img-fluid img-team mb-3 opacity-50"
+                className="img-fluid img-team mb-3"
                 alt=""
               />
               <p className="fw-semibold opacity-100 mb-0">Scott</p>
@@ -1070,7 +1070,7 @@ function IndexPage() {
             <div className="col-6 col-md-3">
               <img
                 src="/images/team/placeholder-pfp.jpg"
-                className="img-fluid img-team mb-3 opacity-50"
+                className="img-fluid img-team mb-3"
                 alt=""
               />
               <p className="fw-semibold opacity-100 mb-0">Michael</p>
@@ -1079,7 +1079,7 @@ function IndexPage() {
             <div className="col-6 col-md-3">
               <img
                 src="/images/team/placeholder-pfp.jpg"
-                className="img-fluid img-team mb-3 opacity-50"
+                className="img-fluid img-team mb-3"
                 alt=""
               />
               <p className="fw-semibold opacity-100 mb-0">Jose</p>
@@ -1088,7 +1088,7 @@ function IndexPage() {
             <div className="col-6 col-md-3">
               <img
                 src="/images/team/placeholder-pfp.jpg"
-                className="img-fluid img-team mb-3 opacity-50"
+                className="img-fluid img-team mb-3"
                 alt=""
               />
               <p className="fw-semibold opacity-100 mb-0">Rodrigo</p>
@@ -1097,7 +1097,7 @@ function IndexPage() {
             <div className="col-6 col-md-3">
               <img
                 src="/images/team/placeholder-pfp.jpg"
-                className="img-fluid img-team mb-3 opacity-50"
+                className="img-fluid img-team mb-3"
                 alt=""
               />
               <p className="fw-semibold opacity-100 mb-0">Someone</p>
