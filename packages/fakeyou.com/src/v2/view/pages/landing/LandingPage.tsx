@@ -19,6 +19,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { faDiscord, faTwitter } from "@fortawesome/free-brands-svg-icons";
 import { WebUrl } from "../../../../common/WebUrl";
+import { DiscordLink } from "@storyteller/components/src/elements/DiscordLink";
 // import { Analytics } from "../../../../../common/Analytics";
 
 interface Props {

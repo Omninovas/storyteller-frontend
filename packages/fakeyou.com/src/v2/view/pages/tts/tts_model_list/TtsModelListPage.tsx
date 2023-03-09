@@ -481,6 +481,16 @@ function TtsModelListPage(props: Props) {
     );
   }
 
+  let serverIssueNotice = (
+    <div className="container">
+      <div className="alert alert-warning mb-0">
+        <b>Notice:</b> Our servers are experiencing some issues and we're
+        working to get things back online. Please check our <DiscordLink2 /> for
+        updates.
+      </div>
+    </div>
+  );
+
   return (
     <motion.div initial="hidden" animate="visible" variants={container}>
       {bootstrapLanguageNotice}
@@ -492,6 +502,8 @@ function TtsModelListPage(props: Props) {
       {vocodesNotice}
 
       {twitchTtsNotice}
+
+      {serverIssueNotice}
 
       <TtsPageHero
         sessionWrapper={props.sessionWrapper}
