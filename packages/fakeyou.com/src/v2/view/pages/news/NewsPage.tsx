@@ -130,7 +130,7 @@ function NewsPage(props: Props) {
                 height="100%"
                 autoplay
                 muted={false}
-                className="twitch-video-container"
+                className="ratio ratio-16x9 twitch-video-container"
               />
               {/*
               <div className="row align-items-center px-3 px-md-0">

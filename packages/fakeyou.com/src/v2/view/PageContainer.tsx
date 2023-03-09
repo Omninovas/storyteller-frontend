@@ -65,7 +65,7 @@ import { PrivacyPage } from "./pages/about/privacy_page/PrivacyPage";
 import { GetComputedTtsCategoryAssignmentsSuccessResponse } from "@storyteller/components/src/api/category/GetComputedTtsCategoryAssignments";
 import { NewsPage } from "./pages/news/NewsPage";
 import { LandingPage } from "./pages/landing/LandingPage";
-import { ChannelsPage } from "./pages/channels/Channels";
+import { ChannelsPage } from "./pages/channels/ChannelsPage";
 //import { LandingPage } from "./pages/landing/LandingPage";
 //import { VcModelListPage } from "./pages/vc/vc_model_list/VcModelListPage";
 

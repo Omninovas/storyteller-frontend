@@ -103,6 +103,7 @@ function LandingPage(props: Props) {
 
   return (
     <motion.div initial="hidden" animate="visible" variants={container}>
+      <div></div>
       <div className="container my-5 text-center d-flex flex-column align-items-center">
         <div>
           <motion.h1

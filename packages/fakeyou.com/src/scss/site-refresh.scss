@@ -866,7 +866,6 @@ styles with important tags:
     border-radius: 0px;
     overflow: hidden;
     background-color: $panel !important;
-    min-height: 220px;
     height: 100%;
     box-shadow: 0 0 0 1px rgba(0 0 0 / 30%), 0 70px 65px rgb(0 0 0 / 10%),
       0 30px 30px rgb(0 0 0 / 8%), 0 15px 15px rgb(0 0 0 / 6%),
@@ -1206,12 +1205,6 @@ textarea {
 
     .video-card {
       min-height: 220px;
-    }
-
-    .twitch-video-container {
-      min-height: 391px;
-      height: 100%;
-      border-radius: 8px;
     }
   }
 }
