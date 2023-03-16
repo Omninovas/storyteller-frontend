@@ -5,7 +5,6 @@ import { Link } from "react-router-dom";
 
 import { ModerationIcon } from "../_icons/ModerationIcon";
 import { WebUrl } from "../../../common/WebUrl";
-import { Trans } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faTwitch,
@@ -14,15 +13,20 @@ import {
   faTiktok,
 } from "@fortawesome/free-brands-svg-icons";
 import { ThirdPartyLinks } from "@storyteller/components/src/constants/ThirdPartyLinks";
-import { EchelonTwitterLink } from "@storyteller/components/src/elements/EchelonTwitterLink";
-import { GetServerInfo, GetServerInfoIsOk, GetServerInfoSuccessResponse } from "@storyteller/components/src/api/server/GetServerInfo";
+import {
+  GetServerInfo,
+  GetServerInfoIsOk,
+  GetServerInfoSuccessResponse,
+} from "@storyteller/components/src/api/server/GetServerInfo";
 
 interface Props {
   sessionWrapper: SessionWrapper;
 }
 
 function FooterNav(props: Props) {
-  const [serverInfo, setServerInfo] = useState<GetServerInfoSuccessResponse|undefined>(undefined);
+  const [serverInfo, setServerInfo] = useState<
+    GetServerInfoSuccessResponse | undefined
+  >(undefined);
 
   const getServerInfo = useCallback(async () => {
     const response = await GetServerInfo();
@@ -39,7 +43,7 @@ function FooterNav(props: Props) {
 
   if (props.sessionWrapper.canBanUsers()) {
     moderationLink = (
-      <div className="v2_mod_link mb-4 mb-lg-0 me-0 me-lg-4">
+      <div className="mb-4 mb-lg-0 me-0 me-lg-4">
         <Link to={WebUrl.moderationMain()}>
           <ModerationIcon />
           <span className="ms-2">Mod Controls</span>
@@ -50,13 +54,16 @@ function FooterNav(props: Props) {
 
   let serverGitSha = <></>;
 
-  if (serverInfo !== undefined 
-    && !!serverInfo.server_build_sha 
-    && serverInfo.server_build_sha !== 'undefined') 
-  {
+  if (
+    serverInfo !== undefined &&
+    !!serverInfo.server_build_sha &&
+    serverInfo.server_build_sha !== "undefined"
+  ) {
     serverGitSha = (
-      <div className="d-flex flex-column flex-lg-row align-items-center ">
-        <div className="git-sha">API: {serverInfo.server_build_sha.substring(0, 8)}</div>
+      <div className="d-flex flex-column flex-lg-row align-items-center">
+        <div className="git-sha">
+          API: {serverInfo.server_build_sha.substring(0, 8)}
+        </div>
       </div>
     );
   }
@@ -75,7 +82,7 @@ function FooterNav(props: Props) {
                 <img
                   src="/fakeyou/FakeYou-Logo.png"
                   alt="FakeYou: Cartoon and Celebrity Text to Speech"
-                  height="38"
+                  height="36"
                 />
               </Link>
               <div className="d-flex gap-3">
@@ -149,7 +156,9 @@ function FooterNav(props: Props) {
             <div className="py-2 col-12 col-lg-3 d-flex flex-column gap-2 gap-lg-3 align-items-center align-items-lg-start">
               <p className="fw-bold">Info</p>
               <li>
-                <Link to={WebUrl.pricingPageWithReferer("footer")}>Pricing</Link>
+                <Link to={WebUrl.pricingPageWithReferer("footer")}>
+                  Pricing
+                </Link>
               </li>
 
               <li>
@@ -173,20 +182,18 @@ function FooterNav(props: Props) {
             <hr />
           </div>
 
-          <div className="d-flex flex-column flex-lg-row pt-2 align-items-center gap-4">
+          <div className="d-flex flex-column flex-lg-row pt-2 align-items-center gap-0 gap-lg-4">
             <span className="flex-grow-1">
-              © 2023 FakeYou,{" "}
-              <Trans i18nKey="coreUi.footerNav.builtBy">
-                Built by <EchelonTwitterLink hideIcon={true} /> in Atlanta.
-              </Trans>
+              © 2023 FakeYou, built by{" "}
+              <a href="https://twitter.com/echelon">echelon</a> in Atlanta.
             </span>
-            <div className="d-flex flex-column flex-lg-row align-items-center ">
+            <div className="d-flex flex-column flex-lg-row align-items-center mt-4 mt-lg-0">
               {moderationLink}
             </div>
 
             {serverGitSha}
 
-            <div className="d-flex flex-column flex-lg-row align-items-center ">
+            <div className="d-flex flex-column flex-lg-row align-items-center">
               <GitSha prefix="FE: " />
             </div>
           </div>
