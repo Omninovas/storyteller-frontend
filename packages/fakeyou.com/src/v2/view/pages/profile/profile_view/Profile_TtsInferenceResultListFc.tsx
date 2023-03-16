@@ -13,7 +13,8 @@ import {
   faEye,
   faEyeSlash,
 } from "@fortawesome/free-solid-svg-icons";
-
+import { ProfileTtsAudioPlayer } from "../../../_common/ProfileTtsAudioPlayer";
+import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
 const Fade = require("react-reveal/Fade");
 
 interface TtsInferenceResultListResponsePayload {
@@ -34,6 +35,7 @@ interface TtsInferenceResult {
   maybe_creator_user_token?: string;
   maybe_creator_username?: string;
   maybe_creator_display_name?: string;
+  public_bucket_wav_audio_path: string;
 
   maybe_creator_result_id: number | null;
 
@@ -106,9 +108,12 @@ function ProfileTtsInferenceResultsListFc(props: Props) {
 
   ttsResults.slice(0, 10).forEach((result) => {
     const duration_seconds = result.duration_millis / 1000;
-
+    const audioLink = new BucketConfig().getGcsUrl(
+      result.public_bucket_wav_audio_path
+    );
     const inferenceLink = `/tts/result/${result.tts_result_token}`;
     const modelLink = `/tts/${result.tts_model_token}`;
+    const wavesurfer = <ProfileTtsAudioPlayer filename={audioLink} />;
 
     const text =
       result.raw_inference_text.length < 5
@@ -136,7 +141,7 @@ function ProfileTtsInferenceResultsListFc(props: Props) {
             <FontAwesomeIcon icon={faCirclePlay} className="me-2" />
             {text}
           </Link>
-          &nbsp;
+          {wavesurfer}
         </th>
         <th>
           <Link to={modelLink}>Model: {result.tts_model_title}</Link>
