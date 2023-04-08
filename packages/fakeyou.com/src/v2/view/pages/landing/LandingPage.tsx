@@ -132,15 +132,15 @@ function LandingPage(props: Props) {
       </div>
 
       <div className="container pb-5">
-        <h2 className="fw-bold mb-4">Our Products</h2>
-        <div className="row g-4">
+        <h2 className="fw-bold mb-4">AI Tools</h2>
+        <div className="row g-4 position-relative">
           <div className="col-12 col-md-4">
             <div className="panel panel-select d-flex flex-column align-items-center">
               <div className="d-flex px-4 pt-4 align-items-center w-100">
                 <div className="flex-grow-1">
                   <h3 className="fw-bold text-white mb-1">Text to Speech</h3>
                   <h6 className="fw-normal opacity-75 text-white">
-                    Generate audio with text
+                    Generate audio from text
                   </h6>
                 </div>
                 <Link to="/tts" className="btn btn-square">
@@ -182,7 +182,7 @@ function LandingPage(props: Props) {
                 <div className="flex-grow-1">
                   <h3 className="fw-bold text-white mb-1">Video Lip Sync</h3>
                   <h6 className="fw-normal opacity-75 text-white">
-                    Lip sync video with audio
+                    Lip sync video to audio
                   </h6>
                 </div>
                 <Link to="/video" className="btn btn-square">
@@ -197,21 +197,38 @@ function LandingPage(props: Props) {
               />
             </div>
           </div>
+          <img
+            src="/images/landing/bg-dots.webp"
+            alt="background dots"
+            className="dots-right-top"
+          />
+          <img
+            src="/images/landing/bg-dots.webp"
+            alt="background dots"
+            className="dots-left-bottom"
+          />
         </div>
       </div>
 
       <div className="container section mt-4">
         <div className="row g-4 g-lg-5 flex-row-reverse">
           <div className="col-12 col-md-6 col-lg-7">
-            <div className="ratio ratio-16x9 video-container">
-              <video
-                autoPlay={true}
-                playsInline={true}
-                loop={true}
-                muted={true}
-              >
-                <source src="/videos/tts-video.webm" type="video/webm" />
-              </video>
+            <div className="position-relative">
+              <div className="ratio ratio-16x9 video-container">
+                <video
+                  autoPlay={true}
+                  playsInline={true}
+                  loop={true}
+                  muted={true}
+                >
+                  <source src="/videos/tts-video.webm" type="video/webm" />
+                </video>
+              </div>
+              <img
+                src="/images/landing/bg-dots.webp"
+                alt="background dots"
+                className="dots-right-bottom"
+              />
             </div>
           </div>
           <div className="col-12 col-md-6 col-lg-5 d-flex flex-column justify-content-center gap-3">
@@ -234,25 +251,31 @@ function LandingPage(props: Props) {
       <div className="container section">
         <div className="row g-5">
           <div className="col-12 col-md-6 col-lg-7">
-            <div className="ratio ratio-16x9 video-container">
-              <video
-                autoPlay={true}
-                playsInline={true}
-                loop={true}
-                muted={true}
-              >
-                <source src="/videos/tts-video.webm" type="video/webm" />
-              </video>
+            <div className="position-relative">
+              <div className="ratio ratio-16x9 video-container position-relative">
+                <video
+                  autoPlay={true}
+                  playsInline={true}
+                  loop={true}
+                  muted={true}
+                >
+                  <source src="/videos/tts-video.webm" type="video/webm" />
+                </video>
+              </div>
+              <img
+                src="/images/landing/bg-dots.webp"
+                alt="background dots"
+                className="dots-left-bottom"
+              />
             </div>
           </div>
           <div className="col-12 col-md-6 col-lg-5 d-flex flex-column justify-content-center gap-3">
             <h2 className="fw-bold">Speak as your favorite characters</h2>
             <p className="opacity-75">
-              Transform your speaking voice into your favorite character's voice
-              with our cutting-edge voice conversion service. Just upload or
-              record your audio and let our AI-powered technology do the rest.
-              Perfect for entertainment, voiceovers, and language learning
-              materials.
+              Transform your speaking voice into someone else's voice with our
+              cutting-edge voice conversion service. Just upload or record your
+              audio and let our AI-powered technology do the rest. Perfect for
+              entertainment, voiceovers, and language learning materials.
             </p>
             <div className="d-flex mt-3">
               <Link to="/voice-conversion" className="btn btn-primary">
@@ -263,7 +286,66 @@ function LandingPage(props: Props) {
         </div>
       </div>
 
-      <div className="container section">CTA Section</div>
+      <div className="d-flex flex-column section align-items-center panel my-5">
+        <div className="d-flex flex-column align-items-center text-center cta-container">
+          <h2 className="fw-bold">Generate Your Audio</h2>
+          <p className="mw-300 opacity-75">
+            Transform your messages and speaking voice into your favorite
+            character's voice with just a few clicks.
+          </p>
+          <div className="d-flex gap-3 justify-content-center mt-4">
+            <Link to="/tts" className="btn btn-primary">
+              Text-to-speech
+            </Link>
+            <Link to="/voice-conversion" className="btn btn-primary">
+              Voice Conversion
+            </Link>
+          </div>
+          <img
+            src="/images/landing/hanashi-before.webp"
+            alt="hanashi before"
+            className="hanashi-before"
+          />
+          <img
+            src="/images/landing/chevrons-grey.webp"
+            alt="grey chevrons"
+            className="chevrons-grey"
+          />
+          <img
+            src="/images/landing/chevrons-red.webp"
+            alt="red chevrons"
+            className="chevrons-red"
+          />
+          <img
+            src="/images/landing/hanashi-after.webp"
+            alt="hanashi after"
+            className="hanashi-after"
+          />
+        </div>
+      </div>
+
+      <div className="container section text-center pb-5">
+        <div className="panel p-5 d-flex flex-column align-items-center">
+          <h2 className="fw-bold mb-2">Join the Community</h2>
+          <p className="opacity-75">
+            We'd love to chat with you! Please join us in Discord if you have
+            any questions.
+          </p>
+          <div className="d-flex mt-4 gap-3">
+            <a href="https://discord.gg/fakeyou" className="btn btn-discord">
+              <FontAwesomeIcon icon={faDiscord} className="me-2" />
+              Discord
+            </a>
+            <a
+              href="https://twitter.com/intent/follow?screen_name=FakeYouApp"
+              className="btn btn-twitter"
+            >
+              <FontAwesomeIcon icon={faTwitter} className="me-2" />
+              Twitter
+            </a>
+          </div>
+        </div>
+      </div>
     </motion.div>
   );
 }

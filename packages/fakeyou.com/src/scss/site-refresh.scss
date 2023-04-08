@@ -1081,11 +1081,84 @@ styles with important tags:
     border-color: #ffffff20;
     border-radius: 0.5rem;
     overflow: hidden;
+    z-index: 2;
   }
 
   .section {
     padding-top: 3rem;
     padding-bottom: 3rem;
+  }
+
+  .mw-300 {
+    max-width: 300px !important;
+  }
+
+  .cta-container {
+    position: relative;
+
+    .chevrons-grey {
+      position: absolute;
+      top: 8%;
+      left: -45%;
+    }
+
+    .chevrons-red {
+      position: absolute;
+      top: 8%;
+      right: -45%;
+    }
+
+    .hanashi-before {
+      position: absolute;
+      top: -35%;
+      left: -140%;
+    }
+
+    .hanashi-after {
+      position: absolute;
+      top: -35%;
+      right: -140%;
+    }
+  }
+
+  .dots-right-top {
+    position: absolute;
+    width: auto;
+    right: -48px;
+    top: -32px;
+    pointer-events: none;
+  }
+
+  .dots-right-bottom {
+    position: absolute;
+    width: auto;
+    right: -48px;
+    bottom: -32px;
+    pointer-events: none;
+  }
+
+  .dots-left-bottom {
+    position: absolute;
+    width: auto;
+    left: -48px;
+    bottom: -32px;
+    pointer-events: none;
+  }
+
+  .btn-discord {
+    background-color: #404eed !important;
+
+    &:hover {
+      background-color: lighten(#404eed, 5%) !important;
+    }
+  }
+
+  .btn-twitter {
+    background-color: #1d9bf0 !important;
+
+    &:hover {
+      background-color: lighten(#1d9bf0, 5%) !important;
+    }
   }
 }
 
@@ -1178,6 +1251,7 @@ textarea {
   height: 280px;
   border-width: 2px !important;
   overflow: hidden;
+  z-index: 2;
 
   &:hover {
     border-color: $primary !important;
@@ -1186,6 +1260,7 @@ textarea {
 
   img {
     transition: 0.2s all;
+    pointer-events: none;
   }
 
   &:hover > img {
