@@ -43,6 +43,18 @@ styles with important tags:
     }
   }
 
+  .btn-square {
+    color: $white;
+    background-color: $primary;
+    height: 42px;
+    width: 42px;
+    transition: all 0.2s;
+
+    &:hover {
+      background-color: lighten($primary, 5%);
+    }
+  }
+
   hr {
     border: 0;
     border-top: 1px solid $white;
@@ -1063,6 +1075,18 @@ styles with important tags:
   .gravatar-img {
     pointer-events: none;
   }
+
+  .video-container {
+    border: 2px solid;
+    border-color: #ffffff20;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
 }
 
 select {
@@ -1150,13 +1174,23 @@ textarea {
 
 .panel-select {
   transition: 0.2s all;
-  cursor: pointer;
   border-radius: 0.5rem !important;
-  max-width: 500px;
-  border-width: 1px !important;
+  height: 280px;
+  border-width: 2px !important;
+  overflow: hidden;
 
   &:hover {
     border-color: $primary !important;
+    transition: 0.2s all;
+  }
+
+  img {
+    transition: 0.2s all;
+  }
+
+  &:hover > img {
+    transition: 0.2s all;
+    transform: scale(1.05);
   }
 }
 
@@ -1226,6 +1260,11 @@ textarea {
       &:hover {
         background-color: lighten($secondary, 5%);
       }
+    }
+
+    .section {
+      padding-top: 7rem;
+      padding-bottom: 7rem;
     }
   }
 }
