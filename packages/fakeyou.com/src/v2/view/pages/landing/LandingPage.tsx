@@ -286,8 +286,28 @@ function LandingPage(props: Props) {
         </div>
       </div>
 
-      <div className="d-flex flex-column section align-items-center panel my-5">
+      <div className="d-flex flex-column section align-items-center panel rounded-0 my-5">
         <div className="d-flex flex-column align-items-center text-center cta-container">
+          <div className="d-flex d-lg-none align-items-center mb-4 cta-mobile">
+            <img
+              src="/images/landing/hanashi-before.webp"
+              alt="hanashi before"
+              width={200}
+              height={200}
+            />
+            <img
+              src="/images/landing/chevrons-red.webp"
+              alt="red chevrons"
+              width={80}
+              height={80}
+            />
+            <img
+              src="/images/landing/hanashi-after.webp"
+              alt="hanashi after"
+              width={200}
+              height={200}
+            />
+          </div>
           <h2 className="fw-bold">Generate Your Audio</h2>
           <p className="mw-300 opacity-75">
             Transform your messages and speaking voice into your favorite
@@ -304,46 +324,53 @@ function LandingPage(props: Props) {
           <img
             src="/images/landing/hanashi-before.webp"
             alt="hanashi before"
-            className="hanashi-before"
+            className="hanashi-before d-none d-lg-block"
           />
           <img
             src="/images/landing/chevrons-grey.webp"
             alt="grey chevrons"
-            className="chevrons-grey"
+            className="chevrons-grey d-none d-lg-block"
           />
           <img
             src="/images/landing/chevrons-red.webp"
             alt="red chevrons"
-            className="chevrons-red"
+            className="chevrons-red d-none d-lg-block"
           />
           <img
             src="/images/landing/hanashi-after.webp"
             alt="hanashi after"
-            className="hanashi-after"
+            className="hanashi-after d-none d-lg-block"
           />
         </div>
       </div>
 
-      <div className="container section text-center pb-5">
-        <div className="panel p-5 d-flex flex-column align-items-center">
-          <h2 className="fw-bold mb-2">Join the Community</h2>
-          <p className="opacity-75">
-            We'd love to chat with you! Please join us in Discord if you have
-            any questions.
-          </p>
-          <div className="d-flex mt-4 gap-3">
-            <a href="https://discord.gg/fakeyou" className="btn btn-discord">
-              <FontAwesomeIcon icon={faDiscord} className="me-2" />
-              Discord
-            </a>
-            <a
-              href="https://twitter.com/intent/follow?screen_name=FakeYouApp"
-              className="btn btn-twitter"
-            >
-              <FontAwesomeIcon icon={faTwitter} className="me-2" />
-              Twitter
-            </a>
+      <div className="section pb-5">
+        <div className="container text-center community-container">
+          <div className="panel p-5 d-flex flex-column align-items-center community-container rounded">
+            <h2 className="fw-bold mb-2">Join the Community</h2>
+            <p className="opacity-75">
+              We'd love to chat with you! Please join us in Discord if you have
+              any questions.
+            </p>
+            <div className="d-flex mt-4 gap-3">
+              <a href="https://discord.gg/fakeyou" className="btn btn-discord">
+                <FontAwesomeIcon icon={faDiscord} className="me-2" />
+                Discord
+              </a>
+              <a
+                href="https://twitter.com/intent/follow?screen_name=FakeYouApp"
+                className="btn btn-twitter"
+              >
+                <FontAwesomeIcon icon={faTwitter} className="me-2" />
+                Twitter
+              </a>
+            </div>
           </div>
+          <img
+            src="/images/landing/bg-dots.webp"
+            alt="background dots"
+            className="dots-right-top me-3"
+          />
         </div>
       </div>
     </motion.div>

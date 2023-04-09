@@ -1100,25 +1100,38 @@ styles with important tags:
       position: absolute;
       top: 8%;
       left: -45%;
+      pointer-events: none;
     }
 
     .chevrons-red {
       position: absolute;
       top: 8%;
       right: -45%;
+      pointer-events: none;
     }
 
     .hanashi-before {
       position: absolute;
       top: -35%;
       left: -140%;
+      pointer-events: none;
     }
 
     .hanashi-after {
       position: absolute;
       top: -35%;
       right: -140%;
+      pointer-events: none;
     }
+  }
+
+  .community-container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-mobile {
+    margin-top: -20px;
   }
 
   .dots-right-top {
@@ -1147,6 +1160,7 @@ styles with important tags:
 
   .btn-discord {
     background-color: #404eed !important;
+    transition: 0.2s all;
 
     &:hover {
       background-color: lighten(#404eed, 5%) !important;
@@ -1155,9 +1169,34 @@ styles with important tags:
 
   .btn-twitter {
     background-color: #1d9bf0 !important;
+    transition: 0.2s all;
 
     &:hover {
-      background-color: lighten(#1d9bf0, 5%) !important;
+      background-color: lighten(#1d9bf0, 10%) !important;
+    }
+  }
+
+  .panel-select {
+    transition: 0.2s all;
+    border-radius: 0.5rem !important;
+    height: 280px;
+    border-width: 2px !important;
+    overflow: hidden;
+    z-index: 2;
+
+    &:hover {
+      border-color: $primary !important;
+      transition: 0.2s all;
+    }
+
+    img {
+      transition: 0.2s all;
+      pointer-events: none;
+    }
+
+    &:hover > img {
+      transition: 0.2s all;
+      transform: scale(1.05);
     }
   }
 }
@@ -1243,30 +1282,6 @@ textarea {
 
 .index-title {
   line-height: 5;
-}
-
-.panel-select {
-  transition: 0.2s all;
-  border-radius: 0.5rem !important;
-  height: 280px;
-  border-width: 2px !important;
-  overflow: hidden;
-  z-index: 2;
-
-  &:hover {
-    border-color: $primary !important;
-    transition: 0.2s all;
-  }
-
-  img {
-    transition: 0.2s all;
-    pointer-events: none;
-  }
-
-  &:hover > img {
-    transition: 0.2s all;
-    transform: scale(1.05);
-  }
 }
 
 .mw-lead {
