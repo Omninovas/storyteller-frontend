@@ -105,7 +105,7 @@ function LandingPage(props: Props) {
     <motion.div initial="hidden" animate="visible" variants={container}>
       <div className="container py-md-5 mb-4 px-md-5 px-lg-5 px-xl-3">
         <div className="row flex-md-row-reverse">
-          <div className="col-12 col-md-5 p-0 d-flex justify-content-center">
+          <div className="ol-12 col-md-6 col-lg-5 p-md-0 d-flex justify-content-center">
             <img
               src="/mascot/kitsune_pose2.webp"
               alt=""
@@ -113,11 +113,11 @@ function LandingPage(props: Props) {
               width="450"
             />
           </div>
-          <div className="col-12 col-md-7 d-flex flex-column justify-content-center flex-reverse">
-            <h1 className="fw-bold display-4">
+          <div className="col-12 col-md-6 col-lg-7 d-flex flex-column justify-content-center flex-reverse">
+            <h1 className="fw-bold display-4 text-center text-md-start">
               Text to Speech, Voice Conversion & AI Tools
             </h1>
-            <p className="lead opacity-75 pb-4">
+            <p className="lead opacity-75 pb-4 text-center text-md-start">
               Use FakeYou deep fake tech to say stuff with your favorite
               characters.
             </p>
@@ -131,7 +131,7 @@ function LandingPage(props: Props) {
         </div>
       </div>
 
-      <div className="container pb-5">
+      <div className="container pb-5 px-md-5 px-xl-3">
         <h2 className="fw-bold mb-4">AI Tools</h2>
         <div className="row g-4 position-relative">
           <div className="col-12 col-md-4">
@@ -210,7 +210,7 @@ function LandingPage(props: Props) {
         </div>
       </div>
 
-      <div className="container section mt-4">
+      <div className="container section mt-4 px-md-5 px-xl-3">
         <div className="row g-4 g-lg-5 flex-row-reverse">
           <div className="col-12 col-md-6 col-lg-7">
             <div className="position-relative">
@@ -248,8 +248,8 @@ function LandingPage(props: Props) {
         </div>
       </div>
 
-      <div className="container section">
-        <div className="row g-5">
+      <div className="container section px-md-5 px-xl-3">
+        <div className="row g-4 g-lg-5">
           <div className="col-12 col-md-6 col-lg-7">
             <div className="position-relative">
               <div className="ratio ratio-16x9 video-container position-relative">
