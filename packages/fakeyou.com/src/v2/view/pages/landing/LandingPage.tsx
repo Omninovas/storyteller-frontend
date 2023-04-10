@@ -353,12 +353,19 @@ function LandingPage(props: Props) {
               any questions.
             </p>
             <div className="d-flex mt-4 gap-3">
-              <a href="https://discord.gg/fakeyou" className="btn btn-discord">
+              <a
+                href="https://discord.gg/fakeyou"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-discord"
+              >
                 <FontAwesomeIcon icon={faDiscord} className="me-2" />
                 Discord
               </a>
               <a
                 href="https://twitter.com/intent/follow?screen_name=FakeYouApp"
+                target="_blank"
+                rel="noreferrer"
                 className="btn btn-twitter"
               >
                 <FontAwesomeIcon icon={faTwitter} className="me-2" />
