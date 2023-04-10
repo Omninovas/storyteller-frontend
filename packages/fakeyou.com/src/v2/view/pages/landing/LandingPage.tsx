@@ -298,7 +298,7 @@ function LandingPage(props: Props) {
             <img
               src="/images/landing/chevrons-red.webp"
               alt="red chevrons"
-              width={80}
+              width={95}
               height={80}
             />
             <img
