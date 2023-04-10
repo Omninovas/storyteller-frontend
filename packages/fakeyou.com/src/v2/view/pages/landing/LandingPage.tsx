@@ -131,7 +131,7 @@ function LandingPage(props: Props) {
         </div>
       </div>
 
-      <div className="container pb-5 px-md-5 px-xl-3">
+      <div className="container pt-3 pt-md-0 pb-5 px-md-5 px-xl-3">
         <h2 className="fw-bold mb-4">AI Tools</h2>
         <div className="row g-4 position-relative">
           <div className="col-12 col-md-4">
