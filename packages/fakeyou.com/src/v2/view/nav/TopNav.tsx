@@ -348,7 +348,7 @@ function TopNav(props: Props) {
                     onClick={() => {
                       Analytics.topbarClickNews();
                     }}
-                    className="nav-link nav-link-red"
+                    className="nav-link"
                   >
                     <FontAwesomeIcon icon={faTvRetro} className="me-2" />
                     {t("nav.TopNav.main.newsLink")}
