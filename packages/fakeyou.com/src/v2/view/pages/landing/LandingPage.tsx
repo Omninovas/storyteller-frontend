@@ -103,25 +103,25 @@ function LandingPage(props: Props) {
 
   return (
     <motion.div initial="hidden" animate="visible" variants={container}>
-      <div className="container py-md-5 mb-4 px-md-5 px-lg-5 px-xl-3">
+      <div className="container pb-md-5 pt-lg-5 mb-4 px-md-5 px-lg-5 px-xl-3">
         <div className="row flex-md-row-reverse">
-          <div className="ol-12 col-md-6 col-lg-5 p-md-0 d-flex justify-content-center">
+          <div className="col-12 col-lg-5 p-md-0 d-flex justify-content-center">
             <img
               src="/mascot/kitsune_pose2.webp"
-              alt=""
+              alt="FakeYou Mascot"
+              width={450}
               className="img-fluid"
-              width="450"
             />
           </div>
-          <div className="col-12 col-md-6 col-lg-7 d-flex flex-column justify-content-center flex-reverse">
-            <h1 className="fw-bold display-4 text-center text-md-start">
+          <div className="col-12 col-lg-7 d-flex flex-column justify-content-center flex-reverse px-md-5 px-lg-3">
+            <h1 className="fw-bold display-4 text-center text-lg-start">
               Text to Speech, Voice Conversion & AI Tools
             </h1>
-            <p className="lead opacity-75 pb-4 text-center text-md-start">
-              Use FakeYou deep fake tech to say stuff with your favorite
-              characters.
+            <p className="lead opacity-75 pb-4 text-center text-lg-start px-md-5 px-lg-0">
+              Generate audio or videos of your favorite characters saying
+              anything you want with FakeYou's deep fake tech.
             </p>
-            <div className="d-flex flex-column flex-md-row gap-3 mt-2 mb-4 w-100">
+            <div className="d-flex flex-column flex-md-row gap-3 mt-3 mb-4 w-100 justify-content-center justify-content-lg-start">
               {upgradeButton}
               {signUpButton}
               {viewPricingButton}
@@ -346,7 +346,7 @@ function LandingPage(props: Props) {
 
       <div className="section pb-5">
         <div className="container text-center community-container">
-          <div className="panel p-5 d-flex flex-column align-items-center community-container rounded">
+          <div className="panel px-4 py-5 d-flex flex-column align-items-center community-container rounded">
             <h2 className="fw-bold mb-2">Join the Community</h2>
             <p className="opacity-75">
               We'd love to chat with you! Please join us in Discord if you have
