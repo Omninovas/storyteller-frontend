@@ -14,6 +14,7 @@ import {
 import { Analytics } from "../../../../../common/Analytics";
 import { WebUrl } from "../../../../../common/WebUrl";
 import { PageHeaderWithImage } from "../../../_common/PageHeaderWithImage";
+import usePreloadImages from "../../../../../common/UsePreloadImages";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -24,8 +25,8 @@ export function TtsPageHero(props: Props) {
   const randomImage = useMemo(() => {
     const images = [
       // Main Images:
-      "mascot/kitsune_pose2.webp",
-      "mascot/kitsune_wizard.webp",
+      "/mascot/kitsune_pose2.webp",
+      "/mascot/kitsune_wizard.webp",
 
       // Seasonal Images:
       // "mascot/halloween_1.webp",
@@ -45,6 +46,11 @@ export function TtsPageHero(props: Props) {
 
     return images[Math.floor(Math.random() * images.length)];
   }, []);
+
+  const preloadImageUrls = [
+    "/mascot/kitsune_pose2.webp",
+    "/mascot/kitsune_wizard.webp",
+  ];
 
   let signUpButton = <></>;
   let viewPricingButton = <></>;
@@ -138,6 +144,8 @@ export function TtsPageHero(props: Props) {
       {myProfileButton}
     </>
   );
+
+  usePreloadImages(preloadImageUrls);
 
   return (
     <>
