@@ -139,9 +139,7 @@ function LandingPage(props: Props) {
             <div className="row gx-5 gy-4">
               <div className="col-12 col-md-6 d-flex flex-column gap-4">
                 <div>
-                  <label className="sub-title">
-                    Pick a Voice (xxx to choose from)
-                  </label>
+                  <label className="sub-title">Pick a Voice</label>
                   <div className="input-icon-search pb-4">
                     <span className="form-control-feedback">
                       <FontAwesomeIcon icon={faMicrophone} />
