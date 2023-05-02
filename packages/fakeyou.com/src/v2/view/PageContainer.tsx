@@ -77,6 +77,7 @@ import { VcModelListPage } from "./pages/vc/vc_model_list/VcModelListPage";
 import { UploadVoiceConversionModel } from "./pages/upload/UploadVoiceConversionModel";
 import { VoiceConversionModelListItem } from "@storyteller/components/src/api/voice_conversion/ListVoiceConversionModels";
 import { GrimesPage } from "./pages/contest/GrimesPage";
+import { MusicPage } from "./pages/music/MusicPage";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -219,6 +220,10 @@ class PageContainer extends React.Component<Props, State> {
                   this.props.sessionSubscriptionsWrapper
                 }
               />
+            </Route>
+
+            <Route path="/music">
+              <MusicPage sessionWrapper={this.props.sessionWrapper} />
             </Route>
 
             <Route path="/leaderboard">
