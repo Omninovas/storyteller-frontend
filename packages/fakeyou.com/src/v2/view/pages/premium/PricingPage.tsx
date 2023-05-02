@@ -122,16 +122,17 @@ function PricingPage(props: Props) {
 
     unsubscribeButton = (
       <>
-        <div className="container pt-5 pb-3 text-center">
-          <motion.div className="mt-4" variants={item}>
-            <button
-              onClick={() => beginStripeFlow(unsubscribeKey, "unsubscribe")}
-              className="btn btn-link w-100 fs-6"
-            >
-              Unsubscribe
-            </button>
-          </motion.div>
-        </div>
+        <motion.div
+          className="d-flex justify-content-center my-5"
+          variants={item}
+        >
+          <button
+            onClick={() => beginStripeFlow(unsubscribeKey, "unsubscribe")}
+            className="btn btn-secondary fs-6"
+          >
+            Unsubscribe
+          </button>
+        </motion.div>
       </>
     );
   }
@@ -358,7 +359,6 @@ function PricingPage(props: Props) {
                     </li>
                   );
                 })}
-
 
                 <li className="fw-semibold">{FYP.pro.vc.title}</li>
                 {FYP.pro.vc.features.map((e: any) => {
@@ -607,9 +607,7 @@ function PricingPage(props: Props) {
           </motion.div>
         </div>
 
-        <div className="container mt-3 mb-5">
-          <div className="row gx-3 gy-4">{unsubscribeButton}</div>
-        </div>
+        {unsubscribeButton}
 
         {/* Starter Tier (to show for Latin American countries) */}
         {/* <div className="w-100 mt-4">
