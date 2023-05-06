@@ -1266,6 +1266,64 @@ styles with important tags:
     font-size: 18px;
     margin: 0;
   }
+
+  .playlist {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+
+    .playlist-item {
+      padding: 1rem;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.1s;
+      border-bottom: 1px solid rgba($white, 0.08);
+
+      &:first-child {
+        border-top: 1px solid rgba($white, 0.08);
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: lighten($panel, 5%);
+      }
+
+      .active {
+        background-color: lighten($panel, 5%);
+      }
+    }
+
+    .album-cover-small {
+      width: 40px;
+      height: 40px;
+      border-radius: 0.25rem;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  .music-player-container {
+    width: 100%;
+    transition: 0.2s all;
+    padding: 1.5rem 0;
+    background-color: lighten($panel, 10%);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+
+    // .music-player {
+    // }
+  }
 }
 
 select {
