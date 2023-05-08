@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { GitSha } from "@storyteller/components/src/elements/GitSha";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ModerationIcon } from "../_icons/ModerationIcon";
 import { WebUrl } from "../../../common/WebUrl";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -105,8 +105,11 @@ function FooterNav(props: Props) {
     );
   }
 
+  const location = useLocation();
+  const isMyRoute = location.pathname === "/music";
+
   return (
-    <div>
+    <div className={isMyRoute ? "footer-music-padding" : ""}>
       <footer id="footer">
         <div className="footer-bar text-center text-lg-start">
           <div className="container fw-medium">

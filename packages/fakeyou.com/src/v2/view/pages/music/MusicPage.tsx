@@ -5,6 +5,8 @@ import { container, item, panel } from "../../../../data/animation";
 import { usePrefixedDocumentTitle } from "../../../../common/UsePrefixedDocumentTitle";
 import MusicPlayer from "./components/MusicPlayer";
 import { Link } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPause, faPlay } from "@fortawesome/pro-solid-svg-icons";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -28,23 +30,23 @@ const playlistFeatured: PlaylistItem[] = [
     artist: "Test",
   },
   {
-    url: "https://www2.cs.uic.edu/~i101/SoundFiles/BabyElephantWalk60.wav",
-    title: "BabyElephantWalk60",
+    url: "https://www2.cs.uic.edu/~i101/SoundFiles/PinkPanther60.wav",
+    title: "PinkPanther60",
     artist: "Test",
   },
   {
-    url: "https://www2.cs.uic.edu/~i101/SoundFiles/CantinaBand60.wav",
-    title: "CantinaBand60",
+    url: "https://www2.cs.uic.edu/~i101/SoundFiles/Fanfare60.wav",
+    title: "Fanfare60",
     artist: "Test",
   },
   {
-    url: "https://www2.cs.uic.edu/~i101/SoundFiles/BabyElephantWalk60.wav",
-    title: "BabyElephantWalk60",
+    url: "https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav",
+    title: "StarWars60",
     artist: "Test",
   },
   {
-    url: "https://www2.cs.uic.edu/~i101/SoundFiles/CantinaBand60.wav",
-    title: "CantinaBand60",
+    url: "https://www2.cs.uic.edu/~i101/SoundFiles/ImperialMarch60.wav",
+    title: "ImperialMarch60",
     artist: "Test",
   },
 ];
@@ -52,7 +54,9 @@ const playlistFeatured: PlaylistItem[] = [
 function MusicPage(props: Props) {
   usePrefixedDocumentTitle("AI Music");
 
-  const [currentItem, setCurrentItem] = useState<PlaylistItem | null>(null);
+  const [currentItem, setCurrentItem] = useState<PlaylistItem>(
+    playlistFeatured[0]
+  );
   const [isPlaying, setIsPlaying] = useState(false);
 
   const handlePlay = () => {
@@ -64,8 +68,12 @@ function MusicPage(props: Props) {
   };
 
   function handleSongClick(item: PlaylistItem) {
-    setCurrentItem(item);
-    setIsPlaying(true);
+    if (currentItem && currentItem.url === item.url) {
+      setIsPlaying(!isPlaying);
+    } else {
+      setCurrentItem(item);
+      setIsPlaying(true);
+    }
   }
 
   return (
@@ -88,7 +96,9 @@ function MusicPage(props: Props) {
               <li
                 key={item.url}
                 onClick={() => handleSongClick(item)}
-                className="playlist-item"
+                className={`playlist-item ${
+                  currentItem && currentItem.url === item.url ? "active" : ""
+                }`}
               >
                 <div className="d-flex gap-3 align-items-center">
                   <span>{index + 1}</span>
@@ -98,16 +108,29 @@ function MusicPage(props: Props) {
                       alt=""
                     />
                   </div>
-                  {item.artist} - {item.title}
+                  <div className="d-flex align-items-center w-100">
+                    <div className="flex-grow-1">
+                      {item.artist} - {item.title}
+                    </div>
+                    <div>
+                      {currentItem && currentItem.url === item.url && (
+                        <button
+                          className="btn btn-link fs-4 p-0 pe-2 text-white opacity-75"
+                          onClick={() => setIsPlaying(!isPlaying)}
+                        >
+                          {isPlaying ? (
+                            <FontAwesomeIcon icon={faPause} />
+                          ) : (
+                            <FontAwesomeIcon icon={faPlay} />
+                          )}
+                        </button>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </li>
             ))}
           </ul>
-          {/* <div className="d-flex p-3">
-            <div className="album-cover-small">
-              <img src="/mascot/vc.webp" className="img-fluid" />
-            </div>
-          </div> */}
         </div>
       </div>
 

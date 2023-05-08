@@ -1289,11 +1289,11 @@ styles with important tags:
       }
 
       &:hover {
-        background-color: lighten($panel, 5%);
+        background-color: lighten($panel, 3%);
       }
 
-      .active {
-        background-color: lighten($panel, 5%);
+      &.active {
+        background-color: lighten($panel, 6%);
       }
     }
 
@@ -1323,6 +1323,10 @@ styles with important tags:
 
     // .music-player {
     // }
+  }
+
+  .footer-music-padding {
+    padding-bottom: 90px;
   }
 }
 

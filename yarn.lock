@@ -4499,6 +4499,7 @@ __metadata:
     craco: ^0.0.3
     lerna: ^4.0.0
     react-player: ^2.12.0
+    react-range: ^1.8.14
     yarn: ^1.22.19
   languageName: unknown
   linkType: soft
@@ -17173,6 +17174,16 @@ __metadata:
   peerDependencies:
     react: ">=16.6.0"
   checksum: 77d3e55ed67cd9c1e2300a990d8015d270072daad41f8a0750c32748f3fbfbc5bd2a2f06e78ac6828c2260b84537b9571d0abac31d3e888b74a3dccb59a56365
+  languageName: node
+  linkType: hard
+
+"react-range@npm:^1.8.14":
+  version: 1.8.14
+  resolution: "react-range@npm:1.8.14"
+  peerDependencies:
+    react: ^16.8.0-0 || ^17.0.0-0 || ^18.0.0-0
+    react-dom: ^16.8.0-0 || ^17.0.0-0 || ^18.0.0-0
+  checksum: 7020c011dc293db46ede9b7cb014dbfe71d59f96aad9cf9b12e9de26c2b600c504e11d39368af8c539c4a3dc1f93e966745063e0b494c388c28fbadd338164bb
   languageName: node
   linkType: hard
 
