@@ -1274,6 +1274,7 @@ styles with important tags:
     width: 100%;
 
     .playlist-item {
+      background-color: $panel;
       padding: 1rem;
       width: 100%;
       cursor: pointer;
@@ -1313,8 +1314,10 @@ styles with important tags:
   .music-player-container {
     width: 100%;
     transition: 0.2s all;
-    padding: 1.5rem 0;
-    background-color: lighten($panel, 10%);
+    padding: 1rem 0;
+    background-color: lighten($panel, 5%);
+    border-top: 1px solid;
+    border-color: rgba($white, 0.08);
     position: fixed;
     bottom: 0;
     left: 0;
@@ -1326,7 +1329,11 @@ styles with important tags:
   }
 
   .footer-music-padding {
-    padding-bottom: 90px;
+    padding-bottom: 80px;
+  }
+
+  .panel-light {
+    background-color: lighten($panel, 2%);
   }
 }
 

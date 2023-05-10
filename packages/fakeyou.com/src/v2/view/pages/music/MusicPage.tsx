@@ -6,7 +6,12 @@ import { usePrefixedDocumentTitle } from "../../../../common/UsePrefixedDocument
 import MusicPlayer from "./components/MusicPlayer";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPause, faPlay } from "@fortawesome/pro-solid-svg-icons";
+import {
+  faListMusic,
+  faPause,
+  faPlay,
+  faSparkles,
+} from "@fortawesome/pro-solid-svg-icons";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -79,18 +84,20 @@ function MusicPage(props: Props) {
   return (
     <motion.div initial="hidden" animate="visible" variants={container}>
       <div className="container pt-5 pb-4">
-        <motion.div className="d-flex algin-items-center" variants={item}>
-          <h1 className="fw-bold text-center text-lg-start flex-grow-1">
-            Music AI
-          </h1>
+        <motion.div className="d-flex align-items-center" variants={item}>
+          <h1 className="fw-bold flex-grow-1 m-0">AI Music</h1>
           <Link to="/" className="btn btn-primary">
             Upload Your Track
           </Link>
         </motion.div>
       </div>
-      <div className="container-panel">
-        <div className="panel">
-          <h2 className="small-title fw-semibold p-3">Featured Songs</h2>
+
+      <motion.div className="container-panel" variants={panel}>
+        <div className="panel panel-light">
+          <h2 className="small-title fw-semibold p-3">
+            <FontAwesomeIcon icon={faSparkles} className="me-2" />
+            Featured Songs
+          </h2>
           <ul className="playlist">
             {playlistFeatured.map((item, index) => (
               <li
@@ -115,7 +122,7 @@ function MusicPage(props: Props) {
                     <div>
                       {currentItem && currentItem.url === item.url && (
                         <button
-                          className="btn btn-link fs-4 p-0 pe-2 text-white opacity-75"
+                          className="btn btn-link fs-5 p-0 pe-1 text-white opacity-75"
                           onClick={() => setIsPlaying(!isPlaying)}
                         >
                           {isPlaying ? (
@@ -132,7 +139,56 @@ function MusicPage(props: Props) {
             ))}
           </ul>
         </div>
-      </div>
+      </motion.div>
+
+      <motion.div className="container-panel mt-5" variants={panel}>
+        <div className="panel panel-light">
+          <h2 className="small-title fw-semibold p-3">
+            <FontAwesomeIcon icon={faListMusic} className="me-2" />
+            Recently Uploaded Tracks
+          </h2>
+          <ul className="playlist">
+            {playlistFeatured.map((item, index) => (
+              <li
+                key={item.url}
+                onClick={() => handleSongClick(item)}
+                className={`playlist-item ${
+                  currentItem && currentItem.url === item.url ? "active" : ""
+                }`}
+              >
+                <div className="d-flex gap-3 align-items-center">
+                  <span>{index + 1}</span>
+                  <div className="album-cover-small">
+                    <img
+                      src="/images/placeholders/album-placeholder.png"
+                      alt=""
+                    />
+                  </div>
+                  <div className="d-flex align-items-center w-100">
+                    <div className="flex-grow-1">
+                      {item.artist} - {item.title}
+                    </div>
+                    <div>
+                      {currentItem && currentItem.url === item.url && (
+                        <button
+                          className="btn btn-link fs-5 p-0 pe-1 text-white opacity-75"
+                          onClick={() => setIsPlaying(!isPlaying)}
+                        >
+                          {isPlaying ? (
+                            <FontAwesomeIcon icon={faPause} />
+                          ) : (
+                            <FontAwesomeIcon icon={faPlay} />
+                          )}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </motion.div>
 
       {currentItem && (
         <MusicPlayer
