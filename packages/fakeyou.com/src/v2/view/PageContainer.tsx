@@ -77,6 +77,7 @@ import { VcModelListPage } from "./pages/vc/vc_model_list/VcModelListPage";
 import { UploadVoiceConversionModel } from "./pages/upload/UploadVoiceConversionModel";
 import { VoiceConversionModelListItem } from "@storyteller/components/src/api/voice_conversion/ListVoiceConversionModels";
 import { CommunityCommissionsPage } from "./pages/contest/CommunityCommissionsPage";
+import { PasswordResetPage } from "./pages/password_reset/PasswordResetPage";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -257,6 +258,10 @@ class PageContainer extends React.Component<Props, State> {
                 querySessionCallback={() => {}}
                 sessionWrapper={this.props.sessionWrapper}
               />
+            </Route>
+
+            <Route path="/password-reset">
+              <PasswordResetPage sessionWrapper={this.props.sessionWrapper} />
             </Route>
 
             <Route path="/pricing" exact={true}>

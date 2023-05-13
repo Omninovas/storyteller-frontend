@@ -130,17 +130,19 @@ function LoginPage(props: Props) {
                       onChange={handlePasswordChange}
                     />
                   </div>
-                  {/*<p className="help"></p>*/}
                 </div>
 
                 <button className="btn btn-primary w-100 mt-2">Login</button>
-                <p>
-                  Don’t have an account? &nbsp;
-                  <Link
-                    to={WebUrl.signupPage()}
-                    className="text-link"
-                  >
-                    Create an account now.
+
+                <p className="d-flex flex-column flex-lg-row gap-2 text-center text-lg-start">
+                  <div className="flex-grow-1">
+                    Don't have an account?{" "}
+                    <Link to={WebUrl.signupPage()} className="text-link">
+                      Create an account now.
+                    </Link>
+                  </div>
+                  <Link to="/password-reset" className="text-link">
+                    Forgot your password?
                   </Link>
                 </p>
               </div>
