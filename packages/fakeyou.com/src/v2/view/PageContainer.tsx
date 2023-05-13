@@ -77,6 +77,7 @@ import { VcModelListPage } from "./pages/vc/vc_model_list/VcModelListPage";
 import { UploadVoiceConversionModel } from "./pages/upload/UploadVoiceConversionModel";
 import { VoiceConversionModelListItem } from "@storyteller/components/src/api/voice_conversion/ListVoiceConversionModels";
 import { CommunityCommissionsPage } from "./pages/contest/CommunityCommissionsPage";
+import { CopyrightsPage } from "./pages/about/copyrights_page/CopyrightsPage";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -516,6 +517,10 @@ class PageContainer extends React.Component<Props, State> {
 
             <Route path="/about">
               <AboutPage />
+            </Route>
+
+            <Route path="/copyrights">
+              <CopyrightsPage />
             </Route>
 
             <Route path="/commissions">
