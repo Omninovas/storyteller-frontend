@@ -3,7 +3,6 @@ import { WebUrl } from "../../../../common/WebUrl";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { Link, useHistory } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faUser, faKey } from "@fortawesome/free-solid-svg-icons";
 import { motion } from "framer-motion";
 import { container, panel } from "../../../../data/animation";
 import { usePrefixedDocumentTitle } from "../../../../common/UsePrefixedDocumentTitle";
@@ -20,7 +19,7 @@ function PasswordResetPage(props: Props) {
     history.push("/");
   }
 
-  usePrefixedDocumentTitle("Password Reset");
+  usePrefixedDocumentTitle("Reset Password");
 
   return (
     <motion.div initial="hidden" animate="visible" variants={container}>
