@@ -30,8 +30,8 @@ function PasswordResetPage(props: Props) {
         <div className="panel p-4 load-hidden mt-5 mt-lg-0 p-md-4 rounded">
           <h2 className="fw-bold text-center">Reset Password</h2>
           <p className="mt-2 text-center">
-            Please enter the email address you'd like your password reset
-            information sent to.
+            Please enter your account's email address you'd like your password
+            reset information sent to.
           </p>
 
           <hr className="my-4" />
