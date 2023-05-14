@@ -24,49 +24,50 @@ function PasswordResetPage(props: Props) {
   return (
     <motion.div initial="hidden" animate="visible" variants={container}>
       <motion.div
-        className="container-panel pb-5 pt-lg-5 my-lg-5 login-panel"
+        className="container pb-5 pt-lg-5 my-lg-5 login-panel"
         variants={panel}
       >
-        <div className="panel p-3 p-lg-4 load-hidden mt-5 mt-lg-0 px-md-4">
-          <h1 className="panel-title fw-bold">Reset Password</h1>
-          <div className="py-6">
-            <form>
-              <div className="d-flex flex-column gap-4">
-                <p className="mb-2">
-                  Please enter the email address you'd like your password reset
-                  information sent to.
-                </p>
+        <div className="panel p-4 load-hidden mt-5 mt-lg-0 p-md-4 rounded">
+          <h2 className="fw-bold text-center">Reset Password</h2>
+          <p className="mt-2 text-center">
+            Please enter the email address you'd like your password reset
+            information sent to.
+          </p>
 
-                <div>
-                  <label className="sub-title">Enter Email</label>
-                  <div className="form-group input-icon">
-                    <span className="form-control-feedback">
-                      <FontAwesomeIcon icon={faEnvelope} />
-                    </span>
-                    <input
-                      className="form-control"
-                      type="text"
-                      placeholder="Email"
-                      value=""
-                    />
-                  </div>
+          <hr className="my-4" />
+
+          <form>
+            <div className="d-flex flex-column gap-4">
+              <div>
+                <label className="sub-title">Enter Email</label>
+                <div className="form-group input-icon">
+                  <span className="form-control-feedback">
+                    <FontAwesomeIcon icon={faEnvelope} />
+                  </span>
+                  <input
+                    className="form-control"
+                    type="text"
+                    placeholder="Email"
+                    value=""
+                  />
                 </div>
-
-                <button className="btn btn-primary w-100 mt-2">
-                  Reset Password
-                </button>
-
-                <p className="d-flex flex-column flex-lg-row gap-2 text-center text-lg-start">
-                  <div className="flex-grow-1">
-                    <Link to={WebUrl.loginPage()} className="text-link">
-                      <FontAwesomeIcon icon={faArrowLeft} className="me-2" />{" "}
-                      Back to login
-                    </Link>
-                  </div>
-                </p>
               </div>
-            </form>
-          </div>
+
+              <button className="btn btn-primary w-100 mt-2">
+                Reset Password
+              </button>
+
+              <p className="d-flex flex-column flex-lg-row gap-2 justify-content-center text-center">
+                <Link
+                  to={WebUrl.loginPage()}
+                  className="text-link form-text mt-0"
+                >
+                  <FontAwesomeIcon icon={faArrowLeft} className="me-2" />
+                  Back to login
+                </Link>
+              </p>
+            </div>
+          </form>
         </div>
       </motion.div>
     </motion.div>

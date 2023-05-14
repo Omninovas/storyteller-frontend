@@ -364,6 +364,7 @@ function SignupPage(props: Props) {
           </p>
 
           <hr className="my-4" />
+
           <form onSubmit={handleFormSubmit}>
             <div className="d-flex flex-column gap-4">
               <div>
