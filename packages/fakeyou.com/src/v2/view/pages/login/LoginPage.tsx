@@ -77,7 +77,7 @@ function LoginPage(props: Props) {
 
   usePrefixedDocumentTitle("Log in to your account");
 
-  let errorWarning = <span />;
+  let errorWarning = <></>;
   if (errorMessage) {
     errorWarning = (
       <div className="alert alert-danger mb-4">
@@ -89,65 +89,64 @@ function LoginPage(props: Props) {
   return (
     <motion.div initial="hidden" animate="visible" variants={container}>
       <motion.div
-        className="container-panel pb-5 pt-lg-5 my-lg-5 login-panel"
+        className="container pb-5 pt-lg-5 my-lg-5 login-panel"
         variants={panel}
       >
-        <div className="panel p-3 p-lg-4 load-hidden mt-5 mt-lg-0 px-md-4">
-          <h1 className="panel-title fw-bold">Login</h1>
-          <div className="py-6">
-            {errorWarning}
+        <div className="panel p-4 mt-5 mt-lg-0 p-md-4 rounded">
+          <h2 className="fw-bold text-center">Login</h2>
+          <p className="mt-2 text-center">
+            Don't have an account?{" "}
+            <Link to={WebUrl.signupPage()} className="text-link">
+              Create account.
+            </Link>
+          </p>
 
-            <form onSubmit={handleFormSubmit}>
-              <div className="d-flex flex-column gap-4">
-                <div>
-                  <label className="sub-title">Username or Email</label>
-                  <div className="form-group input-icon">
-                    <span className="form-control-feedback">
-                      <FontAwesomeIcon icon={faUser} />
-                    </span>
-                    <input
-                      className="form-control"
-                      type="text"
-                      placeholder="Username or Email"
-                      value={usernameOrEmail}
-                      onChange={handleUsernameOrEmailChange}
-                    />
-                  </div>
-                  {/*<p className="help"></p>*/}
+          <hr className="my-4" />
+
+          {errorWarning}
+
+          <form onSubmit={handleFormSubmit}>
+            <div className="d-flex flex-column gap-4">
+              <div>
+                <label className="sub-title">Username or Email</label>
+                <div className="form-group input-icon">
+                  <span className="form-control-feedback">
+                    <FontAwesomeIcon icon={faUser} />
+                  </span>
+                  <input
+                    className="form-control"
+                    type="text"
+                    placeholder="Username or Email"
+                    value={usernameOrEmail}
+                    onChange={handleUsernameOrEmailChange}
+                  />
                 </div>
+                {/*<p className="help"></p>*/}
+              </div>
 
-                <div>
-                  <label className="sub-title">Password</label>
-                  <div className="form-group input-icon">
-                    <span className="form-control-feedback">
-                      <FontAwesomeIcon icon={faKey} />
-                    </span>
-                    <input
-                      className="form-control"
-                      type="password"
-                      placeholder="Password"
-                      value={password}
-                      onChange={handlePasswordChange}
-                    />
-                  </div>
+              <div>
+                <label className="sub-title">Password</label>
+                <div className="form-group input-icon">
+                  <span className="form-control-feedback">
+                    <FontAwesomeIcon icon={faKey} />
+                  </span>
+                  <input
+                    className="form-control"
+                    type="password"
+                    placeholder="Password"
+                    value={password}
+                    onChange={handlePasswordChange}
+                  />
                 </div>
-
-                <button className="btn btn-primary w-100 mt-2">Login</button>
-
-                <p className="d-flex flex-column flex-lg-row gap-2 text-center text-lg-start">
-                  <div className="flex-grow-1">
-                    Don't have an account?{" "}
-                    <Link to={WebUrl.signupPage()} className="text-link">
-                      Create an account now.
-                    </Link>
-                  </div>
-                  <Link to="/password-reset" className="text-link">
+                <p className="d-flex flex-column flex-lg-row gap-2">
+                  <Link to="/password-reset" className="text-link form-text">
                     Forgot your password?
                   </Link>
                 </p>
               </div>
-            </form>
-          </div>
+            </div>
+            <button className="btn btn-primary w-100 mt-4">Login</button>
+          </form>
         </div>
       </motion.div>
     </motion.div>

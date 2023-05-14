@@ -69,8 +69,7 @@ function SignupPage(props: Props) {
         usernameInvalidReason = t("account.SignUpPage.errors.usernameTooShort");
       } else if (newUsername.length > 15) {
         usernameValid = FieldTriState.FALSE;
-        usernameInvalidReason = t("account.SignUpPage.errors.usernameTooLong")
-
+        usernameInvalidReason = t("account.SignUpPage.errors.usernameTooLong");
       } else {
         usernameValid = FieldTriState.TRUE;
       }
@@ -98,7 +97,6 @@ function SignupPage(props: Props) {
       } else if (!newEmail.includes("@")) {
         emailValid = FieldTriState.FALSE;
         emailInvalidReason = t("account.SignUpPage.errors.emailInvalid");
-
       } else {
         emailValid = FieldTriState.TRUE;
       }
@@ -131,8 +129,9 @@ function SignupPage(props: Props) {
 
       if (newPassword !== passwordConfirmation) {
         passwordConfirmationValid = FieldTriState.FALSE;
-        passwordConfirmationInvalidReason = t("account.SignUpPage.errors.passwordsDoNotMatch");
-
+        passwordConfirmationInvalidReason = t(
+          "account.SignUpPage.errors.passwordsDoNotMatch"
+        );
       } else {
         passwordConfirmationValid = FieldTriState.TRUE;
         passwordConfirmationInvalidReason = "";
@@ -161,7 +160,9 @@ function SignupPage(props: Props) {
     if (newPasswordConfirmation.length > 1) {
       if (newPasswordConfirmation !== password) {
         passwordConfirmationValid = FieldTriState.FALSE;
-        passwordConfirmationInvalidReason = t("account.SignUpPage.errors.passwordsDoNotMatch");
+        passwordConfirmationInvalidReason = t(
+          "account.SignUpPage.errors.passwordsDoNotMatch"
+        );
       } else {
         passwordConfirmationValid = FieldTriState.TRUE;
         passwordConfirmationInvalidReason = "";
@@ -252,7 +253,7 @@ function SignupPage(props: Props) {
   };
 
   const afterSignupRedirect = async () => {
-    const maybeInternalPlanKey = parsedQueryString['sub'] as string | undefined;
+    const maybeInternalPlanKey = parsedQueryString["sub"] as string | undefined;
 
     if (maybeInternalPlanKey !== undefined) {
       return await BeginStripeCheckoutFlow(maybeInternalPlanKey);
@@ -262,7 +263,7 @@ function SignupPage(props: Props) {
     history.push(redirectUrl);
 
     return true;
-  }
+  };
 
   usePrefixedDocumentTitle("Create an account");
 
@@ -346,108 +347,134 @@ function SignupPage(props: Props) {
   return (
     <motion.div initial="hidden" animate="visible" variants={container}>
       <motion.div
-        className="container-panel pb-5 pt-lg-5 my-lg-5 login-panel"
+        className="container pb-5 pt-lg-5 my-lg-5 login-panel"
         variants={panel}
       >
-        <div className="panel p-3 p-lg-4 load-hidden mt-5 mt-lg-0 px-md-4">
-          <h1 className="panel-title fw-bold ">
+        <div className="panel p-4 mt-5 mt-lg-0 p-md-4 rounded">
+          <h2 className="fw-bold text-center">
             {t("account.SignUpPage.signUpTitle")}
-          </h1>
-          <div className="py-6">
-            <form onSubmit={handleFormSubmit}>
-              <div className="d-flex flex-column gap-4">
-                <div>
-                  <label className="sub-title">
-                    {t("account.SignUpPage.inputs.username")}
-                  </label>
-                  <div className="form-group input-icon">
-                    <span className="form-control-feedback">
-                      <FontAwesomeIcon icon={faUser} />
-                    </span>
-                    <input
-                      className={usernameInputClass}
-                      type="text"
-                      placeholder={t("account.SignUpPage.inputs.usernamePlaceholder")}
-                      value={username}
-                      onChange={handleUsernameChange}
-                    />
-                  </div>
+          </h2>
+          <p className="mt-2 text-center">
+            <Trans i18nKey="account.SignUpPage.signInInstead">
+              Already have an account?{" "}
+              <Link to={WebUrl.loginPage()} className="text-link">
+                Login.
+              </Link>
+            </Trans>
+          </p>
+
+          <hr className="my-4" />
+          <form onSubmit={handleFormSubmit}>
+            <div className="d-flex flex-column gap-4">
+              <div>
+                <label className="sub-title">
+                  {t("account.SignUpPage.inputs.username")}
+                </label>
+                <div className="form-group input-icon">
+                  <span className="form-control-feedback">
+                    <FontAwesomeIcon icon={faUser} />
+                  </span>
+                  <input
+                    className={usernameInputClass}
+                    type="text"
+                    placeholder={t(
+                      "account.SignUpPage.inputs.usernamePlaceholder"
+                    )}
+                    value={username}
+                    onChange={handleUsernameChange}
+                  />
+                </div>
+                {usernameInvalidReason !== "" ? (
                   <p className={usernameHelpClass}>{usernameInvalidReason}</p>
+                ) : (
+                  <></>
+                )}
+              </div>
+              <div>
+                <label className="sub-title">
+                  {t("account.SignUpPage.inputs.email")}
+                </label>
+                <div className="form-group input-icon">
+                  <span className="form-control-feedback">
+                    <FontAwesomeIcon icon={faEnvelope} />
+                  </span>
+                  <input
+                    className={emailInputClass}
+                    type="email"
+                    placeholder={t(
+                      "account.SignUpPage.inputs.emailPlaceholder"
+                    )}
+                    value={email}
+                    onChange={handleEmailChange}
+                  />
                 </div>
-                <div>
-                  <label className="sub-title">
-                    {t("account.SignUpPage.inputs.email")}
-                  </label>
-                  <div className="form-group input-icon">
-                    <span className="form-control-feedback">
-                      <FontAwesomeIcon icon={faEnvelope} />
-                    </span>
-                    <input
-                      className={emailInputClass}
-                      type="email"
-                      placeholder={t("account.SignUpPage.inputs.emailPlaceholder")}
-                      value={email}
-                      onChange={handleEmailChange}
-                    />
-                  </div>
+                {emailInvalidReason !== "" ? (
                   <p className={emailHelpClass}>{emailInvalidReason}</p>
+                ) : (
+                  <></>
+                )}
+              </div>
+              <div>
+                <label className="sub-title">
+                  {t("account.SignUpPage.inputs.password")}
+                </label>
+                <div className="form-group input-icon">
+                  <span className="form-control-feedback">
+                    <FontAwesomeIcon icon={faKey} />
+                  </span>
+                  <input
+                    className={passwordInputClass}
+                    type="password"
+                    placeholder={t(
+                      "account.SignUpPage.inputs.passwordPlaceholder"
+                    )}
+                    value={password}
+                    onChange={handlePasswordChange}
+                  />
                 </div>
-                <div>
-                  <label className="sub-title">
-                    {t("account.SignUpPage.inputs.password")}
-                  </label>
-                  <div className="form-group input-icon">
-                    <span className="form-control-feedback">
-                      <FontAwesomeIcon icon={faKey} />
-                    </span>
-                    <input
-                      className={passwordInputClass}
-                      type="password"
-                      placeholder={t("account.SignUpPage.inputs.passwordPlaceholder")}
-                      value={password}
-                      onChange={handlePasswordChange}
-                    />
-                  </div>
+                {passwordInvalidReason !== "" ? (
                   <p className={passwordHelpClass}>{passwordInvalidReason}</p>
+                ) : (
+                  <></>
+                )}
+              </div>
+              <div>
+                <label className="sub-title">
+                  {t("account.SignUpPage.inputs.passwordConfirm")}
+                </label>
+                <div className="form-group input-icon">
+                  <span className="form-control-feedback">
+                    <FontAwesomeIcon icon={faKey} />
+                  </span>
+                  <input
+                    className={passwordConfirmationInputClass}
+                    type="password"
+                    placeholder={t(
+                      "account.SignUpPage.inputs.passwordConfirmPlaceholder"
+                    )}
+                    value={passwordConfirmation}
+                    onChange={handlePasswordConfirmationChange}
+                  />
                 </div>
-                <div>
-                  <label className="sub-title">
-                    {t("account.SignUpPage.inputs.passwordConfirm")}
-                  </label>
-                  <div className="form-group input-icon">
-                    <span className="form-control-feedback">
-                      <FontAwesomeIcon icon={faKey} />
-                    </span>
-                    <input
-                      className={passwordConfirmationInputClass}
-                      type="password"
-                      placeholder={t("account.SignUpPage.inputs.passwordConfirmPlaceholder")}
-                      value={passwordConfirmation}
-                      onChange={handlePasswordConfirmationChange}
-                    />
-                  </div>
+                {passwordConfirmationInvalidReason !== "" ? (
                   <p className={passwordConfirmationHelpClass}>
                     {passwordConfirmationInvalidReason}
                   </p>
-                </div>
-                {/*<div className="alert alert-warning mb-0">
+                ) : (
+                  <></>
+                )}
+              </div>
+              {/*<div className="alert alert-warning mb-0">
                   <strong>Remember your password!</strong> We don't have
                   password reset currently, and it'll be a few more weeks before
                   it's added (there are more important features to work on). If
                   you lose your password, please let us know in Discord.
                 </div>*/}
-                <button className="btn btn-primary btn-lg w-100 mt-2">
-                  {t("account.SignUpPage.signUpButton")}
-                </button>
-                <p>
-                  <Trans i18nKey="account.SignUpPage.signInInstead">
-                    Already have an account?{" "}
-                    <Link to="/login">Log in instead.</Link>
-                  </Trans>
-                </p>
-              </div>
-            </form>
-          </div>
+              <button className="btn btn-primary btn-lg w-100 mt-2">
+                {t("account.SignUpPage.signUpButton")}
+              </button>
+            </div>
+          </form>
         </div>
       </motion.div>
     </motion.div>
