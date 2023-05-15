@@ -1,31 +1,29 @@
-
 /** Centralize URL configurations (apart from bindings) */
 class WebUrl {
-
   // Main
 
   static indexPage(): string {
-    return '/';
+    return "/";
   }
 
   // Login and signup flow
 
-  static signupPage() : string {
-    return '/signup';
+  static signupPage(): string {
+    return "/signup";
   }
 
-  static signupPageWithPurchaseIntent(pricingPlanKey: string) : string {
+  static signupPageWithPurchaseIntent(pricingPlanKey: string): string {
     return `/signup?sub=${pricingPlanKey}`;
   }
 
-  static loginPage() : string {
-    return '/login';
+  static loginPage(): string {
+    return "/login";
   }
 
   // Pricing page
 
   static pricingPage(): string {
-    return '/pricing';
+    return "/pricing";
   }
 
   static pricingPageWithReferer(fromPage: string): string {
@@ -36,33 +34,37 @@ class WebUrl {
   // Standalone pages
 
   static aboutUsPage(): string {
-    return '/about';
+    return "/about";
+  }
+
+  static jobsPage(): string {
+    return "/jobs";
   }
 
   static termsPage(): string {
-    return '/terms';
+    return "/terms";
   }
 
   static privacyPage(): string {
-    return '/privacy';
+    return "/privacy";
   }
 
   static patronsPage(): string {
-    return '/patrons';
+    return "/patrons";
   }
 
   static cloneRequestPage(): string {
-    return '/clone';
+    return "/clone";
   }
 
   static newsPage(): string {
-    return '/news';
+    return "/news";
   }
 
   // Other domains
 
   static developerDocs(): string {
-    return 'https://docs.fakeyou.com/';
+    return "https://docs.fakeyou.com/";
   }
 
   // TTS model links
@@ -98,7 +100,7 @@ class WebUrl {
   // W2L template links
 
   static w2lListPage(): string {
-    return '/video';
+    return "/video";
   }
 
   static w2lTemplatePage(templateToken: string): string {
@@ -143,24 +145,24 @@ class WebUrl {
     return `/profile/${userDisplayName}/ban`;
   }
 
-  // Contribute 
+  // Contribute
 
   static contributePage(): string {
-    return '/contribute';
+    return "/contribute";
   }
 
   static createCategoryPage(): string {
-    return '/category/create';
+    return "/category/create";
   }
 
   // Moderation links
 
   static moderationMain(): string {
-    return '/moderation';
+    return "/moderation";
   }
 
   static moderationTtsCategoryList(): string {
-    return '/moderation/tts_category/list';
+    return "/moderation/tts_category/list";
   }
 
   static moderationTtsCategoryEdit(categoryToken: string): string {
@@ -172,4 +174,4 @@ class WebUrl {
   }
 }
 
-export { WebUrl }
+export { WebUrl };

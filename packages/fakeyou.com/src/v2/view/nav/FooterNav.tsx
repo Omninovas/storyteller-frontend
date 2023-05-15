@@ -205,6 +205,10 @@ function FooterNav(props: Props) {
               </li>
 
               <li>
+                <Link to={WebUrl.jobsPage()}>Jobs</Link>
+              </li>
+
+              <li>
                 <Link to={WebUrl.termsPage()}>Terms of Use</Link>
               </li>
 
