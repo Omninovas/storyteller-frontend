@@ -80,7 +80,7 @@ function JobsPage(props: Props) {
               <p className="px-lg-5 mx-lg-5">
                 If you're a driven individual with a passion for AI, we want to
                 hear from you. Below are some of our open job positions. To
-                apply, please send your CV and a cover letter to:
+                apply, please send your CV and samples of your work to:
               </p>
               <h3 className="mt-4 btn-link">
                 <a className="fw-medium" href="mailto:jobs@storyteller.ai">
