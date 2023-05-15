@@ -77,6 +77,7 @@ import { VcModelListPage } from "./pages/vc/vc_model_list/VcModelListPage";
 import { UploadVoiceConversionModel } from "./pages/upload/UploadVoiceConversionModel";
 import { VoiceConversionModelListItem } from "@storyteller/components/src/api/voice_conversion/ListVoiceConversionModels";
 import { CommunityCommissionsPage } from "./pages/contest/CommunityCommissionsPage";
+import { JobsPage } from "./pages/jobs/JobsPage";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -257,6 +258,10 @@ class PageContainer extends React.Component<Props, State> {
                 querySessionCallback={() => {}}
                 sessionWrapper={this.props.sessionWrapper}
               />
+            </Route>
+
+            <Route path="/jobs">
+              <JobsPage />
             </Route>
 
             <Route path="/pricing" exact={true}>
