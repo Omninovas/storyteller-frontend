@@ -75,7 +75,7 @@ function LoginPage(props: Props) {
     return false;
   };
 
-  usePrefixedDocumentTitle("Log in to your account");
+  usePrefixedDocumentTitle("Login to your account");
 
   let errorWarning = <></>;
   if (errorMessage) {

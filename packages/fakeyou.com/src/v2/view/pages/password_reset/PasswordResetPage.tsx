@@ -48,7 +48,6 @@ function PasswordResetPage(props: Props) {
                     className="form-control"
                     type="text"
                     placeholder="Email"
-                    value=""
                   />
                 </div>
               </div>
