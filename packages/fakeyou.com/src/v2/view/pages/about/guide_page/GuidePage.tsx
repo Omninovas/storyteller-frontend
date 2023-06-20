@@ -4,6 +4,8 @@ import { container, item, panel, image } from "../../../../../data/animation";
 import { Link } from "react-router-dom";
 import { DiscordLink2 } from "@storyteller/components/src/elements/DiscordLink2";
 import { usePrefixedDocumentTitle } from "../../../../../common/UsePrefixedDocumentTitle";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faLightbulb, faWaveformLines } from "@fortawesome/pro-solid-svg-icons";
 
 interface Props {}
 
@@ -30,12 +32,15 @@ function GuidePage(props: Props) {
             <div className="text-center text-lg-start">
               <div>
                 <motion.h1 className=" fw-bold lh-1 mb-3" variants={item}>
-                  FakeYou TTS Guide
+                  FakeYou Guide
                 </motion.h1>
               </div>
-              <div className="mb-5">
+              <div className="mb-3 pb-3">
                 <motion.p className="lead px-5 px-lg-0" variants={item}>
-                  <h4>How to generate the best sounding TTS</h4>
+                  <p>
+                    How to generate the best sounding text to speech, and
+                    creating voice models.
+                  </p>
                 </motion.p>
               </div>
               <div>
@@ -43,9 +48,9 @@ function GuidePage(props: Props) {
                   variants={item}
                   className="d-flex justify-content-center justify-content-lg-start mb-5 mb-lg-0"
                 >
-                  <Link to="/">
+                  <Link to="/tts">
                     <button className="btn btn-primary">
-                      Generate your TTS
+                      Start Generating TTS
                     </button>
                   </Link>
                 </motion.div>
@@ -55,11 +60,14 @@ function GuidePage(props: Props) {
         </div>
       </div>
 
-      <motion.div className="container-panel pt-4 pb-5" variants={panel}>
+      <motion.div className="container-panel pb-4" variants={panel}>
         <div className="panel p-3 p-lg-4 load-hidden mt-5 mt-lg-0">
-          <h1 className="panel-title fw-bold">Quick Tips</h1>
-          <div className="py-6 d-flex flex-column gap-4">
-            <p>
+          <h1 className="fw-bold">
+            <FontAwesomeIcon icon={faLightbulb} className="me-2 me-md-3" />
+            Quick Tips
+          </h1>
+          <div className="d-flex flex-column gap-4">
+            <p className="pb-3">
               Here are some quick tips to generate the best sounding
               text-to-speech.
             </p>
@@ -150,16 +158,21 @@ function GuidePage(props: Props) {
         </div>
       </motion.div>
 
-      <motion.div className="container-panel pt-4 pb-5" variants={panel}>
+      <motion.div className="container-panel" variants={panel}>
         <div className="panel p-3 p-lg-4 load-hidden mt-5 mt-lg-0">
-          <h2 className="panel-title fw-bold">Generate your TTS now!</h2>
-          <div className="py-6 d-flex flex-column gap-4">
+          <h1 className="fw-bold">
+            <FontAwesomeIcon icon={faWaveformLines} className="me-2 me-md-3" />
+            Creating a Voice
+          </h1>
+          <div className="d-flex flex-column gap-4">
             <div>
-              <Link to="/">
-                <button className="btn btn-primary w-100">
-                  Go to text-to-speech generation page
-                </button>
-              </Link>
+              <p>
+                For an in depth guide about how to create a TTS model, please{" "}
+                <a href="https://docs.google.com/document/d/1U4KVrY817-X_pPP-VLJuQFNw3_qGBU6HvWUp-PX5JeU/edit#heading=h.edlns0h6qv8h">
+                  click here
+                </a>
+                .
+              </p>
             </div>
           </div>
         </div>
