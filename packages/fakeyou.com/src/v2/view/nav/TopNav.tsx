@@ -5,6 +5,7 @@ import { Link, useHistory } from "react-router-dom";
 import { WebUrl } from "../../../common/WebUrl";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faPlus,
   faUsers,
   faVideo,
   faTrophy,
@@ -26,14 +27,9 @@ import "tippy.js/animations/shift-away.css";
 import { ThirdPartyLinks } from "@storyteller/components/src/constants/ThirdPartyLinks";
 import { Analytics } from "../../../common/Analytics";
 import {
-  faCircleInfo,
-  faCode,
   faFileArrowUp,
-  faMemoCircleCheck,
   faMessageDots,
   faMicrophoneStand,
-  faScrewdriverWrench,
-  faShieldHalved,
 } from "@fortawesome/pro-solid-svg-icons";
 
 // TODO: This is duplicated in SessionTtsInferenceResultsList !
@@ -290,10 +286,8 @@ function TopNav(props: Props) {
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
                   >
-                    <div className="menu-icon">
-                      <FontAwesomeIcon icon={faScrewdriverWrench} />
-                      {/* {t("nav.TopNav.main.createDropdown")} */}
-                    </div>
+                    <FontAwesomeIcon icon={faPlus} className="me-2" />
+                    {/* {t("nav.TopNav.main.createDropdown")} */}
                     AI Tools
                   </a>
                   <ul
@@ -301,48 +295,40 @@ function TopNav(props: Props) {
                     aria-labelledby="offcanvasNavbarLgDropdown-tts"
                   >
                     <li data-bs-toggle="offcanvas">
-                      <Link
-                        className="dropdown-item d-flex align-items-center"
-                        to="/tts"
-                      >
-                        <div className="menu-icon">
-                          <FontAwesomeIcon icon={faMessageDots} />
-                        </div>
+                      <Link className="dropdown-item" to="/tts">
+                        <FontAwesomeIcon
+                          icon={faMessageDots}
+                          className="me-2"
+                        />
                         {t("nav.TopNav.main.ttsOption")}
                       </Link>
                     </li>
                     <li data-bs-toggle="offcanvas">
-                      <Link
-                        className="dropdown-item d-flex align-items-center"
-                        to="/voice-conversion"
-                      >
-                        <div className="menu-icon">
-                          <FontAwesomeIcon icon={faMicrophoneStand} />
-                        </div>
+                      <Link className="dropdown-item" to="/voice-conversion">
+                        <FontAwesomeIcon
+                          icon={faMicrophoneStand}
+                          className="me-2"
+                        />
                         Voice to Voice
                       </Link>
                     </li>
                     <li data-bs-toggle="offcanvas">
-                      <Link
-                        className="dropdown-item d-flex align-items-center"
-                        to="/video"
-                      >
-                        <div className="menu-icon">
-                          <FontAwesomeIcon icon={faVideo} />
-                        </div>
+                      <Link className="dropdown-item" to="/video">
+                        <FontAwesomeIcon icon={faVideo} className="me-2" />
                         {t("nav.TopNav.main.videoOption")}
                       </Link>
                     </li>
                     <hr className="my-2" />
                     <li data-bs-toggle="offcanvas">
                       <Link
-                        className="dropdown-item d-flex align-items-center"
+                        className="dropdown-item"
                         to="/contribute"
                         title="to Upload page"
                       >
-                        <div className="menu-icon">
-                          <FontAwesomeIcon icon={faFileArrowUp} />
-                        </div>
+                        <FontAwesomeIcon
+                          icon={faFileArrowUp}
+                          className="me-2"
+                        />
                         Upload Models
                       </Link>
                     </li>
@@ -359,9 +345,7 @@ function TopNav(props: Props) {
                     data-bs-toggle="dropdown"
                     aria-label="Community dropdown"
                   >
-                    <div className="menu-icon">
-                      <FontAwesomeIcon icon={faUsers} />
-                    </div>
+                    <FontAwesomeIcon icon={faUsers} className="me-2" />
                     {t("nav.TopNav.main.communityDropdown")}
                   </a>
                   <ul
@@ -370,41 +354,35 @@ function TopNav(props: Props) {
                   >
                     <li data-bs-toggle="offcanvas">
                       <a
-                        className="dropdown-item d-flex align-items-center"
+                        className="dropdown-item"
                         href={ThirdPartyLinks.FAKEYOU_DISCORD}
                         title="discord chat"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <div className="menu-icon">
-                          <FontAwesomeIcon icon={faDiscord} />
-                        </div>
+                        <FontAwesomeIcon icon={faDiscord} className="me-2" />
                         {t("nav.TopNav.main.discordOption")}
                       </a>
                     </li>
 
                     <li data-bs-toggle="offcanvas">
                       <Link
-                        className="dropdown-item d-flex align-items-center"
+                        className="dropdown-item"
                         to="/leaderboard"
                         title="to leaderboard"
                       >
-                        <div className="menu-icon">
-                          <FontAwesomeIcon icon={faTrophy} />
-                        </div>
+                        <FontAwesomeIcon icon={faTrophy} className="me-2" />
                         {t("nav.TopNav.main.leaderboardOption")}
                       </Link>
                     </li>
 
                     <li data-bs-toggle="offcanvas">
                       <Link
-                        className="dropdown-item d-flex align-items-center"
+                        className="dropdown-item"
                         to="/guide"
                         title="to guide"
                       >
-                        <div className="menu-icon">
-                          <FontAwesomeIcon icon={faBook} />
-                        </div>
+                        <FontAwesomeIcon icon={faBook} className="me-2" />
                         {t("nav.TopNav.main.guideOption")}
                       </Link>
                     </li>
@@ -412,13 +390,11 @@ function TopNav(props: Props) {
                     <hr className="dropdown-divider" />
                     <li data-bs-toggle="offcanvas">
                       <Link
-                        className="dropdown-item d-flex align-items-center"
+                        className="dropdown-item"
                         to={myDataLink}
                         title="my profile"
                       >
-                        <div className="menu-icon">
-                          <FontAwesomeIcon icon={faUser} />
-                        </div>
+                        <FontAwesomeIcon icon={faUser} className="me-2" />
                         {t("nav.TopNav.main.myDataOption")}
                       </Link>
                     </li>
@@ -433,9 +409,7 @@ function TopNav(props: Props) {
                     }}
                     className="nav-link"
                   >
-                    <div className="menu-icon">
-                      <FontAwesomeIcon icon={faStar} />
-                    </div>
+                    <FontAwesomeIcon icon={faStar} className="me-2" />
                     {t("nav.TopNav.main.pricingLink")}
                   </Link>
                 </li>
@@ -447,9 +421,6 @@ function TopNav(props: Props) {
                     to="/about"
                     title="About Us"
                   >
-                    <div className="menu-icon">
-                      <FontAwesomeIcon icon={faCircleInfo} />
-                    </div>
                     {t("nav.TopNav.topbar.aboutLink")}
                   </Link>
                 </li>
@@ -461,9 +432,6 @@ function TopNav(props: Props) {
                     title="Terms of Use"
                     to="/terms"
                   >
-                    <div className="menu-icon">
-                      <FontAwesomeIcon icon={faMemoCircleCheck} />
-                    </div>
                     {t("nav.TopNav.topbar.termsLink")}
                   </Link>
                 </li>
@@ -475,9 +443,6 @@ function TopNav(props: Props) {
                     title="Privacy Policy"
                     to="/privacy"
                   >
-                    <div className="menu-icon">
-                      <FontAwesomeIcon icon={faShieldHalved} />
-                    </div>
                     {t("nav.TopNav.topbar.privacyLink")}
                   </Link>
                 </li>
@@ -490,9 +455,6 @@ function TopNav(props: Props) {
                     title="to API"
                     href={WebUrl.developerDocs()}
                   >
-                    <div className="menu-icon">
-                      <FontAwesomeIcon icon={faCode} />
-                    </div>
                     {t("nav.TopNav.topbar.developersLink")}
                   </a>
                 </li>
@@ -518,7 +480,7 @@ function TopNav(props: Props) {
                   <hr className="dropdown-divider dropdown-divider-white" />
                 </li>
               </ul>
-              <div className="d-grid d-flex justify-content-start align-items-center pt-3 ps-3 pt-lg-0 ps-lg-0">
+              <div className="d-grid d-flex justify-content-start align-items-center pt-4 ps-3 pt-lg-0 ps-lg-0">
                 {userOrLoginButton}
                 {signupOrLogOutButton}
               </div>
