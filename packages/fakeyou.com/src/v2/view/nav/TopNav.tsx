@@ -13,6 +13,10 @@ import {
   faSignOutAlt,
   faBook,
   faStar,
+  faCircleQuestion,
+  faGavel,
+  faShieldHalved,
+  faCode,
 } from "@fortawesome/free-solid-svg-icons";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons";
 import { Logout } from "@storyteller/components/src/api/session/Logout";
@@ -41,6 +45,18 @@ interface Props {
   logoutHandler: () => void;
   querySessionCallback: () => void;
   querySessionSubscriptionsCallback: () => void;
+}
+
+interface NavLinkItem {
+  icon: any;
+  txt: string;
+  dropdown?: NavLinkItem[];
+  to?: string;
+  href?: string;
+  target?: string;
+  rel?: string;
+  title?: string;
+  mobile?: boolean;
 }
 
 function TopNav(props: Props) {
@@ -118,16 +134,10 @@ function TopNav(props: Props) {
 
   if (loggedIn) {
     let displayName = props.sessionWrapper.getDisplayName();
-    // let gravatarHash = props.sessionWrapper.getEmailGravatarHash();
-    // let gravatar = <span />;
 
     if (displayName === undefined) {
       displayName = "My Account";
     }
-
-    // if (gravatarHash !== undefined) {
-    //   gravatar = <Gravatar email_hash={gravatarHash} size={15} />;
-    // }
 
     let url = WebUrl.userProfilePage(displayName);
     userOrLoginButton = (
@@ -157,63 +167,193 @@ function TopNav(props: Props) {
     );
   }
 
+  const navLinks: NavLinkItem[] = [
+    {
+      icon: faPlus,
+      txt: "AI Tools",
+      dropdown: [
+        {
+          to: "/tts",
+          icon: faMessageDots,
+          txt: t("nav.TopNav.main.ttsOption"),
+        },
+        {
+          to: "/voice-conversion",
+          icon: faMicrophoneStand,
+          txt: "Voice to Voice",
+        },
+        { to: "/video", icon: faVideo, txt: t("nav.TopNav.main.videoOption") },
+        {
+          to: "/contribute",
+          icon: faFileArrowUp,
+          txt: "Upload Models",
+        },
+      ],
+    },
+    {
+      icon: faUsers,
+      txt: t("nav.TopNav.main.communityDropdown"),
+      dropdown: [
+        {
+          href: ThirdPartyLinks.FAKEYOU_DISCORD,
+          icon: faDiscord,
+          txt: t("nav.TopNav.main.discordOption"),
+          target: "_blank",
+          rel: "noopener noreferrer",
+        },
+        {
+          to: "/leaderboard",
+          icon: faTrophy,
+          txt: t("nav.TopNav.main.leaderboardOption"),
+          title: "to leaderboard",
+        },
+        {
+          to: "/guide",
+          icon: faBook,
+          txt: t("nav.TopNav.main.guideOption"),
+          title: "to guide",
+        },
+        {
+          to: myDataLink,
+          icon: faUser,
+          txt: t("nav.TopNav.main.myDataOption"),
+          title: "my profile",
+        },
+      ],
+    },
+    {
+      to: WebUrl.pricingPageWithReferer("topnav"),
+      txt: t("nav.TopNav.main.pricingLink"),
+      icon: faStar,
+      mobile: false,
+    },
+    {
+      to: "/about",
+      txt: t("nav.TopNav.topbar.aboutLink"),
+      icon: faCircleQuestion,
+      mobile: true,
+    },
+    {
+      to: "/terms",
+      txt: t("nav.TopNav.topbar.termsLink"),
+      icon: faGavel,
+      mobile: true,
+    },
+    {
+      to: "/privacy",
+      txt: t("nav.TopNav.topbar.privacyLink"),
+      icon: faShieldHalved,
+      mobile: true,
+    },
+    {
+      href: WebUrl.developerDocs(),
+      txt: t("nav.TopNav.topbar.developersLink"),
+      icon: faCode,
+      mobile: true,
+    },
+  ];
+
+  const dropDownItems = navLinks.map((item, index) => {
+    if (item.dropdown) {
+      return (
+        <li className="nav-item dropdown" key={index}>
+          <a
+            className="nav-link dropdown-toggle"
+            href="/"
+            id={`offcanvasNavbarLgDropdown-${index}`}
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <span className="d-inline-flex nav-icon">
+              <FontAwesomeIcon icon={item.icon} />
+            </span>
+            {item.txt}
+          </a>
+          <ul
+            className="dropdown-menu"
+            aria-labelledby={`offcanvasNavbarLgDropdown-${index}`}
+          >
+            {item.dropdown?.map((subItem, subIndex) =>
+              subItem.to ? (
+                <li data-bs-toggle="offcanvas" key={subIndex}>
+                  <Link
+                    className="dropdown-item"
+                    to={subItem.to}
+                    title={subItem.title}
+                  >
+                    <span className="d-inline-flex nav-icon">
+                      <FontAwesomeIcon icon={subItem.icon} />
+                    </span>
+                    {subItem.txt}
+                  </Link>
+                </li>
+              ) : (
+                <li data-bs-toggle="offcanvas" key={subIndex}>
+                  <a
+                    className="dropdown-item"
+                    href={subItem.href}
+                    title={subItem.title}
+                    target={subItem.target}
+                    rel={subItem.rel}
+                  >
+                    <span className="d-inline-flex nav-icon">
+                      <FontAwesomeIcon icon={subItem.icon} />
+                    </span>
+                    {subItem.txt}
+                  </a>
+                </li>
+              )
+            )}
+          </ul>
+        </li>
+      );
+    } else {
+      return <></>;
+    }
+  });
+
+  const singleLinkItems = navLinks.map((item, index) => {
+    if (!item.dropdown) {
+      return (
+        <li
+          data-bs-toggle="offcanvas"
+          className={`nav-item ${item.mobile ? "d-lg-none" : ""}`}
+        >
+          {item.to ? (
+            <Link
+              className="nav-link"
+              aria-current="page"
+              to={item.to}
+              title={item.title}
+            >
+              <span className="d-inline-flex nav-icon">
+                <FontAwesomeIcon icon={item.icon} />
+              </span>
+              {item.txt}
+            </Link>
+          ) : (
+            <a
+              className="nav-link"
+              aria-current="page"
+              href={item.href}
+              title={item.title}
+            >
+              <span className="d-inline-flex nav-icon">
+                <FontAwesomeIcon icon={item.icon} />
+              </span>
+              {item.txt}
+            </a>
+          )}
+        </li>
+      );
+    } else {
+      return <></>;
+    }
+  });
+
   return (
     <div>
-      {/* <div className="top-bar d-none d-lg-flex">
-        <div className="container d-flex align-items-center">
-          <div className="d-flex gap-4 flex-grow-1">
-            <Link
-              className="top-bar-text"
-              to="/about"
-              onClick={() => {
-                Analytics.topbarClickAbout();
-              }}
-            >
-              {t("nav.TopNav.topbar.aboutLink")}
-            </Link>
-            <Link
-              className="top-bar-text"
-              to="/terms"
-              onClick={() => {
-                Analytics.topbarClickTerms();
-              }}
-            >
-              {t("nav.TopNav.topbar.termsLink")}
-            </Link>
-            <Link className="top-bar-text" to="/privacy">
-              {t("nav.TopNav.topbar.privacyLink")}
-            </Link>
-            <a className="top-bar-text" href={WebUrl.developerDocs()}>
-              {t("nav.TopNav.topbar.developersLink")}
-            </a>
-          </div>
-          <div className="d-flex gap-3 align-items-center">
-            
-            <Tippy
-              content={`${
-                lowSpecView ? "Turn on animations" : "Turn off animations"
-              }`}
-            >
-              <button
-                className="btn btn-toggle"
-                onClick={() => toggleLowSpec()}
-              >
-                <FontAwesomeIcon
-                  icon={lowSpecView ? faComputer : faLaptop}
-                  className={`${lowSpecView ? "" : ""}`}
-                />
-              </button>
-            </Tippy>
-            <p className="top-bar-text ms-2">
-              {t("nav.TopNav.topbar.ttsQueued")}:{" "}
-              <span className="fw-bold text-red">
-                {pendingTtsJobs.pending_job_count}
-              </span>
-            </p>
-          </div>
-        </div>
-      </div> */}
-
       <nav
         className="navbar navbar-expand-lg navbar-dark pt-3"
         aria-label="Offcanvas navbar large"
@@ -237,7 +377,6 @@ function TopNav(props: Props) {
           </button>
           <div
             className="offcanvas offcanvas-end text-white nav-bg-dark"
-            // tabindex="-1"
             id="offcanvasNavbar2"
             aria-labelledby="offcanvasNavbar2Label"
           >
@@ -263,201 +402,12 @@ function TopNav(props: Props) {
             </div>
             <div className="offcanvas-body">
               <ul className="navbar-nav justify-content-start align-items-lg-center flex-grow-1 gap-2 gap-lg-0">
-                {/*<li data-bs-toggle="offcanvas" className="nav-item">
-                  <Link
-                    to={WebUrl.newsPage()}
-                    onClick={() => {
-                      Analytics.topbarClickNews();
-                    }}
-                    className="nav-link"
-                  >
-                    <FontAwesomeIcon icon={faTvRetro} className="me-2" />
-                    {t("nav.TopNav.main.newsLink")}
-                  </Link>
-                  </li>*/}
+                {/* Dropdowns */}
+                {dropDownItems}
 
-                <li className="nav-item dropdown">
-                  {/* TODO(echelon): Fix the build warnings about href not being accessible. */}
-                  <a
-                    className="nav-link dropdown-toggle"
-                    href="/"
-                    id="offcanvasNavbarLgDropdown-tts"
-                    role="button"
-                    data-bs-toggle="dropdown"
-                    aria-expanded="false"
-                  >
-                    <FontAwesomeIcon icon={faPlus} className="me-2" />
-                    {/* {t("nav.TopNav.main.createDropdown")} */}
-                    AI Tools
-                  </a>
-                  <ul
-                    className="dropdown-menu"
-                    aria-labelledby="offcanvasNavbarLgDropdown-tts"
-                  >
-                    <li data-bs-toggle="offcanvas">
-                      <Link className="dropdown-item" to="/tts">
-                        <FontAwesomeIcon
-                          icon={faMessageDots}
-                          className="me-2"
-                        />
-                        {t("nav.TopNav.main.ttsOption")}
-                      </Link>
-                    </li>
-                    <li data-bs-toggle="offcanvas">
-                      <Link className="dropdown-item" to="/voice-conversion">
-                        <FontAwesomeIcon
-                          icon={faMicrophoneStand}
-                          className="me-2"
-                        />
-                        Voice to Voice
-                      </Link>
-                    </li>
-                    <li data-bs-toggle="offcanvas">
-                      <Link className="dropdown-item" to="/video">
-                        <FontAwesomeIcon icon={faVideo} className="me-2" />
-                        {t("nav.TopNav.main.videoOption")}
-                      </Link>
-                    </li>
-                    <hr className="my-2" />
-                    <li data-bs-toggle="offcanvas">
-                      <Link
-                        className="dropdown-item"
-                        to="/contribute"
-                        title="to Upload page"
-                      >
-                        <FontAwesomeIcon
-                          icon={faFileArrowUp}
-                          className="me-2"
-                        />
-                        Upload Models
-                      </Link>
-                    </li>
-                  </ul>
-                </li>
+                {/* Single Links */}
+                {singleLinkItems}
 
-                <li className="nav-item dropdown">
-                  {/* TODO(echelon): Fix the build warnings about href not being accessible. */}
-                  <a
-                    className="nav-link dropdown-toggle"
-                    href="/"
-                    id="offcanvasNavbarLgDropdown-community"
-                    role="button"
-                    data-bs-toggle="dropdown"
-                    aria-label="Community dropdown"
-                  >
-                    <FontAwesomeIcon icon={faUsers} className="me-2" />
-                    {t("nav.TopNav.main.communityDropdown")}
-                  </a>
-                  <ul
-                    className="dropdown-menu"
-                    aria-labelledby="offcanvasNavbarLgDropdown-community"
-                  >
-                    <li data-bs-toggle="offcanvas">
-                      <a
-                        className="dropdown-item"
-                        href={ThirdPartyLinks.FAKEYOU_DISCORD}
-                        title="discord chat"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <FontAwesomeIcon icon={faDiscord} className="me-2" />
-                        {t("nav.TopNav.main.discordOption")}
-                      </a>
-                    </li>
-
-                    <li data-bs-toggle="offcanvas">
-                      <Link
-                        className="dropdown-item"
-                        to="/leaderboard"
-                        title="to leaderboard"
-                      >
-                        <FontAwesomeIcon icon={faTrophy} className="me-2" />
-                        {t("nav.TopNav.main.leaderboardOption")}
-                      </Link>
-                    </li>
-
-                    <li data-bs-toggle="offcanvas">
-                      <Link
-                        className="dropdown-item"
-                        to="/guide"
-                        title="to guide"
-                      >
-                        <FontAwesomeIcon icon={faBook} className="me-2" />
-                        {t("nav.TopNav.main.guideOption")}
-                      </Link>
-                    </li>
-
-                    <hr className="dropdown-divider" />
-                    <li data-bs-toggle="offcanvas">
-                      <Link
-                        className="dropdown-item"
-                        to={myDataLink}
-                        title="my profile"
-                      >
-                        <FontAwesomeIcon icon={faUser} className="me-2" />
-                        {t("nav.TopNav.main.myDataOption")}
-                      </Link>
-                    </li>
-                  </ul>
-                </li>
-
-                <li data-bs-toggle="offcanvas" className="nav-item">
-                  <Link
-                    to={WebUrl.pricingPageWithReferer("topnav")}
-                    onClick={() => {
-                      Analytics.topbarClickPricing();
-                    }}
-                    className="nav-link"
-                  >
-                    <FontAwesomeIcon icon={faStar} className="me-2" />
-                    {t("nav.TopNav.main.pricingLink")}
-                  </Link>
-                </li>
-
-                <li data-bs-toggle="offcanvas" className="nav-item d-lg-none">
-                  <Link
-                    className="nav-link"
-                    aria-current="page"
-                    to="/about"
-                    title="About Us"
-                  >
-                    {t("nav.TopNav.topbar.aboutLink")}
-                  </Link>
-                </li>
-
-                <li data-bs-toggle="offcanvas" className="nav-item d-lg-none">
-                  <Link
-                    className="nav-link"
-                    aria-current="page"
-                    title="Terms of Use"
-                    to="/terms"
-                  >
-                    {t("nav.TopNav.topbar.termsLink")}
-                  </Link>
-                </li>
-
-                <li data-bs-toggle="offcanvas" className="nav-item d-lg-none">
-                  <Link
-                    className="nav-link"
-                    aria-current="page"
-                    title="Privacy Policy"
-                    to="/privacy"
-                  >
-                    {t("nav.TopNav.topbar.privacyLink")}
-                  </Link>
-                </li>
-
-                <li className="nav-item d-lg-none">
-                  {/* TODO(echelon): Fix the build warnings about href not being accessible. */}
-                  <a
-                    className="nav-link"
-                    aria-current="page"
-                    title="to API"
-                    href={WebUrl.developerDocs()}
-                  >
-                    {t("nav.TopNav.topbar.developersLink")}
-                  </a>
-                </li>
                 <li className="d-lg-none">
                   <hr className="dropdown-divider dropdown-divider-white" />
                 </li>

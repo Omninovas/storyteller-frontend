@@ -125,6 +125,10 @@ $headings-font-family: "Fira Sans", sans-serif;
       align-items: center;
     }
 
+    .nav-icon {
+      width: 26px;
+    }
+
     a:link.nav-link-red,
     a:visited.nav-link-red {
       color: #e66462 !important;
