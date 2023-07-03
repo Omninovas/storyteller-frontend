@@ -5,7 +5,7 @@ import { Link, useHistory } from "react-router-dom";
 import { WebUrl } from "../../../common/WebUrl";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faPlus,
+  faScrewdriverWrench,
   faUsers,
   faVideo,
   faTrophy,
@@ -169,7 +169,7 @@ function TopNav(props: Props) {
 
   const navLinks: NavLinkItem[] = [
     {
-      icon: faPlus,
+      icon: faScrewdriverWrench,
       txt: "AI Tools",
       dropdown: [
         {
