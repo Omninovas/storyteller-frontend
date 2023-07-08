@@ -13,6 +13,9 @@ yarn-error.log
 # Windows
 .DS_Store
 
+# Husky (Prettier formatting)
+.husky
+
 # Project-specific
 templates/storyteller-stream-green
 
