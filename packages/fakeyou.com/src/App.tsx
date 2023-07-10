@@ -2,7 +2,7 @@ import "./AppNew.scss";
 import "./AppOld.scss";
 import "./v2/view/_css/footer.scss";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ApiConfig } from "@storyteller/components";
 import {
   DetectLocale,
@@ -74,13 +74,6 @@ enum MigrationMode {
   OLD_VOCODES,
 }
 
-function newVocodes() {
-  const discord = /discord/i.test(navigator.userAgent || "");
-  const twitter = /twitter/i.test(navigator.userAgent || "");
-  const alphaCookie = document.cookie.includes("enable-alpha");
-  return discord || twitter || alphaCookie;
-}
-
 function initInferenceJobsByCategoryMap() : Map<FrontendInferenceJobType, InferenceJob[]> {
     let inferenceJobsByCategory = new Map();
     inferenceJobsByCategory.set(FrontendInferenceJobType.TextToSpeech, []);
@@ -116,15 +109,11 @@ interface appTypes {
 };
 
 // TODO: Port to functional component
-const App = ({ flashVocodesNotice }: appTypes ) => {
-  const alphaCheck = newVocodes() || true;
-  const migrationCheck = alphaCheck ? MigrationMode.NEW_VOCODES : MigrationMode.OLD_VOCODES;
+const App = ({ allTtsCategories, allTtsCategoriesByTokenMap, allTtsModels, allTtsModelsByTokenMap, computedTtsCategoryAssignments, dropdownCategories, flashVocodesNotice, maybeSelectedTtsModel, selectedCategories, selectedTtsLanguageScope, setAllTtsCategories, setAllTtsModels, setComputedTtsCategoryAssignments, setDropdownCategories, setMaybeSelectedTtsModel, setSelectedCategories, setSelectedTtsLanguageScope, ttsModelsByCategoryToken }: appTypes ) => {
   let showTwitchNotice = !isMacOs();
   showTwitchNotice = false; // TODO: Temporarily disabled.
   let getInferenceJobs = initInferenceJobsByCategoryMap();
 
-  const [enableAlpha, enableAlphaSet] = useState<boolean>(alphaCheck);
-  const [migrationMode, migrationModeSet] = useState<MigrationMode>(migrationCheck);
   const [sessionWrapper, sessionWrapperSet] = useState<SessionWrapper>(SessionWrapper.emptySession());
   const [sessionSubscriptionsWrapper, sessionSubscriptionsWrapperSet] = useState<SessionSubscriptionsWrapper>(SessionSubscriptionsWrapper.emptySubscriptions());
   const [isShowingVocodesNotice, isShowingVocodesNoticeSet] = useState<boolean>(flashVocodesNotice);
@@ -146,6 +135,315 @@ const App = ({ flashVocodesNotice }: appTypes ) => {
   const [voiceConversionModels, voiceConversionModelsSet] = useState<VoiceConversionModelListItem[]>([]);
   const [maybeSelectedVoiceConversionModel, maybeSelectedVoiceConversionModelSet] = useState<VoiceConversionModelListItem | undefined>(undefined);
 
+  const enqueueInferenceJob = (jobToken: string, frontendJobType: FrontendInferenceJobType) => {
+    const newJob = new InferenceJob(jobToken, frontendJobType);
+    let newInferenceJobs = inferenceJobs.concat([newJob]);
+
+    inferenceJobsSet(newInferenceJobs);
+  };
+
+  const enqueueTtsModelUploadJob = (jobToken: string) => {
+    const newJob = new TtsModelUploadJob(jobToken);
+    let newModelUploadJobs = ttsModelUploadJobs.concat([newJob]);
+
+    ttsModelUploadJobsSet(newModelUploadJobs);
+  };
+
+  const enqueueTtsJob = (jobToken: string) => {
+    const newJob = new TtsInferenceJob(jobToken);
+    let newInferenceJobs = ttsInferenceJobs.concat([newJob]);
+
+    ttsInferenceJobsSet(newInferenceJobs);
+  };
+
+  const enqueueVocoderUploadJob = (jobToken: string) => {
+    const newJob = new VocoderUploadJob(jobToken);
+    let newUploadJobs = vocoderUploadJobs.concat([newJob]);
+    vocoderUploadJobsSet(newUploadJobs);
+  };
+
+  const enqueueVoiceConversionModelUploadJob = (jobToken: string) => {
+    const newJob = new VoiceConversionModelUploadJob(jobToken);
+    let newUploadJobs = voiceConversionModelUploadJobs.concat([newJob]);
+    voiceConversionModelUploadJobsSet(newUploadJobs);
+  };
+
+  const enqueueW2lJob = (jobToken: string) => {
+    const newJob = new W2lInferenceJob(jobToken);
+    let newInferenceJobs = w2lInferenceJobs.concat([newJob]);
+
+    w2lInferenceJobsSet(newInferenceJobs);
+  };
+
+  const enqueueW2lTemplateUploadJob = (jobToken: string) => {
+    const newJob = new W2lTemplateUploadJob(jobToken);
+    let newInferenceJobs = w2lTemplateUploadJobs.concat([newJob]);
+
+    w2lTemplateUploadJobsSet(newInferenceJobs);
+  };
+
+
+  const pollJobs = useCallback(() => {
+
+    const checkTtsJob = (jobToken: string) => {
+      const api = new ApiConfig();
+      const endpointUrl = api.getTtsInferenceJobState(jobToken);
+
+      fetch(endpointUrl, {
+        method: "GET",
+        credentials: "include",
+        headers: {
+          Accept: "application/json",
+        },
+      })
+        .then((res) => res.json())
+        .then((response) => {
+          const jobResponse: TtsInferenceJobStateResponsePayload = response;
+
+          if (jobResponse === undefined || jobResponse.state === undefined) {
+            return;
+          }
+
+          let updatedJobs: Array<TtsInferenceJob> = [];
+
+          ttsInferenceJobs.forEach((existingJob) => {
+            if (
+              existingJob.jobToken !== jobResponse.state!.job_token ||
+              !jobStateCanChange(existingJob.jobState)
+            ) {
+              updatedJobs.push(existingJob);
+              return;
+            }
+
+            let updatedJob = TtsInferenceJob.fromResponse(jobResponse.state!);
+            updatedJobs.push(updatedJob);
+          });
+
+          ttsInferenceJobsSet(updatedJobs);
+        })
+        .catch((e) => {
+          /* Ignore. */
+        });
+    };
+
+    const checkInferenceJob = async (jobToken: string) => {
+      const lookupResult = await GetModelInferenceJobStatus(jobToken);
+
+      let inferenceJobsByCategory = initInferenceJobsByCategoryMap();
+
+      if (GetModelInferenceJobStatusIsOk(lookupResult)) {
+        let updatedJobs: Array<InferenceJob> = [];
+
+        inferenceJobs.forEach((existingJob) => {
+          if (
+            existingJob.jobToken !== lookupResult.state!.job_token ||
+            !jobStateCanChange(existingJob.jobState)
+          ) {
+            updatedJobs.push(existingJob);
+            inferenceJobsByCategory.get(existingJob.frontendJobType)?.push(existingJob);
+            return;
+          }
+
+          let updatedJob = InferenceJob.fromResponse(
+            lookupResult.state!, 
+            existingJob.frontendJobType
+          );
+
+          updatedJobs.push(updatedJob);
+          inferenceJobsByCategory.get(updatedJob.frontendJobType)?.push(updatedJob);
+        });
+
+        inferenceJobsSet(updatedJobs);
+        inferenceJobsByCategorySet(inferenceJobsByCategory);
+      }
+    };
+
+    const checkTtsModelUploadJob = (jobToken: string) => {
+      const api = new ApiConfig();
+      const endpointUrl = api.getTtsModelUploadJobState(jobToken);
+
+      fetch(endpointUrl, {
+        method: "GET",
+        credentials: "include",
+        headers: {
+          Accept: "application/json",
+        },
+      })
+        .then((res) => res.json())
+        .then((response) => {
+          const jobResponse: TtsModelUploadJobStateResponsePayload = response;
+
+          if (jobResponse === undefined || jobResponse.state === undefined) {
+            return;
+          }
+
+          let updatedJobs: Array<TtsModelUploadJob> = [];
+          ttsModelUploadJobs.forEach((existingJob) => {
+            if (
+              existingJob.jobToken !== jobResponse.state!.job_token ||
+              !jobStateCanChange(existingJob.jobState)
+            ) {
+              updatedJobs.push(existingJob);
+              return;
+            }
+
+            let updatedJob = TtsModelUploadJob.fromResponse(jobResponse.state!);
+            updatedJobs.push(updatedJob);
+          });
+
+          ttsModelUploadJobsSet(updatedJobs);
+        })
+        .catch((e) => {
+          /* Ignore. */
+        });
+    };
+    const checkVocoderUploadJob = async (jobToken: string) => {
+      const lookupResult = await GetRemoteDownloadJobStatus(jobToken);
+
+      if (GetRemoteDownloadJobStatusIsOk(lookupResult)) {
+        let updatedJobs: Array<VocoderUploadJob> = [];
+
+        vocoderUploadJobs.forEach((existingJob) => {
+          if (
+            existingJob.jobToken !== lookupResult.state!.job_token ||
+            !jobStateCanChange(existingJob.jobState)
+          ) {
+            updatedJobs.push(existingJob);
+            return;
+          }
+
+          let updatedJob = VocoderUploadJob.fromResponse(lookupResult.state!);
+          updatedJobs.push(updatedJob);
+        });
+
+        vocoderUploadJobsSet(updatedJobs);
+      }
+    };
+
+    const checkVoiceConversionModelUploadJob = async (jobToken: string) => {
+      const lookupResult = await GetRemoteDownloadJobStatus(jobToken);
+
+      if (GetRemoteDownloadJobStatusIsOk(lookupResult)) {
+        let updatedJobs: Array<VocoderUploadJob> = [];
+
+        voiceConversionModelUploadJobs.forEach((existingJob) => {
+          if (
+            existingJob.jobToken !== lookupResult.state!.job_token ||
+            !jobStateCanChange(existingJob.jobState)
+          ) {
+            updatedJobs.push(existingJob);
+            return;
+          }
+
+          let updatedJob = VoiceConversionModelUploadJob.fromResponse(lookupResult.state!);
+          updatedJobs.push(updatedJob);
+        });
+
+        voiceConversionModelUploadJobsSet(updatedJobs);
+      }
+    };
+
+    const checkW2lJob = (jobToken: string) => {
+      const api = new ApiConfig();
+      const endpointUrl = api.getW2lInferenceJobState(jobToken);
+
+      fetch(endpointUrl, {
+        method: "GET",
+        credentials: "include",
+        headers: {
+          Accept: "application/json",
+        },
+      })
+        .then((res) => res.json())
+        .then((response) => {
+          const jobResponse: W2lInferenceJobStateResponsePayload = response;
+
+          if (jobResponse === undefined || jobResponse.state === undefined) {
+            return;
+          }
+
+          let updatedJobs: Array<W2lInferenceJob> = [];
+          w2lInferenceJobs.forEach((existingJob) => {
+            if (
+              existingJob.jobToken !== jobResponse.state!.job_token ||
+              !jobStateCanChange(existingJob.jobState)
+            ) {
+              updatedJobs.push(existingJob);
+              return;
+            }
+
+            let updatedJob = W2lInferenceJob.fromResponse(jobResponse.state!);
+            updatedJobs.push(updatedJob);
+          });
+
+          w2lInferenceJobsSet(updatedJobs);
+        })
+        .catch((e) => {
+          /* Ignore. */
+        });
+    };
+    const checkW2lTemplateUploadJob = (jobToken: string) => {
+      const api = new ApiConfig();
+      const endpointUrl = api.getW2lTemplateUploadJobState(jobToken);
+
+      fetch(endpointUrl, {
+        method: "GET",
+        credentials: "include",
+        headers: {
+          Accept: "application/json",
+        },
+      })
+        .then((res) => res.json())
+        .then((response) => {
+          const jobResponse: W2lTemplateUploadJobStateResponsePayload = response;
+
+          if (jobResponse === undefined || jobResponse.state === undefined) {
+            return;
+          }
+
+          let updatedJobs: Array<W2lTemplateUploadJob> = [];
+
+          w2lTemplateUploadJobs.forEach((existingJob) => {
+            if (
+              existingJob.jobToken !== jobResponse.state!.job_token ||
+              !jobStateCanChange(existingJob.jobState)
+            ) {
+              updatedJobs.push(existingJob);
+              return;
+            }
+
+            let updatedJob = W2lTemplateUploadJob.fromResponse(
+              jobResponse.state!
+            );
+            updatedJobs.push(updatedJob);
+          });
+
+          w2lTemplateUploadJobsSet(updatedJobs);
+        })
+        .catch((e) => {
+          /* Ignore. */
+        });
+    };
+    const jobChecks: {  [key: string]: Function } = {
+      inferenceJobs: checkInferenceJob,
+      ttsInferenceJobs: checkTtsJob,
+      ttsModelUploadJobs: checkTtsModelUploadJob,
+      vocoderUploadJobs: checkVocoderUploadJob,
+      voiceConversionModelUploadJobs: checkVoiceConversionModelUploadJob,
+      w2lInferenceJobs: checkW2lJob,
+      w2lTemplateUploadJobs: checkW2lTemplateUploadJob,
+    };
+
+
+    const allJobs: { [key: string]: Array<any> } = { inferenceJobs,ttsInferenceJobs,ttsModelUploadJobs,vocoderUploadJobs,voiceConversionModelUploadJobs,w2lInferenceJobs,w2lTemplateUploadJobs };
+
+      Object.keys(allJobs).forEach((key: string) =>
+        allJobs[key].forEach(job => {
+          if (jobStateCanChange(job.jobState)) {
+            jobChecks[key](job.jobToken);
+          }
+      }));
+    },[ inferenceJobs,ttsInferenceJobs,ttsModelUploadJobs,vocoderUploadJobs,voiceConversionModelUploadJobs,w2lInferenceJobs,w2lTemplateUploadJobs ]);
 
   const queryLanguage = async () => {
     let locale = await DetectLocale();
@@ -165,8 +463,6 @@ const App = ({ flashVocodesNotice }: appTypes ) => {
         }
       }
 
-      console.log('🌩',locale.language_codes);
-
       isShowingLanguageNoticeSet(false);
       displayLanguageSet(preferredLanguage.language);
       primaryLanguageCodeSet(preferredLanguage.languageCode);
@@ -175,6 +471,17 @@ const App = ({ flashVocodesNotice }: appTypes ) => {
 
       i18n.changeLanguage(preferredLanguage.languageCode);
     }
+  };
+
+  const querySession = async () => {
+    const newSessionWrapper = await SessionWrapper.lookupSession();
+    sessionWrapperSet(newSessionWrapper);
+  };
+
+  const querySessionSubscriptions = async () => {
+    const newSessionSubWrapper =
+      await SessionSubscriptionsWrapper.lookupActiveSubscriptions();
+    sessionSubscriptionsWrapperSet(newSessionSubWrapper);
   };
 
   useEffect(() => {
@@ -189,7 +496,17 @@ const App = ({ flashVocodesNotice }: appTypes ) => {
       window.localStorage.setItem("lowSpec", "true");
     }
     queryLanguage();
-  },[]);
+    querySession();
+    querySessionSubscriptions();
+        setInterval(async () => {
+      await querySession();
+      await querySessionSubscriptions();
+    }, 60000);
+    // TODO: Use websockets, this is dumb
+    setInterval(() => {
+      pollJobs();
+    }, 1000);
+  },[pollJobs]);
 
   return <BrowserRouter>
     <div id="main" className="bg-gradient">
@@ -197,6 +514,73 @@ const App = ({ flashVocodesNotice }: appTypes ) => {
         <div className="particle particle-1"></div>
         <div className="particle particle-2"></div>
       </div>*/}
+                <div id="viewable">
+            <div className="migrationComponentWrapper">
+              <Switch>
+                <Route path="/">
+                  <PageContainer
+                    { ...{
+                      allTtsCategories,
+                      allTtsCategoriesByTokenMap,
+                      allTtsModelsByTokenMap,
+                      clearBootstrapLanguageNotice: () => isShowingBootstrapLanguageNoticeSet(false),
+                      clearLanguageNotice: () => isShowingLanguageNoticeSet(false),
+                      clearPleaseFollowNotice: () => isShowingPleaseFollowNoticeSet(false),
+                      clearTwitchTtsNotice: () => isShowingTwitchTtsNoticeSet(false),
+                      clearTextBuffer: () => textBufferSet(""),
+                      clearVocodesNotice: () => isShowingVocodesNoticeSet(false),
+                      computedTtsCategoryAssignments,
+                      displayLanguage,
+                      dropdownCategories,
+                      enqueueInferenceJob,
+                      enqueueTtsJob,
+                      enqueueTtsModelUploadJob,
+                      enqueueVocoderUploadJob,
+                      enqueueVoiceConversionModelUploadJob,
+                      enqueueW2lJob,
+                      enqueueW2lTemplateUploadJob,
+                      inferenceJobs,
+                      inferenceJobsByCategory,
+                      isShowingBootstrapLanguageNotice,
+                      isShowingLangaugeNotice: isShowingLanguageNotice,
+                      isShowingPleaseFollowNotice,
+                      isShowingTwitchTtsNotice,
+                      isShowingVocodesNotice,
+                      maybeSelectedTtsModel,
+                      maybeSelectedVoiceConversionModel,
+                      primaryLanguageCode,
+                      querySessionAction: querySession,
+                      querySessionSubscriptionsAction: querySessionSubscriptions,
+                      selectedCategories,
+                      selectedTtsLanguageScope,
+                      sessionSubscriptionsWrapper,
+                      sessionWrapper,
+                      setAllTtsCategories,
+                      setVoiceConversionModels: voiceConversionModelsSet,
+                      setComputedTtsCategoryAssignments,
+                      setDropdownCategories,
+                      setMaybeSelectedTtsModel,
+                      setMaybeSelectedVoiceConversionModel: maybeSelectedVoiceConversionModelSet,
+                      setSelectedCategories,
+                      setSelectedTtsLanguageScope,
+                      setTextBuffer: textBufferSet,
+                      setTtsModels: setAllTtsModels,
+                      textBuffer,
+                      ttsInferenceJobs,
+                      ttsModels: allTtsModels,
+                      ttsModelsByCategoryToken,
+                      ttsModelUploadJobs,
+                      vocoderUploadJobs,
+                      voiceConversionModels,
+                      voiceConversionModelUploadJobs,
+                      w2lInferenceJobs,
+                      w2lTemplateUploadJobs
+                    }}
+                  />
+                </Route>
+              </Switch>
+            </div>
+          </div>
 
     </div>
   </BrowserRouter>;
