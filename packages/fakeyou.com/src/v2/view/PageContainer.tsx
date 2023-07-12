@@ -77,6 +77,7 @@ import { VcModelListPage } from "./pages/vc/vc_model_list/VcModelListPage";
 import { UploadVoiceConversionModel } from "./pages/upload/UploadVoiceConversionModel";
 import { VoiceConversionModelListItem } from "@storyteller/components/src/api/voice_conversion/ListVoiceConversionModels";
 import { CommunityCommissionsPage } from "./pages/contest/CommunityCommissionsPage";
+import { VoiceDesignerPage } from "./pages/voice_designer/VoiceDesignerPage";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -511,6 +512,15 @@ class PageContainer extends React.Component<Props, State> {
                 enqueueInferenceJob={this.props.enqueueInferenceJob}
                 inferenceJobs={this.props.inferenceJobs}
                 inferenceJobsByCategory={this.props.inferenceJobsByCategory}
+              />
+            </Route>
+
+            <Route path="/voice-designer">
+              <VoiceDesignerPage
+                sessionWrapper={this.props.sessionWrapper}
+                sessionSubscriptionsWrapper={
+                  this.props.sessionSubscriptionsWrapper
+                }
               />
             </Route>
 
