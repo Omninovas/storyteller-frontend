@@ -7,24 +7,24 @@ interface PageHeaderModelViewProps {
   titleIcon?: IconDefinition;
   title: string;
   subText: React.ReactNode;
-  tags?: string[];
   ratingBtn?: React.ReactNode;
   ratingStats?: React.ReactNode;
   extras?: React.ReactNode;
   view?: "regular" | "edit" | "delete";
   modelType?: "TTS" | "V2V";
+  search?: React.ReactNode;
 }
 
 export default function PageHeaderModelView({
   titleIcon,
   title,
   subText,
-  tags,
   ratingBtn,
   ratingStats,
   extras,
   view = "regular",
   modelType = "TTS",
+  search,
 }: PageHeaderModelViewProps) {
   const icon = (
     <>{titleIcon && <FontAwesomeIcon icon={titleIcon} className="me-3" />}</>
@@ -34,25 +34,13 @@ export default function PageHeaderModelView({
     <div className="pt-2 pt-lg-4 pb-4">
       {view === "regular" && (
         <Panel padding>
-          <div className="row gy-3">
-            <div className="col-12 col-lg-8">
-              <h2 className="fw-bold">
-                {icon}
-                {title}
-              </h2>
-              <p>{subText}</p>
-            </div>
-            <div className="col-12 col-lg-4">
-              <div className="d-flex gap-2 flex-wrap justify-content-lg-end">
-                {tags &&
-                  tags.map((tag, index) => (
-                    <div key={index}>
-                      <span className="badge badge-tag">{tag}</span>
-                    </div>
-                  ))}
-              </div>
-            </div>
-          </div>
+          <h2 className="fw-bold mb-3">
+            {icon}
+            {title}
+          </h2>
+
+          {search}
+
           <hr className="my-4" />
 
           <div className="d-flex flex-column flex-lg-row flex-column-reverse gap-3">

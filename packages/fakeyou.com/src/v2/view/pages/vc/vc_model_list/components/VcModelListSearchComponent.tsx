@@ -1,10 +1,12 @@
 import { VoiceConversionModelListItem } from "@storyteller/components/src/api/voice_conversion/ListVoiceConversionModels";
-import React from "react";
-import Select, { createFilter } from "react-select";
-import { SearchFieldClass } from "../../../tts/tts_model_list/search/components/SearchFieldClass";
+import React, { useState } from "react";
+import { Select } from "components/common/Inputs/Inputs";
 import { FastReactSelectOption } from "../../../../_common/react_select/FastReactSelectOption";
 import { Analytics } from "../../../../../../common/Analytics";
 import { FixedSingleValueSelectOption } from "../../../../_common/react_select/FixedSingleValueSelectOption";
+import { createFilter } from "react-select";
+import { faMicrophone } from "@fortawesome/pro-solid-svg-icons";
+import { Link } from "react-router-dom";
 
 interface Props {
   voiceConversionModels: Array<VoiceConversionModelListItem>;
@@ -19,6 +21,8 @@ interface Props {
 }
 
 function VcModelListSearch(props: Props) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const handleChange = (option: any, actionMeta: any) => {
     const voiceConversionModelToken = option?.value;
     // TODO: Cache a lookup table
@@ -90,46 +94,50 @@ function VcModelListSearch(props: Props) {
     };
   }
 
-  // Function to build the options themselves, so we can introduce extra elements.
-  const formatOptionLabel = (
-    data: DropdownOption,
-    formatOptionLabelMeta: any
-  ) => {
+  const formatOptionLabel = (data: unknown): React.ReactNode => {
+    const dropdownData = data as DropdownOption;
+
     let creatorName = <></>;
-    if (data.creatorName !== undefined) {
-      creatorName = <span className="opacity-50"> — {data.creatorName}</span>;
+    if (dropdownData.creatorName !== undefined && isMenuOpen) {
+      creatorName = (
+        <span className="opacity-50"> - {dropdownData.creatorName}</span>
+      );
     }
+
     let modelType = <></>;
-    if (data.modelType !== undefined) {
-      if (data.modelType === "so_vits_svc") {
-        modelType = (
-          <span className="badge-model badge-model-svc ms-2">SVC</span>
-        );
-      }
-      else if (data.modelType === "rvc_v2") {
-        modelType = (
-          <span className="badge-model badge-model-rvc ms-2">RVCv2</span>
-        );
-      }
+    if (dropdownData.modelType === "so_vits_svc") {
+      modelType = <span className="badge-model badge-model-svc ms-2">SVC</span>;
+    } else if (dropdownData.modelType === "rvc_v2") {
+      modelType = (
+        <span className="badge-model badge-model-rvc ms-2">RVCv2</span>
+      );
     }
+
     return (
       <div>
-        {data.label}
+        {dropdownData.label}
         {modelType}
         {creatorName}
       </div>
     );
   };
 
+  let modelCreatorLink = `/profile/${selectedOption?.creatorName}`;
+  let tags = ["Speaking", "English", "Character", "Singing", "Spanish"];
+
   return (
     <>
       <Select
+        icon={faMicrophone}
         value={selectedOption}
         options={options}
-        classNames={SearchFieldClass}
         onChange={handleChange}
         onMenuOpen={() => {
+          setIsMenuOpen(true);
           Analytics.ttsOpenPrimaryVoiceConversionSelectMenu();
+        }}
+        onMenuClose={() => {
+          setIsMenuOpen(false);
         }}
         autoFocus={false}
         isLoading={isLoading}
@@ -145,6 +153,25 @@ function VcModelListSearch(props: Props) {
         }
         formatOptionLabel={formatOptionLabel}
       />
+      <div className="d-flex flex-column flex-lg-row align-items-lg-center gap-3 mt-3">
+        <div className="d-flex align-items-center gap-2 flex-grow-1">
+          <p>
+            Model created by{" "}
+            <Link to={modelCreatorLink}>{selectedOption?.creatorName}</Link>
+          </p>
+        </div>
+
+        <div>
+          <div className="d-flex gap-2 flex-wrap">
+            {tags &&
+              tags.map((tag, index) => (
+                <div key={index}>
+                  <span className="badge badge-tag">{tag}</span>
+                </div>
+              ))}
+          </div>
+        </div>
+      </div>
     </>
   );
 }

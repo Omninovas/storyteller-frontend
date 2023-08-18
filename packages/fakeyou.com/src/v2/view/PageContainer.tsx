@@ -523,10 +523,17 @@ class PageContainer extends React.Component<Props, State> {
                 sessionSubscriptionsWrapper={
                   this.props.sessionSubscriptionsWrapper
                 }
-                inferenceJobsByCategory={this.props.inferenceJobsByCategory}
-                setMaybeSelectedInferenceJob={
+                voiceConversionModels={this.props.voiceConversionModels}
+                setVoiceConversionModels={this.props.setVoiceConversionModels}
+                maybeSelectedVoiceConversionModel={
                   this.props.maybeSelectedVoiceConversionModel
                 }
+                setMaybeSelectedVoiceConversionModel={
+                  this.props.setMaybeSelectedVoiceConversionModel
+                }
+                enqueueInferenceJob={this.props.enqueueInferenceJob}
+                inferenceJobs={this.props.inferenceJobs}
+                inferenceJobsByCategory={this.props.inferenceJobsByCategory}
               />
             </Route>
 
