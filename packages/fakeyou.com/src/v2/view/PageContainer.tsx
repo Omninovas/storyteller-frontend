@@ -517,28 +517,8 @@ class PageContainer extends React.Component<Props, State> {
               <VcModelEditPage sessionWrapper={this.props.sessionWrapper} />
             </Route>
 
-            <Route path="/voice-conversion/:token">
-              <VcModelViewPage
-                sessionWrapper={this.props.sessionWrapper}
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
-                }
-                voiceConversionModels={this.props.voiceConversionModels}
-                setVoiceConversionModels={this.props.setVoiceConversionModels}
-                maybeSelectedVoiceConversionModel={
-                  this.props.maybeSelectedVoiceConversionModel
-                }
-                setMaybeSelectedVoiceConversionModel={
-                  this.props.setMaybeSelectedVoiceConversionModel
-                }
-                enqueueInferenceJob={this.props.enqueueInferenceJob}
-                inferenceJobs={this.props.inferenceJobs}
-                inferenceJobsByCategory={this.props.inferenceJobsByCategory}
-              />
-            </Route>
-
             <Route path="/voice-conversion">
-              <VcModelListPage
+              <VcModelViewPage
                 sessionWrapper={this.props.sessionWrapper}
                 sessionSubscriptionsWrapper={
                   this.props.sessionSubscriptionsWrapper

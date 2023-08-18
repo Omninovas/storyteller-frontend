@@ -6,7 +6,7 @@ import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 interface PageHeaderModelViewProps {
   titleIcon?: IconDefinition;
   title: string;
-  subText: React.ReactNode;
+  subText?: React.ReactNode;
   ratingBtn?: React.ReactNode;
   ratingStats?: React.ReactNode;
   extras?: React.ReactNode;
@@ -38,7 +38,7 @@ export default function PageHeaderModelView({
             {icon}
             {title}
           </h2>
-
+          {subText}
           {search}
 
           <hr className="my-4" />

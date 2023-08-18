@@ -225,26 +225,18 @@ export default function VcModelViewPage(props: VcModelViewPageProps) {
     mediaUploadToken !== undefined &&
     props.maybeSelectedVoiceConversionModel !== undefined;
 
-  //Model view stuff
-
-  const title = "Voice to Voice";
-  const subText = (
-    <div className="d-flex align-items-center gap-2">
-      <div>
-        <span className="badge-model badge-model-rvc fs-6">RVCv2</span>
-      </div>
-      <p>
-        V2V model by <Link to="/">Vegito1089</Link>
-      </p>
-    </div>
-  );
+  let title = "Voice to Voice";
 
   let modelCreatorLink = <Link to="">Creator Name</Link>;
-  let modelTitle = "Model Title";
+  let modelTitle: string =
+    `${maybeSelectedVoiceConversionModel?.title || "Loading..."}` ||
+    "Model name";
   let modelDescription = "This is a description of the model";
   let modelUseCount = 10000;
   let modelLanguage = "English";
-  let modelType = "RVCv2";
+  let modelType: string =
+    `${maybeSelectedVoiceConversionModel?.model_type || "Loading..."}` ||
+    "Model type";
   let modelUploadDate = "2021-09-10T06:15:04Z";
   let modelVisibility = (
     <div>
@@ -296,7 +288,6 @@ export default function VcModelViewPage(props: VcModelViewPageProps) {
     <PageContainer>
       <PageHeaderModelView
         title={title}
-        subText={subText}
         ratingBtn={ratingButtons}
         ratingStats={ratingStats}
         extras={shareButton}
