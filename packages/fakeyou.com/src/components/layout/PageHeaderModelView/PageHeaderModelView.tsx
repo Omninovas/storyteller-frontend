@@ -34,7 +34,7 @@ export default function PageHeaderModelView({
     <div className="pt-2 pt-lg-4 pb-4">
       {view === "regular" && (
         <Panel padding>
-          <h2 className="fw-bold mb-3">
+          <h2 className="fw-bold mb-4">
             {icon}
             {title}
           </h2>

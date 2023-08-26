@@ -128,6 +128,7 @@ function VcModelListSearch(props: Props) {
   return (
     <>
       <Select
+        label="Select Voice (1317 to choose from)"
         icon={faMicrophone}
         value={selectedOption}
         options={options}

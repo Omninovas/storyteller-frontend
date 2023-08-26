@@ -225,7 +225,9 @@ export default function VcModelViewPage(props: VcModelViewPageProps) {
     mediaUploadToken !== undefined &&
     props.maybeSelectedVoiceConversionModel !== undefined;
 
-  let title = "Voice to Voice";
+  let title: string = `Voice to Voice - ${
+    maybeSelectedVoiceConversionModel?.title || "Loading..."
+  }`;
 
   let modelCreatorLink = <Link to="">Creator Name</Link>;
   let modelTitle: string =
