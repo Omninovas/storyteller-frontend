@@ -4,19 +4,16 @@ import React from "react";
 
 interface PageContainerProps {
   children: React.ReactNode;
-  padding?: boolean;
+  fw?: boolean;
 }
 
-export default function PageContainer({
-  children,
-  padding,
-}: PageContainerProps) {
+export default function PageContainer({ children, fw }: PageContainerProps) {
   return (
     <motion.div
       initial="hidden"
       animate="visible"
       variants={container}
-      className={`${padding ? "container" : ""}`}
+      className={`${fw ? "container-fluid" : "container"}`}
     >
       {children}
     </motion.div>

@@ -1530,6 +1530,10 @@ textarea {
       margin-left: auto;
       max-width: 1080px;
       border-radius: 0.5rem;
+
+      &.full-width {
+        max-width: 1280px;
+      }
     }
 
     .panel {

@@ -7,11 +7,15 @@ interface PanelProps {
   padding?: boolean;
   mb?: boolean;
   mt?: boolean;
+  fw?: boolean;
 }
 
-export default function Panel({ children, padding, mb, mt }: PanelProps) {
+export default function Panel({ children, padding, mb, mt, fw }: PanelProps) {
   return (
-    <motion.div className="container-panel" variants={panel}>
+    <motion.div
+      className={`container-panel ${fw ? "full-width" : ""}`}
+      variants={panel}
+    >
       <div
         className={`panel ${padding ? "p-3 py-4 p-md-4" : ""}
         ${mb ? "mb-4" : ""} ${mt ? "mt-4" : ""}`}

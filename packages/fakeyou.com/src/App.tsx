@@ -45,8 +45,14 @@ import {
   AVAILABLE_LANGUAGE_MAP,
   ENGLISH_LANGUAGE,
 } from "./_i18n/AvailableLanguageMap";
-import { FrontendInferenceJobType, InferenceJob } from "@storyteller/components/src/jobs/InferenceJob";
-import { GetModelInferenceJobStatus, GetModelInferenceJobStatusIsOk } from "@storyteller/components/src/api/model_inference/GetModelInferenceJobStatus";
+import {
+  FrontendInferenceJobType,
+  InferenceJob,
+} from "@storyteller/components/src/jobs/InferenceJob";
+import {
+  GetModelInferenceJobStatus,
+  GetModelInferenceJobStatusIsOk,
+} from "@storyteller/components/src/api/model_inference/GetModelInferenceJobStatus";
 import { VoiceConversionModelUploadJob } from "@storyteller/components/src/jobs/VoiceConversionModelUploadJob";
 import { VoiceConversionModelListItem } from "@storyteller/components/src/api/voice_conversion/ListVoiceConversionModels";
 
@@ -101,8 +107,8 @@ interface Props {
   maybeSelectedTtsModel?: TtsModelListItem;
   setMaybeSelectedTtsModel: (maybeSelectedTtsModel: TtsModelListItem) => void;
 
-  selectedTtsLanguageScope: string,
-  setSelectedTtsLanguageScope: (selectedTtsLanguageScope: string) => void,
+  selectedTtsLanguageScope: string;
+  setSelectedTtsLanguageScope: (selectedTtsLanguageScope: string) => void;
 }
 
 interface State {
@@ -156,11 +162,14 @@ function newVocodes() {
   return discord || twitter || alphaCookie;
 }
 
-function initInferenceJobsByCategoryMap() : Map<FrontendInferenceJobType, InferenceJob[]> {
-    let inferenceJobsByCategory = new Map();
-    inferenceJobsByCategory.set(FrontendInferenceJobType.TextToSpeech, []);
-    inferenceJobsByCategory.set(FrontendInferenceJobType.VoiceConversion, []);
-    return inferenceJobsByCategory;
+function initInferenceJobsByCategoryMap(): Map<
+  FrontendInferenceJobType,
+  InferenceJob[]
+> {
+  let inferenceJobsByCategory = new Map();
+  inferenceJobsByCategory.set(FrontendInferenceJobType.TextToSpeech, []);
+  inferenceJobsByCategory.set(FrontendInferenceJobType.VoiceConversion, []);
+  return inferenceJobsByCategory;
 }
 
 function isMacOs() {
@@ -287,7 +296,8 @@ class App extends React.Component<Props, State> {
       let preferredLanguage = ENGLISH_LANGUAGE;
 
       for (let languageCode of locale.language_codes) {
-        let maybeLanguage = AVAILABLE_LANGUAGE_MAP[languageCode as AvailableLanguageKey];
+        let maybeLanguage =
+          AVAILABLE_LANGUAGE_MAP[languageCode as AvailableLanguageKey];
 
         if (maybeLanguage !== undefined) {
           preferredLanguage = maybeLanguage;
@@ -349,12 +359,14 @@ class App extends React.Component<Props, State> {
   };
 
   setAllVoiceConversionModels = (models: VoiceConversionModelListItem[]) => {
-    this.setState({ voiceConversionModels: models })
-  }
+    this.setState({ voiceConversionModels: models });
+  };
 
-  setMaybeSelectedVoiceConversionModel =(model?: VoiceConversionModelListItem) => {
-    this.setState({ maybeSelectedVoiceConversionModel: model })
-  }
+  setMaybeSelectedVoiceConversionModel = (
+    model?: VoiceConversionModelListItem
+  ) => {
+    this.setState({ maybeSelectedVoiceConversionModel: model });
+  };
 
   checkInferenceJob = async (jobToken: string) => {
     const lookupResult = await GetModelInferenceJobStatus(jobToken);
@@ -370,17 +382,21 @@ class App extends React.Component<Props, State> {
           !jobStateCanChange(existingJob.jobState)
         ) {
           updatedJobs.push(existingJob);
-          inferenceJobsByCategory.get(existingJob.frontendJobType)?.push(existingJob);
+          inferenceJobsByCategory
+            .get(existingJob.frontendJobType)
+            ?.push(existingJob);
           return;
         }
 
         let updatedJob = InferenceJob.fromResponse(
-          lookupResult.state!, 
+          lookupResult.state!,
           existingJob.frontendJobType
         );
 
         updatedJobs.push(updatedJob);
-        inferenceJobsByCategory.get(updatedJob.frontendJobType)?.push(updatedJob);
+        inferenceJobsByCategory
+          .get(updatedJob.frontendJobType)
+          ?.push(updatedJob);
       });
 
       this.setState({
@@ -390,7 +406,10 @@ class App extends React.Component<Props, State> {
     }
   };
 
-  enqueueInferenceJob = (jobToken: string, frontendJobType: FrontendInferenceJobType) => {
+  enqueueInferenceJob = (
+    jobToken: string,
+    frontendJobType: FrontendInferenceJobType
+  ) => {
     const newJob = new InferenceJob(jobToken, frontendJobType);
     let inferenceJobs = this.state.inferenceJobs.concat([newJob]);
 
@@ -665,7 +684,9 @@ class App extends React.Component<Props, State> {
           return;
         }
 
-        let updatedJob = VoiceConversionModelUploadJob.fromResponse(lookupResult.state!);
+        let updatedJob = VoiceConversionModelUploadJob.fromResponse(
+          lookupResult.state!
+        );
         updatedJobs.push(updatedJob);
       });
 
@@ -729,11 +750,6 @@ class App extends React.Component<Props, State> {
     return (
       <BrowserRouter>
         <div id="main" className="bg-gradient">
-          <div className="animation-wrapper">
-            <div className="particle particle-1"></div>
-            <div className="particle particle-2"></div>
-          </div>
-
           <div id="viewable">
             {/* This is the old vocodes1.0-compatible username and version switch
             <MigrationTopNav
@@ -790,8 +806,12 @@ class App extends React.Component<Props, State> {
                     w2lTemplateUploadJobs={this.state.w2lTemplateUploadJobs}
                     enqueueVocoderUploadJob={this.enqueueVocoderUploadJob}
                     vocoderUploadJobs={this.state.vocoderUploadJobs}
-                    enqueueVoiceConversionModelUploadJob={this.enqueueVoiceConversionModelUploadJob}
-                    voiceConversionModelUploadJobs={this.state.voiceConversionModelUploadJobs}
+                    enqueueVoiceConversionModelUploadJob={
+                      this.enqueueVoiceConversionModelUploadJob
+                    }
+                    voiceConversionModelUploadJobs={
+                      this.state.voiceConversionModelUploadJobs
+                    }
                     textBuffer={this.state.textBuffer}
                     setTextBuffer={this.setTextBuffer}
                     clearTextBuffer={this.clearTextBuffer}
@@ -820,13 +840,20 @@ class App extends React.Component<Props, State> {
                     setMaybeSelectedTtsModel={
                       this.props.setMaybeSelectedTtsModel
                     }
-                    selectedTtsLanguageScope={this.props.selectedTtsLanguageScope}
-                    setSelectedTtsLanguageScope={this.props.setSelectedTtsLanguageScope}
-
+                    selectedTtsLanguageScope={
+                      this.props.selectedTtsLanguageScope
+                    }
+                    setSelectedTtsLanguageScope={
+                      this.props.setSelectedTtsLanguageScope
+                    }
                     voiceConversionModels={this.state.voiceConversionModels}
                     setVoiceConversionModels={this.setAllVoiceConversionModels}
-                    maybeSelectedVoiceConversionModel={this.state.maybeSelectedVoiceConversionModel}
-                    setMaybeSelectedVoiceConversionModel={this.setMaybeSelectedVoiceConversionModel}
+                    maybeSelectedVoiceConversionModel={
+                      this.state.maybeSelectedVoiceConversionModel
+                    }
+                    setMaybeSelectedVoiceConversionModel={
+                      this.setMaybeSelectedVoiceConversionModel
+                    }
                   />
                 </Route>
               </Switch>

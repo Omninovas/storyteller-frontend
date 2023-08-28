@@ -287,7 +287,7 @@ export default function VcModelViewPage(props: VcModelViewPageProps) {
   const shareButton = <ShareButton url={shareUrl} />;
 
   return (
-    <PageContainer>
+    <div>
       <PageHeaderModelView
         title={title}
         ratingBtn={ratingButtons}
@@ -305,7 +305,7 @@ export default function VcModelViewPage(props: VcModelViewPageProps) {
         }
       />
 
-      <Panel padding mb>
+      <Panel padding mb fw>
         <form className="w-100 d-flex flex-column" onSubmit={handleFormSubmit}>
           <div className="row gx-5 gy-5">
             <div className="col-12 col-lg-6 d-flex flex-column gap-4">
@@ -529,7 +529,7 @@ export default function VcModelViewPage(props: VcModelViewPageProps) {
       </Panel>
 
       {modelDescription && (
-        <Panel padding mb>
+        <Panel padding mb fw>
           <h4 className="mb-4">
             <FontAwesomeIcon icon={faMemo} className="me-3" />
             Description
@@ -538,7 +538,7 @@ export default function VcModelViewPage(props: VcModelViewPageProps) {
         </Panel>
       )}
 
-      <Panel padding mb>
+      <Panel padding mb fw>
         <h4 className="mb-4">
           <FontAwesomeIcon icon={faMemoCircleInfo} className="me-3" />
           Voice Model Details
@@ -579,7 +579,7 @@ export default function VcModelViewPage(props: VcModelViewPageProps) {
         )}
       </Panel>
 
-      <Panel padding>
+      <Panel padding fw>
         <h4 className="mb-4">
           <FontAwesomeIcon icon={faMessages} className="me-3" />
           Comments
@@ -590,6 +590,6 @@ export default function VcModelViewPage(props: VcModelViewPageProps) {
           sessionWrapper={props.sessionWrapper}
         />
       </Panel>
-    </PageContainer>
+    </div>
   );
 }
