@@ -128,7 +128,6 @@ function VcModelListSearch(props: Props) {
   return (
     <>
       <Select
-        label="Select Voice (1317 to choose from)"
         icon={faMicrophone}
         value={selectedOption}
         options={options}
@@ -154,25 +153,6 @@ function VcModelListSearch(props: Props) {
         }
         formatOptionLabel={formatOptionLabel}
       />
-      <div className="d-flex flex-column flex-lg-row align-items-lg-center gap-3 mt-3">
-        <div className="d-flex align-items-center gap-2 flex-grow-1">
-          <p>
-            Model created by{" "}
-            <Link to={modelCreatorLink}>{selectedOption?.creatorName}</Link>
-          </p>
-        </div>
-
-        <div>
-          <div className="d-flex gap-2 flex-wrap">
-            {tags &&
-              tags.map((tag, index) => (
-                <div key={index}>
-                  <span className="badge badge-tag">{tag}</span>
-                </div>
-              ))}
-          </div>
-        </div>
-      </div>
     </>
   );
 }

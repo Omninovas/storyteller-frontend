@@ -34,16 +34,14 @@ export default function PageHeaderModelView({
     <div className="pt-2 pt-lg-4 pb-4">
       {view === "regular" && (
         <Panel padding>
-          <h2 className="fw-bold mb-4">
+          <h2 className="fw-bold mb-3">
             {icon}
             {title}
           </h2>
           {subText}
           {search}
 
-          <hr className="my-4" />
-
-          <div className="d-flex flex-column flex-lg-row flex-column-reverse gap-3">
+          <div className="d-flex flex-column flex-lg-row flex-column-reverse gap-3 gap-lg-0 mt-3">
             <div className="d-flex gap-3">
               {ratingBtn}
               <div className="d-lg-none">{extras}</div>
