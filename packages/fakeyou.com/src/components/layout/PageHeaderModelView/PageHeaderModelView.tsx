@@ -42,7 +42,7 @@ export default function PageHeaderModelView({
           {search}
 
           <div className="d-flex flex-column flex-lg-row flex-column-reverse gap-3 gap-lg-0 mt-3">
-            <div className="d-flex gap-3">
+            <div className="d-flex">
               {ratingBtn}
               <div className="d-lg-none">{extras}</div>
             </div>

@@ -275,7 +275,9 @@ export default function VcModelViewPage(props: VcModelViewPageProps) {
   let ratingButtons = <></>;
   if (props.sessionWrapper.isLoggedIn()) {
     ratingButtons = (
-      <RatingButtons entity_type="v2v_model" entity_token="test" />
+      <div className="me-3">
+        <RatingButtons entity_type="v2v_model" entity_token="test" />
+      </div>
     );
   }
 
