@@ -21,7 +21,7 @@
   width: 0;
   height: 100%;
   margin-left: -260px;
-  overflow: hidden;
+  overflow: auto;
   -webkit-transition: all 0.2s ease;
   -moz-transition: all 0.2s ease;
   -o-transition: all 0.2s ease;
@@ -51,7 +51,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  height: 100vh;
+  min-height: 100vh;
   background: $panel;
   border-color: rgba(255, 255, 255, 0.0705882353) !important;
   border-right: 1px solid;

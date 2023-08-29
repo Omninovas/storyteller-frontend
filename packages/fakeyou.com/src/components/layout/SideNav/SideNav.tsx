@@ -5,6 +5,7 @@ import {
   faTrophy,
   faVideo,
   faWaveformLines,
+  faStar,
 } from "@fortawesome/pro-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Button from "components/common/Button/Button";
@@ -62,6 +63,7 @@ export default function SideNav(props: SideNavProps) {
           <Button label="Login" small secondary />
         </div>
         <hr className="my-4" />
+
         <li className="sidebar-heading">Speech Generation</li>
         <li>
           <NavLink
@@ -118,6 +120,37 @@ export default function SideNav(props: SideNavProps) {
             />
             Guide
           </a>
+        </li>
+        <hr className="mb-3 mt-3" />
+        <li>
+          <NavLink
+            to="/pricing"
+            activeClassName="active-link"
+            onClick={handleNavLinkClick}
+          >
+            <FontAwesomeIcon icon={faStar} className="sidebar-heading-icon" />
+            Pricing
+          </NavLink>
+        </li>
+        <li>
+          <NavLink
+            to="/pricing"
+            activeClassName="active-link"
+            onClick={handleNavLinkClick}
+          >
+            <FontAwesomeIcon icon={faStar} className="sidebar-heading-icon" />
+            Pricing
+          </NavLink>
+        </li>
+        <li>
+          <NavLink
+            to="/pricing"
+            activeClassName="active-link"
+            onClick={handleNavLinkClick}
+          >
+            <FontAwesomeIcon icon={faStar} className="sidebar-heading-icon" />
+            Pricing
+          </NavLink>
         </li>
       </ul>
     </div>

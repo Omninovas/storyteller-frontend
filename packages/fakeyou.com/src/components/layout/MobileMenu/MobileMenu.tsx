@@ -1,6 +1,7 @@
 import React from "react";
 import "./MobileMenu.scss";
 import Button from "components/common/Button/Button";
+import { faBars } from "@fortawesome/pro-solid-svg-icons";
 
 export default function MobileMenu() {
   const handleMenuButtonClick = () => {
@@ -16,11 +17,22 @@ export default function MobileMenu() {
   return (
     <div className="mobile-menu-container d-lg-none">
       <div className="mobile-menu">
-        <div className="d-flex w-100">
-          <div className="flex-grow-1">
-            <Button label="hi" secondary onClick={handleMenuButtonClick} />
+        <div className="row">
+          <div className="d-flex col-4">
+            <Button
+              label="Menu"
+              icon={faBars}
+              secondary
+              small
+              onClick={handleMenuButtonClick}
+            />
           </div>
-          <Button label="hi" secondary onClick={handleMenuButtonClick} />
+          <div className="d-flex col-4 justify-content-center align-items-center">
+            FakeYou
+          </div>
+          <div className="d-flex col-4 justify-content-end">
+            <Button label="Sign Up" small onClick={handleMenuButtonClick} />
+          </div>
         </div>
       </div>
     </div>
