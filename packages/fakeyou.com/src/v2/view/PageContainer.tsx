@@ -82,6 +82,7 @@ import { ProductUsageInfoPage } from "./pages/product_usage_info/ProductUsageInf
 import VcModelViewPage from "./pages/vc/vc_model_view/VcModelViewPage";
 import VcModelEditPage from "./pages/vc/vc_model_edit/VcModelEditPage";
 import VcModelDeletePage from "./pages/vc/vc_model_delete/VcModelDeletePage";
+import MobileMenu from "components/layout/MobileMenu/MobileMenu";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -189,17 +190,12 @@ class PageContainer extends React.Component<Props, State> {
   public render() {
     return (
       <div id="wrapper">
+        <div id="overlay"></div>
         <SideNav />
 
         <div id="page-content-wrapper">
-          {/* <TopNav
-            logoutHandler={this.logout}
-            sessionWrapper={this.props.sessionWrapper}
-            querySessionCallback={this.props.querySessionAction}
-            querySessionSubscriptionsCallback={
-              this.props.querySessionSubscriptionsAction
-            }
-          /> */}
+          <MobileMenu />
+
           <Switch>
             <Route path="/firehose">
               <FirehoseEventListPage

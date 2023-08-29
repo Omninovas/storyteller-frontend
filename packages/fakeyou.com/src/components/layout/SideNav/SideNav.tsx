@@ -8,13 +8,43 @@ import {
 } from "@fortawesome/pro-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Button from "components/common/Button/Button";
-import useMenuToggleWithEffect from "hooks/useMenuToggle/useMenuToggle";
-import React from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link, NavLink } from "react-router-dom";
 
 interface SideNavProps {}
 
 export default function SideNav(props: SideNavProps) {
+  const handleNavLinkClick = () => {
+    const wrapper = document.getElementById("wrapper");
+
+    if (window.innerWidth < 1200) {
+      if (wrapper) {
+        wrapper.classList.toggle("toggled");
+      }
+    }
+  };
+
+  useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent) => {
+      const wrapper = document.getElementById("wrapper");
+      const overlay = document.getElementById("overlay");
+
+      if (
+        (!wrapper?.contains(event.target as Node) ||
+          overlay?.contains(event.target as Node)) &&
+        window.innerWidth < 1200
+      ) {
+        wrapper?.classList.remove("toggled");
+      }
+    };
+
+    document.addEventListener("click", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("click", handleOutsideClick);
+    };
+  }, []);
+
   return (
     <div id="sidebar-wrapper">
       <ul className="sidebar-nav">
@@ -34,7 +64,11 @@ export default function SideNav(props: SideNavProps) {
         <hr className="my-4" />
         <li className="sidebar-heading">Speech Generation</li>
         <li>
-          <NavLink to="/tts" activeClassName="active-link">
+          <NavLink
+            to="/tts"
+            activeClassName="active-link"
+            onClick={handleNavLinkClick}
+          >
             <FontAwesomeIcon
               icon={faMessageDots}
               className="sidebar-heading-icon"
@@ -43,7 +77,11 @@ export default function SideNav(props: SideNavProps) {
           </NavLink>
         </li>
         <li>
-          <NavLink to="/voice-conversion" activeClassName="active-link">
+          <NavLink
+            to="/voice-conversion"
+            activeClassName="active-link"
+            onClick={handleNavLinkClick}
+          >
             <FontAwesomeIcon
               icon={faWaveformLines}
               className="sidebar-heading-icon"

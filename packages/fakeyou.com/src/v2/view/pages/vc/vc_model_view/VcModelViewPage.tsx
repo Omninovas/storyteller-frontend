@@ -20,7 +20,6 @@ import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapp
 import { RatingButtons } from "v2/view/_common/ratings/RatingButtons";
 import { RatingStats } from "v2/view/_common/ratings/RatingStats";
 import ShareButton from "components/common/ShareButton/ShareButton";
-import PageContainer from "components/common/PageContainer/PageContainer";
 import { VcModelListSearch } from "../vc_model_list/components/VcModelListSearchComponent";
 import {
   ListVoiceConversionModels,
@@ -45,7 +44,7 @@ import {
 } from "@storyteller/components/src/api/voice_conversion/EnqueueVoiceConversion";
 import { Analytics } from "common/Analytics";
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
-import MenuToggle from "components/layout/SideNav/MenuToggle";
+import MobileMenu from "components/layout/MobileMenu/MobileMenu";
 
 interface VcModelViewPageProps {
   sessionWrapper: SessionWrapper;

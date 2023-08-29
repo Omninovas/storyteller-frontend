@@ -70,7 +70,6 @@ import { RatingButtons } from "../../../_common/ratings/RatingButtons";
 import { RatingStats } from "../../../_common/ratings/RatingStats";
 import { SearchOmnibar } from "./search/SearchOmnibar";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
-import MenuToggle from "components/layout/SideNav/MenuToggle";
 
 export interface EnqueueJobResponsePayload {
   success: boolean;
@@ -510,7 +509,6 @@ function TtsModelListPage(props: Props) {
 
   return (
     <motion.div initial="hidden" animate="visible" variants={container}>
-      <MenuToggle />
       {bootstrapLanguageNotice}
 
       {pleaseFollowNotice}

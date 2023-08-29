@@ -34,7 +34,7 @@
 
 #page-content-wrapper {
   width: 100%;
-  position: absolute;
+  position: relative;
 }
 
 #wrapper.toggled #page-content-wrapper {
@@ -113,7 +113,25 @@
   background-color: $secondary;
 }
 
-@media (min-width: 1200px) {
+#overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-black background */
+  z-index: 900; /* Appear on top of the content */
+}
+.toggled #page-content-wrapper {
+  position: relative;
+  z-index: 2; /* Ensure content is above the overlay */
+}
+.toggled #overlay {
+  display: block;
+}
+
+@media (min-width: 992px) {
   #wrapper {
     padding-left: 260px;
   }
