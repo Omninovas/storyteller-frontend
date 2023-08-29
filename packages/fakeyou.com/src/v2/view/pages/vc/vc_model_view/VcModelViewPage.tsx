@@ -45,6 +45,7 @@ import {
 } from "@storyteller/components/src/api/voice_conversion/EnqueueVoiceConversion";
 import { Analytics } from "common/Analytics";
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
+import MenuToggle from "components/layout/SideNav/MenuToggle";
 
 interface VcModelViewPageProps {
   sessionWrapper: SessionWrapper;

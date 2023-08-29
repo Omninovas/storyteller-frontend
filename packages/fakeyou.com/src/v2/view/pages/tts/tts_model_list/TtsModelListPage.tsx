@@ -7,7 +7,10 @@ import { SessionTtsModelUploadResultList } from "../../../_common/SessionTtsMode
 import { SessionW2lInferenceResultList } from "../../../_common/SessionW2lInferenceResultsList";
 import { SessionW2lTemplateUploadResultList } from "../../../_common/SessionW2lTemplateUploadResultsList";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
-import { FrontendInferenceJobType, InferenceJob } from "@storyteller/components/src/jobs/InferenceJob";
+import {
+  FrontendInferenceJobType,
+  InferenceJob,
+} from "@storyteller/components/src/jobs/InferenceJob";
 import { TtsInferenceJob } from "@storyteller/components/src/jobs/TtsInferenceJobs";
 import { TtsModelUploadJob } from "@storyteller/components/src/jobs/TtsModelUploadJobs";
 import { W2lInferenceJob } from "@storyteller/components/src/jobs/W2lInferenceJobs";
@@ -67,6 +70,7 @@ import { RatingButtons } from "../../../_common/ratings/RatingButtons";
 import { RatingStats } from "../../../_common/ratings/RatingStats";
 import { SearchOmnibar } from "./search/SearchOmnibar";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
+import MenuToggle from "components/layout/SideNav/MenuToggle";
 
 export interface EnqueueJobResponsePayload {
   success: boolean;
@@ -93,7 +97,10 @@ interface Props {
   isShowingBootstrapLanguageNotice: boolean;
   clearBootstrapLanguageNotice: () => void;
 
-  enqueueInferenceJob: (jobToken: string, frontendInferenceJobType: FrontendInferenceJobType) => void;
+  enqueueInferenceJob: (
+    jobToken: string,
+    frontendInferenceJobType: FrontendInferenceJobType
+  ) => void;
   inferenceJobs: Array<InferenceJob>;
   inferenceJobsByCategory: Map<FrontendInferenceJobType, Array<InferenceJob>>;
 
@@ -303,11 +310,13 @@ function TtsModelListPage(props: Props) {
       setMaybeTtsError(undefined);
 
       if (response.inference_job_token_type === "generic") {
-        props.enqueueInferenceJob(response.inference_job_token, FrontendInferenceJobType.TextToSpeech);
+        props.enqueueInferenceJob(
+          response.inference_job_token,
+          FrontendInferenceJobType.TextToSpeech
+        );
       } else {
         props.enqueueTtsJob(response.inference_job_token);
       }
-
     } else if (GenerateTtsAudioIsError(response)) {
       setMaybeTtsError(response.error);
     }
@@ -469,7 +478,8 @@ function TtsModelListPage(props: Props) {
   }
 
   // NB: If the text is too long, don't allow submission
-  let remainingCharactersButtonDisabled = props.textBuffer.trim().length > 
+  let remainingCharactersButtonDisabled =
+    props.textBuffer.trim().length >
     props.sessionSubscriptionsWrapper.ttsMaximumLength();
 
   let noTextInputButtonDisabled = props.textBuffer.trim() === "";
@@ -500,6 +510,7 @@ function TtsModelListPage(props: Props) {
 
   return (
     <motion.div initial="hidden" animate="visible" variants={container}>
+      <MenuToggle />
       {bootstrapLanguageNotice}
 
       {pleaseFollowNotice}
@@ -615,7 +626,11 @@ function TtsModelListPage(props: Props) {
                     </h4>
                     <div className="d-flex flex-column gap-3 session-tts-section">
                       <SessionTtsInferenceResultList
-                        inferenceJobs={props.inferenceJobsByCategory.get(FrontendInferenceJobType.TextToSpeech)!}
+                        inferenceJobs={
+                          props.inferenceJobsByCategory.get(
+                            FrontendInferenceJobType.TextToSpeech
+                          )!
+                        }
                         ttsInferenceJobs={props.ttsInferenceJobs}
                         sessionSubscriptionsWrapper={
                           props.sessionSubscriptionsWrapper

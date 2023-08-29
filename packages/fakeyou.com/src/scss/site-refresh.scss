@@ -135,7 +135,7 @@ styles with important tags:
   }
 
   .container {
-    max-width: 1080px !important;
+    max-width: 1280px !important;
   }
 
   .container,
@@ -1528,12 +1528,8 @@ textarea {
       padding-left: var(--bs-gutter-x, 1rem);
       margin-right: auto;
       margin-left: auto;
-      max-width: 1080px;
+      max-width: 1280px;
       border-radius: 0.5rem;
-
-      &.full-width {
-        max-width: 1280px;
-      }
     }
 
     .panel {

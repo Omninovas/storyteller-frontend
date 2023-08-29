@@ -1,13 +1,16 @@
+import { faDiscord } from "@fortawesome/free-brands-svg-icons";
 import {
+  faBookOpen,
   faMessageDots,
+  faTrophy,
   faVideo,
   faWaveformLines,
 } from "@fortawesome/pro-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Button from "components/common/Button/Button";
+import useMenuToggleWithEffect from "hooks/useMenuToggle/useMenuToggle";
 import React from "react";
-import { Link } from "react-router-dom";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 
 interface SideNavProps {}
 
@@ -57,6 +60,27 @@ export default function SideNav(props: SideNavProps) {
           </NavLink>
         </li>
         <hr className="mb-4 mt-3" />
+        <li className="sidebar-heading">Community</li>
+        <li>
+          <a href="https://fakeyou.com">
+            <FontAwesomeIcon
+              icon={faDiscord}
+              className="sidebar-heading-icon"
+            />
+            Discord
+          </a>
+          <a href="https://fakeyou.com">
+            <FontAwesomeIcon icon={faTrophy} className="sidebar-heading-icon" />
+            Leaderboard
+          </a>
+          <a href="https://fakeyou.com">
+            <FontAwesomeIcon
+              icon={faBookOpen}
+              className="sidebar-heading-icon"
+            />
+            Guide
+          </a>
+        </li>
       </ul>
     </div>
   );

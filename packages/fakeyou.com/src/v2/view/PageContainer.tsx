@@ -15,7 +15,7 @@ import { ProfilePage } from "./pages/profile/profile_view/ProfilePage";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
 import { SignupPage } from "./pages/signup/SignupPage";
-import { Switch, Route } from "react-router-dom";
+import { withRouter, Switch, Route } from "react-router-dom";
 import { TermsPage } from "./pages/about/terms_page/TermsPage";
 import { TtsInferenceJob, W2lInferenceJob } from "../../App";
 import { TtsModelDeletePage } from "./pages/tts/tts_model_delete/TtsModelDeletePage";
@@ -55,7 +55,6 @@ import { ModerationTtsCategoryEditPage } from "./pages/moderation/categories/Mod
 import { ModerationCategoryDeletePage } from "./pages/moderation/categories/ModerationCategoryDeletePage";
 import { TtsCategoryType } from "../../AppWrapper";
 import { PatronPage } from "./pages/patrons/PatronPage";
-import ScrollToTop from "./_common/ScrollToTop";
 import { Language } from "@storyteller/components/src/i18n/Language";
 import { VoiceCloneRequestPage } from "./pages/clone_voice_requests/VoiceCloneRequestPage";
 import { VocodesPage } from "./pages/vocodes/VocodesPage";
@@ -191,7 +190,9 @@ class PageContainer extends React.Component<Props, State> {
     return (
       <div id="wrapper">
         <SideNav />
-        {/* <TopNav
+
+        <div id="page-content-wrapper">
+          {/* <TopNav
             logoutHandler={this.logout}
             sessionWrapper={this.props.sessionWrapper}
             querySessionCallback={this.props.querySessionAction}
@@ -199,7 +200,6 @@ class PageContainer extends React.Component<Props, State> {
               this.props.querySessionSubscriptionsAction
             }
           /> */}
-        <div id="page-content-wrapper">
           <Switch>
             <Route path="/firehose">
               <FirehoseEventListPage
