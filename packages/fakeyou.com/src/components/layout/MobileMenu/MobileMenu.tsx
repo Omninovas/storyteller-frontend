@@ -28,7 +28,11 @@ export default function MobileMenu() {
             />
           </div>
           <div className="d-flex col-4 justify-content-center align-items-center">
-            FakeYou
+            <img
+              src="/fakeyou/FakeYou-Logo-Mobile.png"
+              alt="FakeYou Mobile Logo"
+              height="36"
+            />
           </div>
           <div className="d-flex col-4 justify-content-end">
             <Button label="Sign Up" small onClick={handleMenuButtonClick} />

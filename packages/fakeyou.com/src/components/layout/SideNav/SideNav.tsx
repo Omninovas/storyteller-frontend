@@ -94,7 +94,11 @@ export default function SideNav(props: SideNavProps) {
         <hr className="mb-4 mt-3" />
         <li className="sidebar-heading">Video Generation</li>
         <li>
-          <NavLink to="/video" activeClassName="active-link">
+          <NavLink
+            to="/video"
+            activeClassName="active-link"
+            onClick={handleNavLinkClick}
+          >
             <FontAwesomeIcon icon={faVideo} className="sidebar-heading-icon" />
             Video Lipsync
           </NavLink>
@@ -122,26 +126,6 @@ export default function SideNav(props: SideNavProps) {
           </a>
         </li>
         <hr className="mb-3 mt-3" />
-        <li>
-          <NavLink
-            to="/pricing"
-            activeClassName="active-link"
-            onClick={handleNavLinkClick}
-          >
-            <FontAwesomeIcon icon={faStar} className="sidebar-heading-icon" />
-            Pricing
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            to="/pricing"
-            activeClassName="active-link"
-            onClick={handleNavLinkClick}
-          >
-            <FontAwesomeIcon icon={faStar} className="sidebar-heading-icon" />
-            Pricing
-          </NavLink>
-        </li>
         <li>
           <NavLink
             to="/pricing"
