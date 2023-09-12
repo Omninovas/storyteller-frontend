@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { AboutPage } from "./pages/about/about_page/AboutPage";
 import { GuidePage } from "./pages/about/guide_page/GuidePage";
 import { FirehoseEventListPage } from "./pages/firehose/FirehoseEventListPage";
@@ -198,7 +198,7 @@ class PageContainer extends React.Component<Props, State> {
           />
 
           <ScrollToTop />
-
+          <Suspense fallback={<></>}>
           <Switch>
             <Route path="/firehose">
               <FirehoseEventListPage
@@ -671,8 +671,10 @@ class PageContainer extends React.Component<Props, State> {
                   this.props.sessionSubscriptionsWrapper
                 }
               />
+              
             </Route>
           </Switch>
+          </Suspense>
 
           <FooterNav sessionWrapper={this.props.sessionWrapper} />
         </div>
