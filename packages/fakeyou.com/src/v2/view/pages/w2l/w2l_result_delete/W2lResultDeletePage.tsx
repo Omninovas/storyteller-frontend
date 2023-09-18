@@ -3,6 +3,7 @@ import { ApiConfig } from "@storyteller/components";
 import { WebUrl } from "../../../../../common/WebUrl";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { useParams, Link, useHistory } from "react-router-dom";
+import { useLocalize } from 'hooks';
 import {
   GetW2lResult,
   GetW2lResultIsOk,
@@ -16,6 +17,7 @@ interface Props {
 }
 
 function W2lResultDeletePage(props: Props) {
+  const { t } = useLocalize("W2lResultDeletePage");
   const history = useHistory();
   PosthogClient.recordPageview();
 
@@ -90,9 +92,9 @@ function W2lResultDeletePage(props: Props) {
     !!w2lInferenceResult?.maybe_moderator_fields?.mod_deleted_at ||
     !!w2lInferenceResult?.maybe_moderator_fields?.result_creator_deleted_at;
 
-  const h1Title = currentlyDeleted ? "Undelete Result?" : "Delete Result?";
+  const h1Title = currentlyDeleted ? t("hero.titleUndelete") : t("hero.titleDelete");
 
-  const buttonTitle = currentlyDeleted ? "Confirm Undelete" : "Confirm Delete";
+  const buttonTitle = currentlyDeleted ? t("hero.buttonUndelete") : t("hero.buttonDelete");
 
   const buttonCss = currentlyDeleted
     ? "btn btn-primary w-100"
@@ -109,7 +111,7 @@ function W2lResultDeletePage(props: Props) {
       <div className="container pt-5 pb-4 px-md-4 px-lg-5 px-xl-3">
         <h1 className=" fw-bold">{h1Title}</h1>
         <div className="pt-3">
-          <Link to={templateResultLink}>&lt; Back to result</Link>
+          <Link to={templateResultLink}>&lt; { t("hero.link") }</Link>
         </div>
       </div>
 
@@ -120,25 +122,25 @@ function W2lResultDeletePage(props: Props) {
               <thead>
                 <tr>
                   <th>
-                    <abbr title="Detail">Detail</abbr>
+                    <abbr title="Detail">{ t("form.detailHeading") }</abbr>
                   </th>
                   <th>
-                    <abbr title="Value">Value</abbr>
+                    <abbr title="Value">{ t("form.valueHeading") }</abbr>
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th>Creator</th>
+                  <th>{ t("form.creatorHeading") }</th>
                   <td>{creatorLink}</td>
                 </tr>
                 <tr>
-                  <th>Template title</th>
+                  <th>{ t("form.templateTitleHeading") }</th>
                   <td>{w2lInferenceResult?.template_title}</td>
                 </tr>
                 <tr>
-                  <th>Duration</th>
-                  <td>{durationSeconds} seconds</td>
+                  <th>{ t("form.durationHeading") }</th>
+                  <td>{durationSeconds} { t("form.seconds") }</td>
                 </tr>
               </tbody>
             </table>

@@ -1,0 +1,17 @@
+{
+  "hero": {
+    "titleUndelete": "Undelete Result?",
+    "titleDelete": "Delete Result?",
+    "link": "Back to result",
+  },
+  "form": {
+    "detailHeading": "Detail",
+    "valueHeading": "Value",
+    "creatorHeading": "Creator",
+    "durationHeading": "Duration",
+    "seconds": "seconds",
+    "templateTitleHeading": "Template title",
+    "buttonUndelete": "Confirm Undelete",
+    "buttonDelete": "Confirm Delete",
+  }
+}

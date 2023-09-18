@@ -1,0 +1,12 @@
+{
+  "hero": {
+    "title": "Edit Result Visibility",
+    "link": "Back to result"
+  },
+  "form": {
+    "visibilityLabel": " Result Visibility",
+    "publicOption": "Public (visible from your profile)",
+    "unlistedOption": "Unlisted (shareable URLs)",
+    "button": "Update"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "content": {
+    "title": "Edit Template",
+    "backLink": "Back to template",
+    "templateTitle": "Template title",
+    "templateTitlePlaceholder": "Template title",
+    "descriptionLabel": "Description (supports Markdown)",
+    "descriptionLabelPlaceholder": "Model description (ie. source of data, training duration, etc)",
+    "visibilityLabel": "Template Visibility",
+    "optionPublic": "Public (visible from your profile)",
+    "optionUnlisted": "Unlisted (shareable URLs)",
+    "buttonUpdate": "Update Template"
+  }
+}

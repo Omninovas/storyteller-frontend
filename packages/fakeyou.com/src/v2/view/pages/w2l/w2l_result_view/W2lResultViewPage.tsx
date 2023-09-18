@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { Gravatar } from "@storyteller/components/src/elements/Gravatar";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { useParams, Link } from "react-router-dom";
+import { useLocalize } from 'hooks';
 import { ReportDiscordLink } from "../../../_common/DiscordReportLink";
 import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
 import { HiddenIconFc } from "../../../_icons/HiddenIcon";
@@ -27,6 +28,7 @@ interface Props {
 }
 
 function W2lResultViewPage(props: Props) {
+  const { t } = useLocalize("W2lResultViewPage");
   let { token } = useParams() as { token: string };
 
   PosthogClient.recordPageview();
@@ -56,7 +58,7 @@ function W2lResultViewPage(props: Props) {
   const documentTitle =
     w2lInferenceResult?.template_title === undefined
       ? undefined
-      : `Deep Fake ${w2lInferenceResult.template_title} Lip Sync Video Result`;
+      : `${ t("document.titlePt1") } ${w2lInferenceResult.template_title} ${ t("document.titlePt2") }`;
   usePrefixedDocumentTitle(documentTitle);
 
   if (notFoundState) {
@@ -64,11 +66,11 @@ function W2lResultViewPage(props: Props) {
       <div className="container py-5">
         <div className="py-5">
           <h1 className="fw-semibold text-center mb-4">
-            Template result not found
+            { t("noResult.title") }
           </h1>
           <div className="text-center">
             <Link className="btn btn-primary" to="/">
-              Back to main
+              { t("noResult.back") }
             </Link>
           </div>
         </div>
@@ -106,47 +108,47 @@ function W2lResultViewPage(props: Props) {
       <>
         <div className="container-panel pt-3 pb-5">
           <div className="panel p-3 p-lg-4">
-            <h2 className="panel-title fw-bold">Moderator Details</h2>
+            <h2 className="panel-title fw-bold">{ t("modRows.title") }</h2>
             <div className="py-6">
               <table className="table">
                 <tbody>
                   <tr>
-                    <th>Template creator is banned</th>
+                    <th>{ t("modRows.bannedTemplateCreator") }</th>
                     <td>
                       {w2lInferenceResult?.maybe_moderator_fields
                         ?.template_creator_is_banned
-                        ? "banned"
-                        : "good standing"}
+                        ? t("modRows.standingBanned")
+                        : t("modRows.standingGood") }
                     </td>
                   </tr>
                   <tr>
-                    <th>Result creator is banned (if user)</th>
+                    <th>{ t("modRows.bannedResultCreator") }</th>
                     <td>
                       {w2lInferenceResult?.maybe_moderator_fields
                         ?.result_creator_is_banned_if_user
-                        ? "banned"
-                        : "good standing"}
+                        ? t("modRows.standingBanned")
+                        : t("modRows.standingGood") }
                     </td>
                   </tr>
                   <tr>
-                    <th>Result creator IP address</th>
+                    <th>{ t("modRows.resultCreatorIP") }</th>
                     <td>
                       {w2lInferenceResult?.maybe_moderator_fields
-                        ?.result_creator_ip_address || "server error"}
+                        ?.result_creator_ip_address || t("modRows.serverError") }
                     </td>
                   </tr>
                   <tr>
-                    <th>Mod deleted at (UTC)</th>
+                    <th>{ t("modRows.modDeletedAt") }</th>
                     <td>
                       {w2lInferenceResult?.maybe_moderator_fields
-                        ?.mod_deleted_at || "not deleted"}
+                        ?.mod_deleted_at || t("modRows.notDeleted") }
                     </td>
                   </tr>
                   <tr>
-                    <th>Result creator deleted at (UTC)</th>
+                    <th>{ t("modRows.resultCreatorDeltedAt") }</th>
                     <td>
                       {w2lInferenceResult?.maybe_moderator_fields
-                        ?.result_creator_deleted_at || "not deleted"}
+                        ?.result_creator_deleted_at || t("modRows.notDeleted") }
                     </td>
                   </tr>
                 </tbody>
@@ -162,7 +164,7 @@ function W2lResultViewPage(props: Props) {
     templateName = `Template: ${w2lInferenceResult.template_title}`;
   }
 
-  let creatorDetails = <span>Anonymous user</span>;
+  let creatorDetails = <span>{ t("result.anonymousUser") }</span>;
   if (!!w2lInferenceResult.maybe_creator_user_token) {
     let creatorLink = `/profile/${w2lInferenceResult.maybe_creator_username}`;
     creatorDetails = (
@@ -180,7 +182,7 @@ function W2lResultViewPage(props: Props) {
     );
   }
 
-  let templateCreatorDetails = <span>Anonymous user</span>;
+  let templateCreatorDetails = <span>{ t("result.anonymousUser") }</span>;
   if (!!w2lInferenceResult.maybe_template_creator_user_token) {
     let templateCreatorLink = `/profile/${w2lInferenceResult.maybe_template_creator_username}`;
     templateCreatorDetails = (
@@ -205,11 +207,11 @@ function W2lResultViewPage(props: Props) {
   let resultVisibility =
     w2lInferenceResult?.creator_set_visibility === "hidden" ? (
       <span>
-        Hidden <HiddenIconFc />
+        { t("result.visibilityHidden") } <HiddenIconFc />
       </span>
     ) : (
       <span>
-        Public <VisibleIconFc />
+        { t("result.visibilityPublic") } <VisibleIconFc />
       </span>
     );
 
@@ -218,8 +220,8 @@ function W2lResultViewPage(props: Props) {
     !!w2lInferenceResult?.maybe_moderator_fields?.result_creator_deleted_at;
 
   const deleteButtonTitle = currentlyDeleted
-    ? "Undelete Result?"
-    : "Delete Result?";
+    ? t("result.buttonUndelete")
+    : t("result.buttonDelete");
 
   const deleteButtonCss = currentlyDeleted
     ? "btn btn-secondary w-100"
@@ -238,7 +240,7 @@ function W2lResultViewPage(props: Props) {
           to={WebUrl.w2lResultEditPage(token)}
         >
           <FontAwesomeIcon icon={faEdit} className="me-2" />
-          Edit Result Visibility
+          { t("form.editVisibility") }
         </Link>
       </>
     );
@@ -265,13 +267,13 @@ function W2lResultViewPage(props: Props) {
   return (
     <div>
       <div className="container py-5 px-md-4 px-lg-5 px-xl-3">
-        <h1 className=" fw-bold text-center text-lg-start">Lipsync Result</h1>
+        <h1 className=" fw-bold text-center text-lg-start">{ t("result.title") }</h1>
       </div>
 
       <div className="container">
         <video width="100%" height="auto" controls={true} className="rounded">
           <source src={videoLink} />
-          Your device doesn't support video.
+          { t("result.videoUnsupported") }
         </video>
       </div>
 
@@ -283,26 +285,26 @@ function W2lResultViewPage(props: Props) {
         >
           {" "}
           <FontAwesomeIcon icon={faDownload} className="me-2" />
-          Download File
+          { t("result.downloadFile") }
         </a>
       </div>
 
       <div className="container-panel pt-5 pb-5">
         <div className="panel p-3 p-lg-4">
-          <h2 className="panel-title fw-bold">Result Details</h2>
+          <h2 className="panel-title fw-bold">{ t("details.title") }</h2>
           <div className="py-6">
             <table className="table">
               <tbody>
                 <tr>
-                  <th>Creator</th>
+                  <th>{ t("details.creator") }</th>
                   <td>{creatorDetails}</td>
                 </tr>
                 <tr>
-                  <th>Duration</th>
-                  <td>{durationSeconds} seconds</td>
+                  <th>{ t("details.duration") }</th>
+                  <td>{durationSeconds} { t("details.seconds") }</td>
                 </tr>
                 <tr>
-                  <th>Visibility</th>
+                  <th>{ t("details.visibility") }</th>
                   <td>{resultVisibility}</td>
                 </tr>
               </tbody>
@@ -313,22 +315,22 @@ function W2lResultViewPage(props: Props) {
 
       <div className="container-panel pt-3 pb-5">
         <div className="panel p-3 p-lg-4">
-          <h2 className="panel-title fw-bold"> Template Details </h2>
+          <h2 className="panel-title fw-bold">{ t("template.title") }</h2>
           <div className="py-6">
             <table className="table">
               <tbody>
                 <tr>
-                  <th>Template used</th>
+                  <th>{ t("template.used") }</th>
                   <td>
                     <Link to={templateLink}>{templateName}</Link>
                   </td>
                 </tr>
                 <tr>
-                  <th>Template creator</th>
+                  <th>{ t("template.creator") }</th>
                   <td>{templateCreatorDetails}</td>
                 </tr>
                 <tr>
-                  <th>Dimensions</th>
+                  <th>{ t("template.dimensions") }</th>
                   <td>
                     {w2lInferenceResult?.frame_width} x{" "}
                     {w2lInferenceResult?.frame_height}
@@ -354,7 +356,7 @@ function W2lResultViewPage(props: Props) {
 
       <div className="container-panel pt-4 pb-5">
         <div className="panel p-3 p-lg-4">
-          <h2 className="fw-bold panel-title">Comments</h2>
+          <h2 className="fw-bold panel-title">{ t("result.comments") }</h2>
           <div className="py-6">
             <CommentComponent
               entityType="user"

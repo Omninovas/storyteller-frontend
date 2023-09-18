@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { ApiConfig } from "@storyteller/components";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { useParams, Link, useHistory } from "react-router-dom";
+import { useLocalize } from 'hooks';
 import { WebUrl } from "../../../../../common/WebUrl";
 import { VisibleIconFc } from "../../../_icons/VisibleIcon";
 import { HiddenIconFc } from "../../../_icons/HiddenIcon";
@@ -57,6 +58,7 @@ interface Props {
 }
 
 function W2lResultEditPage(props: Props) {
+  const { t } = useLocalize("W2lResultEditPage");
   let { token }: { token: string } = useParams();
   PosthogClient.recordPageview();
 
@@ -149,9 +151,9 @@ function W2lResultEditPage(props: Props) {
   return (
     <div>
       <div className="container pb-4 pt-5 px-md-4 px-lg-5 px-xl-3">
-        <h1 className=" fw-bold">Edit Result Visibility</h1>
+        <h1 className=" fw-bold">{ t("hero.title") }</h1>
         <div className="pt-3">
-          <Link to={resultLink}>&lt; Back to result </Link>
+          <Link to={resultLink}>&lt; {t("hero.link")} </Link>
         </div>
       </div>
 
@@ -161,7 +163,7 @@ function W2lResultEditPage(props: Props) {
             <fieldset disabled={isDisabled}>
               <div>
                 <label className="sub-title">
-                  Result Visibility&nbsp;{visibilityIcon}
+                  {t("form.visibilityLabel")}&nbsp;{visibilityIcon}
                 </label>
                 <div className="form-group">
                   <select
@@ -171,9 +173,9 @@ function W2lResultEditPage(props: Props) {
                     className="form-control"
                   >
                     <option value="public">
-                      Public (visible from your profile)
+                      { t("form.publicOption") }
                     </option>
-                    <option value="hidden">Unlisted (shareable URLs)</option>
+                    <option value="hidden">{ t("form.unlistedOption") }</option>
                   </select>
                 </div>
               </div>
@@ -181,7 +183,7 @@ function W2lResultEditPage(props: Props) {
           </div>
         </div>
         <div className="container pb-5">
-          <button className="btn btn-primary w-100">Update</button>
+          <button className="btn btn-primary w-100">{ t("form.button") }</button>
         </div>
       </form>
     </div>

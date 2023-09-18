@@ -1,0 +1,48 @@
+{
+  "document": {
+    "titlePt1": "Deep Fake",
+    "titlePt2": "Lip Sync Video Result",
+  },
+  "noResult": {
+    "title": "Template result not found",
+    "back": "Back to main"
+  },
+  "modRows": {
+    "title": "Moderator Details",
+    "bannedTemplateCreator": "Template creator is banned",
+    "bannedResultCreator": "Result creator is banned (if user)",
+    "standingBanned": "banned",
+    "standingGood": "good standing",
+    "resultCreatorIP": "Result creator IP address",
+    "serverError": "server error",
+    "notDeleted": "not deleted",
+    "modDeletedAt": "Mod deleted at (UTC)",
+    "resultCreatorDeltedAt": "Result creator deleted at (UTC)"
+  },
+  "result": {
+    "title": "Lipsync Result",
+    "videoUnsupported": "Your device doesn't support video.",
+    "downloadFile": "Download File",
+    "anonymousUser": "Anonymous user",
+    "visibilityHidden": "Hidden",
+    "visibilityPublic": "Public",
+    "buttonUndelete": "Undelete Result?",
+    "buttonDelete": "Delete Result?",
+    "editVisibility": "Edit Result Visibility",
+    "comments": "Comments"
+  },
+  "details": {
+    "title": "Result Details",
+    "creator": "Creator",
+    "duration": "Duration",
+    "seconds": "seconds",
+    "visibility": "Visibility"
+  },
+  "template": {
+    "title": "Template Details",
+    "used": "Template used",
+    "creator": "Template creator",
+    "dimensions": "Dimensions",
+    "comments": "Comments"
+  }
+}

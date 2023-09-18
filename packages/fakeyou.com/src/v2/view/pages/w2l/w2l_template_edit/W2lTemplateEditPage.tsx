@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { ApiConfig } from "@storyteller/components";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { useParams, useHistory } from "react-router-dom";
+import { useLocalize } from 'hooks';
 import { WebUrl } from "../../../../../common/WebUrl";
 import { VisibleIconFc } from "../../../_icons/VisibleIcon";
 import { HiddenIconFc } from "../../../_icons/HiddenIcon";
@@ -21,6 +22,7 @@ interface Props {
 }
 
 function W2lTemplateEditPage(props: Props) {
+  const { t } = useLocalize("W2lTemplateEditPage");
   let { templateToken }: { templateToken: string } = useParams();
 
   const history = useHistory();
@@ -123,10 +125,10 @@ function W2lTemplateEditPage(props: Props) {
     <div>
       <div className="container pt-5 pb-4 px-lg-5 px-xl-3">
         <div className="d-flex flex-column">
-          <h1 className=" fw-bold">Edit Template</h1>
+          <h1 className=" fw-bold">{ t("content.title") }</h1>
         </div>
         <div className="mt-3">
-          <BackLink link={templateLink} text="Back to template" />
+          <BackLink link={templateLink} text={ t("content.backLink") } />
         </div>
       </div>
 
@@ -136,13 +138,13 @@ function W2lTemplateEditPage(props: Props) {
             <div className="panel p-3 py-4 p-lg-4">
               <div className="d-flex flex-column gap-4">
                 <div>
-                  <label className="sub-title">Template title</label>
+                  <label className="sub-title">{ t("content.templateTitle") }</label>
                   <div className="form-group">
                     <input
                       onChange={handleTitleChange}
                       className="form-control"
                       type="text"
-                      placeholder="Template title"
+                      placeholder={ t("content.templateTitlePlaceholder") }
                       value={title}
                     />
                   </div>
@@ -151,13 +153,13 @@ function W2lTemplateEditPage(props: Props) {
 
                 <div>
                   <label className="sub-title">
-                    Description (supports Markdown)
+                    { t("content.descriptionLabel") }
                   </label>
                   <div className="form-group">
                     <textarea
                       onChange={handleDescriptionMarkdownChange}
                       className="form-control"
-                      placeholder="Model description (ie. source of data, training duration, etc)"
+                      placeholder={ t("content.descriptionLabelPlaceholder") }
                       value={descriptionMarkdown}
                       rows={5}
                     />
@@ -166,7 +168,7 @@ function W2lTemplateEditPage(props: Props) {
 
                 <div>
                   <label className="sub-title">
-                    Template Visibility&nbsp;{visibilityIcon}
+                    { t("content.visiblityLabel") }&nbsp;{visibilityIcon}
                   </label>
                   <div className="form-group">
                     <select
@@ -176,9 +178,9 @@ function W2lTemplateEditPage(props: Props) {
                       className="form-control"
                     >
                       <option value="public">
-                        Public (visible from your profile)
+                        { t("content.optionPublic") }
                       </option>
-                      <option value="hidden">Unlisted (shareable URLs)</option>
+                      <option value="hidden">{ t("content.optionUnlisted") }</option>
                     </select>
                   </div>
                 </div>
@@ -187,7 +189,7 @@ function W2lTemplateEditPage(props: Props) {
           </div>
 
           <div className="container pb-5">
-            <button className="btn btn-primary w-100">Update Template</button>
+            <button className="btn btn-primary w-100">{ t("content.buttonUpdate") }</button>
           </div>
         </fieldset>
       </form>
