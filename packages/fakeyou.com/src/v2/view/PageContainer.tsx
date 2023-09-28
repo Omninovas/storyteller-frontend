@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { AboutPage } from "./pages/about/about_page/AboutPage";
 import { GuidePage } from "./pages/about/guide_page/GuidePage";
 import { FirehoseEventListPage } from "./pages/firehose/FirehoseEventListPage";
@@ -81,6 +81,8 @@ import { VoiceConversionModelListItem } from "@storyteller/components/src/api/vo
 import { CommunityCommissionsPage } from "./pages/contest/CommunityCommissionsPage";
 import { ProductUsageInfoPage } from "./pages/product_usage_info/ProductUsageInfoPage";
 import { TestingPage } from "./pages/testing/TestingPage";
+
+import { Spinner } from "components/common";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -187,6 +189,7 @@ class PageContainer extends React.Component<Props, State> {
 
   public render() {
     return (
+      <Suspense fallback={<Spinner {...{ className: "app-suspense-spinner" }}/>}>
       <div id="main" className="mainwrap">
         <div id="viewable">
           <TopNav
@@ -686,10 +689,10 @@ class PageContainer extends React.Component<Props, State> {
               />
             </Route>
           </Switch>
-
           <FooterNav sessionWrapper={this.props.sessionWrapper} />
         </div>
       </div>
+      </Suspense>
     );
   }
 }

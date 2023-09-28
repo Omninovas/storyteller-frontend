@@ -5,7 +5,7 @@ import { i18n2 } from "App";
 export default function useLocalize(nameSpace: string) {
   return { 
     oldT,
-    ...useTranslation(nameSpace,{ i18n: i18n2, useSuspense: false })
+    ...useTranslation(nameSpace,{ i18n: i18n2 })
   };
 };
 

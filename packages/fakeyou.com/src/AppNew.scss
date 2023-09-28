@@ -90,6 +90,12 @@ $headings-font-family: "Fira Sans", sans-serif;
     }
   }
 
+  .app-suspense-spinner {
+    position: absolute;
+    margin: auto;
+    inset: 50%;
+  }
+
   .social {
     img {
       max-width: 70px;
