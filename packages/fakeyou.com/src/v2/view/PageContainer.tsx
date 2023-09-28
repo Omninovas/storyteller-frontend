@@ -81,8 +81,9 @@ import { VoiceConversionModelListItem } from "@storyteller/components/src/api/vo
 import { CommunityCommissionsPage } from "./pages/contest/CommunityCommissionsPage";
 import { ProductUsageInfoPage } from "./pages/product_usage_info/ProductUsageInfoPage";
 import { TestingPage } from "./pages/testing/TestingPage";
-
-import { Spinner } from "components/common";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
+// import { Spinner } from "components/common";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -189,509 +190,532 @@ class PageContainer extends React.Component<Props, State> {
 
   public render() {
     return (
-      <Suspense fallback={<Spinner {...{ className: "app-suspense-spinner" }}/>}>
-      <div id="main" className="mainwrap">
-        <div id="viewable">
-          <TopNav
-            logoutHandler={this.logout}
-            sessionWrapper={this.props.sessionWrapper}
-            querySessionCallback={this.props.querySessionAction}
-            querySessionSubscriptionsCallback={
-              this.props.querySessionSubscriptionsAction
-            }
-          />
+      <Suspense
+        fallback={
+          <div className="container">
+            <Skeleton />
+          </div>
+        }
+      >
+        <div id="main" className="mainwrap">
+          <div id="viewable">
+            <TopNav
+              logoutHandler={this.logout}
+              sessionWrapper={this.props.sessionWrapper}
+              querySessionCallback={this.props.querySessionAction}
+              querySessionSubscriptionsCallback={
+                this.props.querySessionSubscriptionsAction
+              }
+            />
 
-          <ScrollToTop />
+            <ScrollToTop />
 
-          <Switch>
-            <Route path="/firehose">
-              <FirehoseEventListPage
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+            <Switch>
+              <Route path="/firehose">
+                <FirehoseEventListPage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/news">
-              <NewsPage
-                sessionWrapper={this.props.sessionWrapper}
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
-                }
-              />
-            </Route>
+              <Route path="/news">
+                <NewsPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  sessionSubscriptionsWrapper={
+                    this.props.sessionSubscriptionsWrapper
+                  }
+                />
+              </Route>
 
-            <Route path="/channels">
-              <ChannelsPage
-                sessionWrapper={this.props.sessionWrapper}
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
-                }
-              />
-            </Route>
+              <Route path="/channels">
+                <ChannelsPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  sessionSubscriptionsWrapper={
+                    this.props.sessionSubscriptionsWrapper
+                  }
+                />
+              </Route>
 
-            <Route path="/leaderboard">
-              <LeaderboardPage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/leaderboard">
+                <LeaderboardPage sessionWrapper={this.props.sessionWrapper} />
+              </Route>
 
-            <Route path="/login">
-              <LoginPage
-                sessionWrapper={this.props.sessionWrapper}
-                querySessionAction={this.props.querySessionAction}
-                querySessionSubscriptionsAction={
-                  this.props.querySessionSubscriptionsAction
-                }
-              />
-            </Route>
+              <Route path="/login">
+                <LoginPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  querySessionAction={this.props.querySessionAction}
+                  querySessionSubscriptionsAction={
+                    this.props.querySessionSubscriptionsAction
+                  }
+                />
+              </Route>
 
-            <Route path="/profile/:username/edit">
-              <ProfileEditFc sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/profile/:username/edit">
+                <ProfileEditFc sessionWrapper={this.props.sessionWrapper} />
+              </Route>
 
-            <Route path="/profile/:username/ban">
-              <ProfileBanFc sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/profile/:username/ban">
+                <ProfileBanFc sessionWrapper={this.props.sessionWrapper} />
+              </Route>
 
-            <Route path="/profile/:username">
-              <ProfilePage
-                sessionWrapper={this.props.sessionWrapper}
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
-                }
-              />
-            </Route>
+              <Route path="/profile/:username">
+                <ProfilePage
+                  sessionWrapper={this.props.sessionWrapper}
+                  sessionSubscriptionsWrapper={
+                    this.props.sessionSubscriptionsWrapper
+                  }
+                />
+              </Route>
 
-            <Route path="/signup">
-              <SignupPage
-                querySessionCallback={() => {}}
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/signup">
+                <SignupPage
+                  querySessionCallback={() => {}}
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/pricing" exact={true}>
-              <PricingPage
-                sessionWrapper={this.props.sessionWrapper}
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
-                }
-              />
-            </Route>
+              <Route path="/pricing" exact={true}>
+                <PricingPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  sessionSubscriptionsWrapper={
+                    this.props.sessionSubscriptionsWrapper
+                  }
+                />
+              </Route>
 
-            <Route path="/checkout_success" exact={true}>
-              <CheckoutSuccessPage
-                querySessionCallback={() => {}}
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
-            <Route path="/checkout_cancel" exact={true}>
-              <CheckoutCancelPage
-                querySessionCallback={() => {}}
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
-            <Route path="/portal_success" exact={true}>
-              <PortalSuccessPage
-                querySessionCallback={() => {}}
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/checkout_success" exact={true}>
+                <CheckoutSuccessPage
+                  querySessionCallback={() => {}}
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
+              <Route path="/checkout_cancel" exact={true}>
+                <CheckoutCancelPage
+                  querySessionCallback={() => {}}
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
+              <Route path="/portal_success" exact={true}>
+                <PortalSuccessPage
+                  querySessionCallback={() => {}}
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/tts/result/:token/edit">
-              <TtsResultEditPage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/tts/result/:token/edit">
+                <TtsResultEditPage sessionWrapper={this.props.sessionWrapper} />
+              </Route>
 
-            <Route path="/tts/result/:token/delete">
-              <TtsResultDeletePage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/tts/result/:token/delete">
+                <TtsResultDeletePage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/tts/result/:token">
-              <TtsResultViewPage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/tts/result/:token">
+                <TtsResultViewPage sessionWrapper={this.props.sessionWrapper} />
+              </Route>
 
-            <Route path="/tts/:token/edit">
-              <TtsModelEditPage
-                sessionWrapper={this.props.sessionWrapper}
-                enqueueTtsJob={this.props.enqueueTtsJob}
-                ttsInferenceJobs={this.props.ttsInferenceJobs}
-              />
-            </Route>
+              <Route path="/tts/:token/edit">
+                <TtsModelEditPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  enqueueTtsJob={this.props.enqueueTtsJob}
+                  ttsInferenceJobs={this.props.ttsInferenceJobs}
+                />
+              </Route>
 
-            <Route path="/tts/:token/delete">
-              <TtsModelDeletePage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/tts/:token/delete">
+                <TtsModelDeletePage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/tts/:token/categories">
-              <TtsEditCategoriesPage
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/tts/:token/categories">
+                <TtsEditCategoriesPage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/tts/:token">
-              <TtsModelViewPage
-                sessionWrapper={this.props.sessionWrapper}
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
-                }
-                enqueueTtsJob={this.props.enqueueTtsJob}
-                inferenceJobs={this.props.inferenceJobs}
-                ttsInferenceJobs={this.props.ttsInferenceJobs}
-                textBuffer={this.props.textBuffer}
-                setTextBuffer={this.props.setTextBuffer}
-                clearTextBuffer={this.props.clearTextBuffer}
-              />
-            </Route>
+              <Route path="/tts/:token">
+                <TtsModelViewPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  sessionSubscriptionsWrapper={
+                    this.props.sessionSubscriptionsWrapper
+                  }
+                  enqueueTtsJob={this.props.enqueueTtsJob}
+                  inferenceJobs={this.props.inferenceJobs}
+                  ttsInferenceJobs={this.props.ttsInferenceJobs}
+                  textBuffer={this.props.textBuffer}
+                  setTextBuffer={this.props.setTextBuffer}
+                  clearTextBuffer={this.props.clearTextBuffer}
+                />
+              </Route>
 
-            <Route path="/w2l/result/:token/edit">
-              <W2lResultEditPage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/w2l/result/:token/edit">
+                <W2lResultEditPage sessionWrapper={this.props.sessionWrapper} />
+              </Route>
 
-            <Route path="/w2l/result/:token/delete">
-              <W2lResultDeletePage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/w2l/result/:token/delete">
+                <W2lResultDeletePage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/w2l/result/:token">
-              <W2lResultViewPage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/w2l/result/:token">
+                <W2lResultViewPage sessionWrapper={this.props.sessionWrapper} />
+              </Route>
 
-            <Route path="/w2l/:templateToken/edit">
-              <W2lTemplateEditPage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/w2l/:templateToken/edit">
+                <W2lTemplateEditPage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/w2l/:templateToken/approval">
-              <W2lTemplateApprovePage
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/w2l/:templateToken/approval">
+                <W2lTemplateApprovePage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/w2l/:templateToken/delete">
-              <W2lTemplateDeletePage
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/w2l/:templateToken/delete">
+                <W2lTemplateDeletePage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/w2l/:templateSlug">
-              <W2lTemplateViewPage
-                sessionWrapper={this.props.sessionWrapper}
-                enqueueW2lJob={this.props.enqueueW2lJob}
-                w2lInferenceJobs={this.props.w2lInferenceJobs}
-              />
-            </Route>
+              <Route path="/w2l/:templateSlug">
+                <W2lTemplateViewPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  enqueueW2lJob={this.props.enqueueW2lJob}
+                  w2lInferenceJobs={this.props.w2lInferenceJobs}
+                />
+              </Route>
 
-            <Route path="/video">
-              <W2lTemplateListPage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/video">
+                <W2lTemplateListPage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/upload/w2l_photo">
-              <UploadW2lPhotoPage
-                sessionWrapper={this.props.sessionWrapper}
-                w2lTemplateUploadJobs={this.props.w2lTemplateUploadJobs}
-                enqueueW2lTemplateUploadJob={
-                  this.props.enqueueW2lTemplateUploadJob
-                }
-              />
-            </Route>
+              <Route path="/upload/w2l_photo">
+                <UploadW2lPhotoPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  w2lTemplateUploadJobs={this.props.w2lTemplateUploadJobs}
+                  enqueueW2lTemplateUploadJob={
+                    this.props.enqueueW2lTemplateUploadJob
+                  }
+                />
+              </Route>
 
-            <Route path="/upload/w2l_video">
-              <UploadW2lVideoPage
-                sessionWrapper={this.props.sessionWrapper}
-                w2lTemplateUploadJobs={this.props.w2lTemplateUploadJobs}
-                enqueueW2lTemplateUploadJob={
-                  this.props.enqueueW2lTemplateUploadJob
-                }
-              />
-            </Route>
+              <Route path="/upload/w2l_video">
+                <UploadW2lVideoPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  w2lTemplateUploadJobs={this.props.w2lTemplateUploadJobs}
+                  enqueueW2lTemplateUploadJob={
+                    this.props.enqueueW2lTemplateUploadJob
+                  }
+                />
+              </Route>
 
-            <Route path="/upload/tts">
-              <UploadTtsModelPage
-                sessionWrapper={this.props.sessionWrapper}
-                ttsModelUploadJobs={this.props.ttsModelUploadJobs}
-                enqueueTtsModelUploadJob={this.props.enqueueTtsModelUploadJob}
-              />
-            </Route>
+              <Route path="/upload/tts">
+                <UploadTtsModelPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  ttsModelUploadJobs={this.props.ttsModelUploadJobs}
+                  enqueueTtsModelUploadJob={this.props.enqueueTtsModelUploadJob}
+                />
+              </Route>
 
-            <Route path="/upload/voice_conversion">
-              <UploadVoiceConversionModel
-                sessionWrapper={this.props.sessionWrapper}
-                voiceConversionModelUploadJobs={
-                  this.props.voiceConversionModelUploadJobs
-                }
-                enqueueVoiceConversionModelUploadJob={
-                  this.props.enqueueVoiceConversionModelUploadJob
-                }
-              />
-            </Route>
+              <Route path="/upload/voice_conversion">
+                <UploadVoiceConversionModel
+                  sessionWrapper={this.props.sessionWrapper}
+                  voiceConversionModelUploadJobs={
+                    this.props.voiceConversionModelUploadJobs
+                  }
+                  enqueueVoiceConversionModelUploadJob={
+                    this.props.enqueueVoiceConversionModelUploadJob
+                  }
+                />
+              </Route>
 
-            <Route path="/upload/vocoder" exact={true}>
-              <UploadVocoderPage
-                sessionWrapper={this.props.sessionWrapper}
-                vocoderUploadJobs={this.props.vocoderUploadJobs}
-                enqueueVocoderUploadJob={this.props.enqueueVocoderUploadJob}
-              />
-            </Route>
+              <Route path="/upload/vocoder" exact={true}>
+                <UploadVocoderPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  vocoderUploadJobs={this.props.vocoderUploadJobs}
+                  enqueueVocoderUploadJob={this.props.enqueueVocoderUploadJob}
+                />
+              </Route>
 
-            <Route path="/contribute">
-              <ContributeIndexPage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/contribute">
+                <ContributeIndexPage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/category/create">
-              <CreateCategoryPage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/category/create">
+                <CreateCategoryPage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/media/:token">
-              <Media/>
-            </Route>
+              <Route path="/media/:token">
+                <Media />
+              </Route>
 
-            <Route path="/moderation/user/list">
-              <ModerationUserListFc
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/moderation/user/list">
+                <ModerationUserListFc
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/moderation/ip_bans/:ipAddress">
-              <ModerationViewIpBanFc
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/moderation/ip_bans/:ipAddress">
+                <ModerationViewIpBanFc
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/moderation/ip_bans">
-              <ModerationIpBanListFc
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/moderation/ip_bans">
+                <ModerationIpBanListFc
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/moderation/voice_stats">
-              <ModerationVoiceStatsFc
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/moderation/voice_stats">
+                <ModerationVoiceStatsFc
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/moderation/job_stats">
-              <ModerationJobStatsFc
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/moderation/job_stats">
+                <ModerationJobStatsFc
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/moderation/tts_category/list">
-              <ModerationTtsCategoryListPage
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/moderation/tts_category/list">
+                <ModerationTtsCategoryListPage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/moderation/tts_category/edit/:token">
-              <ModerationTtsCategoryEditPage
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/moderation/tts_category/edit/:token">
+                <ModerationTtsCategoryEditPage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/moderation/category/delete/:token">
-              <ModerationCategoryDeletePage
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/moderation/category/delete/:token">
+                <ModerationCategoryDeletePage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/moderation/approve/w2l_templates">
-              <ModerationPendingW2lTemplatesFc
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/moderation/approve/w2l_templates">
+                <ModerationPendingW2lTemplatesFc
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/moderation">
-              <ModerationFc sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/moderation">
+                <ModerationFc sessionWrapper={this.props.sessionWrapper} />
+              </Route>
 
-            <Route exact={true} path="/clone">
-              <VoiceCloneRequestPage />
-            </Route>
+              <Route exact={true} path="/clone">
+                <VoiceCloneRequestPage />
+              </Route>
 
-            <Route path="/patrons">
-              <PatronPage sessionWrapper={this.props.sessionWrapper} />
-            </Route>
+              <Route path="/patrons">
+                <PatronPage sessionWrapper={this.props.sessionWrapper} />
+              </Route>
 
-            <Route path="/product-usage">
-              <ProductUsageInfoPage
-                sessionWrapper={this.props.sessionWrapper}
-              />
-            </Route>
+              <Route path="/product-usage">
+                <ProductUsageInfoPage
+                  sessionWrapper={this.props.sessionWrapper}
+                />
+              </Route>
 
-            <Route path="/voice-conversion">
-              <VcModelListPage
-                sessionWrapper={this.props.sessionWrapper}
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
-                }
-                voiceConversionModels={this.props.voiceConversionModels}
-                setVoiceConversionModels={this.props.setVoiceConversionModels}
-                maybeSelectedVoiceConversionModel={
-                  this.props.maybeSelectedVoiceConversionModel
-                }
-                setMaybeSelectedVoiceConversionModel={
-                  this.props.setMaybeSelectedVoiceConversionModel
-                }
-                enqueueInferenceJob={this.props.enqueueInferenceJob}
-                inferenceJobs={this.props.inferenceJobs}
-                inferenceJobsByCategory={this.props.inferenceJobsByCategory}
-              />
-            </Route>
+              <Route path="/voice-conversion">
+                <VcModelListPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  sessionSubscriptionsWrapper={
+                    this.props.sessionSubscriptionsWrapper
+                  }
+                  voiceConversionModels={this.props.voiceConversionModels}
+                  setVoiceConversionModels={this.props.setVoiceConversionModels}
+                  maybeSelectedVoiceConversionModel={
+                    this.props.maybeSelectedVoiceConversionModel
+                  }
+                  setMaybeSelectedVoiceConversionModel={
+                    this.props.setMaybeSelectedVoiceConversionModel
+                  }
+                  enqueueInferenceJob={this.props.enqueueInferenceJob}
+                  inferenceJobs={this.props.inferenceJobs}
+                  inferenceJobsByCategory={this.props.inferenceJobsByCategory}
+                />
+              </Route>
 
-            <Route path="/about">
-              <AboutPage />
-            </Route>
+              <Route path="/about">
+                <AboutPage />
+              </Route>
 
-            <Route path="/testing">
-              <TestingPage 
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
-                }
-                enqueueInferenceJob={this.props.enqueueInferenceJob}
-                inferenceJobs={this.props.inferenceJobs}
-                inferenceJobsByCategory={this.props.inferenceJobsByCategory}
-              />
-            </Route>
+              <Route path="/testing">
+                <TestingPage
+                  sessionSubscriptionsWrapper={
+                    this.props.sessionSubscriptionsWrapper
+                  }
+                  enqueueInferenceJob={this.props.enqueueInferenceJob}
+                  inferenceJobs={this.props.inferenceJobs}
+                  inferenceJobsByCategory={this.props.inferenceJobsByCategory}
+                />
+              </Route>
 
-            <Route path="/face-animation">
-              <LipsyncEditor {...{ 
-                enqueueInferenceJob: this.props.enqueueInferenceJob,
-                sessionSubscriptionsWrapper:  this.props.sessionSubscriptionsWrapper,
-                inferenceJobs: this.props.inferenceJobs,
-                inferenceJobsByCategory: this.props.inferenceJobsByCategory
-              }} />
-            </Route>
+              <Route path="/face-animation">
+                <LipsyncEditor
+                  {...{
+                    enqueueInferenceJob: this.props.enqueueInferenceJob,
+                    sessionSubscriptionsWrapper:
+                      this.props.sessionSubscriptionsWrapper,
+                    inferenceJobs: this.props.inferenceJobs,
+                    inferenceJobsByCategory: this.props.inferenceJobsByCategory,
+                  }}
+                />
+              </Route>
 
-            <Route path="/commissions">
-              <CommunityCommissionsPage />
-            </Route>
+              <Route path="/commissions">
+                <CommunityCommissionsPage />
+              </Route>
 
-            <Route path="/terms">
-              <TermsPage />
-            </Route>
+              <Route path="/terms">
+                <TermsPage />
+              </Route>
 
-            <Route path="/privacy">
-              <PrivacyPage />
-            </Route>
+              <Route path="/privacy">
+                <PrivacyPage />
+              </Route>
 
-            <Route path="/guide">
-              <GuidePage />
-            </Route>
+              <Route path="/guide">
+                <GuidePage />
+              </Route>
 
-            <Route path="/old">
-              <VocodesPage />
-            </Route>
+              <Route path="/old">
+                <VocodesPage />
+              </Route>
 
-            <Route path="/character/donald-trump">
-              <TrumpTtsPage
-                sessionWrapper={this.props.sessionWrapper}
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
-                }
-                enqueueTtsJob={this.props.enqueueTtsJob}
-                inferenceJobs={this.props.inferenceJobs}
-                ttsInferenceJobs={this.props.ttsInferenceJobs}
-                ttsModelUploadJobs={this.props.ttsModelUploadJobs}
-                w2lInferenceJobs={this.props.w2lInferenceJobs}
-                w2lTemplateUploadJobs={this.props.w2lTemplateUploadJobs}
-                textBuffer={this.props.textBuffer}
-                setTextBuffer={this.props.setTextBuffer}
-                clearTextBuffer={this.props.clearTextBuffer}
-                ttsModels={this.props.ttsModels}
-                setTtsModels={this.props.setTtsModels}
-                allTtsCategories={this.props.allTtsCategories}
-                setAllTtsCategories={this.props.setAllTtsCategories}
-                allTtsCategoriesByTokenMap={
-                  this.props.allTtsCategoriesByTokenMap
-                }
-                computedTtsCategoryAssignments={
-                  this.props.computedTtsCategoryAssignments
-                }
-                setComputedTtsCategoryAssignments={
-                  this.props.setComputedTtsCategoryAssignments
-                }
-                allTtsModelsByTokenMap={this.props.allTtsModelsByTokenMap}
-                ttsModelsByCategoryToken={this.props.ttsModelsByCategoryToken}
-                dropdownCategories={this.props.dropdownCategories}
-                setDropdownCategories={this.props.setDropdownCategories}
-                selectedCategories={this.props.selectedCategories}
-                setSelectedCategories={this.props.setSelectedCategories}
-                maybeSelectedTtsModel={this.props.maybeSelectedTtsModel}
-                setMaybeSelectedTtsModel={this.props.setMaybeSelectedTtsModel}
-                selectedTtsLanguageScope={this.props.selectedTtsLanguageScope}
-                setSelectedTtsLanguageScope={
-                  this.props.setSelectedTtsLanguageScope
-                }
-              />
-            </Route>
+              <Route path="/character/donald-trump">
+                <TrumpTtsPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  sessionSubscriptionsWrapper={
+                    this.props.sessionSubscriptionsWrapper
+                  }
+                  enqueueTtsJob={this.props.enqueueTtsJob}
+                  inferenceJobs={this.props.inferenceJobs}
+                  ttsInferenceJobs={this.props.ttsInferenceJobs}
+                  ttsModelUploadJobs={this.props.ttsModelUploadJobs}
+                  w2lInferenceJobs={this.props.w2lInferenceJobs}
+                  w2lTemplateUploadJobs={this.props.w2lTemplateUploadJobs}
+                  textBuffer={this.props.textBuffer}
+                  setTextBuffer={this.props.setTextBuffer}
+                  clearTextBuffer={this.props.clearTextBuffer}
+                  ttsModels={this.props.ttsModels}
+                  setTtsModels={this.props.setTtsModels}
+                  allTtsCategories={this.props.allTtsCategories}
+                  setAllTtsCategories={this.props.setAllTtsCategories}
+                  allTtsCategoriesByTokenMap={
+                    this.props.allTtsCategoriesByTokenMap
+                  }
+                  computedTtsCategoryAssignments={
+                    this.props.computedTtsCategoryAssignments
+                  }
+                  setComputedTtsCategoryAssignments={
+                    this.props.setComputedTtsCategoryAssignments
+                  }
+                  allTtsModelsByTokenMap={this.props.allTtsModelsByTokenMap}
+                  ttsModelsByCategoryToken={this.props.ttsModelsByCategoryToken}
+                  dropdownCategories={this.props.dropdownCategories}
+                  setDropdownCategories={this.props.setDropdownCategories}
+                  selectedCategories={this.props.selectedCategories}
+                  setSelectedCategories={this.props.setSelectedCategories}
+                  maybeSelectedTtsModel={this.props.maybeSelectedTtsModel}
+                  setMaybeSelectedTtsModel={this.props.setMaybeSelectedTtsModel}
+                  selectedTtsLanguageScope={this.props.selectedTtsLanguageScope}
+                  setSelectedTtsLanguageScope={
+                    this.props.setSelectedTtsLanguageScope
+                  }
+                />
+              </Route>
 
-            <Route path="/tts" exact={true}>
-              <TtsModelListPage
-                sessionWrapper={this.props.sessionWrapper}
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
-                }
-                isShowingVocodesNotice={this.props.isShowingVocodesNotice}
-                clearVocodesNotice={this.props.clearVocodesNotice}
-                isShowingLanguageNotice={this.props.isShowingLangaugeNotice}
-                clearLanguageNotice={this.props.clearLanguageNotice}
-                displayLanguage={this.props.displayLanguage}
-                isShowingTwitchTtsNotice={this.props.isShowingTwitchTtsNotice}
-                clearTwitchTtsNotice={this.props.clearTwitchTtsNotice}
-                isShowingPleaseFollowNotice={
-                  this.props.isShowingPleaseFollowNotice
-                }
-                clearPleaseFollowNotice={this.props.clearPleaseFollowNotice}
-                isShowingBootstrapLanguageNotice={
-                  this.props.isShowingBootstrapLanguageNotice
-                }
-                clearBootstrapLanguageNotice={
-                  this.props.clearBootstrapLanguageNotice
-                }
-                enqueueInferenceJob={this.props.enqueueInferenceJob}
-                inferenceJobs={this.props.inferenceJobs}
-                inferenceJobsByCategory={this.props.inferenceJobsByCategory}
-                enqueueTtsJob={this.props.enqueueTtsJob}
-                ttsInferenceJobs={this.props.ttsInferenceJobs}
-                ttsModelUploadJobs={this.props.ttsModelUploadJobs}
-                w2lInferenceJobs={this.props.w2lInferenceJobs}
-                w2lTemplateUploadJobs={this.props.w2lTemplateUploadJobs}
-                textBuffer={this.props.textBuffer}
-                setTextBuffer={this.props.setTextBuffer}
-                clearTextBuffer={this.props.clearTextBuffer}
-                ttsModels={this.props.ttsModels}
-                setTtsModels={this.props.setTtsModels}
-                allTtsCategories={this.props.allTtsCategories}
-                setAllTtsCategories={this.props.setAllTtsCategories}
-                allTtsCategoriesByTokenMap={
-                  this.props.allTtsCategoriesByTokenMap
-                }
-                computedTtsCategoryAssignments={
-                  this.props.computedTtsCategoryAssignments
-                }
-                setComputedTtsCategoryAssignments={
-                  this.props.setComputedTtsCategoryAssignments
-                }
-                allTtsModelsByTokenMap={this.props.allTtsModelsByTokenMap}
-                ttsModelsByCategoryToken={this.props.ttsModelsByCategoryToken}
-                dropdownCategories={this.props.dropdownCategories}
-                setDropdownCategories={this.props.setDropdownCategories}
-                selectedCategories={this.props.selectedCategories}
-                setSelectedCategories={this.props.setSelectedCategories}
-                maybeSelectedTtsModel={this.props.maybeSelectedTtsModel}
-                setMaybeSelectedTtsModel={this.props.setMaybeSelectedTtsModel}
-                selectedTtsLanguageScope={this.props.selectedTtsLanguageScope}
-                setSelectedTtsLanguageScope={
-                  this.props.setSelectedTtsLanguageScope
-                }
-              />
-            </Route>
+              <Route path="/tts" exact={true}>
+                <TtsModelListPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  sessionSubscriptionsWrapper={
+                    this.props.sessionSubscriptionsWrapper
+                  }
+                  isShowingVocodesNotice={this.props.isShowingVocodesNotice}
+                  clearVocodesNotice={this.props.clearVocodesNotice}
+                  isShowingLanguageNotice={this.props.isShowingLangaugeNotice}
+                  clearLanguageNotice={this.props.clearLanguageNotice}
+                  displayLanguage={this.props.displayLanguage}
+                  isShowingTwitchTtsNotice={this.props.isShowingTwitchTtsNotice}
+                  clearTwitchTtsNotice={this.props.clearTwitchTtsNotice}
+                  isShowingPleaseFollowNotice={
+                    this.props.isShowingPleaseFollowNotice
+                  }
+                  clearPleaseFollowNotice={this.props.clearPleaseFollowNotice}
+                  isShowingBootstrapLanguageNotice={
+                    this.props.isShowingBootstrapLanguageNotice
+                  }
+                  clearBootstrapLanguageNotice={
+                    this.props.clearBootstrapLanguageNotice
+                  }
+                  enqueueInferenceJob={this.props.enqueueInferenceJob}
+                  inferenceJobs={this.props.inferenceJobs}
+                  inferenceJobsByCategory={this.props.inferenceJobsByCategory}
+                  enqueueTtsJob={this.props.enqueueTtsJob}
+                  ttsInferenceJobs={this.props.ttsInferenceJobs}
+                  ttsModelUploadJobs={this.props.ttsModelUploadJobs}
+                  w2lInferenceJobs={this.props.w2lInferenceJobs}
+                  w2lTemplateUploadJobs={this.props.w2lTemplateUploadJobs}
+                  textBuffer={this.props.textBuffer}
+                  setTextBuffer={this.props.setTextBuffer}
+                  clearTextBuffer={this.props.clearTextBuffer}
+                  ttsModels={this.props.ttsModels}
+                  setTtsModels={this.props.setTtsModels}
+                  allTtsCategories={this.props.allTtsCategories}
+                  setAllTtsCategories={this.props.setAllTtsCategories}
+                  allTtsCategoriesByTokenMap={
+                    this.props.allTtsCategoriesByTokenMap
+                  }
+                  computedTtsCategoryAssignments={
+                    this.props.computedTtsCategoryAssignments
+                  }
+                  setComputedTtsCategoryAssignments={
+                    this.props.setComputedTtsCategoryAssignments
+                  }
+                  allTtsModelsByTokenMap={this.props.allTtsModelsByTokenMap}
+                  ttsModelsByCategoryToken={this.props.ttsModelsByCategoryToken}
+                  dropdownCategories={this.props.dropdownCategories}
+                  setDropdownCategories={this.props.setDropdownCategories}
+                  selectedCategories={this.props.selectedCategories}
+                  setSelectedCategories={this.props.setSelectedCategories}
+                  maybeSelectedTtsModel={this.props.maybeSelectedTtsModel}
+                  setMaybeSelectedTtsModel={this.props.setMaybeSelectedTtsModel}
+                  selectedTtsLanguageScope={this.props.selectedTtsLanguageScope}
+                  setSelectedTtsLanguageScope={
+                    this.props.setSelectedTtsLanguageScope
+                  }
+                />
+              </Route>
 
-            <Route path="/" exact={true}>
-              <LandingPage
-                sessionWrapper={this.props.sessionWrapper}
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
-                }
-              />
-            </Route>
-          </Switch>
-          <FooterNav sessionWrapper={this.props.sessionWrapper} />
+              <Route path="/" exact={true}>
+                <LandingPage
+                  sessionWrapper={this.props.sessionWrapper}
+                  sessionSubscriptionsWrapper={
+                    this.props.sessionSubscriptionsWrapper
+                  }
+                />
+              </Route>
+            </Switch>
+            <FooterNav sessionWrapper={this.props.sessionWrapper} />
+          </div>
         </div>
-      </div>
       </Suspense>
     );
   }
