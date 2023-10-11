@@ -1,3 +1,5 @@
+import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
+
 /**
  * Send Analytics to Google Analytics.
  * 
@@ -282,6 +284,8 @@ class Analytics {
   }
 
   private static sendCategorizedEvent(eventCategory: string, actionName: string, eventLabel?: string, value?: number) {
+    PosthogClient.recordAction(actionName);
+
     gtag('event', actionName, {
       'event_category': eventCategory,
       'event_label': eventLabel,

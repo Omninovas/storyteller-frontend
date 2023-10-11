@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { motion } from "framer-motion";
+
 import { v4 as uuidv4 } from "uuid";
-import { container, panel } from "../../../../../data/animation";
+
 import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
 import { VcPageHero } from "./components/VcPageHero";
 import {
@@ -33,6 +33,8 @@ import {
 import { SessionVoiceConversionResultsList } from "../../../_common/SessionVoiceConversionResultsList";
 import PitchShiftComponent from "./components/PitchShiftComponent";
 import PitchEstimateMethodComponent from "./components/PitchEstimateMethodComponent";
+import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
+import { useLocalize } from "hooks";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -57,7 +59,10 @@ interface Props {
 }
 
 function VcModelListPage(props: Props) {
-  usePrefixedDocumentTitle("Voice Conversion");
+  usePrefixedDocumentTitle("AI Voice Conversion");
+  
+  const { t } = useLocalize("VcModelListPage");
+  PosthogClient.recordPageview();
 
   const [convertLoading, setConvertLoading] = useState(false);
   const [canConvert, setCanConvert] = useState(false);
@@ -72,8 +77,9 @@ function VcModelListPage(props: Props) {
 
   const [autoConvertF0, setAutoConvertF0] = useState(false);
 
-  const [maybeF0MethodOverride, setMaybeF0MethodOverride] = 
-    useState<EnqueueVoiceConversionFrequencyMethod | undefined>(undefined);
+  const [maybeF0MethodOverride, setMaybeF0MethodOverride] = useState<
+    EnqueueVoiceConversionFrequencyMethod
+  >(EnqueueVoiceConversionFrequencyMethod.Rmvpe);
 
   const [semitones, setSemitones] = useState(0);
 
@@ -197,9 +203,7 @@ function VcModelListPage(props: Props) {
     changeConvertIdempotencyToken();
   };
 
-  const handleAutoF0Change = (
-    ev: React.FormEvent<HTMLInputElement>
-  ) => {
+  const handleAutoF0Change = (ev: React.FormEvent<HTMLInputElement>) => {
     const value = (ev.target as HTMLInputElement).checked;
     setAutoConvertF0(value);
     changeConvertIdempotencyToken();
@@ -215,13 +219,13 @@ function VcModelListPage(props: Props) {
     props.maybeSelectedVoiceConversionModel !== undefined;
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={container}>
+    <div>
       <VcPageHero
         sessionWrapper={props.sessionWrapper}
         sessionSubscriptionsWrapper={props.sessionSubscriptionsWrapper}
       />
 
-      {/* <motion.div variants={panel} className="container">
+      {/* <div  className="container">
         <div className="alert alert-info">
           <FontAwesomeIcon icon={faMoneyBill} className="me-2" />
           <span className="fw-medium">
@@ -232,9 +236,9 @@ function VcModelListPage(props: Props) {
             See details <FontAwesomeIcon icon={faArrowRight} className="ms-1" />
           </Link>
         </div>
-      </motion.div> */}
+      </div> */}
 
-      <motion.div className="container-panel pb-5 mb-4" variants={panel}>
+      <div className="container-panel pb-5 mb-4">
         <div className="panel p-3 py-4 p-md-4">
           <div className="d-flex gap-4">
             <form
@@ -243,8 +247,7 @@ function VcModelListPage(props: Props) {
             >
               {/* Explore Rollout */}
               <label className="sub-title">
-                Choose Target Voice ({voiceConversionModels.length} to choose
-                from)
+                {t("vcVoiceLabel", { 0: voiceConversionModels.length })}
               </label>
               <div className="input-icon-search pb-4">
                 <span className="form-control-feedback">
@@ -275,7 +278,7 @@ function VcModelListPage(props: Props) {
                         aria-controls="prerecorded"
                         aria-selected="true"
                       >
-                        Upload
+                        {t("vcTabUpload")}
                       </button>
                     </li>
                     <li className="nav-item w-100" role="presentation">
@@ -289,7 +292,7 @@ function VcModelListPage(props: Props) {
                         aria-controls="recordaudio"
                         aria-selected="false"
                       >
-                        Microphone
+                        {t("vcTabRecord")}
                       </button>
                     </li>
                   </ul>
@@ -303,7 +306,7 @@ function VcModelListPage(props: Props) {
                       <div className="d-flex flex-column gap-4 h-100">
                         <div>
                           <label className="sub-title">
-                            Upload Input Audio
+                            {t("vcUploadFileLabel")}
                           </label>
                           <div className="d-flex flex-column gap-3 upload-component">
                             <UploadComponent
@@ -319,7 +322,9 @@ function VcModelListPage(props: Props) {
                         </div>
 
                         <div>
-                          <label className="sub-title">Pitch Control</label>
+                          <label className="sub-title">
+                            {t("vcPitchControlLabel")}
+                          </label>
                           <div className="d-flex flex-column gap-3">
                             <div>
                               <PitchEstimateMethodComponent
@@ -337,15 +342,18 @@ function VcModelListPage(props: Props) {
                               />
                             </div>
                             <div className="form-check">
-                              <input 
-                                id="autoF0Checkbox" 
-                                className="form-check-input" 
-                                type="checkbox" 
+                              <input
+                                id="autoF0Checkbox"
+                                className="form-check-input"
+                                type="checkbox"
                                 checked={autoConvertF0}
                                 onChange={handleAutoF0Change}
-                                />
-                              <label className="form-check-label" htmlFor="autoF0Checkbox">
-                                Auto F0 (off for singing, on for speech)
+                              />
+                              <label
+                                className="form-check-label"
+                                htmlFor="autoF0Checkbox"
+                              >
+                                Auto F0 ({t("vcPitchControlF0")})
                               </label>
                             </div>
                           </div>
@@ -377,7 +385,9 @@ function VcModelListPage(props: Props) {
                               </div>*/}
 
                         <div>
-                          <label className="sub-title">Convert Audio</label>
+                          <label className="sub-title">
+                            {t("vcConvertLabel")}
+                          </label>
 
                           <div className="d-flex gap-3">
                             <button
@@ -390,7 +400,7 @@ function VcModelListPage(props: Props) {
                                 icon={faRightLeft}
                                 className="me-2"
                               />
-                              Convert
+                              {t("vcButtonConvert")}
                               {convertLoading && <LoadingIcon />}
                             </button>
                           </div>
@@ -405,7 +415,9 @@ function VcModelListPage(props: Props) {
                     >
                       <div className="d-flex flex-column gap-4 h-100">
                         <div>
-                          <label className="sub-title">Record Audio</label>
+                          <label className="sub-title">
+                            {t("vcRecordAudioLabel")}
+                          </label>
                           <div className="d-flex flex-column gap-3 upload-component">
                             <RecordComponent
                               setMediaUploadToken={setMediaUploadToken}
@@ -420,7 +432,9 @@ function VcModelListPage(props: Props) {
                         </div>
 
                         <div>
-                          <label className="sub-title">Pitch Control</label>
+                          <label className="sub-title">
+                            {t("vcPitchControlLabel")}
+                          </label>
                           <div className="d-flex flex-column gap-3">
                             <div>
                               <PitchEstimateMethodComponent
@@ -438,22 +452,27 @@ function VcModelListPage(props: Props) {
                               />
                             </div>
                             <div className="form-check">
-                              <input 
-                                id="autoF0CheckboxMic" 
-                                className="form-check-input" 
-                                type="checkbox" 
+                              <input
+                                id="autoF0CheckboxMic"
+                                className="form-check-input"
+                                type="checkbox"
                                 checked={autoConvertF0}
                                 onChange={handleAutoF0Change}
-                                />
-                              <label className="form-check-label" htmlFor="autoF0CheckboxMic">
-                                Auto F0 (off for singing, on for speech)
+                              />
+                              <label
+                                className="form-check-label"
+                                htmlFor="autoF0CheckboxMic"
+                              >
+                                Auto F0 ({t("vcPitchControlF0")})
                               </label>
                             </div>
                           </div>
                         </div>
 
                         <div>
-                          <label className="sub-title">Convert Audio</label>
+                          <label className="sub-title">
+                            {t("vcConvertLabel")}
+                          </label>
 
                           <div className="d-flex gap-3">
                             <button
@@ -466,7 +485,7 @@ function VcModelListPage(props: Props) {
                                 icon={faRightLeft}
                                 className="me-2"
                               />
-                              Convert
+                              {t("vcButtonConvert")}
                               {convertLoading && <LoadingIcon />}
                             </button>
                           </div>
@@ -482,7 +501,7 @@ function VcModelListPage(props: Props) {
                         icon={faBarsStaggered}
                         className="me-3"
                       />
-                      Session V2V Results
+                      {t("vcResultsTitle")}
                     </h4>
                     <div className="d-flex flex-column gap-3 session-tts-section session-vc-section">
                       <SessionVoiceConversionResultsList
@@ -506,8 +525,8 @@ function VcModelListPage(props: Props) {
         {/* <div className="pt-5">
           <BackLink link="/" text="Back to main page" />
         </div> */}
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }
 

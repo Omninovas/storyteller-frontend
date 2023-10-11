@@ -18,10 +18,11 @@ import {
   GetServerInfoSuccessResponse,
 } from "@storyteller/components/src/api/server/GetServerInfo";
 import {
-  GetPendingTtsJobCount,
-  GetPendingTtsJobCountIsOk,
-  GetPendingTtsJobCountSuccessResponse,
-} from "@storyteller/components/src/api/tts/GetPendingTtsJobCount";
+  GetQueueStats,
+  GetQueueStatsIsOk,
+  GetQueueStatsSuccessResponse,
+} from "@storyteller/components/src/api/stats/queues/GetQueueStats";
+import { useLocalize } from "hooks";
 
 const DEFAULT_QUEUE_REFRESH_INTERVAL_MILLIS = 15000;
 
@@ -30,6 +31,7 @@ interface Props {
 }
 
 function FooterNav(props: Props) {
+  const { t } = useLocalize("Footer");
   const [serverInfo, setServerInfo] = useState<
     GetServerInfoSuccessResponse | undefined
   >(undefined);
@@ -45,22 +47,30 @@ function FooterNav(props: Props) {
     getServerInfo();
   }, [getServerInfo]);
 
-  const [pendingTtsJobs, setPendingTtsJobs] =
-    useState<GetPendingTtsJobCountSuccessResponse>({
-      success: true,
+  const [queueStats, setQueueStats] = useState<GetQueueStatsSuccessResponse>({
+    success: true,
+    cache_time: new Date(0), // NB: Epoch is used for vector clock's initial state
+    refresh_interval_millis: DEFAULT_QUEUE_REFRESH_INTERVAL_MILLIS,
+    inference: {
+      total_pending_job_count: 0,
       pending_job_count: 0,
-      cache_time: new Date(0), // NB: Epoch is used for vector clock's initial state
-      refresh_interval_millis: DEFAULT_QUEUE_REFRESH_INTERVAL_MILLIS,
-    });
+      by_queue: {
+        pending_svc_jobs: 0,
+        pending_rvc_jobs: 0,
+        pending_face_animation_jobs: 0,
+      },
+    },
+    legacy_tts: {
+      pending_job_count: 0,
+    },
+  });
 
   useEffect(() => {
     const fetch = async () => {
-      const response = await GetPendingTtsJobCount();
-      if (GetPendingTtsJobCountIsOk(response)) {
-        if (
-          response.cache_time.getTime() > pendingTtsJobs.cache_time.getTime()
-        ) {
-          setPendingTtsJobs(response);
+      const response = await GetQueueStats();
+      if (GetQueueStatsIsOk(response)) {
+        if (response.cache_time.getTime() > queueStats.cache_time.getTime()) {
+          setQueueStats(response);
         }
       }
     };
@@ -68,13 +78,12 @@ function FooterNav(props: Props) {
     //const interval = setInterval(async () => fetch(), 15000);
     const refreshInterval = Math.max(
       DEFAULT_QUEUE_REFRESH_INTERVAL_MILLIS,
-      pendingTtsJobs.refresh_interval_millis
+      queueStats.refresh_interval_millis
     );
-    console.log("new interval", refreshInterval);
     const interval = setInterval(async () => fetch(), refreshInterval);
     fetch();
     return () => clearInterval(interval);
-  }, [pendingTtsJobs]);
+  }, [queueStats]);
 
   let myDataLink = WebUrl.signupPage();
 
@@ -116,9 +125,33 @@ function FooterNav(props: Props) {
     <div>
       <footer id="footer">
         <div className="footer-bar text-center text-lg-start">
-          <div className="container fw-medium">
-            TTS Queued:{" "}
-            <span className="text-red">{pendingTtsJobs.pending_job_count}</span>
+          <div className="container fw-medium d-flex gap-2 justify-content-center justify-content-lg-start">
+            <div>
+              TTS Queued:{" "}
+              <span className="text-red">
+                {queueStats.legacy_tts.pending_job_count}
+              </span>
+            </div>
+            <span className="opacity-25">•</span>
+            <div>
+              RVC Queued:{" "}
+              <span className="text-red">
+                {queueStats.inference.by_queue.pending_rvc_jobs}
+              </span>
+            </div>
+            <span className="opacity-25">•</span>
+            <div>
+              SVC Queued:{" "}
+              <span className="text-red">
+                {queueStats.inference.by_queue.pending_svc_jobs}
+              </span>
+            </div>
+            <div>
+              Animations Queued:{" "}
+              <span className="text-red">
+                {queueStats.inference.by_queue.pending_face_animation_jobs}
+              </span>
+            </div>
           </div>
         </div>
         <div className="container py-5">
@@ -171,25 +204,25 @@ function FooterNav(props: Props) {
               </div>
             </div>
             <div className="py-2 col-12 col-lg-3 d-flex flex-column gap-2 gap-lg-3 align-items-center align-items-lg-start">
-              <p className="fw-bold">AI Tools</p>
+              <p className="fw-bold">{t("productsTitle")}</p>
               <li>
-                <Link to="/tts">Text to Speech</Link>
+                <Link to="/tts">{t("productTts")}</Link>
               </li>
 
               <li>
-                <Link to="/voice-conversion">Voice to Voice</Link>
+                <Link to="/voice-conversion">{t("productVc")}</Link>
               </li>
 
               <li>
-                <Link to="/video">Video Lipsync</Link>
+                <Link to="/face-animation">{t("productFaceAnimator")}</Link>
               </li>
 
               <li>
-                <Link to="/contribute">Upload Models</Link>
+                <Link to="/contribute">{t("productUploadModels")}</Link>
               </li>
             </div>
             <div className="py-2 col-12 col-lg-3 d-flex flex-column gap-2 gap-lg-3 align-items-center align-items-lg-start">
-              <p className="fw-bold">Community</p>
+              <p className="fw-bold">{t("communityTitle")}</p>
 
               <li>
                 <a
@@ -197,43 +230,42 @@ function FooterNav(props: Props) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Discord
+                  {t("communityDiscord")}
                 </a>
               </li>
 
               <li>
-                <Link to="/leaderboard">Leaderboard</Link>
+                <Link to="/leaderboard">{t("communityLeaderboard")}</Link>
               </li>
 
               <li>
-                <Link to="/guide">Guide</Link>
+                <Link to="/guide">{t("communityGuide")}</Link>
               </li>
 
               <li>
-                <Link to={myDataLink}>My Data</Link>
+                <Link to={myDataLink}>{t("communityProfile")}</Link>
               </li>
             </div>
             <div className="py-2 col-12 col-lg-3 d-flex flex-column gap-2 gap-lg-3 align-items-center align-items-lg-start">
-              <p className="fw-bold">Info</p>
+              <p className="fw-bold">{t("infoTitle")}</p>
               <li>
                 <Link to={WebUrl.pricingPageWithReferer("footer")}>
-                  Pricing
+                  {t("infoPricing")}
                 </Link>
               </li>
-
               <li>
-                <Link to={WebUrl.aboutUsPage()}>About</Link>
+                <Link to={WebUrl.aboutUsPage()}>{t("infoAbout")}</Link>
               </li>
 
               <li>
-                <Link to={WebUrl.termsPage()}>Terms of Use</Link>
+                <Link to={WebUrl.termsPage()}>{t("infoTerms")}</Link>
               </li>
 
               <li>
-                <Link to={WebUrl.privacyPage()}>Privacy Policy</Link>
+                <Link to={WebUrl.privacyPage()}>{t("infoPrivacyPolicy")}</Link>
               </li>
               <li>
-                <a href={WebUrl.developerDocs()}>API Docs</a>
+                <a href={WebUrl.developerDocs()}>{t("infoApiDocs")}</a>
               </li>
             </div>
           </div>
