@@ -595,7 +595,7 @@ class PageContainer extends React.Component<
               />
             </Route>
 
-            <Route path="/face-animator">
+            <Route path="/face-animation">
               <LipsyncEditor
                 {...{
                   enqueueInferenceJob: this.props.enqueueInferenceJob,
