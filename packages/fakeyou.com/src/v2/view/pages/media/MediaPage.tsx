@@ -17,8 +17,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCircleExclamation,
   faArrowDownToLine,
-  faCirclePlay,
-  faShare,
+  // faCirclePlay,
+  // faShare,
   faSquareQuote,
 } from "@fortawesome/pro-solid-svg-icons";
 import Accordion from "components/common/Accordion";
@@ -91,18 +91,7 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
   if (isLoading)
     return (
       <>
-        <Container type="padded">
-          <div className="pt-4 pb-4">
-            <h2 className="fw-bold mb-1 pt-0 pt-lg-1">
-              <Skeleton type="short" />
-            </h2>
-            <p className="mb-0">
-              <Skeleton type="medium" />
-            </p>
-          </div>
-        </Container>
-
-        <Container type="padded">
+        <Container type="padded" className="pt-4 pt-lg-5">
           <div className="row g-4">
             <div className="col-12 col-xl-8">
               <div className="panel p-3 py-4 p-md-4">
@@ -252,7 +241,7 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
 
   return (
     <div>
-      <Container type="panel" className="pt-4">
+      <Container type="panel" className="pt-4 pt-lg-5">
         <div className="row g-4">
           <div className="col-12 col-xl-8">
             <div className="media-wrapper">
@@ -299,7 +288,7 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
                   onClick={() => {}}
                   className="flex-grow-1"
                 />
-                <div className="d-flex gap-2">
+                {/* <div className="d-flex gap-2">
                   <Button
                     square={true}
                     variant="secondary"
@@ -314,7 +303,7 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
                     onClick={() => {}}
                     tooltip="Share"
                   />
-                </div>
+                </div> */}
               </div>
 
               <Accordion>
