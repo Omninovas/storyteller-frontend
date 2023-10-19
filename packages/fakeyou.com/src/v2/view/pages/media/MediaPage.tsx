@@ -4,7 +4,10 @@ import MediaAudioComponent from "./MediaAudioComponent";
 import MediaVideoComponent from "./MediaVideoComponent";
 import MediaImageComponent from "./MediaImageComponent";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
-import { GetMediaFile, MediaFile } from "@storyteller/components/src/api/media_files/GetMediaFile";
+import {
+  GetMediaFile,
+  MediaFile,
+} from "@storyteller/components/src/api/media_files/GetMediaFile";
 import Container from "components/common/Container";
 import Panel from "components/common/Panel";
 import PageHeader from "components/layout/PageHeader";
@@ -31,7 +34,9 @@ interface MediaPageProps {
 
 export default function MediaPage({ sessionWrapper }: MediaPageProps) {
   const { token } = useParams<{ token: string }>();
-  const [mediaFile, setMediaFile] = useState<MediaFile | undefined | null>(null);
+  const [mediaFile, setMediaFile] = useState<MediaFile | undefined | null>(
+    null
+  );
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<boolean>(false);
 
@@ -254,14 +259,9 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
   }
 
   return (
-    <>
-      <Container type="padded" className="py-5">
-        <h2 className="fw-bold mb-1">{pageTitle}</h2>
-        <p className="mb-0">{pageSubText}</p>
-      </Container>
-
-      <Container type="panel">
-        <div className="row g-4 mb-4">
+    <div>
+      <Container type="panel" className="pt-4">
+        <div className="row g-4">
           <div className="col-12 col-xl-8">
             <div className="media-wrapper">
               {renderMediaComponent(mediaFile)}
@@ -346,6 +346,6 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
           </Panel>
         </Container>
       </div>
-    </>
+    </div>
   );
 }
