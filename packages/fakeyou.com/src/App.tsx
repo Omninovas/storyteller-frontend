@@ -1,7 +1,7 @@
 import "./AppNew.scss";
-import "./AppOld.scss";
-import "./v2/view/_css/footer.scss";
-
+// import "./AppOld.scss";
+// import "./v2/view/_css/footer.scss";
+import "scss/custom-bootstrap.scss";
 import React, { useCallback, useEffect, useState } from "react";
 import { ApiConfig } from "@storyteller/components";
 import {
@@ -58,6 +58,8 @@ import {
 import { VoiceConversionModelUploadJob } from "@storyteller/components/src/jobs/VoiceConversionModelUploadJob";
 import { VoiceConversionModelListItem } from "@storyteller/components/src/api/voice_conversion/ListVoiceConversionModels";
 import HttpBackend from "i18next-http-backend";
+
+import { InferenceJobs } from "components/providers";
 
 // NB: We're transitioning over to this instance of i18n-next that loads translations over HTTP from Json Files.
 // The old i18n-next instance (see below) bakes in translations into the compiled javascript blob.
@@ -286,6 +288,7 @@ const App = ({ allTtsCategories, allTtsCategoriesByTokenMap, allTtsModels, allTt
     };
 
     const checkTtsModelUploadJob = (jobToken: string) => {
+      console.log("🌳 checkTtsModelUploadJob",);
       const api = new ApiConfig();
       const endpointUrl = api.getTtsModelUploadJobState(jobToken);
 
@@ -512,13 +515,17 @@ const App = ({ allTtsCategories, allTtsCategoriesByTokenMap, allTtsModels, allTt
     sessionWrapperSet(newSessionWrapper);
   };
 
-  const querySessionSubscriptions = async () => {
+  const querySessionSubscriptions = async (debug = "") => {
+    console.log("😎 location: ", debug);
     const newSessionSubWrapper =
       await SessionSubscriptionsWrapper.lookupActiveSubscriptions();
     sessionSubscriptionsWrapperSet(newSessionSubWrapper);
   };
 
+  const [appLoaded,appLoadedSet] = useState(false);
+
   useEffect(() => {
+    // let loaded;
     // Check to see if there is a cookie for darkMode;
     if (!window.localStorage.getItem("darkMode")) {
       // if not, set one to false to ensure we are defualting to dark mode.
@@ -531,22 +538,39 @@ const App = ({ allTtsCategories, allTtsCategoriesByTokenMap, allTtsModels, allTt
     }
     queryLanguage();
     querySession();
-    querySessionSubscriptions();
+
+    if (!appLoaded) {
+      appLoadedSet(true);
+      console.log("🐏",appLoaded);
+      querySessionSubscriptions("initial");
+
+      // setInterval(() => {
+      //   console.log("💗",);
+      //   pollJobs();
+      // }, 1000);
+    }
+
+          setInterval(() => {
+        console.log("💗",);
+        pollJobs();
+      }, 1000);
+          
         setInterval(async () => {
+          console.log("💎",);
       await querySession();
-      await querySessionSubscriptions();
+      await querySessionSubscriptions("60000 interval");
     }, 60000);
     // TODO: Use websockets, this is dumb
-    setInterval(() => {
-      pollJobs();
-    }, 1000);
-  },[pollJobs]);
+
+
+  },[appLoaded,pollJobs]);
 
   return <BrowserRouter>
     <div id="main" className="bg-gradient">
         <div id="viewable">
 
             <div className="migrationComponentWrapper">
+            <InferenceJobs {...{ byCategory: inferenceJobsByCategory }}>
               <Switch>
                 <Route path="/">
                   <PageContainer
@@ -610,6 +634,7 @@ const App = ({ allTtsCategories, allTtsCategoriesByTokenMap, allTtsModels, allTt
                   />
                 </Route>
               </Switch>
+            </InferenceJobs>
             </div>
           </div>
 
