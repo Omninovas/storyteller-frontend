@@ -198,14 +198,10 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
     },
   ];
 
-  let pageTitle = "Result";
-  let pageSubText = "This is the result of your media.";
   let mediaDetails = undefined;
 
   switch (mediaFile.media_type) {
     case MediaFileType.Audio:
-      pageTitle = "Audio Result";
-      pageSubText = mediaFile.token;
       mediaDetails = (
         <Accordion.Item title="Audio Details" defaultOpen={true}>
           <DataTable data={audioDetails} />
@@ -213,8 +209,6 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
       );
       break;
     case MediaFileType.Video:
-      pageTitle = "Video Result";
-      pageSubText = mediaFile.token;
       mediaDetails = (
         <Accordion.Item title="Video Details" defaultOpen={true}>
           <DataTable data={videoDetails} />
@@ -222,8 +216,6 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
       );
       break;
     case MediaFileType.Image:
-      pageTitle = "Image Model";
-      pageSubText = "Image Model SubText";
       break;
     default:
   }
