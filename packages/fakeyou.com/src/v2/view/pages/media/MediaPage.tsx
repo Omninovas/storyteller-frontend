@@ -280,6 +280,7 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
                 <Gravatar
                   size={48}
                   username={mediaFile.maybe_creator_user?.display_name}
+                  email_hash={mediaFile.maybe_creator_user?.gravatar_hash}
                   avatarIndex={
                     mediaFile.maybe_creator_user?.default_avatar.image_index
                   }
