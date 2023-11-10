@@ -61,11 +61,11 @@ export default function useVoiceRequests() {
           if (res.datasets) datasetsSet(res.datasets);
         });
       }
-      if (!voices.length) {
-        ListVoicesByUser(user.username,{}).then(res => {
-          if (res.voices) voicesSet(res.voices);
-        });
-      }
+      // if (datasets.length && !voices.length) {
+      //   ListVoicesByUser(user.username,{}).then(res => {
+      //     if (res.voices) voicesSet(res.voices);
+      //   });
+      // }
     }
 
 	},[user, datasets, voices]);
