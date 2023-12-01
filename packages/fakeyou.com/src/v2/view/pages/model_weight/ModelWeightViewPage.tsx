@@ -137,13 +137,12 @@ export default function ModelWeightViewPage(props: ModelWeightViewPageProps) {
     );
   }
 
-  // if (!props.sessionWrapper.isLoggedIn()) {
-  //   history.push("/voice-designer");
-  // }
-
   return (
     <Container type="panel">
-      <PageHeader title="hi" subText="test" />
+      <PageHeader
+        title="Model Name"
+        subText="Model description will be here (if there's any)"
+      />
 
       <Panel padding={true} mb={true}>
         <form>

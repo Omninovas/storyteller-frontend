@@ -341,7 +341,7 @@ class PageContainer extends React.Component<
               />
             </Route>
 
-            <Route path="/model-weight/:token">
+            <Route path="/weight/:token">
               <ModelWeightViewPage
                 sessionWrapper={this.props.sessionWrapper}
                 sessionSubscriptionsWrapper={
