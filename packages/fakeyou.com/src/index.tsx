@@ -3,6 +3,8 @@ import ReactDOM from "react-dom";
 import * as serviceWorker from "./serviceWorker";
 import AppTranslated from "./AppTranslated";
 
+import { PostHogProvider } from "posthog-js/react";
+
 const IS_IOS: boolean = /iPad|iPhone|iPod/.test(navigator.platform || "");
 
 const enableSpectrograms = !IS_IOS;
@@ -42,12 +44,15 @@ document.getElementsByTagName("body")[0].appendChild(bootstrapJs);
 // Posthog analytics
 // posthog.init('phc_x6IRdmevMt4XAoJqx9tCmwDiaQkEkD48c0aLmuXMOvu', { api_host: 'https://app.posthog.com' })
 
+console.log(process.env.REACT_APP_PUBLIC_POSTHOG_KEY);
 ReactDOM.render(
   <React.StrictMode>
-    <AppTranslated
-      enableSpectrograms={enableSpectrograms}
-      flashVocodesNotice={flashVocodesNotice}
-    />
+    <PostHogProvider apiKey={process.env.REACT_APP_PUBLIC_POSTHOG_KEY}>
+      <AppTranslated
+        enableSpectrograms={enableSpectrograms}
+        flashVocodesNotice={flashVocodesNotice}
+      />
+    </PostHogProvider>
   </React.StrictMode>,
   document.getElementById("root")
 );

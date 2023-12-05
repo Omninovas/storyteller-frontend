@@ -50,7 +50,7 @@
     "infinite-scroll": "^4.0.1",
     "js-cookie": "^3.0.1",
     "masonry-layout": "^4.2.2",
-    "posthog-js": "^1.73.1",
+    "posthog-js": "^1.93.3",
     "pretty-num": "^0.5.2",
     "query-string": "^8.1.0",
     "react": "^16.13.1",

@@ -98,6 +98,7 @@ import { PasswordResetVerificationPage } from "./pages/password_reset/PasswordRe
 import { NewProfilePage } from "./pages/profile/profile_view/NewProfilePage";
 import { ProfilePage } from "./pages/profile/profile_view/ProfilePage";
 import { ModerationJobControlPage } from "./pages/moderation/job_control/ModerationJobControlPage";
+import { PostHogFeature } from "posthog-js/react";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -205,10 +206,14 @@ class PageContainer extends React.Component<
 
   logout = () => {};
 
+  // const flagEnabled = useFeatureFlagEnabled("test_flag");P
+  // React.useEffect(() => {}, []);
+
   public render() {
     const { location } = this.props;
 
     const shouldRenderNavs = location.pathname === "/";
+    // console.log("test");
 
     return (
       <div id="wrapper" className="no-padding">
@@ -299,22 +304,25 @@ class PageContainer extends React.Component<
             </Route>
 
             <Route path="/profile/:username">
-              <ProfilePage
-                sessionWrapper={this.props.sessionWrapper}
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
+              <PostHogFeature
+                flag="test_flag"
+                match={true}
+                fallback={
+                  <ProfilePage
+                    sessionWrapper={this.props.sessionWrapper}
+                    sessionSubscriptionsWrapper={
+                      this.props.sessionSubscriptionsWrapper
+                    }
+                  />
                 }
-              />
-            </Route>
-
-            {/* New Profile Page */}
-            <Route path="/dev-profile/:username">
-              <NewProfilePage
-                sessionWrapper={this.props.sessionWrapper}
-                sessionSubscriptionsWrapper={
-                  this.props.sessionSubscriptionsWrapper
-                }
-              />
+              >
+                <NewProfilePage
+                  sessionWrapper={this.props.sessionWrapper}
+                  sessionSubscriptionsWrapper={
+                    this.props.sessionSubscriptionsWrapper
+                  }
+                />
+              </PostHogFeature>
             </Route>
 
             <Route path="/signup">
