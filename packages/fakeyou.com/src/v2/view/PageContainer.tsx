@@ -359,7 +359,7 @@ class PageContainer extends React.Component<
             </Route>
 
             <Route path="/weight/:weight_token/edit">
-              <WeightEditPage />
+              <WeightEditPage sessionWrapper={this.props.sessionWrapper} />
             </Route>
 
             <Route path="/weight/:weight_token">

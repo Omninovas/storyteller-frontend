@@ -27,6 +27,7 @@ import LikeButton from "components/common/LikeButton";
 import VdInferencePanel from "./inference_panels/VdInferencePanel";
 import VcInferencePanel from "./inference_panels/VcInferencePanel";
 import TtsInferencePanel from "./inference_panels/TtsInferencePanel";
+import Modal from "components/common/Modal";
 
 interface WeightProps {
   sessionWrapper: SessionWrapper;
@@ -55,6 +56,13 @@ export default function WeightPage({
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<boolean>(false);
   const timeUpdated = useTimeAgo(weight?.updated_at.toISOString() || "");
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [deleteItem, setDeleteItem] = useState("");
+  const [deleteType, setDeleteType] = useState("");
+  const [deleteText, setDeleteText] = useState({
+    title: "",
+    text: "",
+  });
 
   const getWeight = useCallback(async (weightToken: string) => {
     // Dummy data
@@ -63,8 +71,8 @@ export default function WeightPage({
       title: "Harry Potter (Daniel Radcliffe)",
       created_at: new Date(),
       updated_at: new Date(),
-      weight_type: WeightType.HIFIGAN_TT2,
-      weight_category: WeightCategory.TTS,
+      weight_type: WeightType.RVCv2,
+      weight_category: WeightCategory.VC,
       maybe_creator_user: {
         user_token: "test",
         username: "test",
@@ -333,6 +341,26 @@ export default function WeightPage({
 
   const subtitleDivider = <span className="opacity-25 fs-5 fw-light">|</span>;
 
+  const openDeleteModal = () => {
+    setDeleteText({
+      title: `Delete Weight`,
+      text: `Are you sure you want to delete this "${weight.title}" model weight?`,
+    });
+    setIsDeleteModalOpen(true);
+  };
+
+  const handleDelete = () => {
+    // if (deleteType === "voice") {
+    //   voices.delete(deleteItem);
+    //   voices.refresh();
+    // } else if (deleteType === "dataset") datasets.delete(deleteItem);
+    // datasets.refresh();
+  };
+
+  const closeDeleteModal = () => {
+    setIsDeleteModalOpen(false);
+  };
+
   return (
     <div>
       <Container type="panel" className="mb-5">
@@ -450,10 +478,24 @@ export default function WeightPage({
                 {modMediaDetails}
               </Accordion>
 
-              <div className="d-flex gap-2">
-                <Button full={true} variant="secondary" label="Edit Weight" />
-                <Button full={true} variant="danger" label="Delete Weight" />
-              </div>
+              {sessionWrapper.canEditTtsModelByUserToken(
+                weight.maybe_creator_user?.user_token
+              ) && (
+                <div className="d-flex gap-2">
+                  <Button
+                    full={true}
+                    variant="secondary"
+                    label="Edit Weight"
+                    to={`/weight/${weight_token}/edit`}
+                  />
+                  <Button
+                    full={true}
+                    variant="danger"
+                    label="Delete Weight"
+                    onClick={openDeleteModal}
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -471,6 +513,15 @@ export default function WeightPage({
           </Panel>
         </Container>
       </div>
+
+      {/* Delete Modal */}
+      <Modal
+        show={isDeleteModalOpen}
+        handleClose={closeDeleteModal}
+        title={deleteText.title}
+        content={<p>{deleteText.text}</p>}
+        onConfirm={handleDelete}
+      />
     </div>
   );
 }
