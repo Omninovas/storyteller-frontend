@@ -18,7 +18,20 @@ module.exports = {
 
         match.loader.include = include.concat(packages);
       }
-      return webpackConfig;
+
+      return {
+        ...webpackConfig,
+        module: {
+          ...webpackConfig.module,
+          rules: [
+            ...webpackConfig.module.rules,
+            {
+              test: /\.wasm$/,
+              use: "wasm-loader",
+            },
+          ],
+        },
+      };
     },
   },
 };
