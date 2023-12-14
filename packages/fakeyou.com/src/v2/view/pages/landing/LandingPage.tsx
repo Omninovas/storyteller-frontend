@@ -20,6 +20,7 @@ import {
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import { FooterNav } from "v2/view/nav/FooterNav";
 import Alert from "components/common/Alert/Alert";
+import { StudioCanvasProvider, StudioViewer } from "components/studio";
 // import { Analytics } from "../../../../../common/Analytics";
 
 interface Props {
@@ -167,6 +168,18 @@ function LandingPage(props: Props) {
           link="/face-animator"
           linkText="Try it now"
         />
+
+        <div className="row flex-md-row-reverse">
+          <div className="col-12 d-flex justify-content-center">
+            <StudioCanvasProvider>
+              <StudioViewer
+                style={{ height: 640 }}
+                objectId="couch"
+                skyboxId="test_scene"
+              />
+            </StudioCanvasProvider>
+          </div>
+        </div>
 
         <div className="row flex-md-row-reverse">
           <div className="col-12 col-lg-5 p-md-0 d-flex justify-content-center">
