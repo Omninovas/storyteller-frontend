@@ -373,37 +373,38 @@ export default function WeightPage({
   return (
     <div>
       <Container type="panel" className="mb-5">
-        <PageHeader
-          title={
-            <div className="d-flex gap-2 align-items-center flex-wrap">
-              <span className="mb-1">{weight.title}</span>
-            </div>
-          }
-          subText={
-            <div className="d-flex gap-3 flex-wrap align-items-center">
-              <div className="d-flex gap-2 align-items-center flex-wrap">
-                <div>
-                  <Badge label={weightType} color={weightTagColor} />
-                </div>
-                {subtitleDivider}
-                <p>{weightCategory}</p>
-                {subtitleDivider}
-                <div className="d-flex align-items-center gap-2">
-                  <LikeButton
-                    likeCount={1200}
-                    onToggle={handleBookmark}
-                    large={true}
-                  />
-                  <FavoriteButton
-                    favoriteCount={100}
-                    onToggle={handleBookmark}
-                    large={true}
-                  />
+        <div className="py-4">
+          <div className="d-flex gap-3">
+            {/* <AudioWeightCoverImage /> */}
+            <div className="d-flex flex-column">
+              <h1 className="fw-bold align-items-center flex-wrap">
+                {weight.title}
+              </h1>
+              <div className="d-flex gap-3 flex-wrap align-items-center">
+                <div className="d-flex gap-2 align-items-center flex-wrap">
+                  <div>
+                    <Badge label={weightType} color={weightTagColor} />
+                  </div>
+                  {subtitleDivider}
+                  <p>{weightCategory}</p>
+                  {subtitleDivider}
+                  <div className="d-flex align-items-center gap-2">
+                    <LikeButton
+                      likeCount={1200}
+                      onToggle={handleBookmark}
+                      large={true}
+                    />
+                    <FavoriteButton
+                      favoriteCount={100}
+                      onToggle={handleBookmark}
+                      large={true}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          }
-        />
+          </div>
+        </div>
 
         <div className="row g-4">
           <div className="col-12 col-xl-8 d-flex flex-column gap-3">
