@@ -154,14 +154,21 @@ export default function WeightsTab() {
               <Masonry
                 items={weights.list}
                 render={({ data }) => (
-                  <ImageCard
-                    bookmarks={undefined}
-                    data={data}
-                    ratings={undefined}
-                    type={"media"}
+                  <WeightsCards
+                    {...{
+                      type: (data as { weight_category: string })
+                        .weight_category,
+                      props: {
+                        bookmarks,
+                        data,
+                        ratings,
+                        showCreator: true,
+                        type: "weights",
+                      },
+                    }}
                   />
                 )}
-                columnGutter={10}
+                columnGutter={16}
                 columnCount={3}
                 onRender={maybeLoadMore}
               />
