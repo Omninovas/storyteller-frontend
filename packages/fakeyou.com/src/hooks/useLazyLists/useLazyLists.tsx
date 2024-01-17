@@ -5,7 +5,7 @@ import { useHistory, useLocation } from "react-router-dom";
 interface Props {
   addQueries?: any;
   addSetters?: any;
-  debug?: string,
+  debug?: string;
   fetcher: any;
   list: any;
   listSet: any;
@@ -16,25 +16,45 @@ interface Props {
 
 const n = () => {};
 
-export default function useLazyLists({ addQueries, addSetters, debug = "", fetcher, list = [], listSet, onInputChange = n, onSuccess = n, requestList = false }: Props) {
+export default function useLazyLists({
+  addQueries,
+  addSetters,
+  debug = "",
+  fetcher,
+  list = [],
+  listSet,
+  onInputChange = n,
+  onSuccess = n,
+  requestList = false,
+}: Props) {
   const { pathname, search: locSearch } = useLocation();
   const history = useHistory();
   const urlQueries = new URLSearchParams(locSearch);
   const [next, nextSet] = useState(urlQueries.get("cursor") || "");
   const [previous, previousSet] = useState(""); // I am not used for anything yet :)
   const [sort, sortSet] = useState(urlQueries.get("sort_ascending") === "true");
-  const [status, statusSet] = useState(requestList ? FetchStatus.ready : FetchStatus.paused);
+  const [status, statusSet] = useState(
+    requestList ? FetchStatus.ready : FetchStatus.paused
+  );
   const listKeys = Object.keys(list);
   const totalKeys = listKeys.length;
-  const isLoading = status === FetchStatus.ready || status === FetchStatus.in_progress;
+  const isLoading =
+    status === FetchStatus.ready || status === FetchStatus.in_progress;
   const fetchError = status === FetchStatus.error;
 
   const getMore = () => {
-    if (next) statusSet(1);
+    if (next) {
+      statusSet(1);
+    } else {
+      return;
+    }
   };
 
   const onChange = ({ target }: { target: { name: string; value: any } }) => {
-    const todo: { [key: string]: (x: any) => void } = { ...addSetters, sortSet };
+    const todo: { [key: string]: (x: any) => void } = {
+      ...addSetters,
+      sortSet,
+    };
     todo[target.name + "Set"](target.value);
     onInputChange({ target });
     listSet([]); // Reset list on filter/sort change
@@ -55,13 +75,16 @@ export default function useLazyLists({ addQueries, addSetters, debug = "", fetch
       statusSet(FetchStatus.in_progress);
       history.replace({ pathname, search });
 
-      fetcher( "",{},queries).then((res: any) => {
-        if (debug) console.log(`🐞 useLazyLists success debug at: ${ debug }`, res);
+      fetcher("", {}, queries).then((res: any) => {
+        if (debug)
+          console.log(`🐞 useLazyLists success debug at: ${debug}`, res);
         statusSet(FetchStatus.success);
         onSuccess(res);
         if (res.results && res.pagination) {
           listSet((prevObj: any) => {
-            let keyExists = listKeys.find(key => key.split("#")[1] === res.pagination.maybe_next);
+            let keyExists = listKeys.find(
+              key => key.split("#")[1] === res.pagination.maybe_next
+            );
             if (!next && !totalKeys) {
               return { [0 + "#initial"]: res.results }; // save as object so we can track what has been loaded
             } else if (!keyExists) {
@@ -81,7 +104,20 @@ export default function useLazyLists({ addQueries, addSetters, debug = "", fetch
         }
       });
     }
-  }, [ addQueries, debug, fetcher, history, listKeys, listSet, next, onSuccess, pathname, sort, status, totalKeys ]);
+  }, [
+    addQueries,
+    debug,
+    fetcher,
+    history,
+    listKeys,
+    listSet,
+    next,
+    onSuccess,
+    pathname,
+    sort,
+    status,
+    totalKeys,
+  ]);
 
   return {
     fetchError,

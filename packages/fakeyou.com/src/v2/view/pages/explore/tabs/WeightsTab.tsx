@@ -1,6 +1,5 @@
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
-import MasonryGrid from "components/common/MasonryGrid/MasonryGrid";
 import WeightsCards from "components/common/Card/WeightsCards";
 import { TempSelect } from "components/common";
 import {
@@ -11,18 +10,22 @@ import AudioPlayerProvider from "components/common/AudioPlayer/AudioPlayerContex
 import SkeletonCard from "components/common/Card/SkeletonCard";
 import { ListWeights } from "@storyteller/components/src/api/weights/ListWeights";
 import { Weight } from "@storyteller/components/src/api/weights/GetWeight";
-import InfiniteScroll from "react-infinite-scroll-component";
 import { useBookmarks, useLazyLists, useRatings } from "hooks";
 import prepFilter from "resources/prepFilter";
+import { Masonry, useInfiniteLoader } from "masonic";
+import ImageCard from "components/common/Card/ImageCard";
 
 export default function WeightsTab() {
   const { search } = useLocation();
   const urlQueries = new URLSearchParams(search);
   const bookmarks = useBookmarks();
   const ratings = useRatings();
-  const gridContainerRef = useRef<HTMLDivElement | null>(null);
-  const [weightType, weightTypeSet] = useState(urlQueries.get("maybe_scoped_weight_type") || "all");
-  const [weightCategory, weightCategorySet] = useState(urlQueries.get("maybe_scoped_weight_category") || "all");
+  const [weightType, weightTypeSet] = useState(
+    urlQueries.get("maybe_scoped_weight_type") || "all"
+  );
+  const [weightCategory, weightCategorySet] = useState(
+    urlQueries.get("maybe_scoped_weight_category") || "all"
+  );
   const [showMasonryGrid, setShowMasonryGrid] = useState(true);
   const [list, listSet] = useState<Weight[]>([]);
   const weights = useLazyLists({
@@ -36,22 +39,16 @@ export default function WeightsTab() {
     list,
     listSet,
     onInputChange: () => setShowMasonryGrid(false),
-    onSuccess: (res) => {
-      bookmarks.gather({ res, expand: true, key: "weight_token" }); // expand rather than replace for lazy loading 
-      ratings.gather({ res, expand: true, key: "weight_token" });
-      setShowMasonryGrid(true);
-    },
+    // onSuccess: res => {
+    //   bookmarks.gather({ res, expand: true, key: "weight_token" });
+    //   ratings.gather({ res, expand: true, key: "weight_token" });
+    //   setShowMasonryGrid(true);
+    // },
     requestList: true,
   });
 
-  // const filterOptions = [
-  //   { value: "all", label: "All Weights" },
-  //   { value: "tts", label: "Text to Speech" },
-  //   { value: "vc", label: "Voice to Voice" },
-  //   { value: "sd", label: "Image Generation" },
-  // ];
-
-  const weightTypeOpts = [ // these probably need beter labels
+  const weightTypeOpts = [
+    // these probably need beter labels
     { value: "all", label: "All weight types" },
     { value: "hifigan_tt2", label: "hifigan_tt2" },
     { value: "sd_1.5", label: "sd_1.5" },
@@ -73,26 +70,22 @@ export default function WeightsTab() {
   const sortOptions = [
     { value: false, label: "Newest" },
     { value: true, label: "Oldest" },
-    // { value: "mostliked", label: "Most Bookmarked" },
   ];
 
-  // const modelTtsOptions = [
-  //   { value: "all", label: "All Types" },
-  //   { value: "tt2", label: "Tacotron 2" },
-  // ];
-
-  // const modelVcOptions = [
-  //   { value: "all", label: "All Types" },
-  //   { value: "rvc", label: "RVCv2" },
-  //   { value: "svc", label: "SoVitsSvc" },
-  // ];
-
-  // const modelSdOptions = [
-  //   { value: "all", label: "All Types" },
-  //   { value: "lora", label: "LoRA" },
-  //   { value: "SD15", label: "SD 1.5" },
-  //   { value: "SDXL", label: "SD XL" },
-  // ];
+  const maybeLoadMore = useInfiniteLoader(
+    (startIndex, stopIndex, currentItems) => {
+      if (
+        startIndex <= currentItems.length &&
+        !weights.isLoading &&
+        weights.next
+      ) {
+        weights.getMore();
+      }
+    },
+    {
+      isItemLoaded: (index, items) => !weights.next || index < items.length,
+    }
+  );
 
   return (
     <>
@@ -107,20 +100,24 @@ export default function WeightsTab() {
               value: weights.sort,
             }}
           />
-          <TempSelect {...{
-            icon: faFilter,
-            options: weightCategoryOpts,
-            name: "weightCategory",
-            onChange: weights.onChange,
-            value: weightCategory,
-          }} />
-          <TempSelect {...{
-            icon: faFilter,
-            options: weightTypeOpts,
-            name: "weightType",
-            onChange: weights.onChange,
-            value: weightType,
-          }} />
+          <TempSelect
+            {...{
+              icon: faFilter,
+              options: weightCategoryOpts,
+              name: "weightCategory",
+              onChange: weights.onChange,
+              value: weightCategory,
+            }}
+          />
+          <TempSelect
+            {...{
+              icon: faFilter,
+              options: weightTypeOpts,
+              name: "weightType",
+              onChange: weights.onChange,
+              value: weightType,
+            }}
+          />
           {/* {selectedFilter === "tts" && (
             <TempSelect
               options={modelTtsOptions}
@@ -152,63 +149,24 @@ export default function WeightsTab() {
             ))}
           </div>
         ) : (
-          <InfiniteScroll
-            dataLength={weights.list.length}
-            next={weights.getMore}
-            hasMore={!weights.list.length || !!weights.next}
-            loader={
-              weights.list.length !== 0 &&
-              weights.isLoading && (
-                <div className="mt-4 d-flex justify-content-center">
-                  <div className="spinner-border text-light" role="status">
-                    <span className="visually-hidden">Loading...</span>
-                  </div>
-                </div>
-              )
-            }
-            endMessage={
-              <p className="text-center mt-4 opacity-75">No more results.</p>
-            }
-            className="overflow-hidden"
-          >
-            {showMasonryGrid && (
-              <>
-                {weights.list.length === 0 && weights.status === 3 ? (
-                  <div className="text-center mt-4 opacity-75">
-                    No weight created yet.
-                  </div>
-                ) : (
-                  <MasonryGrid
-                    gridRef={gridContainerRef}
-                    onLayoutComplete={() => console.log("Layout complete!")}
-                  >
-                    {weights.list.map((data: any, key: number) => {
-                      let props = {
-                        bookmarks,
-                        data,
-                        ratings,
-                        showCreator: true,
-                        type: "weights",
-                      };
-
-                      return (
-                        <div
-                          {...{
-                            className: "col-12 col-sm-6 col-xl-4 grid-item",
-                            key,
-                          }}
-                        >
-                          <WeightsCards
-                            {...{ type: data.weight_category, props }}
-                          />
-                        </div>
-                      );
-                    })}
-                  </MasonryGrid>
+          <>
+            {showMasonryGrid && weights.list.length > 0 && (
+              <Masonry
+                items={weights.list}
+                render={({ data }) => (
+                  <ImageCard
+                    bookmarks={undefined}
+                    data={data}
+                    ratings={undefined}
+                    type={"media"}
+                  />
                 )}
-              </>
+                columnGutter={10}
+                columnCount={3}
+                onRender={maybeLoadMore}
+              />
             )}
-          </InfiniteScroll>
+          </>
         )}
       </AudioPlayerProvider>
     </>

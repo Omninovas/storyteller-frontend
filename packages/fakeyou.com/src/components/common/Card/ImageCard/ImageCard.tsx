@@ -122,14 +122,14 @@ export default function ImageCard({
                   )}
 
                   <div>
-                    <LikeButton
+                    {/* <LikeButton
                       {...{
                         ...ratings.makeProps({
                           entityToken: data.token,
                           entityType: "media_file",
                         }),
                       }}
-                    />
+                    /> */}
                   </div>
                 </div>
               </div>
@@ -195,7 +195,7 @@ export default function ImageCard({
                     </div>
                   )}
 
-                  <div>
+                  {/* <div>
                     <LikeButton
                       {...{
                         ...ratings.makeProps({
@@ -212,7 +212,7 @@ export default function ImageCard({
                         entityType: "model_weight",
                       }),
                     }}
-                  />
+                  /> */}
                 </div>
               </div>
             </div>

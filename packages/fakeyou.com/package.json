@@ -52,6 +52,7 @@
     "infinite-scroll": "^4.0.1",
     "js-cookie": "^3.0.1",
     "lodash.debounce": "^4.0.8",
+    "masonic": "^3.7.0",
     "masonry-layout": "^4.2.2",
     "posthog-js": "^1.73.1",
     "pretty-num": "^0.5.2",
