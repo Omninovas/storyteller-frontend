@@ -13,7 +13,6 @@ import { Weight } from "@storyteller/components/src/api/weights/GetWeight";
 import { useBookmarks, useLazyLists, useRatings } from "hooks";
 import prepFilter from "resources/prepFilter";
 import { Masonry, useInfiniteLoader } from "masonic";
-import ImageCard from "components/common/Card/ImageCard";
 
 export default function WeightsTab() {
   const { search } = useLocation();
@@ -30,7 +29,7 @@ export default function WeightsTab() {
   const [list, listSet] = useState<Weight[]>([]);
   const weights = useLazyLists({
     addQueries: {
-      page_size: 24,
+      page_size: 12,
       ...prepFilter(weightType, "weight_type"),
     },
     addSetters: { weightCategorySet, weightTypeSet },
@@ -39,11 +38,11 @@ export default function WeightsTab() {
     list,
     listSet,
     onInputChange: () => setShowMasonryGrid(false),
-    // onSuccess: res => {
-    //   bookmarks.gather({ res, expand: true, key: "weight_token" });
-    //   ratings.gather({ res, expand: true, key: "weight_token" });
-    //   setShowMasonryGrid(true);
-    // },
+    onSuccess: res => {
+      bookmarks.gather({ res, expand: true, key: "weight_token" });
+      ratings.gather({ res, expand: true, key: "weight_token" });
+      setShowMasonryGrid(true);
+    },
     requestList: true,
   });
 
@@ -73,7 +72,7 @@ export default function WeightsTab() {
   ];
 
   const maybeLoadMore = useInfiniteLoader(
-    (startIndex, stopIndex, currentItems) => {
+    (startIndex, _stopIndex, currentItems) => {
       if (
         startIndex <= currentItems.length &&
         !weights.isLoading &&
@@ -159,15 +158,14 @@ export default function WeightsTab() {
                       type: (data as { weight_category: string })
                         .weight_category,
                       props: {
-                        bookmarks,
                         data,
-                        ratings,
                         showCreator: true,
                         type: "weights",
                       },
                     }}
                   />
                 )}
+                overscanBy={1}
                 columnGutter={16}
                 columnCount={3}
                 onRender={maybeLoadMore}

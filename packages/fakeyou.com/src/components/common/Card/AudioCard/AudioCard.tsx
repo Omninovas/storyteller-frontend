@@ -14,10 +14,10 @@ import WeightCoverImage from "components/common/WeightCoverImage";
 import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
 
 interface AudioCardProps {
-  bookmarks: any;
+  bookmarks?: any;
   data: any;
   origin?: string;
-  ratings: any;
+  ratings?: any;
   showCreator?: boolean;
   showCover?: boolean;
   type: "media" | "weights";
@@ -121,16 +121,18 @@ export default function AudioCard({
                 </div>
               )}
 
-              <div>
-                <LikeButton
-                  {...{
-                    ...ratings.makeProps({
-                      entityToken: data.token,
-                      entityType: "media_file",
-                    }),
-                  }}
-                />
-              </div>
+              {ratings && (
+                <div>
+                  <LikeButton
+                    {...{
+                      ...ratings.makeProps({
+                        entityToken: data.token,
+                        entityType: "media_file",
+                      }),
+                    }}
+                  />
+                </div>
+              )}
             </div>
           </>
         )}
@@ -193,24 +195,29 @@ export default function AudioCard({
                 </div>
               )}
 
-              <div>
-                <LikeButton
+              {ratings && (
+                <div>
+                  <LikeButton
+                    {...{
+                      ...ratings.makeProps({
+                        entityToken: data.weight_token,
+                        entityType: "model_weight",
+                      }),
+                    }}
+                  />
+                </div>
+              )}
+
+              {bookmarks && (
+                <BookmarkButton
                   {...{
-                    ...ratings.makeProps({
+                    ...bookmarks.makeProps({
                       entityToken: data.weight_token,
                       entityType: "model_weight",
                     }),
                   }}
                 />
-              </div>
-              <BookmarkButton
-                {...{
-                  ...bookmarks.makeProps({
-                    entityToken: data.weight_token,
-                    entityType: "model_weight",
-                  }),
-                }}
-              />
+              )}
             </div>
           </>
         )}
