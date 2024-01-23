@@ -1,10 +1,8 @@
 import React from "react";
-import { v4 as uuidv4 } from "uuid";
-
-import { EnqueueVideoMotionCapture } from "@storyteller/components/src/api/video_mocap";
 
 import { states, Action, State } from "../videoMocapReducer";
 import { Button, Spinner } from "components/common/";
+import ButtonGenerateMocap from "./buttonGenerateMocap";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faFileCheck,
@@ -23,31 +21,11 @@ export default function PageVideoMocapProgress({
 }) {
   const { FILE_UPLOADING, FILE_UPLOADED, MOCAPNET_ENQUEUEING } = states;
 
-  const handleEnqueueMocapNet = () => {
-    if (pageState.mediaFileToken) {
-      const request = {
-        video_source: pageState.mediaFileToken,
-        uuid_idempotency_token: uuidv4(),
-      };
-      EnqueueVideoMotionCapture(request).then(res => {
-        if (res.success && res.inference_job_token) {
-          dispatchPageState({
-            type: "enqueueMocapNetSuccess",
-            payload: {
-              inferenceJobToken: res.inference_job_token,
-            },
-          });
-        }
-      });
-      dispatchPageState({ type: "enqueueMocapNet" });
-    }
-  };
-
   if (pageState.status === FILE_UPLOADING) {
     return (
       <div className="d-flex flex-column p-4 gap-3 text-center align-items-center">
         <FontAwesomeIcon icon={faFileUpload} className="display-5 mb-2" />
-        <h2 className="fw-semibold">{t("tab.message.fileUploading")}</h2>
+        <h2 className="fw-semibold">{t("message.fileUploading")}</h2>
         <div className="d-flex justify-content-center">
           <Spinner />
         </div>
@@ -57,14 +35,12 @@ export default function PageVideoMocapProgress({
     return (
       <div className="d-flex flex-column p-4 gap-3 text-center align-items-center">
         <FontAwesomeIcon icon={faFileCheck} className="display-5 mb-2" />
-        <h2 className="fw-semibold">{t("tab.message.fileUploaded")}</h2>
+        <h2 className="fw-semibold">{t("message.fileUploaded")}</h2>
         <div className="d-flex gap-2">
           {/* Cancel goes back to first page */}
           <Button label="Cancel" onClick={() => {}} variant="secondary" />
-          <Button
-            label={t("button.generate")}
-            onClick={handleEnqueueMocapNet}
-            variant="primary"
+          <ButtonGenerateMocap
+            {...{t, pageState, dispatchPageState}}
           />
         </div>
       </div>

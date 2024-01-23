@@ -32,7 +32,7 @@ export default function VideoMotionCapture(props: {
 }) {
   const { enqueueInferenceJob } = props;
   const { t } = useLocalize("VideoMotionCapture");
-  const { NO_FILE, FILE_UPLOADING, MOCAPNET_ENQUEUED } = states;
+  const { NO_FILE, FILE_UPLOADING, FILE_UPLOADED, MEDIA_SELECTED, MOCAPNET_ENQUEUED } = states;
   const [pageState, dispatchPageState] = useReducer(reducer, {
     status: NO_FILE,
   });
@@ -84,7 +84,8 @@ export default function VideoMotionCapture(props: {
 
       <Panel className="mt-3">
         <div className="row g-0">
-          {pageState.status < FILE_UPLOADING && (
+          {(pageState.status < FILE_UPLOADING ||
+            pageState.status === MEDIA_SELECTED) && (
             <>
               <div className="col-12 col-md-6">
                 <Tabs tabs={tabs} />
@@ -99,8 +100,8 @@ export default function VideoMotionCapture(props: {
               </div>
             </>
           )}
-          {pageState.status >= FILE_UPLOADING &&
-            pageState.status < MOCAPNET_ENQUEUED && (
+          {(pageState.status === FILE_UPLOADING ||
+            pageState.status === FILE_UPLOADED) && (
               <PageVideoMocapProgress
                 {...{ t, pageState, dispatchPageState }}
               />
@@ -120,7 +121,9 @@ export default function VideoMotionCapture(props: {
                     icon={faArrowRotateLeft}
                     iconFlip={true}
                     label="Generate Another"
-                    onClick={() => {}} //back to first state
+                    onClick={() => {
+                      dispatchPageState({type: 'restart'})
+                    }} //back to first state
                     variant="primary"
                   />
                 </div>

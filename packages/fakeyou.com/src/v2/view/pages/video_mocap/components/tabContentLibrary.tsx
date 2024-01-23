@@ -1,17 +1,35 @@
 import SelectModal from "components/common/SelectModal/SelectModal";
 import React from "react";
-import { Action, State } from "../videoMocapReducer";
+import { states, Action, State } from "../videoMocapReducer";
+import ButtonGenerateMocap from "./buttonGenerateMocap";
 
-export default function TabContentLibrary(props: {
+export default function TabContentLibrary({
+  t, pageState, dispatchPageState
+}:{
   t: Function;
   pageState: State;
   dispatchPageState: (action: Action) => void;
 }){
+  /*
+  const handleOnSelect = (token: string|null)=>{
+    if(token)
+      dispatchPageState({
+        type: "selectedMedia",
+        payload:{
+          mediaFileToken: token
+        }
+      })
+    else
+      dispatchPageState({type:"restart"})
+  }
+  */
+  
   return (
-    <div>
+    <>
       <SelectModal
-        modalTitle="Select a Video"
-        label="Select a Video"
+        modalTitle={t("modal.selectVideo")}
+        label={t("label.selectVideo")}
+        // onSelect={handleOnSelect}
         tabs={[
           {
             label: "All Videos",
@@ -22,6 +40,11 @@ export default function TabContentLibrary(props: {
           },
         ]}
       />
-    </div>
+      {pageState.status === states.MEDIA_SELECTED &&
+        <ButtonGenerateMocap
+          {...{t, pageState, dispatchPageState}}
+        />
+      }
+    </>
   );
 }
