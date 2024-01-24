@@ -57,6 +57,9 @@ export default function SelectMediaList({
     <div className="searcher-container in-modal" id={listKey}>
         <Masonry
           items={media.list}
+          columnWidth={300}
+          columnGutter={18}
+          maxColumnCount={3}
           onRender={maybeLoadMore}
           render={(props)=>{
             console.log(props);
