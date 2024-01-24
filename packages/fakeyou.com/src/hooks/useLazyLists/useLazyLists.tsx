@@ -15,8 +15,6 @@ interface Props {
   disableUrlQueries?: boolean;
 }
 
-const n = () => {};
-
 export default function useLazyLists({
   addQueries,
   addSetters,
@@ -24,8 +22,8 @@ export default function useLazyLists({
   fetcher,
   list = [],
   listSet,
-  onInputChange = n,
-  onSuccess = n,
+  onInputChange = () => {},
+  onSuccess = () => {},
   requestList = false,
   disableUrlQueries = false,
 }: Props) {

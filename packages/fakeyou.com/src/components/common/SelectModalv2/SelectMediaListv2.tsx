@@ -18,7 +18,12 @@ export default function SelectMediaList({
   listKey,
   onResultSelect,
 }: SelectMediaListProps) {
-  const fakeProps = undefined;
+  const fakeProps = {
+    data : {token : "lalala"},
+    showCreator: true,
+    type: "media",
+    inSelectModal : false,
+  };
   const [list, setList] = useState<MediaFile[]>([]);
   
   const media = useLazyLists({
