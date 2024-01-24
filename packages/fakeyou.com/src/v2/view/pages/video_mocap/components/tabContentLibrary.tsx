@@ -1,5 +1,6 @@
-import SelectModal from "components/common/SelectModal/SelectModal";
 import React from "react";
+
+import SelectModal from "components/common/SelectModalv2";
 import { states, Action, State } from "../videoMocapReducer";
 import ButtonGenerateMocap from "./buttonGenerateMocap";
 
@@ -10,7 +11,7 @@ export default function TabContentLibrary({
   pageState: State;
   dispatchPageState: (action: Action) => void;
 }){
-  /*
+
   const handleOnSelect = (token: string|null)=>{
     if(token)
       dispatchPageState({
@@ -22,14 +23,14 @@ export default function TabContentLibrary({
     else
       dispatchPageState({type:"restart"})
   }
-  */
+
   
   return (
     <>
       <SelectModal
         modalTitle={t("modal.selectVideo")}
         label={t("label.selectVideo")}
-        // onSelect={handleOnSelect}
+        onSelect={handleOnSelect}
         tabs={[
           {
             label: "All Videos",
