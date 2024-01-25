@@ -1,1 +1,1 @@
-export { default } from "./SelectModalv2";
+export { default } from "./SelectModalV2";

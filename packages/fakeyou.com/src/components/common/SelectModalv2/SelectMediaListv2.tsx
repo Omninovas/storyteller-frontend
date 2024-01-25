@@ -1,50 +1,53 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, memo } from "react";
 import { Masonry, useInfiniteLoader } from "masonic";
 
 import prepFilter from "resources/prepFilter";
 import MediaCards from "../Card/MediaCards";
 import { MediaFile } from "@storyteller/components/src/api/media_files/GetMediaFile";
 import { ListMediaFiles } from "@storyteller/components/src/api/media_files/ListMediaFiles";
-import { useLazyLists } from "hooks";
+
+import { useLazyListsV2 } from "hooks";
+import Spinner from "../Spinner";
 
 interface SelectMediaListProps {
   mediaType: string;
   listKey: string;
-  onResultSelect?: () => void;
+  onResultSelect?: (selectedValue: string) => void;
 }
 
-export default function SelectMediaList({
+
+const SelectMediaList = memo( function SelectMediaList({
   mediaType,
   listKey,
   onResultSelect,
 }: SelectMediaListProps) {
-  const fakeProps = {
-    data : {token : "lalala"},
-    showCreator: true,
-    type: "media",
-    inSelectModal : false,
-  };
-  const [list, setList] = useState<MediaFile[]>([]);
-  
-  const media = useLazyLists({
-    addQueries: {
-      page_size: 9,
+  const lazyList = useLazyListsV2({
+    queryParams: new URLSearchParams({
+      "page_size": "9",
       ...prepFilter(mediaType, "filter_media_type"),
-    },
+    }),
     debug: "Media List",
     fetcher: ListMediaFiles,
-    list,
-    listSet:setList,
-    requestList: true,
     disableUrlQueries: true,
   });
+  const [items, setItems] = useState<MediaFile[]>([]);
+  useEffect(() => {
 
+    lazyList.fetch().then((res:any)=>{
+      console.log('SETTING ITEMS:');
+      console.log(res);
+      console.log('NOW!!')
+      setItems(res.results);
+    });
+  },[lazyList]);
+  
+  
   const fetchMoreItems = async (
     startIndex: number,
     stopIndex:number,
     currentItems: Object
   ): Promise<void> => {
-    // const nextItems = await fetch();
+    // const nextItems = await lazyList.fetch();
     // setItems((current) => [...current, ...nextItems]);
   }
 
@@ -52,22 +55,40 @@ export default function SelectMediaList({
     isItemLoaded: (index, items) => !!items[index],
   });
 
+  if (!items || items.length === 0){
+    return(
+      <div className="searcher-container in-modal" id={listKey}>
+        <div className="d-flex align-items-center justify-content-center">
+          <Spinner />
+        </div>
+      </div>
+    );
+  }else{
+    return (
+      <div className="searcher-container in-modal" id={listKey}>
+          <Masonry
+            items={items}
+            columnWidth={300}
+            columnGutter={18}
+            maxColumnCount={3}
+            onRender={maybeLoadMore}
+            render={(data)=>{
+              console.log("MASONRY RENDERING");
+              console.log(data);
+              const props = {
+                data,
+                showCreator: true,
+                type: "media",
+                inSelectModal : false,
+              };
+              return(
+                <MediaCards {...{ type:mediaType, props }} />
+              );
+            }}
+          />
+      </div>
+    );
+  }
+});
 
-  return (
-    <div className="searcher-container in-modal" id={listKey}>
-        <Masonry
-          items={media.list}
-          columnWidth={300}
-          columnGutter={18}
-          maxColumnCount={3}
-          onRender={maybeLoadMore}
-          render={(props)=>{
-            console.log(props);
-            return(
-              <MediaCards {...{ type:mediaType, props:fakeProps }} />
-            );
-          }}
-        />
-    </div>
-  );
-}
+export default SelectMediaList

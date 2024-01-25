@@ -1,6 +1,6 @@
 import React from "react";
 
-import SelectModal from "components/common/SelectModalv2";
+import SelectModal from "components/common/SelectModalV2";
 import { states, Action, State } from "../videoMocapReducer";
 import ButtonGenerateMocap from "./buttonGenerateMocap";
 

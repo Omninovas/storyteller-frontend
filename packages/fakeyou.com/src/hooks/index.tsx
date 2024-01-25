@@ -9,6 +9,7 @@ import useIdempotency from './useIdempotency';
 import useInferenceJobs from './useInferenceJobs';
 import useInterval from './useInterval';
 import useLazyLists from './useLazyLists';
+import useLazyListsV2 from './useLazyListsV2';
 import useListContent from './useListContent';
 import useLocalize from './useLocalize';
 import useMedia from './useMedia';
@@ -30,6 +31,7 @@ export {
   useInferenceJobs,
   useInterval,
   useLazyLists,
+  useLazyListsV2,
   useListContent,
   useLocalize,
   useMedia,

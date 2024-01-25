@@ -5,8 +5,8 @@ import NonRouteTabs from "../Tabs/NonRouteTabs";
 import Input from "../Input";
 import Button from "../Button";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
-import SelectMediaList from "./SelectMediaListv2";
-import SelectWeightsList from "./SelectWeightsListv2";
+import SelectMediaList from "./SelectMediaListV2";
+import SelectWeightsList from "./SelectWeightsListV2";
 
 interface TabConfig {
   label: string;
@@ -47,13 +47,14 @@ const SelectModalv2 = memo(
       setIsModalOpen(true);
     };
 
-    const closeModal = () => {
+    const closeModal = (selectedValue?: string) => {
+      if(selectedValue) setInputValue(selectedValue);
       setIsModalOpen(false);
     };
 
     const handleRemove = () => {
       // setWeightTitle && setWeightTitle("");
-      // setToken("");
+      setInputValue("");
     };
 
     const searchTabs = tabs.map(tab => ({
