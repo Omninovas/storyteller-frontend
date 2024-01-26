@@ -1,4 +1,4 @@
-import React, { useState, useEffect, memo } from "react";
+import React, { useState, memo } from "react";
 import { Masonry, useInfiniteLoader } from "masonic";
 
 import prepFilter from "resources/prepFilter";
@@ -22,26 +22,42 @@ const SelectMediaList = memo( function SelectMediaList({
   onResultSelect,
 }: SelectMediaListProps) {
   const [items, setItems] = useState<MediaFile[]>([]);
+  const [itemCount, setItemCount] =useState<number>(-1);
+  const [endOfList, setEndOfList] = useState<boolean>(false);
   const handleSetItems = (newItems: MediaFile[]) =>{
-    setItems([...items, ...newItems])
+    if (newItems.length !== 0) {
+      setItems([...items, ...newItems])
+    }else{
+      setEndOfList(true);
+    }
   };
   const lazyList = useLazyListsV2({
-    queryParams: new URLSearchParams({
-      "page_size": "9",
+    queries: {
+      page_size:9,
       ...prepFilter(mediaType, "filter_media_type"),
-    }),
+    },
     debug: "Media List",
     fetcher: ListMediaFiles,
     fetcherCallback: handleSetItems,
     disableUrlQueries: true,
   });
 
-  if (items.length === 0){
+  if (items.length > itemCount && lazyList.status === 1){
+    console.log("FIRST FETCH");
+    setItemCount(items.length);
     lazyList.fetch();
   }
+  if (items.length > itemCount && lazyList.status !=1){
+    lazyList.canGetMore();
+  }
   
-  const fetchMoreItems = async (): Promise<void> => {
-    lazyList.fetch();
+  const fetchMoreItems = async ()=> {
+    if (items.length > itemCount && lazyList.status !=1){
+      lazyList.canGetMore();
+    }else if (!endOfList){
+      console.log("FETCH MOOOORE");
+      lazyList.fetch();
+    }
   }
 
   const maybeLoadMore = useInfiniteLoader(fetchMoreItems, {
@@ -67,7 +83,7 @@ const SelectMediaList = memo( function SelectMediaList({
             onRender={maybeLoadMore}
             render={(item)=>{
               const props = {
-                data: item,
+                data: item.data,
                 showCreator: true,
                 type: "media",
                 inSelectModal : true,
@@ -77,6 +93,10 @@ const SelectMediaList = memo( function SelectMediaList({
               );
             }}
           />
+          {!endOfList && <div className="d-flex align-items-center justify-content-center">
+            <Spinner />
+          </div>}
+          {endOfList && <p className="text-center mt-4 opacity-75">No more results.</p>}
       </div>
     );
   }
