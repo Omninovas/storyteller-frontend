@@ -6,6 +6,7 @@ interface Props {
   queryParams?: URLSearchParams;
   debug?: string;
   fetcher: any;
+  fetcherCallback: Function;
   disableUrlQueries?: boolean;
 }
 
@@ -13,59 +14,46 @@ export default function useLazyLists({
   queryParams = new URLSearchParams(),
   debug = "",
   fetcher,
+  fetcherCallback,
   disableUrlQueries = false,
 }: Props): any {
+
+  //init fetch status
+  const [status, statusSet] = useState( FetchStatus.ready );
+  //init next Page
+  const [nextPage, setNextPage] = useState ("");
+
 
   //extact and combine necessary query params
   const { pathname, search: locSearch } = useLocation();
   const history = useHistory();
   const urlQueryParams = new URLSearchParams(locSearch);
   queryParams.set("sort_ascending", urlQueryParams.get("sort_ascending") || "");
+  queryParams.set("cursor", nextPage);
 
-  //init fetch status
-  const [status, statusSet] = useState( FetchStatus.ready );
 
-  const fetch = async ()=>{
+  const fetch = () => {
     if (status === FetchStatus.ready) {
-      //lock down
+      //process lock down
       statusSet(FetchStatus.in_progress);
 
       const search = new URLSearchParams(queryParams).toString();
       !disableUrlQueries && history.replace({ pathname, search });
-
+      console.log("FETCH CALLED");
       fetcher("", {}, queryParams).then((res: any) => {
         if (debug)
           console.log(`🐞 useLazyLists success debug at: ${debug}`, res);
-        statusSet(FetchStatus.success);
+        statusSet(FetchStatus.success); // process release
         // onSuccess(res);
-        if (res.results && res.pagination) {
-          return res;
-          // listSet((prevObj: any) => {
-          //   let keyExists = listKeys.find(
-          //     key => key.split("#")[1] === res.pagination.maybe_next
-          //   );
-          //   if (!next && !totalKeys) {
-          //     return { [0 + "#initial"]: res.results }; // save as object so we can track what has been loaded
-          //   } else if (!keyExists) {
-          //     return {
-          //       ...prevObj,
-          //       [`${totalKeys}#${next}`]: res.results,
-          //     };
-          //   } else {
-          //     // Key exists, just update the existing data
-          //     const updatedObj = { ...prevObj };
-          //     updatedObj[keyExists] = res.results;
-          //     return updatedObj;
-          //   }
-          // });
-          // nextSet(res.pagination.maybe_next || "");
-          // previousSet(res.pagination.maybe_next);
+        if (res.results) {
+          fetcherCallback(res.results);
+          setNextPage(res.pagination.maybe_next || "");
         }
-      });//END FETCH
-    }
-  };
+      });//END FETCHER FUCNTION
+    }//END FETCH BLOCK
+  };//END FETCH Object
 
   return {
-    fetch
+    fetch,
   };
 }

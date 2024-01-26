@@ -21,6 +21,10 @@ const SelectMediaList = memo( function SelectMediaList({
   listKey,
   onResultSelect,
 }: SelectMediaListProps) {
+  const [items, setItems] = useState<MediaFile[]>([]);
+  const handleSetItems = (newItems: MediaFile[]) =>{
+    setItems([...items, ...newItems])
+  };
   const lazyList = useLazyListsV2({
     queryParams: new URLSearchParams({
       "page_size": "9",
@@ -28,27 +32,16 @@ const SelectMediaList = memo( function SelectMediaList({
     }),
     debug: "Media List",
     fetcher: ListMediaFiles,
+    fetcherCallback: handleSetItems,
     disableUrlQueries: true,
   });
-  const [items, setItems] = useState<MediaFile[]>([]);
-  useEffect(() => {
 
-    lazyList.fetch().then((res:any)=>{
-      console.log('SETTING ITEMS:');
-      console.log(res);
-      console.log('NOW!!')
-      setItems(res.results);
-    });
-  },[lazyList]);
+  if (items.length === 0){
+    lazyList.fetch();
+  }
   
-  
-  const fetchMoreItems = async (
-    startIndex: number,
-    stopIndex:number,
-    currentItems: Object
-  ): Promise<void> => {
-    // const nextItems = await lazyList.fetch();
-    // setItems((current) => [...current, ...nextItems]);
+  const fetchMoreItems = async (): Promise<void> => {
+    lazyList.fetch();
   }
 
   const maybeLoadMore = useInfiniteLoader(fetchMoreItems, {
@@ -72,17 +65,15 @@ const SelectMediaList = memo( function SelectMediaList({
             columnGutter={18}
             maxColumnCount={3}
             onRender={maybeLoadMore}
-            render={(data)=>{
-              console.log("MASONRY RENDERING");
-              console.log(data);
+            render={(item)=>{
               const props = {
-                data,
+                data: item,
                 showCreator: true,
                 type: "media",
-                inSelectModal : false,
+                inSelectModal : true,
               };
               return(
-                <MediaCards {...{ type:mediaType, props }} />
+                <MediaCards {...{ type: mediaType, props }} />
               );
             }}
           />

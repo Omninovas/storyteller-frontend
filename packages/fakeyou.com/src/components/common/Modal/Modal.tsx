@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, memo } from "react";
 import Button from "../Button";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useSpring, a } from "@react-spring/web";
@@ -23,7 +23,7 @@ interface ModalProps {
   mobileFullscreen?: boolean;
 }
 
-const Modal: React.FC<ModalProps> = ({
+const Modal = memo(({
   autoWidth,
   content: Content,
   contentProps,
@@ -39,7 +39,7 @@ const Modal: React.FC<ModalProps> = ({
   large = false,
   position = "center",
   mobileFullscreen = false,
-}) => {
+} : ModalProps) => {
   const fadeIn = useSpring({
     opacity: show ? 1 : 0,
     config: { duration: 80, easing: t => t },
@@ -117,6 +117,6 @@ const Modal: React.FC<ModalProps> = ({
       </div>
     </a.div>
   );
-};
+});
 
 export default Modal;
