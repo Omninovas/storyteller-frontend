@@ -48,6 +48,7 @@ const SelectModalv2 = memo(
     };
 
     const closeModal = (selectedValue?: string) => {
+      console.log(`closeModal received value: ${selectedValue}`)
       if(selectedValue) setInputValue(selectedValue);
       setIsModalOpen(false);
     };

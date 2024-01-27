@@ -2,7 +2,7 @@ import React, { useState, memo } from "react";
 import { Masonry, useInfiniteLoader } from "masonic";
 
 import prepFilter from "resources/prepFilter";
-import MediaCards from "../Card/MediaCards";
+import { MediaCardV2 } from "../CardV2";
 import { MediaFile } from "@storyteller/components/src/api/media_files/GetMediaFile";
 import { ListMediaFiles } from "@storyteller/components/src/api/media_files/ListMediaFiles";
 
@@ -87,9 +87,10 @@ const SelectMediaList = memo( function SelectMediaList({
                 showCreator: true,
                 type: "media",
                 inSelectModal : true,
+                onResultSelect
               };
               return(
-                <MediaCards {...{ type: mediaType, props }} />
+                <MediaCardV2 {...{ type: mediaType, props }} />
               );
             }}
           />
