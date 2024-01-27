@@ -39,7 +39,6 @@ export default function VideoCard({
   };
 
   const handleSelectModalResultSelect = () => {
-    console.log('handleSelectModal');
     if (inSelectModal) {
       // setToken(data.weight_token || data.token);
       // setWeightTitle && setWeightTitle(data.title);

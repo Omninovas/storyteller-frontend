@@ -30,7 +30,7 @@ export default function TabContentLibrary({
       <SelectModal
         modalTitle={t("modal.selectVideo")}
         label={t("label.selectVideo")}
-        onSelect={handleOnSelect}
+        onSelectCallback={handleOnSelect}
         tabs={[
           {
             label: "All Videos",

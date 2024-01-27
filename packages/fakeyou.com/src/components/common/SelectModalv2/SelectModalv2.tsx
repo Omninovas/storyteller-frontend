@@ -20,11 +20,13 @@ interface SelectModalProps {
   label?: string;
   tabs: TabConfig[];
   modalTitle?: string;
-  onSelect: (selected: string|null) => void;
+  onSelectCallback?: (selected: string|null) => void;
 }
 
 const SelectModalv2 = memo(
-  ({ label, tabs, modalTitle = "Select" }: SelectModalProps) => {
+  ({label, tabs, onSelectCallback,
+    modalTitle = "Select",
+  }: SelectModalProps) => {
     const [inputValue, setInputValue] = useState<string>("");
     const hasInputValue = (inputValue !== "");
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
@@ -48,8 +50,10 @@ const SelectModalv2 = memo(
     };
 
     const closeModal = (selectedValue?: string) => {
-      console.log(`closeModal received value: ${selectedValue}`)
-      if(selectedValue) setInputValue(selectedValue);
+      if(selectedValue){
+        setInputValue(selectedValue);
+        if (onSelectCallback) onSelectCallback(selectedValue);
+      }
       setIsModalOpen(false);
     };
 
