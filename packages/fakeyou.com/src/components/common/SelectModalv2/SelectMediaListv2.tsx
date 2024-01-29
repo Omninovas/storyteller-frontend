@@ -3,10 +3,12 @@ import { Masonry, useInfiniteLoader } from "masonic";
 
 import prepFilter from "resources/prepFilter";
 import { MediaCardV2 } from "../CardV2";
-import { MediaFile } from "@storyteller/components/src/api/media_files/GetMediaFile";
+// import { MediaFile } from "@storyteller/components/src/api/media_files/GetMediaFile";
 import { ListMediaFiles } from "@storyteller/components/src/api/media_files/ListMediaFiles";
+import { FetchStatus } from "@storyteller/components/src/api/_common/SharedFetchTypes";
 
 import { useLazyListsV2 } from "hooks";
+
 import Spinner from "../Spinner";
 
 interface SelectMediaListProps {
@@ -15,22 +17,13 @@ interface SelectMediaListProps {
   onResultSelect?: (selectedValue: string) => void;
 }
 
-
 const SelectMediaList = memo( function SelectMediaList({
   mediaType,
   listKey,
   onResultSelect,
 }: SelectMediaListProps) {
-  const [items, setItems] = useState<MediaFile[]>([]);
-  const [itemCount, setItemCount] =useState<number>(-1);
-  const [endOfList, setEndOfList] = useState<boolean>(false);
-  const handleSetItems = (newItems: MediaFile[]) =>{
-    if (newItems.length !== 0) {
-      setItems([...items, ...newItems])
-    }else{
-      setEndOfList(true);
-    }
-  };
+  
+  //cerate the LazyList
   const lazyList = useLazyListsV2({
     queries: {
       page_size:9,
@@ -38,33 +31,32 @@ const SelectMediaList = memo( function SelectMediaList({
     },
     debug: "Media List",
     fetcher: ListMediaFiles,
-    fetcherCallback: handleSetItems,
     disableUrlQueries: true,
   });
 
-  if (items.length > itemCount && lazyList.status === 1){
-    console.log("FIRST FETCH");
-    setItemCount(items.length);
-    lazyList.fetch();
-  }
-  if (items.length > itemCount && lazyList.status !=1){
-    lazyList.canGetMore();
-  }
-  
-  const fetchMoreItems = async ()=> {
-    if (items.length > itemCount && lazyList.status !=1){
-      lazyList.canGetMore();
-    }else if (!endOfList){
-      console.log("FETCH MOOOORE");
-      lazyList.fetch();
+  const endOfList = lazyList.listState.endOfList;
+  const fetch = lazyList.fetch;
+  const LazyList = lazyList.listState.list;
+  const status = lazyList.listState.status;
+
+
+  const fetchMoreItems = ()=>{
+    console.log(`list currently have ${LazyList.length} items`);
+    if (!endOfList && status === FetchStatus.ready){
+      fetch();
+    }else{
+      console.log("NOT FETCHTING");
     }
   }
 
-  const maybeLoadMore = useInfiniteLoader(fetchMoreItems, {
-    isItemLoaded: (index, items) => !!items[index],
-  });
+  if (LazyList && LazyList.length === 0){
+    console.log("FIRST FETCH");
+    fetchMoreItems();
+  }
 
-  if (!items || items.length === 0){
+  const maybeLoadMore = useInfiniteLoader(fetchMoreItems, {});
+
+  if (!LazyList || LazyList.length === 0){
     return(
       <div className="searcher-container in-modal" id={listKey}>
         <div className="d-flex align-items-center justify-content-center">
@@ -76,7 +68,7 @@ const SelectMediaList = memo( function SelectMediaList({
     return (
       <div className="searcher-container in-modal" id={listKey}>
           <Masonry
-            items={items}
+            items={LazyList}
             columnWidth={300}
             columnGutter={18}
             maxColumnCount={3}

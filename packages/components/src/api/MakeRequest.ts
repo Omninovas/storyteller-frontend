@@ -45,10 +45,10 @@ const MakeRequest = <UrlRouteArgs, Request, Response, UrlParams>(routeSetup: Rou
         .then(res => res.json())
         .then(res => {
             if (!res.success && res && (res.voice_token || res.dataset_token)) {
-                return res;
+                return Promise.resolve(res);
             }
             else if (res && "success" in res) {
-                return res;
+                return Promise.resolve(res);
             } else Promise.reject();
         })
         .catch(e => ({ success : false }));

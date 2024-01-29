@@ -6,81 +6,99 @@ interface Props {
   queries?: any;
   debug?: string;
   fetcher: any;
-  fetcherCallback: Function;
   disableUrlQueries?: boolean;
 }
 
 export default function useLazyLists({
   queries,
   debug = "",
-  fetcher,
-  fetcherCallback,
+  fetcher, //the fetch function
   disableUrlQueries = false,
 }: Props): any {
 
   //init fetch status
-  const [fetchState, setFetchState] = useState({
+  const [listState, setListState] = useState<{
+    list:any[];
+    status: number;
+    nextPage: string;
+    searchString: string;
+    endOfList:boolean;
+  }>({
+    list: [],
     status: FetchStatus.ready,
     nextPage: "",
     searchString: "",
+    endOfList: false
   });
-  const canGetMore = ()=>{
-    setFetchState((curr)=>({...curr, status:FetchStatus.ready}));
-  }
 
   //extact and combine necessary query params
   const { pathname, search: locSearch } = useLocation();
   const history = useHistory();
   const urlQueries = new URLSearchParams(locSearch);
-  const combinedQueries = {
-    ...queries, // eventually we should provide a way to type this ... or not. It works
-    ...( (fetchState.nextPage!=="")
-      ? {cursor: fetchState.nextPage}
-      : {}
-    ),
-    ...( (urlQueries.get("sort_ascending")==="true")
-      ? {sort_ascending: true}
-      :{}
-    ),
-  };
 
 
-  function fetch() {
+  const fetch = () => {
+    const combinedQueries = {
+      ...queries, // eventually we should provide a way to type this ... or not. It works
+      ...( (listState.nextPage!=="" && listState.nextPage !== null)
+        ? {cursor: listState.nextPage}
+        : {}
+      ),
+      ...( (urlQueries.get("sort_ascending")==="true")
+        ? {sort_ascending: true}
+        :{}
+      ),
+    };
+
     const search = new URLSearchParams(combinedQueries).toString();
     !disableUrlQueries && history.replace({ pathname, search });
 
-    console.log(combinedQueries)
-    if (fetchState.status === FetchStatus.ready) {
+    if (listState.status === FetchStatus.ready) {
       //process lock down
-      setFetchState((curr)=>({
+      setListState((curr)=>({
         ...curr,
         status: FetchStatus.in_progress,
         searchString: search,
       }));
       
       fetcher("", {}, combinedQueries).then((res: any) => {
-        if (debug)
-          console.log(`🐞 useLazyLists success debug at: ${debug}`, res);
+        if(res.success){
+          if (debug)
+            console.log(`🐞 useLazyLists success debug at: ${debug}`, res);
 
-        setFetchState((currState)=>({
-          ...currState,
-          status: FetchStatus.paused,
-          nextPage: res.pagination.maybe_next,
+            if (res.results && res.results.length>0){
+              setListState((curr)=>({
+                ...curr,
+                status: FetchStatus.ready,
+                nextPage: res.pagination.maybe_next,
+                list: [...curr.list, ...res.results]
+              }));
+            }else{
+              setListState((curr)=>({
+                ...curr,
+                endOfList: true
+              }));
+            }
+        }else{
+          setListState((curr)=>({
+            ...curr,
+            status: FetchStatus.error
+          }));
+        }
+      }).catch((reason:any)=>{
+        setListState((curr)=>({
+          ...curr,
+          status: FetchStatus.error
         }));
-        fetcherCallback(res.results);
-
       });//END FETCHER FUCNTION
     }else{
-      if (search !== fetchState.searchString){
-        if (debug) console.log("SAME FETCH, BLOCKED and DROPPED")
-        if (debug) console.log(`search: ${fetchState.searchString}`)
-      }
+      // FETCH FUNCTION WONT RUN
+      // duplicated call, no nothing
     }//END FETCH BLOCK
   };//END FETCH Object
 
   return {
     fetch,
-    status: fetchState.status,
-    canGetMore
+    listState,
   };
 }
