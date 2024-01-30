@@ -19,11 +19,10 @@ import {
 } from "@fortawesome/pro-solid-svg-icons";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import { FooterNav } from "v2/view/nav/FooterNav";
-import Alert from "components/common/Alert/Alert";
-import { Widget } from "@typeform/embed-react";
-import ls, { get, set } from "local-storage";
+// import Alert from "components/common/Alert/Alert";
+// import { Widget } from "@typeform/embed-react";
+// import ls, { get, set } from "local-storage";
 import TypeformWidget from "components/common/TypeformWidget";
-// import { Analytics } from "../../../../../common/Analytics";
 
 interface Props {
   sessionWrapper: SessionWrapper;
