@@ -20,6 +20,9 @@ import {
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import { FooterNav } from "v2/view/nav/FooterNav";
 import Alert from "components/common/Alert/Alert";
+import { Widget } from "@typeform/embed-react";
+import ls, { get, set } from "local-storage";
+import TypeformWidget from "components/common/TypeformWidget";
 // import { Analytics } from "../../../../../common/Analytics";
 
 interface Props {
@@ -155,18 +158,23 @@ function LandingPage(props: Props) {
     return images[Math.floor(Math.random() * images.length)];
   }, []);
 
+  // set<boolean>("isSubmit", false);
+  // console.log(get<boolean>("isSubmit"));
+
   return (
     <div>
       <div className="container pb-5 pb-lg-0 pt-lg-4 px-md-5 px-lg-5 px-xl-3">
         {/* Face Animation Alert Banner */}
-        <Alert
+        {/* <Alert
           id="face-animation-alert"
           icon={faSparkles}
           message="Have you tried our new Face Animator? Turn photos of faces into animated lip-synced videos with just a picture and some audio!"
           alertVariant="new"
           link="/face-animator"
           linkText="Try it now"
-        />
+        /> */}
+
+        <TypeformWidget />
 
         <div className="row flex-md-row-reverse">
           <div className="col-12 col-lg-5 p-md-0 d-flex justify-content-center">
