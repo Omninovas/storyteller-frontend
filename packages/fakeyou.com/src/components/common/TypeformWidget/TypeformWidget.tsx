@@ -17,7 +17,7 @@ export default function TypeformWidget() {
           }}
           hideHeaders
           // disableAutoFocus
-          enableSandbox
+          enableSandbox={false}
         />
       ) : null}
     </div>
