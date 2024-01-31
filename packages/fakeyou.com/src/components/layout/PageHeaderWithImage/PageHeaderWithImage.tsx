@@ -48,4 +48,4 @@ function PageHeaderWithImage(props: Props) {
   );
 }
 
-export { PageHeaderWithImage };
+export default PageHeaderWithImage;
