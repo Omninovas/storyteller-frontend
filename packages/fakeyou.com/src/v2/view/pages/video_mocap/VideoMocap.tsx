@@ -18,6 +18,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowRotateLeft,
   faPersonCircleCheck,
+  faPersonRays,
 } from "@fortawesome/pro-solid-svg-icons";
 import PageHeaderWithImage from "components/layout/PageHeaderWithImage";
 
@@ -84,6 +85,7 @@ export default function VideoMotionCapture(props: {
         subText={t("headings.subtitle")}
         headerImage="/mascot/video-mocap.webp"
         yOffset="62%"
+        titleIcon={faPersonRays}
       />
 
       {hasMotionCaptureJobs && (
