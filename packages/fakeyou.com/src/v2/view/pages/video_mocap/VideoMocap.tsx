@@ -83,7 +83,7 @@ export default function VideoMotionCapture(props: {
         title={t("headings.title")}
         subText={t("headings.subtitle")}
         headerImage="/mascot/video-mocap.webp"
-        yOffset="75%"
+        yOffset="62%"
       />
 
       {hasMotionCaptureJobs && (
