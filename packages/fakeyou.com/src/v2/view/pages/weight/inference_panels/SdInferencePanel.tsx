@@ -326,7 +326,7 @@ function SdInferencePanel({
         />
         <TempTextArea
           {...{
-            label: "Negative prompt",
+            label: "Negative Prompt",
             name: "negativePrompt",
             placeholder: "Enter a negative prompt",
             onChange: handleNegativePromptChange,
