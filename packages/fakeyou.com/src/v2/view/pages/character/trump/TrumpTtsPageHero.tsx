@@ -12,6 +12,7 @@ import {
 import { Analytics } from "../../../../../common/Analytics";
 import { WebUrl } from "../../../../../common/WebUrl";
 import { PageHeaderWithImage } from "../../../_common/PageHeaderWithImage";
+import TypeformWidget from "components/common/TypeformWidget";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -68,6 +69,7 @@ export function TtsPageHero(props: Props) {
 
   return (
     <>
+      <TypeformWidget />
       <PageHeaderWithImage
         headerImage={randomImage}
         titleIcon={titleIcon}

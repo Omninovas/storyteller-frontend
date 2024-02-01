@@ -41,6 +41,7 @@ import { TextExpander } from "../../../_common/TextExpander";
 import { usePrefixedDocumentTitle } from "../../../../../common/UsePrefixedDocumentTitle";
 import { CommentComponent } from "../../../_common/comments/CommentComponent";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
+import TypeformWidget from "components/common/TypeformWidget";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -431,6 +432,7 @@ function TtsResultViewPage(props: Props) {
 
   return (
     <div>
+      <TypeformWidget />
       <div className="container py-5">
         <div className="d-flex flex-column">
           <h1 className=" fw-bold mb-2">{headingTitle}</h1>

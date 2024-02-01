@@ -35,6 +35,7 @@ import PitchShiftComponent from "./components/PitchShiftComponent";
 import PitchEstimateMethodComponent from "./components/PitchEstimateMethodComponent";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import { useLocalize } from "hooks";
+import TypeformWidget from "components/common/TypeformWidget";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -220,6 +221,7 @@ function VcModelListPage(props: Props) {
 
   return (
     <div>
+      <TypeformWidget />
       <VcPageHero
         sessionWrapper={props.sessionWrapper}
         sessionSubscriptionsWrapper={props.sessionSubscriptionsWrapper}

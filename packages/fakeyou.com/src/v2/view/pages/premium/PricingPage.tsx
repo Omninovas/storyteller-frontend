@@ -17,6 +17,7 @@ import { WebUrl } from "../../../../common/WebUrl";
 import { BeginStripeCheckoutFlow } from "../../../../common/BeginStripeCheckoutFlow";
 import { usePrefixedDocumentTitle } from "../../../../common/UsePrefixedDocumentTitle";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
+import TypeformWidget from "components/common/TypeformWidget";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -148,6 +149,7 @@ function PricingPage(props: Props) {
 
   return (
     <div>
+      <TypeformWidget />
       <div className="container pt-5 pb-4 text-center">
         <h1 className=" fw-bold">Pricing</h1>
         {/* <p className="fs-5">
