@@ -8,7 +8,7 @@ export default function TypeformWidget() {
       {!get<boolean>("isSubmit") ? (
         <Widget
           //id="UfvpJUpF?utm_source=xxxxx&typeform-welcome=0"
-          id="UfvpJUpF?utm_source=xxxxx"
+          id="UfvpJUpF"
           height={400}
           opacity={80}
           onSubmit={() => {
