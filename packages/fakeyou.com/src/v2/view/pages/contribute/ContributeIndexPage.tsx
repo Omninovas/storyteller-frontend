@@ -21,6 +21,7 @@ import {
 import { faMicrophoneStand } from "@fortawesome/pro-duotone-svg-icons";
 import { faWaveformLines } from "@fortawesome/pro-regular-svg-icons";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
+import TypeformWidget from "components/common/TypeformWidget";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -55,6 +56,7 @@ function ContributeIndexPage(props: Props) {
 
   return (
     <div>
+      <TypeformWidget/>
       {/* <div className="container py-5 px-md-4 px-lg-5 px-xl-3">
         <div className="d-flex flex-column">
           <h1 className=" fw-bold" >

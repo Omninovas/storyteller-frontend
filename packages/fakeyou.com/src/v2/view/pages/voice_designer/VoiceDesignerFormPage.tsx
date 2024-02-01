@@ -21,6 +21,7 @@ import useVoiceRequests from "./useVoiceRequests";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { useSession } from "hooks";
+import TypeformWidget from "components/common/TypeformWidget";
 
 interface RouteParams {
   dataset_token?: string;
@@ -185,6 +186,7 @@ function VoiceDesignerFormPage({
 
   return (
     <Container type="panel">
+      <TypeformWidget />
       <PageHeader
         title={existingVoice ? "Edit Dataset" : "Create New Voice"}
         titleIcon={existingVoice ? faPencil : faWaveform}

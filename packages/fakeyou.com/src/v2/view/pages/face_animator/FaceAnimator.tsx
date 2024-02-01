@@ -28,6 +28,7 @@ import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/Infer
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 import { Analytics } from "common/Analytics";
 import "./FaceAnimator.scss";
+import TypeformWidget from "components/common/TypeformWidget";
 
 export default function FaceAnimator({ enqueueInferenceJob,  sessionSubscriptionsWrapper,  inferenceJobs,  inferenceJobsByCategory, ...rest }: FaceAnimatorCore) {
   const { mediaToken } = useParams<{ mediaToken: string }>();
@@ -174,6 +175,7 @@ export default function FaceAnimator({ enqueueInferenceJob,  sessionSubscription
   };
 
   return <div {...{ className: "container-panel pt-4" }}>
+    <TypeformWidget />
     <div {...{ className: "panel face-animator-main" }}>
       <FaceAnimatorTitle {...headerProps} />
       {transitions((style, i) => {

@@ -16,6 +16,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMicrophone } from "@fortawesome/pro-solid-svg-icons";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { useSession } from "hooks";
+import TypeformWidget from "components/common/TypeformWidget";
 
 // interface Props {}
 
@@ -260,6 +261,7 @@ function VoiceDesignerMainPage() {
 
   return (
     <>
+    <TypeformWidget />
       <Container type="panel">
         <PageHeader
           {...{

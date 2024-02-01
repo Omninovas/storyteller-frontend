@@ -20,6 +20,7 @@ import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClie
 import Container from "components/common/Container";
 import PageHeader from "components/layout/PageHeader";
 import Panel from "components/common/Panel";
+import TypeformWidget from "components/common/TypeformWidget";
 
 enum FieldTriState {
   EMPTY_FALSE,
@@ -349,13 +350,14 @@ function SignupPage(props: Props) {
   }
 
   return (
+    <>
+    <TypeformWidget />
     <Container type="panel" className="login-panel">
       <PageHeader
         title="Sign Up"
         subText="Create a new account."
         panel={false}
       />
-
       <Panel padding={true}>
         <form onSubmit={handleFormSubmit}>
           <div className="d-flex flex-column gap-4">
@@ -458,6 +460,7 @@ function SignupPage(props: Props) {
         </form>
       </Panel>
     </Container>
+    </>
   );
 }
 

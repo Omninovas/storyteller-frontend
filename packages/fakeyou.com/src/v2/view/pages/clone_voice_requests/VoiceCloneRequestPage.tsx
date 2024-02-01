@@ -25,6 +25,7 @@ import { Link } from "react-router-dom";
 import { WebUrl } from "../../../../common/WebUrl";
 import { usePrefixedDocumentTitle } from "../../../../common/UsePrefixedDocumentTitle";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
+import TypeformWidget from "components/common/TypeformWidget";
 
 interface Props {}
 
@@ -336,8 +337,8 @@ function VoiceCloneRequestPage(props: Props) {
 
   return (
     <div>
+      <TypeformWidget />
       {header}
-
       <div className="container-panel pt-4 pb-5">
         <div className="panel p-3 p-lg-4 load-hidden mt-5 mt-lg-0">
           <h1 className="panel-title fw-bold">Clone Your Voice</h1>

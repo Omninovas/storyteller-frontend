@@ -15,6 +15,7 @@ import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClie
 import Container from "components/common/Container";
 import Panel from "components/common/Panel";
 import PageHeader from "components/layout/PageHeader";
+import TypeformWidget from "components/common/TypeformWidget";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -90,6 +91,8 @@ function LoginPage(props: Props) {
   }
 
   return (
+    <>
+    <TypeformWidget />
     <Container type="panel" className="login-panel">
       <PageHeader
         title="Login"
@@ -143,6 +146,7 @@ function LoginPage(props: Props) {
         </form>
       </Panel>
     </Container>
+    </>
   );
 }
 

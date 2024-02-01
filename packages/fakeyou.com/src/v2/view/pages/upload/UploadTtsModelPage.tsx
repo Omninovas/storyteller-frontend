@@ -11,6 +11,7 @@ import { Link } from "react-router-dom";
 import { WebUrl } from "../../../../common/WebUrl";
 
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
+import TypeformWidget from "components/common/TypeformWidget";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -38,6 +39,7 @@ function UploadTtsModelPage(props: Props) {
   if (!props.sessionWrapper.isLoggedIn()) {
     return (
       <div className="container py-5">
+        <TypeformWidget />
         <div className="py-5">
           <h1 className="fw-semibold text-center mb-4">
             You need to create an account or log in.
@@ -120,6 +122,7 @@ function UploadTtsModelPage(props: Props) {
 
   return (
     <div>
+      <TypeformWidget />
       <div className="container pt-5 pb-4 px-md-4 px-lg-5 px-xl-3">
         <div className="d-flex flex-column">
           <h1 className=" fw-bold">Upload Voice (TTS Model)</h1>
