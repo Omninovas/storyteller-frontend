@@ -10,7 +10,6 @@ import {
   faDiscord,
   faTwitter,
   faTiktok,
-
 } from "@fortawesome/free-brands-svg-icons";
 import { ThirdPartyLinks } from "@storyteller/components/src/constants/ThirdPartyLinks";
 import {
@@ -127,7 +126,9 @@ function FooterNav(props: Props) {
   // NB(bt,2023-11-28): These are representative of tacotron2 jobs handled by two queueing systems:
   // The legacy queue (tts-inference-job) and the modern queue (inference-job). We'll add both totals
   // while we migrate off of the legacy system, then eventually kill the legacy statistic.
-  const ttsQueuedCount = queueStats.legacy_tts.pending_job_count + queueStats.inference.by_queue.pending_tacotron2_jobs;
+  const ttsQueuedCount =
+    queueStats.legacy_tts.pending_job_count +
+    queueStats.inference.by_queue.pending_tacotron2_jobs;
 
   return (
     <div>
@@ -135,10 +136,7 @@ function FooterNav(props: Props) {
         <div className="footer-bar text-center text-lg-start">
           <div className="container fw-medium d-flex gap-2 justify-content-center justify-content-lg-start">
             <div>
-              TTS Queued:{" "}
-              <span className="text-red">
-                {ttsQueuedCount}
-              </span>
+              TTS Queued: <span className="text-red">{ttsQueuedCount}</span>
             </div>
             <span className="opacity-25">•</span>
             <div>
@@ -294,7 +292,7 @@ function FooterNav(props: Props) {
 
           <div className="d-flex flex-column flex-lg-row pt-2 align-items-center gap-0 gap-lg-4">
             <span className="flex-grow-1">
-              © 2023 FakeYou by{" "}
+              © 2024 FakeYou by{" "}
               <a href="https://storyteller.ai" target="_blank" rel="noreferrer">
                 Storyteller.ai
               </a>
