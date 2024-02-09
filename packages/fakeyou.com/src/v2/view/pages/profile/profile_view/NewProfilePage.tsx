@@ -37,6 +37,7 @@ import { usePrefixedDocumentTitle } from "../../../../../common/UsePrefixedDocum
 import {
   faBookmark,
   faCalendarAlt,
+  faComment,
   faLayerGroup,
   faPhotoFilmMusic,
 } from "@fortawesome/pro-solid-svg-icons";
@@ -48,6 +49,7 @@ import Tabs from "components/common/Tabs";
 import MediaTab from "./tabs/MediaTab";
 import WeightsTab from "./tabs/WeightsTab";
 import BookmarksTab from "./tabs/BookmarksTab";
+import { CommentComponent } from "v2/view/_common/comments/CommentComponent";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -86,10 +88,10 @@ function NewProfilePage(this: any, props: Props) {
   usePrefixedDocumentTitle(documentTitle);
 
   if (
-    pathname === `/dev-profile/${username}` ||
-    pathname === `/dev-profile/${username}/`
+    pathname === `/profile/${username}` ||
+    pathname === `/profile/${username}/`
   ) {
-    return <Redirect to={`/dev-profile/${username}/media`} />;
+    return <Redirect to={`/profile/${username}/media`} />;
   }
 
   if (notFoundState) {
@@ -355,24 +357,33 @@ function NewProfilePage(this: any, props: Props) {
 
   const tabs = [
     {
-      to: `/dev-profile/${username}/media`,
+      to: `/profile/${username}/media`,
       label: "Media",
-      content: <MediaTab />,
+      content: <MediaTab {...{ username }} />,
       icon: faPhotoFilmMusic,
       padding: true,
     },
     {
-      to: `/dev-profile/${username}/weights`,
+      to: `/profile/${username}/weights`,
       label: "Weights",
-      content: <WeightsTab />,
+      content: <WeightsTab {...{ username }} />,
       icon: faLayerGroup,
       padding: true,
     },
     {
-      to: `/dev-profile/${username}/bookmarks`,
+      to: `/profile/${username}/bookmarks`,
       label: "Bookmarks",
-      content: <BookmarksTab />,
+      content: <BookmarksTab {...{ username }} />,
       icon: faBookmark,
+      padding: true,
+    },
+    {
+      to: `/profile/${username}/comments`,
+      label: "Comments",
+      content: (
+        <CommentComponent entityType="user" entityToken={userData.user_token} />
+      ),
+      icon: faComment,
       padding: true,
     },
   ];

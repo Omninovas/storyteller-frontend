@@ -1,47 +1,100 @@
 import React from "react";
-import { useHistory } from "react-router-dom";
+import { Link, useHistory } from "react-router-dom";
 import Card from "../Card";
 import useTimeAgo from "hooks/useTimeAgo";
 import Badge from "components/common/Badge";
 import LikeButton from "components/common/LikeButton";
+import BookmarkButton from "components/common/BookmarkButton";
+import CreatorName from "../CreatorName";
 import Button from "components/common/Button";
-import FavoriteButton from "components/common/FavoriteButton";
+import { faArrowRight } from "@fortawesome/pro-solid-svg-icons";
+import useWeightTypeInfo from "hooks/useWeightTypeInfo/useWeightTypeInfo";
+import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
+// import useToken from "hooks/useToken";
+import getCardUrl from "../getCardUrl";
 
 interface ImageCardProps {
+  bookmarks?: any;
   data: any;
+  ratings?: any;
+  showCreator?: boolean;
+  source?: string;
   type: "media" | "weights";
+  inSelectModal?: boolean;
+  onResultSelect?: (data:{token: string, title:string}) => void;
 }
 
-export default function ImageCard({ data, type }: ImageCardProps) {
+export default function ImageCard({
+  bookmarks,
+  data,
+  showCreator,
+  source = "",
+  ratings,
+  type,
+  inSelectModal = false,
+  onResultSelect,
+}: ImageCardProps) {
   const history = useHistory();
-
-  const handleCardClick = () => {
-    if (type === "media") {
-      history.push(`/media/${data.token}`);
-    } else if (type === "weights") {
-      history.push(`/weights/${data.token}`);
-    }
-  };
+  // const { setToken, setWeightTitle } = useToken();
+  const linkUrl = getCardUrl(data,source,type);
 
   const handleInnerClick = (event: any) => {
+    console.log("handleInnderClick")
     event.stopPropagation();
+  };
+
+  const handleSelectModalResultSelect = () => {
+    console.log("handleSelectModalResultSelect")
+    if (inSelectModal) {
+      
+      onResultSelect && onResultSelect({
+        token: data.weight_token,
+        title: data.title
+      });
+    }
   };
 
   const timeAgo = useTimeAgo(data.created_at);
 
-  const handleLike = async (data: any) => {
-    console.log(`The item is now ${data.isLiked ? "liked" : "not liked"}.`);
-  };
+  const { label: weightBadgeLabel, color: weightBadgeColor } =
+    useWeightTypeInfo(
+      data.weight_type || data.details?.maybe_weight_data?.weight_type
+    );
 
-  return (
-    <Card padding={false} onClick={handleCardClick}>
+  const bucketConfig = new BucketConfig();
+  let coverImage = undefined;
+
+  if (type === "media") {
+    coverImage = bucketConfig.getCdnUrl(data.public_bucket_path, 600, 100);
+  } else if (type === "weights") {
+    coverImage = `/images/default-covers/${
+      data?.cover_image?.default_cover.image_index || 0
+    }.webp`;
+    if (data?.cover_image?.maybe_cover_image_public_bucket_path) {
+      coverImage = bucketConfig.getCdnUrl(
+        data.cover_image.maybe_cover_image_public_bucket_path,
+        600,
+        100
+      );
+    }
+    if (data.details?.maybe_weight_data?.maybe_cover_image_public_bucket_path) {
+      coverImage = bucketConfig.getCdnUrl(
+        data.details?.maybe_weight_data?.maybe_cover_image_public_bucket_path,
+        600,
+        100
+      );
+    }
+  }
+
+  const card = (
+    <Card
+      padding={false}
+      canHover={true}
+      onClick={handleSelectModalResultSelect}
+    >
       {type === "media" && (
         <>
-          <img
-            src={data.public_bucket_path}
-            alt={data.weight_name}
-            className="card-img"
-          />
+          <img src={coverImage} alt={data.weight_name} className="card-img" />
           <div className="card-img-overlay">
             <div className="card-img-gradient" />
 
@@ -49,18 +102,59 @@ export default function ImageCard({ data, type }: ImageCardProps) {
               <div className="d-flex flex-grow-1">
                 <Badge label="Image" color="ultramarine" overlay={true} />
               </div>
+              {inSelectModal && (
+                <Button
+                  icon={faArrowRight}
+                  iconFlip={true}
+                  variant="link"
+                  label="Select"
+                  className="fs-7"
+                  onClick={handleSelectModalResultSelect}
+                />
+              )}
             </div>
 
             <div className="card-img-overlay-text">
               <div>
                 <p className="fs-7 opacity-75 mb-0">{timeAgo}</p>
               </div>
-              <div onClick={handleInnerClick} className="mt-2">
-                <LikeButton
-                  onToggle={handleLike}
-                  likeCount={data.likes}
-                  overlay={true}
-                />
+
+              <hr className="my-2" />
+
+              <div
+                className="d-flex align-items-center gap-2"
+                onClick={handleInnerClick}
+              >
+                {showCreator && (
+                  <div className="flex-grow-1">
+                    <CreatorName
+                      displayName={
+                        data.maybe_creator?.display_name || "Anonymous"
+                      }
+                      gravatarHash={data.maybe_creator?.gravatar_hash || null}
+                      avatarIndex={
+                        data.maybe_creator?.default_avatar.image_index || 0
+                      }
+                      backgroundIndex={
+                        data.maybe_creator?.default_avatar.color_index || 0
+                      }
+                      username={data.maybe_creator?.username || "anonymous"}
+                    />
+                  </div>
+                )}
+
+                {ratings && (
+                  <div>
+                    <LikeButton
+                      {...{
+                        ...ratings.makeProps({
+                          entityToken: data.token,
+                          entityType: "media_file",
+                        }),
+                      }}
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -69,43 +163,126 @@ export default function ImageCard({ data, type }: ImageCardProps) {
 
       {type === "weights" && (
         <>
-          <img
-            src={data.public_bucket_path}
-            alt={data.weight_name}
-            className="card-img"
-          />
+          <img src={coverImage} alt={data.title} className="card-img" />
           <div className="card-img-overlay">
             <div className="card-img-gradient" />
-
             <div className="d-flex align-items-center">
               <div className="d-flex flex-grow-1">
-                <Badge label="LORA" color="pink" overlay={true} />
-              </div>
-              <div onClick={handleInnerClick}>
-                <FavoriteButton
-                  onToggle={handleLike}
-                  favoriteCount={data.likes}
+                <Badge
+                  label={weightBadgeLabel}
+                  color={weightBadgeColor}
                   overlay={true}
                 />
               </div>
+              {inSelectModal ? (
+                <Button
+                  icon={faArrowRight}
+                  iconFlip={true}
+                  variant="link"
+                  label="Select"
+                  className="fs-7"
+                  onClick={handleSelectModalResultSelect}
+                />
+              ) : (
+                <Button
+                  icon={faArrowRight}
+                  iconFlip={true}
+                  variant="link"
+                  label="Use"
+                  className="fs-7"
+                  onClick={() => {
+                    history.push(linkUrl);
+                  }}
+                />
+              )}
             </div>
 
             <div className="card-img-overlay-text">
               <div className="d-flex align-items-center mt-3">
                 <div className="flex-grow-1">
                   <h6 className="fw-semibold text-white mb-1">
-                    {data.weight_name}
+                    {data.title || data.details?.maybe_weight_data?.title}
                   </h6>
-                  <p className="fs-7 opacity-75">{timeAgo}</p>
+                  <p className="fs-7 opacity-75 mb-0">{timeAgo}</p>
                 </div>
-                <div onClick={handleInnerClick}>
-                  <Button label="Use" small={true} />
-                </div>
+              </div>
+
+              <hr className="my-2" />
+
+              <div
+                className="d-flex align-items-center gap-2"
+                onClick={handleInnerClick}
+              >
+                {showCreator && (
+                  <div className="flex-grow-1">
+                    <CreatorName
+                      displayName={
+                        data.creator?.display_name ||
+                        data.details?.maybe_weight_data.maybe_creator
+                          .display_name ||
+                        "Anonymous"
+                      }
+                      gravatarHash={data.creator?.gravatar_hash || null}
+                      avatarIndex={
+                        data.creator?.default_avatar.image_index || 0
+                      }
+                      backgroundIndex={
+                        data.creator?.default_avatar.color_index || 0
+                      }
+                      username={
+                        data.creator?.username ||
+                        data.details?.maybe_weight_data.maybe_creator
+                          .username ||
+                        "anonymous"
+                      }
+                    />
+                  </div>
+                )}
+
+                {ratings && (
+                  <div>
+                    <LikeButton
+                      {...{
+                        ...ratings.makeProps({
+                          entityToken: data.weight_token,
+                          entityType: "model_weight",
+                        }),
+                      }}
+                    />
+                  </div>
+                )}
+
+                {bookmarks && (
+                  <BookmarkButton
+                    {...{
+                      ...bookmarks.makeProps({
+                        entityToken: data.weight_token,
+                        entityType: "model_weight",
+                      }),
+                    }}
+                  />
+                )}
               </div>
             </div>
           </div>
         </>
       )}
     </Card>
+  );
+
+  return (
+    <>
+      {inSelectModal ? (
+        <>{card}</>
+      ) : (
+        <Link
+          {...{
+            to: linkUrl,
+          }}
+        >
+          {card}
+        </Link>
+      )}
+    </>
   );
 }

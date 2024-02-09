@@ -8,6 +8,11 @@ export enum FrontendInferenceJobType {
   VoiceConversion,
   VoiceDesignerCreateVoice,
   VoiceDesignerTts,
+  ImageGeneration,
+  VideoMotionCapture,
+  ConvertFbxtoGltf,
+  EngineComposition,
+  VideoWorkflow,
 }
 
 // NB: Many of these fields are optional despite the response payload containing them

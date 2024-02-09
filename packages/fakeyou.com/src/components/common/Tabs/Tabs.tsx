@@ -8,13 +8,16 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 interface TabProps {
   to: string;
   label: string;
+  numberCount?: number;
   content?: React.ReactNode;
   icon?: IconDefinition;
   padding?: boolean;
+  disabled?: boolean;
 }
 
 interface TabsProps {
   tabs: TabProps[];
+  disabled?: boolean;
 }
 
 interface TabContentProps {
@@ -22,17 +25,29 @@ interface TabContentProps {
   padding?: boolean;
 }
 
-function Tab({ to, label, icon, onClick }: TabProps & { onClick: () => void }) {
+function Tab({
+  to,
+  label,
+  numberCount,
+  icon,
+  onClick,
+  disabled,
+}: TabProps & { onClick: () => void }) {
   return (
     <li className="nav-item">
       <NavLink
         to={to}
-        className="nav-link fs-6 px-3 px-lg-4"
+        className={"nav-link fs-6 px-3 px-lg-4" + (disabled ? " disabled" : "")}
         activeClassName="active"
         onClick={onClick}
       >
         {icon && <FontAwesomeIcon icon={icon} className="me-2" />}
-        {label}
+        <div className="d-flex gap-2">
+          {label}
+          {numberCount && (
+            <div className="number-count">{numberCount.toString() || "0"}</div>
+          )}
+        </div>
       </NavLink>
     </li>
   );
@@ -43,7 +58,7 @@ function TabContent({ children, padding }: TabContentProps) {
   return <div className={`tab-content ${paddingClasses}`}>{children}</div>;
 }
 
-function Tabs({ tabs }: TabsProps) {
+function Tabs({ tabs, disabled }: TabsProps) {
   const location = useLocation();
   const currentPath = location.pathname;
   const initialTab = tabs.find(tab => tab.to === currentPath) || tabs[0];
@@ -81,23 +96,22 @@ function Tabs({ tabs }: TabsProps) {
             key={tab.to}
             to={tab.to}
             label={tab.label}
+            numberCount={tab.numberCount}
             onClick={() => handleTabClick(tab.to)}
             icon={tab.icon}
+            disabled={disabled || tab.disabled}
           />
         ))}
       </ul>
       <TabContent padding={activeTabProps?.padding}>
-        {tabs.map(tab => (
-          <a.div
-            key={tab.to}
-            style={fade}
-            className={`tab-pane fade ${
-              activeTab === tab.to ? "show active" : ""
-            }`}
-          >
-            {tab.content}
-          </a.div>
-        ))}
+        <a.div
+          style={fade}
+          className={`tab-pane fade ${
+            activeTab === activeTabProps?.to ? "show active" : ""
+          }`}
+        >
+          {activeTabProps?.content}
+        </a.div>
       </TabContent>
     </nav>
   );

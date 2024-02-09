@@ -1,4 +1,6 @@
+import AccountModalProvider from "./AccountModalProvider";
 import InferenceJobs from "./InferenceJobs";
-import Session from "./Session";
+import ModalProvider from "./ModalProvider";
+import SessionProvider from "./SessionProvider";
 
-export { InferenceJobs, Session };
+export { AccountModalProvider, InferenceJobs, ModalProvider, SessionProvider };

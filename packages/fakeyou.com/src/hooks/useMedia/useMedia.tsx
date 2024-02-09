@@ -1,47 +1,40 @@
 import { useEffect, useState } from 'react';
 import { GetMedia, MediaFile } from "@storyteller/components/src/api/media_files/GetMedia";
+import { DeleteMedia } from "@storyteller/components/src/api/media_files/DeleteMedia";
+import { FetchStatus } from "@storyteller/components/src/api/_common/SharedFetchTypes";
 
-enum Status {
-	Paused,
-  Working,
-  Success,
-  Error,
-}
-
-export default function useMedia({ mediaToken = "" }) {
-  const [fetched,fetchedSet] = useState(false);
+export default function useMedia({ mediaToken = "", onSuccess = (res:MediaFile) => {}, onRemove = (res: any) => {}, }) {
+  const [status, statusSet] = useState(FetchStatus.ready);
+  const [writeStatus, writeStatusSet] = useState(FetchStatus.paused);
   const [media,mediaSet] = useState<MediaFile | undefined>();
-  let index;
 
-  if (!fetched) index = Status.Paused;
-  else if (!media) index = Status.Working;
-  else if (media.token) index = Status.Success;
-  else index = Status.Error;
+  const remove = (as_mod: boolean) => {
+    writeStatusSet(FetchStatus.in_progress);
+    DeleteMedia(mediaToken, {
+      as_mod,
+      set_delete: true,
+    }).then((res: any) => {
+      writeStatusSet(FetchStatus.success);
+      onRemove(res);
+    });
+  };
 
   useEffect(() => {
-    if (mediaToken && !fetched) {
-      fetchedSet(true);
+    if (!media && mediaToken && status === FetchStatus.ready) {
+      statusSet(FetchStatus.in_progress);
       GetMedia(mediaToken,{})
       .then((res) => {
         if (res.success && res.media_file) {
+          statusSet(FetchStatus.success);
+          onSuccess(res.media_file);
           mediaSet(res.media_file);
         }
+      })
+      .catch((err) => {
+        statusSet(FetchStatus.error);
       });
     }
 
-  },[fetched,mediaToken]);
-
-  return [media,{ fetched, index, id: Status[index] }];
+  },[media, mediaToken, onSuccess, status, statusSet]);
+ return { media, mediaSet, remove, status, writeStatus };
 };
-
-// usage example:
-// const [ media, mediaStatus ] = useMedia({ mediaToken: xyz });
-//
-// not loaded, so show a spinner
-// if (!mediaStatus.fetched) return <Spinner />; 
-//
-// show a specific component from an array of Components
-// return [Spinner,Skeleton,ViewMedia,MediaError][mediaStatus.index];
-//
-// use text for some reason? like translation strings?
-// t(`nameSpace.status${ mediaStatus.id  }`);

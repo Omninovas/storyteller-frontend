@@ -1,36 +1,62 @@
-import React from 'react';
-import { FrontendInferenceJobType, InferenceJob } from "@storyteller/components/src/jobs/InferenceJob";
+import React from "react";
+import {
+  FrontendInferenceJobType,
+  InferenceJob,
+} from "@storyteller/components/src/jobs/InferenceJob";
 // import { useTransition } from "@react-spring/web";
-import JobItem from './JobItem';
+import JobItem from "./JobItem";
 import { useInferenceJobs, useLocalize } from "hooks";
+import { JobListTypes } from "hooks/useInferenceJobs/useInferenceJobs";
 import "./InferenceJobsList.scss";
+import { Panel } from "components/common";
 
-interface JobsListProps{
-  failures: (fail: string) => string,
-  jobType: FrontendInferenceJobType,
-  onSelect?: (e:any) => any,
+interface JobsListProps {
+  failures: (fail: string) => string;
+  jobType?: FrontendInferenceJobType;
+  value?: JobListTypes;
+  onSelect?: (e: any) => any;
+  showNoJobs?: boolean;
 }
 
-export default function InferenceJobsList({ failures, jobType, onSelect }: JobsListProps) {
-  const { inferenceJobs = [], jobStatusDescription } = useInferenceJobs(jobType);
+export default function InferenceJobsList({
+  failures,
+  jobType,
+  value,
+  onSelect,
+  showNoJobs = false,
+}: JobsListProps) {
+  // undefined specified here to allow 0.
+  // jobType + 1 because the difference between FrontendInferenceJobType and JobListTypes is an "all" option
+
+  const jobValue = value !== undefined ? value : jobType !== undefined ? (jobType || 0) + 1 : 0;
+
+  const { inferenceJobs = [], jobStatusDescription } = useInferenceJobs(jobValue);
   const { t } = useLocalize("InferenceJobs");
 
-  // let height = 0;
-  // const transitions = useTransition(inferenceJobs,{ not right now });
-
-  return inferenceJobs.length ? <div {...{ className: "face-animator-jobs panel" }}>
-    <h5>{ t("core.heading") }</h5>
-    { 
-      inferenceJobs.map((job: InferenceJob, key: number) =>
-        <JobItem {...{
-          failures,
-          jobStatusDescription,
-          jobType,
-          key,
-          onSelect,
-          t,
-          // refSet: (ref: any) => console.log(ref),
-          ...job }} />).reverse()
-    }
-  </div> : null;
-};
+  if (inferenceJobs.length || showNoJobs) {
+    return (
+      <Panel {...{ className: "fy-inference-jobs-list", padding: true }}>
+        <h5>{t("core.heading")}</h5>
+        {inferenceJobs
+          .map((job: InferenceJob, key: number) => (
+            <JobItem
+              {...{
+                failures,
+                jobStatusDescription,
+                key,
+                onSelect,
+                t,
+                ...job,
+              }}
+            />
+          ))
+          .reverse()}
+          {!inferenceJobs.length && showNoJobs &&
+            <p>Currently, there are current no jobs pending.</p> 
+          }
+      </Panel>
+    );
+  } else {
+    return null;
+  }
+}

@@ -132,6 +132,10 @@ class ApiConfig {
     return `${this.getApiOrigin()}/tts/search`;
   }
 
+  searchWeights(): string {
+    return `${this.getApiOrigin()}/v1/weights/search`;
+  }
+
   getPendingTtsJobCount(): string {
     return `${this.getApiOrigin()}/tts/queue_length`;
   }
@@ -433,6 +437,16 @@ class ApiConfig {
     return `${this.getApiOrigin()}/v1/media_files/file/${mediaFileToken}`;
   }
 
+  // =============== Weights Files ===============
+
+  getWeights(params: string): string {
+    return `${this.getApiOrigin()}/v1/weights/list${params}`;
+  }
+
+  getWeight(params: string): string {
+    return `${this.getApiOrigin()}/v1/weights/weight/${params}`;
+  }
+
   // =============== File Uploads ===============
 
   uploadAudio(): string {
@@ -469,6 +483,27 @@ class ApiConfig {
 
   enqueueFaceAnimation(): string {
     return `${this.getApiOrigin()}/v1/animation/face_animation/create`;
+  }
+
+  // =============== Image Generation ===============
+
+  enqueueImageGeneration(): string {
+    return `${this.getApiOrigin()}/v1/image_gen/enqueue/inference`;
+  }
+
+  // =============== Motion Capture / mocap ===============
+  enqueueVideoMotionCapture(): string {
+    return `${this.getApiOrigin()}/v1/mocap/mocapnet/create`;
+  }
+
+  // =============== Video Workflow ===============
+  enqueueVideoWorkflow(): string {
+    return `${this.getApiOrigin()}/v1/workflow/comfy/create`;
+  }
+
+  // =============== Convert FBX to glTF ===============
+  enqueueFbxToGltf(): string {
+    return `${this.getApiOrigin()}/v1/conversion/enqueue_fbx_to_gltf`;
   }
 
   // =============== Generic Model Downloads ===============

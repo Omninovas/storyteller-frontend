@@ -11,18 +11,62 @@ styles with important tags:
 //
 // Once the rollout is complete, this outer wrapper class can be removed.
 
+@mixin panel {
+  background-color: $panel;
+  border-color: #ffffff12 !important;
+  border: 1px solid;
+  border-left: none;
+  border-right: none;
+  border-radius: 0px;
+  box-shadow:
+    0 0 0 1px rgba(0 0 0 / 16%),
+    0 70px 65px rgb(0 0 0 / 8%),
+    0 30px 30px rgb(0 0 0 / 7%),
+    0 15px 15px rgb(0 0 0 / 5%),
+    0 10px 8px rgb(0 0 0 / 3%),
+    0 4px 4px rgb(0 0 0 / 2%),
+    0 2px 2px rgb(0 0 0 / 1%) !important;
+}
+
 .fakeyou-refresh {
+  //- BS5 classnames -//
+  .object-fit-cover {
+    object-fit: cover;
+  }
+  .ratio-1x1 {
+    aspect-ratio: 1/1;
+  }
+  /* Chrome, Safari, Edge, Opera */
+  .numberInputNoArrows input::-webkit-outer-spin-button,
+  .numberInputNoArrows input::-webkit-inner-spin-button,
+  input.numberInputNoArrows::-webkit-outer-spin-button,
+  input.numberInputNoArrows::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  /* Firefox */
+  .numberInputNoArrows input[type="number"],
+  input.numberInputNoArrows[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  //-end--//
+
   ::-webkit-scrollbar-thumb {
     background-color: rgba($secondary, 1);
     border-radius: 0.5rem;
   }
 
   ::-webkit-scrollbar-track {
-    background-color: rgba($bg, 1) !important;
+    background-color: $panel !important;
   }
 
   ::-webkit-scrollbar {
     width: 10px;
+  }
+
+  body {
+    overflow-y: scroll;
   }
 
   p {
@@ -99,6 +143,13 @@ styles with important tags:
   .btn.focus {
     outline: 0px !important;
     box-shadow: none !important;
+  }
+
+  label {
+    &.required:after {
+      content: " *";
+      color: $primary;
+    }
   }
 
   thead,
@@ -185,6 +236,9 @@ styles with important tags:
     color: #ffe600;
   }
 
+  .fill-secondary {
+    fill: $secondary;
+  }
   .alert-pricing {
     font-weight: 500 !important;
     font-size: 18px !important;
@@ -292,22 +346,9 @@ styles with important tags:
   }
 
   .panel {
+    @include panel;
     position: relative;
     width: 100%;
-    background-color: $panel;
-    border-color: #ffffff12 !important;
-    border: 1px solid;
-    border-left: none;
-    border-right: none;
-    border-radius: 0px;
-    box-shadow:
-      0 0 0 1px rgba(0 0 0 / 16%),
-      0 70px 65px rgb(0 0 0 / 8%),
-      0 30px 30px rgb(0 0 0 / 7%),
-      0 15px 15px rgb(0 0 0 / 5%),
-      0 10px 8px rgb(0 0 0 / 3%),
-      0 4px 4px rgb(0 0 0 / 2%),
-      0 2px 2px rgb(0 0 0 / 1%) !important;
 
     .video-bg {
       background-color: $black;
@@ -319,7 +360,7 @@ styles with important tags:
     }
 
     .panel-inner {
-      background-color: lighten($panel, 4%);
+      background-color: $panel-inner;
     }
 
     .panel-tts-results {
@@ -397,7 +438,7 @@ styles with important tags:
 
   .sub-title {
     font-weight: 500;
-    padding-bottom: 10px;
+    padding-bottom: 0.5rem;
   }
 
   .form-select {
@@ -420,7 +461,7 @@ styles with important tags:
   .form-select {
     border-width: 1px;
     border-color: $white;
-    padding: 11px 0.75rem;
+    padding: 10.25px 0.75rem;
 
     &:focus {
       border-color: $primary;
@@ -879,6 +920,7 @@ styles with important tags:
   }
 
   .modal-content {
+    overflow: hidden;
     background-color: $panel;
     border-color: lighten($panel, 8%) !important;
     border: 1px solid;
@@ -1100,11 +1142,11 @@ styles with important tags:
   .hero-img {
     pointer-events: none;
     position: absolute;
-    width: 90%;
-    margin: auto;
-    top: 22%;
-    right: 9%;
-    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 95%;
   }
 
   .hero-img-mobile {
@@ -1331,15 +1373,15 @@ styles with important tags:
 
     .hanashi-before {
       position: absolute;
-      top: -35%;
-      left: -140%;
+      top: -80%;
+      left: -150%;
       pointer-events: none;
     }
 
     .hanashi-after {
       position: absolute;
-      top: -35%;
-      right: -140%;
+      top: -80%;
+      right: -150%;
       pointer-events: none;
     }
   }
@@ -1601,6 +1643,13 @@ textarea {
   z-index: 3 !important;
 }
 
+.two-line-ellipsis {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 @media (min-width: 992px) {
   .fakeyou-refresh {
     .panel {
@@ -1647,8 +1696,8 @@ textarea {
     }
 
     .section {
-      padding-top: 7rem;
-      padding-bottom: 7rem;
+      padding-top: 6rem;
+      padding-bottom: 6rem;
     }
   }
 }
@@ -1697,4 +1746,10 @@ textarea {
       display: none !important;
     }
   }
+}
+
+.fy-studio-frame {
+  border-radius: 0.5rem;
+  width: 100%;
+  height: 500px;
 }

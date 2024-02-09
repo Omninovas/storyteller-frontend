@@ -1,30 +1,39 @@
+import React, { useEffect, useState } from "react";
+import { NavLink, useHistory } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons";
 import {
+  faArrowsTurnToDots,
   faBookOpen,
-  faMessageDots,
-  faTrophy,
-  faWaveformLines,
-  faStar,
-  faUser,
-  faSignOutAlt,
-  faFaceViewfinder,
+  faCameraMovie,
+  faCompass,
   faCloudUpload,
+  faFaceViewfinder,
+  faHome,
+  faMessageDots,
+  faMessageImage,
+  faPersonRays,
+  faSignOutAlt,
+  faStar,
+  faTrophy,
+  faUser,
   faWandMagicSparkles,
+  faWaveformLines,
+  faTransporter,
+  faClipboardList
 } from "@fortawesome/pro-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Button from "components/common/Button/Button";
-import React, { useEffect, useState } from "react";
-import { Link, NavLink, useHistory, useRouteMatch } from "react-router-dom";
+
 import {
   GetQueueStats,
   GetQueueStatsIsOk,
   GetQueueStatsSuccessResponse,
 } from "@storyteller/components/src/api/stats/queues/GetQueueStats";
-import { WebUrl } from "common/WebUrl";
-import { Logout } from "@storyteller/components/src/api/session/Logout";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { FakeYouFrontendEnvironment } from "@storyteller/components/src/env/FakeYouFrontendEnvironment";
 import { useLocalize } from "hooks";
+import { Logout } from "@storyteller/components/src/api/session/Logout";
+import { Button } from "components/common";
+import { WebUrl } from "common/WebUrl";
 
 const DEFAULT_QUEUE_REFRESH_INTERVAL_MILLIS = 15000;
 
@@ -35,19 +44,35 @@ interface SideNavProps {
   querySessionSubscriptionsCallback: () => void;
 }
 
-export default function SideNav(props: SideNavProps) {
+export default function SideNav({
+  sessionWrapper,
+  querySessionCallback,
+  querySessionSubscriptionsCallback,
+}: SideNavProps) {
   const { t } = useLocalize("SideNav");
-  let history = useHistory();
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  const fakeYouFrontendEnv =  FakeYouFrontendEnvironment.getInstance();
+  const fakeYouFrontendEnv = FakeYouFrontendEnvironment.getInstance();
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const isDevelopmentEnv = fakeYouFrontendEnv.isDevelopment()
-  const handleNavLinkClick = () => {
-    const wrapper = document.getElementById("wrapper");
+  const isDevelopmentEnv = fakeYouFrontendEnv.isDevelopment();
+  const wrapper = document.getElementById("wrapper");
+  const isMenuOpen = wrapper?.classList.contains("toggled");
+  const isLoggedIn = sessionWrapper.isLoggedIn();
+  const isOnLandingPage = window.location.pathname === "/";
+  const isOnLoginOrSignUpPage =
+    window.location.pathname === "/login" ||
+    window.location.pathname === "/login/" ||
+    window.location.pathname === "/signup" ||
+    window.location.pathname === "/signup/";
 
+  let history = useHistory();
+  const handleNavLinkClick = () => {
     if (window.innerWidth < 992) {
       if (wrapper) {
         wrapper.classList.toggle("toggled");
+        // Dispatch the event here after toggling the class (Links with the TopNav menu icon change)
+        window.dispatchEvent(
+          new CustomEvent("menuToggle", { detail: { isOpen: isMenuOpen } })
+        );
       }
     }
   };
@@ -73,11 +98,6 @@ export default function SideNav(props: SideNavProps) {
     };
   }, []);
 
-  const matchHome = useRouteMatch({
-    path: "/",
-    exact: true,
-  });
-
   useEffect(() => {
     // Update window width on resize
     const handleResize = () => {
@@ -92,19 +112,25 @@ export default function SideNav(props: SideNavProps) {
     };
   }, []);
 
-  const shouldShowSidebar = windowWidth >= 992 && matchHome;
+  const shouldNotShowSidebar =
+    !isLoggedIn && (isOnLandingPage || isOnLoginOrSignUpPage);
+  const shouldShowSidebar = windowWidth >= 992 && !shouldNotShowSidebar;
+  const sidebarClassName = `sidebar ${
+    shouldShowSidebar ? "visible" : ""
+  }`.trim();
 
   useEffect(() => {
-    const wrapper = document.getElementById("wrapper");
+    const contentWrapper = document.getElementById("page-content-wrapper");
 
-    if (windowWidth >= 992) {
-      if (matchHome) {
-        wrapper?.classList.add("no-padding");
-      } else {
-        wrapper?.classList.remove("no-padding");
-      }
+    if (
+      (shouldShowSidebar && isLoggedIn) ||
+      (shouldShowSidebar && !isOnLandingPage)
+    ) {
+      contentWrapper?.classList.remove("no-padding");
+    } else {
+      contentWrapper?.classList.add("no-padding");
     }
-  }, [matchHome, windowWidth]);
+  }, [isLoggedIn, isOnLandingPage, shouldShowSidebar]);
 
   const [queueStats, setQueueStats] = useState<GetQueueStatsSuccessResponse>({
     success: true,
@@ -148,24 +174,23 @@ export default function SideNav(props: SideNavProps) {
 
   const logoutHandler = async () => {
     await Logout();
-    props.querySessionCallback();
-    props.querySessionSubscriptionsCallback();
+    querySessionCallback();
+    querySessionSubscriptionsCallback();
     // PosthogClient.reset();
     // Analytics.accountLogout();
     history.push("/");
   };
 
-  const loggedIn = props.sessionWrapper.isLoggedIn();
+  const loggedIn = sessionWrapper.isLoggedIn();
 
   let userOrLoginButton = (
     <>
       <Button
-        label={t("loginButton")}
+        label="Login"
         small
         variant="secondary"
         onClick={() => {
           history.push("/login");
-          handleNavLinkClick();
         }}
       />
     </>
@@ -174,18 +199,17 @@ export default function SideNav(props: SideNavProps) {
   let signupOrLogOutButton = (
     <>
       <Button
-        label={t("signUpButton")}
+        label="Sign Up"
         small
         onClick={() => {
           history.push("/signup");
-          handleNavLinkClick();
         }}
       />
     </>
   );
 
   if (loggedIn) {
-    let displayName = props.sessionWrapper.getDisplayName();
+    let displayName = sessionWrapper.getDisplayName();
     // let gravatarHash = props.sessionWrapper.getEmailGravatarHash();
     // let gravatar = <span />;
 
@@ -198,12 +222,11 @@ export default function SideNav(props: SideNavProps) {
       <>
         <Button
           icon={faUser}
-          label={t("profileButton")}
+          label="My Profile"
           small
           variant="secondary"
           onClick={() => {
             history.push(url);
-            handleNavLinkClick();
           }}
         />
       </>
@@ -213,189 +236,346 @@ export default function SideNav(props: SideNavProps) {
       <>
         <Button
           icon={faSignOutAlt}
-          label={t("logOutButton")}
+          label="Logout"
           small
           variant="danger"
           onClick={async () => {
             await logoutHandler();
-            handleNavLinkClick();
           }}
         />
       </>
     );
   }
 
+  if (sessionWrapper.isLoggedIn()) {
+    let displayName = sessionWrapper.getDisplayName();
+    if (displayName === undefined) {
+      displayName = "My Account";
+    }
+    let url = WebUrl.userProfilePage(displayName);
+    userOrLoginButton = (
+      <Button
+        icon={faUser}
+        label="My Profile"
+        small
+        variant="secondary"
+        onClick={() => history.push(url)}
+        className="d-block d-lg-none"
+      />
+    );
+  }
+
   // NB(bt,2023-11-28): These are representative of tacotron2 jobs handled by two queueing systems:
   // The legacy queue (tts-inference-job) and the modern queue (inference-job). We'll add both totals
   // while we migrate off of the legacy system, then eventually kill the legacy statistic.
-  const ttsQueuedCount = queueStats.legacy_tts.pending_job_count + queueStats.inference.by_queue.pending_tacotron2_jobs;
+  const ttsQueuedCount =
+    queueStats.legacy_tts.pending_job_count +
+    queueStats.inference.by_queue.pending_tacotron2_jobs;
 
-  return (
-    <div
-      id="sidebar-wrapper"
-      className={`sidebar ${shouldShowSidebar ? "" : "visible"}`}
-    >
-      <ul className="sidebar-nav">
-        <div className="sidebar-brand">
-          <Link to="/" onClick={handleNavLinkClick}>
-            <img
-              src="/fakeyou/FakeYou-Logo.png"
-              alt="FakeYou: Cartoon and Celebrity Text to Speech"
-              height="36"
-            />
-          </Link>
-        </div>
-        <div className="sidebar-buttons d-flex gap-2 mt-4">
-          {userOrLoginButton}
-          {signupOrLogOutButton}
-        </div>
-        <hr className="my-4" />
+  let maybeVideoGeneration = <></>;
 
-        <li className="sidebar-heading">{t("speechTitle")}</li>
+  if (sessionWrapper.canAccessStudio()) {
+    maybeVideoGeneration = (
+      <>
         <li>
           <NavLink
-            to="/tts"
+            to="/video-mocap"
             activeClassName="active-link"
             onClick={handleNavLinkClick}
           >
             <FontAwesomeIcon
-              icon={faMessageDots}
+              icon={faPersonRays}
               className="sidebar-heading-icon"
             />
-            {t("speechTts")}
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            to="/voice-conversion"
-            activeClassName="active-link"
-            onClick={handleNavLinkClick}
-          >
-            <FontAwesomeIcon
-              icon={faWaveformLines}
-              className="sidebar-heading-icon"
-            />
-            {t("speechVc")}
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            to="/voice-designer"
-            activeClassName="active-link"
-            onClick={handleNavLinkClick}
-          >
-            <FontAwesomeIcon
-              icon={faWandMagicSparkles}
-              className="sidebar-heading-icon"
-            />
-            {"Voice Designer"}
-          </NavLink>
-        </li>
-        <hr className="mb-4 mt-3" />
-        <li className="sidebar-heading">{t("videoTitle")}</li>
-        <li>
-          <NavLink
-            to="/face-animator"
-            activeClassName="active-link"
-            onClick={handleNavLinkClick}
-          >
-            <FontAwesomeIcon
-              icon={faFaceViewfinder}
-              className="sidebar-heading-icon"
-            />
-            {t("videoFaceAnimator")}
+            {t("videoMotionCapture")}
           </NavLink>
         </li>
 
-        <hr className="mb-4 mt-3" />
-        <li className="sidebar-heading">{t("communityTitle")}</li>
         <li>
           <NavLink
-            to="/contribute"
+            to="/video-workflow"
             activeClassName="active-link"
             onClick={handleNavLinkClick}
           >
             <FontAwesomeIcon
-              icon={faCloudUpload}
+              icon={faArrowsTurnToDots}
               className="sidebar-heading-icon"
             />
-            {t("communityUploadModels")}
+            {t("videoWorkflow")}
+          </NavLink>
+        </li>
+
+        <li>
+          <NavLink
+            to="/studio"
+            activeClassName="active-link"
+            onClick={handleNavLinkClick}
+          >
+            <FontAwesomeIcon
+              icon={faCameraMovie}
+              className="sidebar-heading-icon"
+            />
+            Storyteller Studio
+            {/* {t("videoStorytellerStudio")} */}
           </NavLink>
         </li>
         <li>
-          <a href="https://discord.gg/fakeyou" target="_blank" rel="noreferrer">
-            <FontAwesomeIcon
-              icon={faDiscord}
-              className="sidebar-heading-icon"
-            />
-            {t("communityDiscord")}
-          </a>
           <NavLink
-            to="/leaderboard"
+            to="/engine-compositor"
             activeClassName="active-link"
             onClick={handleNavLinkClick}
           >
-            <FontAwesomeIcon icon={faTrophy} className="sidebar-heading-icon" />
-            {t("communityLeaderboard")}
+            <FontAwesomeIcon
+              icon={faTransporter}
+              className="sidebar-heading-icon"
+            />
+            Engine Compositor
+            {/* {t("videoStorytellerStudio")} */}
           </NavLink>
+        </li>
+      </>
+    );
+  }
+
+  let maybeImageGeneration = <></>;
+
+  if (sessionWrapper.canAccessStudio()) {
+    maybeImageGeneration = (
+      <>
+        <li className="sidebar-heading">Image Generation</li>
+        <li>
           <NavLink
-            to="/guide"
+            to="/text-to-image"
             activeClassName="active-link"
             onClick={handleNavLinkClick}
           >
             <FontAwesomeIcon
-              icon={faBookOpen}
+              icon={faMessageImage}
               className="sidebar-heading-icon"
             />
-            {t("communityGuide")}
+            Text to Image
+            {/* {t("videoStorytellerStudio")} */}
           </NavLink>
         </li>
         <hr className="mb-3 mt-3" />
-        <li>
-          <NavLink
-            to="/pricing"
-            activeClassName="active-link"
-            onClick={handleNavLinkClick}
-          >
-            <FontAwesomeIcon icon={faStar} className="sidebar-heading-icon" />
-            {t("infoPricing")}
-          </NavLink>
-        </li>
-        <hr className="mb-4 mt-3" />
-        <li className="sidebar-heading">{t("queueTitle")}</li>
-        <li className="ps-4 fs-7 mb-5">
-          <div>
-            {t("queueTts")}:{" "}
-            <span className="text-red">
-              {ttsQueuedCount}
-            </span>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <div id="sidebar-wrapper" className={sidebarClassName}>
+        <div>
+          <ul className="sidebar-nav">
+            <li>
+              <NavLink
+                exact={true}
+                to="/"
+                activeClassName="active-link"
+                onClick={handleNavLinkClick}
+              >
+                <FontAwesomeIcon
+                  icon={faHome}
+                  className="sidebar-heading-icon"
+                />
+                Home
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/pricing"
+                activeClassName="active-link"
+                onClick={handleNavLinkClick}
+              >
+                <FontAwesomeIcon
+                  icon={faStar}
+                  className="sidebar-heading-icon"
+                />
+                {t("infoPricing")}
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/explore"
+                activeClassName="active-link"
+                onClick={handleNavLinkClick}
+              >
+                <FontAwesomeIcon
+                  icon={faCompass}
+                  className="sidebar-heading-icon"
+                />
+                Explore
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/inference-jobs-list"
+                activeClassName="active-link"
+                onClick={handleNavLinkClick}
+              >
+                <FontAwesomeIcon
+                  icon={faClipboardList}
+                  className="sidebar-heading-icon"
+                />
+                My Jobs
+              </NavLink>
+            </li>
+            <hr className="mb-3 mt-3" />
+            <li className="sidebar-heading">{t("speechTitle")}</li>
+            <li>
+              <NavLink
+                to="/tts"
+                activeClassName="active-link"
+                onClick={handleNavLinkClick}
+              >
+                <FontAwesomeIcon
+                  icon={faMessageDots}
+                  className="sidebar-heading-icon"
+                />
+                {t("speechTts")}
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/voice-conversion"
+                activeClassName="active-link"
+                onClick={handleNavLinkClick}
+              >
+                <FontAwesomeIcon
+                  icon={faWaveformLines}
+                  className="sidebar-heading-icon"
+                />
+                {t("speechVc")}
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/voice-designer"
+                activeClassName="active-link"
+                onClick={handleNavLinkClick}
+              >
+                <FontAwesomeIcon
+                  icon={faWandMagicSparkles}
+                  className="sidebar-heading-icon"
+                />
+                {"Voice Designer"}
+              </NavLink>
+            </li>
+            <hr className="mb-3 mt-3" />
+            <li className="sidebar-heading">{t("videoTitle")}</li>
+            <li>
+              <NavLink
+                to="/face-animator"
+                activeClassName="active-link"
+                onClick={handleNavLinkClick}
+              >
+                <FontAwesomeIcon
+                  icon={faFaceViewfinder}
+                  className="sidebar-heading-icon"
+                />
+                {t("videoFaceAnimator")}
+              </NavLink>
+            </li>
+
+            {maybeVideoGeneration}
+
+            <hr className="mb-3 mt-3" />
+
+            {maybeImageGeneration}
+
+            <li className="sidebar-heading">{t("communityTitle")}</li>
+            <li>
+              <NavLink
+                to="/contribute"
+                activeClassName="active-link"
+                onClick={handleNavLinkClick}
+              >
+                <FontAwesomeIcon
+                  icon={faCloudUpload}
+                  className="sidebar-heading-icon"
+                />
+                {t("communityUploadModels")}
+              </NavLink>
+            </li>
+            <li className="mb-3">
+              <a
+                href="https://discord.gg/fakeyou"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <FontAwesomeIcon
+                  icon={faDiscord}
+                  className="sidebar-heading-icon"
+                />
+                {t("communityDiscord")}
+              </a>
+              <NavLink
+                to="/leaderboard"
+                activeClassName="active-link"
+                onClick={handleNavLinkClick}
+              >
+                <FontAwesomeIcon
+                  icon={faTrophy}
+                  className="sidebar-heading-icon"
+                />
+                {t("communityLeaderboard")}
+              </NavLink>
+              <NavLink
+                to="/guide"
+                activeClassName="active-link"
+                onClick={handleNavLinkClick}
+              >
+                <FontAwesomeIcon
+                  icon={faBookOpen}
+                  className="sidebar-heading-icon"
+                />
+                {t("communityGuide")}
+              </NavLink>
+            </li>
+          </ul>
+        </div>
+
+        <div className="mobile-fixed-bottom">
+          <div className="d-none d-lg-block">
+            <div className="sidebar-heading">Jobs Queue</div>
+            <div className="ps-4 mb-3">
+              <div>
+                {t("queueTts")}:{" "}
+                <span className="text-red">{ttsQueuedCount}</span>
+              </div>
+              <div>
+                {t("queueRvc")}:{" "}
+                <span className="text-red">
+                  {queueStats.inference.by_queue.pending_rvc_jobs}
+                </span>
+              </div>
+              <div>
+                {t("queueSvc")}:{" "}
+                <span className="text-red">
+                  {queueStats.inference.by_queue.pending_svc_jobs}
+                </span>
+              </div>
+              <div>
+                {t("queueFaceAnimator")}:{" "}
+                <span className="text-red">
+                  {queueStats.inference.by_queue.pending_face_animation_jobs}
+                </span>
+              </div>
+              <div>
+                Voice Designer:{" "}
+                <span className="text-red">
+                  {queueStats.inference.by_queue.pending_voice_designer}
+                </span>
+              </div>
+            </div>
           </div>
-          <div>
-            {t("queueRvc")}:{" "}
-            <span className="text-red">
-              {queueStats.inference.by_queue.pending_rvc_jobs}
-            </span>
+
+          <div className="px-4 d-flex d-lg-none gap-2 mb-2">
+            {userOrLoginButton}
+            {signupOrLogOutButton}
           </div>
-          <div>
-            {t("queueSvc")}:{" "}
-            <span className="text-red">
-              {queueStats.inference.by_queue.pending_svc_jobs}
-            </span>
-          </div>
-          <div>
-            {t("queueFaceAnimator")}:{" "}
-            <span className="text-red">
-              {queueStats.inference.by_queue.pending_face_animation_jobs}
-            </span>
-          </div>
-          <div>
-            Voice Designer:{" "}
-            <span className="text-red">
-              {queueStats.inference.by_queue.pending_voice_designer}
-            </span>
-          </div>
-        </li>
-      </ul>
-    </div>
+        </div>
+      </div>
+    </>
   );
 }

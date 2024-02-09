@@ -29,7 +29,7 @@ export default function PageContainer({
   }
 
   // Merge the classNames
-  const mergedClassNames = `${containerClass} ${className}`;
+  const mergedClassNames = `${containerClass} ${className}`.trim();
 
   return <div className={mergedClassNames}>{children}</div>;
 }

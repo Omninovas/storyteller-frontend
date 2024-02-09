@@ -1,13 +1,8 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import MediaAudioComponent from "./MediaAudioComponent";
 import MediaVideoComponent from "./MediaVideoComponent";
-import MediaImageComponent from "./MediaImageComponent";
-import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
-import {
-  GetMediaFile,
-  MediaFile,
-} from "@storyteller/components/src/api/media_files/GetMediaFile";
+import { MediaFile } from "@storyteller/components/src/api/media_files/GetMediaFile";
 import Container from "components/common/Container";
 import Panel from "components/common/Panel";
 import PageHeader from "components/layout/PageHeader";
@@ -18,44 +13,52 @@ import {
   faCircleExclamation,
   faFaceViewfinder,
   faArrowDownToLine,
-  // faCirclePlay,
-  // faShare,
   faSquareQuote,
+  faLink,
+  faFileCircleXmark,
+  faArrowRightArrowLeft,
+  faVideoPlus
 } from "@fortawesome/pro-solid-svg-icons";
 import Accordion from "components/common/Accordion";
 import DataTable from "components/common/DataTable";
 import { Gravatar } from "@storyteller/components/src/elements/Gravatar";
-import useTimeAgo from "hooks/useTimeAgo";
 import { CommentComponent } from "v2/view/_common/comments/CommentComponent";
 import { MediaFileType } from "@storyteller/components/src/api/_common/enums/MediaFileType";
 import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
+import moment from "moment";
+import WeightCoverImage from "components/common/WeightCoverImage";
+import SocialButton from "components/common/SocialButton";
+import { Badge, Input, Modal } from "components/common";
+import LikeButton from "components/common/LikeButton";
+import { useMedia, useRatings, useSession } from "hooks";
+import SdCoverImagePanel from "../weight/cover_image_panels/SdCoverImagePanel";
+import { WeightCategory } from "@storyteller/components/src/api/_common/enums/WeightCategory";
+import Iframe from "react-iframe";
 
-interface MediaPageProps {
-  sessionWrapper: SessionWrapper;
-}
-
-export default function MediaPage({ sessionWrapper }: MediaPageProps) {
+export default function MediaPage() {
+  const { canEditTtsModel, user } = useSession();
   const { token } = useParams<{ token: string }>();
-  const [mediaFile, setMediaFile] = useState<MediaFile | undefined | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<boolean>(false);
+  const ratings = useRatings();
+  const { media: mediaFile, remove, status } = useMedia({
+    mediaToken: token,
+    onSuccess: (res: any) => {
+      ratings.gather({ res, key: "token" });
+    },
+  });
 
-  const timeCreated = useTimeAgo(mediaFile?.created_at.toISOString() || "");
+  const timeCreated = moment(mediaFile?.created_at || "").fromNow();
+  const dateCreated = moment(mediaFile?.created_at || "").format("LLL");
+  const [buttonLabel, setButtonLabel] = useState("Copy");
 
-  const getMediaFile = useCallback(async (mediaFileToken: string) => {
-    let result = await GetMediaFile(mediaFileToken);
-    if (result.media_file) {
-      setMediaFile(result.media_file);
-      setIsLoading(false);
-    } else {
-      setError(true);
-      setIsLoading(false);
-    }
-  }, []);
 
-  useEffect(() => {
-    getMediaFile(token);
-  }, [token, getMediaFile]);
+
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+
+  const closeDeleteModal = () => setIsDeleteModalOpen(false);
+
+  const openDeleteModal = () => setIsDeleteModalOpen(true);
+
+  const deleteMedia = () => remove(!!user?.can_ban_users);
 
   function renderMediaComponent(mediaFile: MediaFile) {
     switch (mediaFile.media_type) {
@@ -97,15 +100,74 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
         );
 
       case MediaFileType.Image:
-        return <MediaImageComponent mediaFile={mediaFile} />;
+        let sdMediaImage = "/images/avatars/default-pfp.png";
+        if (mediaFile.public_bucket_path) {
+          sdMediaImage = bucketConfig.getGcsUrl(mediaFile.public_bucket_path);
+        }
+        return <SdCoverImagePanel src={sdMediaImage} />;
+      case MediaFileType.BVH:
+        const bvhUrl = bucketConfig.getGcsUrl(mediaFile.public_bucket_path);
+        return (
+          <Iframe
+            {...{
+              url: `https://engine.fakeyou.com?mode=viewer&bvh=${bvhUrl}`,
+              className: "fy-studio-frame",
+            }}
+          />
+        );
+      case MediaFileType.GLB:
+        const glbUrl = bucketConfig.getGcsUrl(mediaFile.public_bucket_path);
+        return (
+          <Iframe
+            {...{
+              url: `https://engine.fakeyou.com?mode=viewer&gltf=${glbUrl}`,
+              className: "fy-studio-frame",
+            }}
+          />
+        );
+      case MediaFileType.GLTF:
+        const gltfUrl = bucketConfig.getGcsUrl(mediaFile.public_bucket_path);
+        return (
+          <Iframe
+            {...{
+              url: `https://engine.fakeyou.com?mode=viewer&gltf=${gltfUrl}`,
+              className: "fy-studio-frame",
+            }}
+          />
+        );
+      case MediaFileType.FBX:
+        return (
+          <Panel padding={true}>
+            <div className="d-flex flex-column p-4 gap-3 text-center align-items-center">
+              <FontAwesomeIcon
+                icon={faFileCircleXmark}
+                className="display-5 mb-2"
+              />
+              <h2 className="fw-semibold">FBX file not supported</h2>
+              <div className="d-flex gap-2">
+                <Button
+                  icon={faArrowRightArrowLeft}
+                  label="Convert FBX to glTF"
+                  to={`/fbx-to-gltf/${mediaFile.token}`}
+                  variant="primary"
+                />
+              </div>
+            </div>
+          </Panel>
+        );
       default:
         return <div>Unsupported media type</div>;
     }
   }
 
+  const mediaType = mediaFile?.media_type || ""; // THIS SHOULD BECOME A TRANSLATION STRING, THIS IS NOT DATA -V
+
   let audioLink = new BucketConfig().getGcsUrl(mediaFile?.public_bucket_path);
 
-  if (isLoading)
+  const shareUrl = `https://fakeyou.com/media/${mediaFile?.token || ""}`;
+  const shareText = "Check out this media on FakeYou.com!";
+
+  if (status < 3)
     return (
       <>
         <Container type="padded" className="pt-4 pt-lg-5">
@@ -153,7 +215,8 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
       </>
     );
 
-  if (error || !mediaFile)
+  if (status === 4)
+    // = error, will replace with type
     return (
       <Container type="panel">
         <PageHeader
@@ -169,12 +232,29 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
       </Container>
     );
 
+  const weightCategoryMap: Record<WeightCategory, { weightCategory: string }> =
+    {
+      [WeightCategory.TTS]: { weightCategory: "Text to Speech" },
+      [WeightCategory.VC]: { weightCategory: "Voice to Voice" },
+      [WeightCategory.SD]: { weightCategory: "Image Generation" },
+      [WeightCategory.ZS]: { weightCategory: "Voice Designer" },
+      [WeightCategory.VOCODER]: { weightCategory: "Vocoder" },
+    };
+
+  let weightCategory = "none";
+  if (mediaFile?.maybe_model_weight_info) {
+    const categoryInfo =
+      weightCategoryMap[mediaFile.maybe_model_weight_info.weight_category];
+    weightCategory = categoryInfo ? categoryInfo.weightCategory : "none";
+  }
+
   const audioDetails = [
-    { property: "Type", value: mediaFile.media_type },
-    { property: "Created at", value: mediaFile.created_at.toString() },
+    { property: "Type", value: mediaFile?.media_type || "" },
+    { property: "Category", value: weightCategory || "" },
+    { property: "Created at", value: dateCreated || "" },
     {
       property: "Visibility",
-      value: mediaFile.creator_set_visibility.toString(),
+      value: mediaFile?.creator_set_visibility.toString() || "",
     },
     /*{
       value: mediaFile.model_used,
@@ -194,37 +274,27 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
     },*/
   ];
 
-  const videoDetails = [
-    { property: "Type", value: mediaFile.media_type },
-    { property: "Created at", value: mediaFile.created_at.toString() },
+  const defaultDetails = [
+    {
+      property: "Type",
+      value: mediaType || "",
+    },
     {
       property: "Visibility",
-      value: mediaFile.creator_set_visibility.toString(),
+      value: mediaFile?.creator_set_visibility.toString() || "",
     },
+    { property: "Created at", value: dateCreated || "" },
   ];
 
-  const imageDetails = [
-    { property: "Type", value: mediaFile.media_type },
-    { property: "Created at", value: mediaFile.created_at.toString() },
-    {
-      property: "Visibility",
-      value: mediaFile.creator_set_visibility.toString(),
-    },
-  ];
+  let mediaDetails;
 
-  let mediaDetails = undefined;
-
-  switch (mediaFile.media_type) {
+  switch (mediaFile?.media_type) {
     case MediaFileType.Audio:
-      mediaDetails = <DataTable data={audioDetails} />;
-      break;
-    case MediaFileType.Video:
-      mediaDetails = <DataTable data={videoDetails} />;
-      break;
-    case MediaFileType.Image:
-      mediaDetails = <DataTable data={imageDetails} />;
+      mediaDetails = audioDetails;
       break;
     default:
+      mediaDetails = defaultDetails;
+      break
   }
 
   let modMediaDetails = undefined;
@@ -249,7 +319,7 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
     },
   ];
 
-  if (sessionWrapper.canBanUsers()) {
+  if (user?.canBanUsers) {
     modMediaDetails = (
       <Accordion.Item title="Moderator Details" defaultOpen={false}>
         <DataTable data={modDetails} />
@@ -257,108 +327,320 @@ export default function MediaPage({ sessionWrapper }: MediaPageProps) {
     );
   }
 
+  const handleCopyLink = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(shareUrl);
+    }
+    setButtonLabel("Copied!");
+    setTimeout(() => setButtonLabel("Copy"), 1000);
+  };
+
+  const subtitleDivider = <span className="opacity-25 fs-5 fw-light">|</span>;
+
+  const bucketConfig = new BucketConfig();
+
+  let weightUsedCoverImage = "/images/avatars/default-pfp.png";
+  if (
+    mediaFile?.maybe_model_weight_info !== null &&
+    mediaFile?.maybe_model_weight_info?.maybe_cover_image_public_bucket_path !==
+      null
+  ) {
+    weightUsedCoverImage = bucketConfig.getCdnUrl(
+      mediaFile?.maybe_model_weight_info
+        ?.maybe_cover_image_public_bucket_path || "",
+      60,
+      100
+    );
+  }
+
   return (
     <div>
-      <Container type="panel" className="pt-4 pt-lg-5">
+      <Container type="panel" className="mb-5">
+        <Panel clear={true} className="py-4">
+          <div className="d-flex flex-column flex-lg-row gap-3 gap-lg-2">
+            <div>
+              <div className="d-flex gap-2 align-items-center flex-wrap">
+                <h1 className="fw-bold mb-2">
+                  {mediaFile?.maybe_model_weight_info?.title ||
+                    `Media ${mediaType}`}
+                </h1>
+              </div>
+              <div className="d-flex gap-3 flex-wrap align-items-center">
+                <div className="d-flex gap-2 align-items-center flex-wrap">
+                  <div>
+                    <Badge {...{ className: `fy-entity-type-${ mediaFile?.media_type || "" }`, label: mediaType, }}/>
+                  </div>
+                  {subtitleDivider}
+
+                  {mediaFile?.maybe_model_weight_info && (
+                    <>
+                      <p>{weightCategory}</p>
+                      {subtitleDivider}
+                    </>
+                  )}
+
+                  <div className="d-flex align-items-center gap-2">
+                    <LikeButton
+                      {...{
+                        large: true,
+                        ...ratings.makeProps({
+                          entityToken: token,
+                          entityType: "media_file",
+                        }),
+                      }}
+                    />
+                    {/* <BookmarkButton
+                        {...{
+                          entityToken: weight_token,
+                          entityType: "model_weight",
+                          onToggle: bookmarks.toggle,
+                          large: true,
+                        }}
+                      /> */}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Panel>
+
         <div className="row g-4">
           <div className="col-12 col-xl-8">
             <div className="media-wrapper">
-              {renderMediaComponent(mediaFile)}
+              {mediaFile && renderMediaComponent(mediaFile)}
             </div>
 
-            <div className="panel p-3 py-4 p-md-4 mt-4 d-none d-xl-block">
+            <div className="panel p-3 py-4 p-md-4 mt-3 d-none d-xl-block">
               <h4 className="fw-semibold mb-3">Comments</h4>
               <CommentComponent
-                entityType="user"
-                entityToken={mediaFile.token}
-                sessionWrapper={sessionWrapper}
+                entityType="media_file"
+                entityToken={mediaFile?.token || ""}
               />
             </div>
           </div>
           <div className="col-12 col-xl-4">
-            <div className="panel panel-clear d-flex flex-column gap-4">
-              <div className="d-flex gap-2">
-                <Gravatar
-                  size={48}
-                  username={mediaFile.maybe_creator_user?.display_name}
-                  avatarIndex={
-                    mediaFile.maybe_creator_user?.default_avatar.image_index
-                  }
-                  backgroundIndex={
-                    mediaFile.maybe_creator_user?.default_avatar.color_index
-                  }
-                />
-                <div className="d-flex flex-column">
-                  <Link
-                    className="fw-medium"
-                    to={`/profile/${mediaFile.maybe_creator_user?.display_name}`}
-                  >
-                    {mediaFile.maybe_creator_user?.display_name}
-                  </Link>
-                  {timeCreated}
-                </div>
+            <div className="panel panel-clear d-flex flex-column gap-3">
+              <div className="d-flex gap-2 flex-wrap">
+                { mediaFile?.media_type === MediaFileType.Audio ? (
+                  <Button
+                    {...{
+                      icon: faFaceViewfinder,
+                      label: "Use audio in Face Animator",
+                      to: `/face-animator/${mediaFile.token}`,
+                      variant: "primary",
+                      className: "flex-grow-1",
+                    }}
+                  />
+                ) : null }
+                { mediaFile?.media_type === MediaFileType.BVH ? (
+                  <Button
+                    {...{
+                      icon: faVideoPlus,
+                      label: "Use BVH in Engine Compositor",
+                      to: `/engine-compositor?preset_token=${mediaFile.token}`,
+                      variant: "primary",
+                      className: "flex-grow-1",
+                    }}
+                  />
+                ) : null }
+
+                {mediaFile?.media_type !== MediaFileType.Audio && (
+                  <Button
+                    icon={faArrowDownToLine}
+                    label="Download"
+                    className="flex-grow-1"
+                    href={audioLink}
+                    download={audioLink}
+                    variant="secondary"
+                  />
+                )}
+                {mediaFile?.media_type === MediaFileType.Audio && (
+                  <div className="d-flex gap-2">
+                    <Button
+                      icon={faArrowDownToLine}
+                      square={true}
+                      variant="secondary"
+                      href={audioLink}
+                      download={audioLink}
+                      tooltip="Download"
+                    />
+                  </div>
+                )}
               </div>
 
-              <div className="d-flex gap-2 flex-wrap">
-                <Button
-                  icon={faArrowDownToLine}
-                  label="Download"
-                  className="flex-grow-1"
-                  href={audioLink}
-                  download={audioLink}
-                />
-                {/* Share and Create Buttons */}
-                 {/* 
-                <div className="d-flex gap-2">
-                  <Button
-                    square={true}
-                    variant="secondary"
-                    // icon={faCirclePlay}
-                    onClick={() => {}}
-                    tooltip="Create"
+              <Panel className="rounded">
+                <div className="d-flex gap-2 p-3">
+                  <Gravatar
+                    size={48}
+                    username={mediaFile?.maybe_creator_user?.username || ""}
+                    email_hash={
+                      mediaFile?.maybe_creator_user?.gravatar_hash || ""
+                    }
+                    avatarIndex={
+                      mediaFile?.maybe_creator_user?.default_avatar
+                        .image_index || 0
+                    }
+                    backgroundIndex={
+                      mediaFile?.maybe_creator_user?.default_avatar
+                        .color_index || 0
+                    }
                   />
-                 }
-                  <Button
-                    square={true}
-                    variant="secondary"
-                    // icon={faShare}
-                    onClick={() => {}}
-                    tooltip="Share"
-                  /> 
-                </div> */}
-              </div>
-              {  mediaFile.media_type === MediaFileType.Audio ? 
-                <Button {...{ 
-                  icon: faFaceViewfinder,
-                  label: "Use audio in Face Animator",
-                  to: `/face-animator/${ mediaFile.token }`,
-                  variant: "secondary"
-                }}/> : null
-              }
+                  <div className="d-flex flex-column">
+                    {mediaFile?.maybe_creator_user?.display_name ? (
+                      <Link
+                        className="fw-medium"
+                        to={`/profile/${mediaFile?.maybe_creator_user?.display_name}`}
+                      >
+                        {mediaFile?.maybe_creator_user?.display_name}
+                      </Link>
+                    ) : (
+                      <p className="fw-medium text-white">Anonymous</p>
+                    )}
+
+                    <p className="fs-7">Created {timeCreated}</p>
+                  </div>
+                </div>
+              </Panel>
+
+              {mediaFile?.maybe_model_weight_info && (
+                <Panel className="rounded">
+                  <div className="d-flex flex-column gap-2 p-3">
+                    <div>
+                      <h6 className="fw-medium mb-0">Weight Used</h6>
+                      <hr className="mt-3 mb-2" />
+                    </div>
+
+                    <div className="d-flex align-items-center">
+                      <WeightCoverImage
+                        src={weightUsedCoverImage}
+                        height={60}
+                        width={60}
+                      />
+                      <div className="d-flex flex-column">
+                        <Link
+                          to={`/weight/${mediaFile?.maybe_model_weight_info.weight_token}`}
+                        >
+                          <h6 className="mb-1 two-line-ellipsis">
+                            {mediaFile?.maybe_model_weight_info.title}
+                          </h6>
+                        </Link>
+                        <p className="fs-7">
+                          by{" "}
+                          <Link
+                            to={`/profile/${mediaFile?.maybe_model_weight_info.maybe_weight_creator.username}`}
+                            className="fw-medium text-white"
+                          >
+                            {
+                              mediaFile?.maybe_model_weight_info
+                                .maybe_weight_creator.display_name
+                            }
+                          </Link>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </Panel>
+              )}
+
               <Accordion>
                 <Accordion.Item title="Media Details" defaultOpen={true}>
-                  {mediaDetails}
+                  {!!mediaDetails && (
+                    <DataTable
+                      {...{
+                        data: mediaDetails,
+                      }}
+                    />
+                  )}
                 </Accordion.Item>
 
                 {modMediaDetails}
               </Accordion>
+
+              <Panel className="p-3 rounded">
+                <div className="d-flex flex-column gap-3">
+                  <div>
+                    <h6 className="fw-medium mb-0">Share Media</h6>
+                    <hr className="mt-3 mb-0" />
+                  </div>
+
+                  <div className="d-flex justify-content-between flex-wrap">
+                    <SocialButton
+                      social="x"
+                      shareUrl={shareUrl}
+                      shareText={shareText}
+                    />
+                    <SocialButton
+                      social="whatsapp"
+                      shareUrl={shareUrl}
+                      shareText={shareText}
+                    />
+                    <SocialButton
+                      social="facebook"
+                      shareUrl={shareUrl}
+                      shareText={shareText}
+                    />
+                    <SocialButton
+                      social="reddit"
+                      shareUrl={shareUrl}
+                      shareText={shareText}
+                    />
+                    <SocialButton
+                      social="email"
+                      shareUrl={shareUrl}
+                      shareText={shareText}
+                    />
+                  </div>
+                  <div className="d-flex gap-2">
+                    <div className="flex-grow-1">
+                      <Input type="text" value={shareUrl} readOnly />
+                    </div>
+
+                    <Button
+                      icon={faLink}
+                      label={buttonLabel}
+                      onClick={handleCopyLink}
+                      variant="primary"
+                    />
+                  </div>
+                </div>
+              </Panel>
+
+              {canEditTtsModel(user?.user_token || "") && (
+                <div className="d-flex gap-2">
+                  <Button
+                    full={true}
+                    variant="danger"
+                    label="Delete Media"
+                    onClick={openDeleteModal}
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>
       </Container>
 
-      <div className="d-xl-none my-4">
+      <div className="d-xl-none my-3">
         <Container type="panel">
           <Panel padding={true}>
             <h4 className="fw-semibold mb-3">Comments</h4>
             <CommentComponent
-              entityType="user"
-              entityToken={mediaFile.token}
-              sessionWrapper={sessionWrapper}
+              entityType="media_file"
+              entityToken={mediaFile?.token || ""}
             />
           </Panel>
         </Container>
       </div>
+      <Modal
+        show={isDeleteModalOpen}
+        handleClose={closeDeleteModal}
+        title="Delete Media"
+        content={() => (
+           <>{`Are you sure you want to delete this media file? This action cannot be undone.`}</> // replace w/ dynamic later -V
+          // <>{`Are you sure you want to delete "${title}"? This action cannot be undone.`}</>
+        )}
+        onConfirm={deleteMedia}
+      />
     </div>
   );
 }

@@ -31,6 +31,7 @@ interface Props {
 const DEFAULT_QUEUE_REFRESH_INTERVAL_MILLIS = 15000;
 
 function SessionVoiceConversionResultsList(props: Props) {
+  console.log("😎",props.sessionSubscriptionsWrapper);
   const { t } = useLocalize("SessionVoiceConversionResultsList");
   const [pendingTtsJobs, setPendingTtsJobs] =
     useState<GetPendingTtsJobCountSuccessResponse>({
@@ -68,7 +69,7 @@ function SessionVoiceConversionResultsList(props: Props) {
 
   // ============================= GENERIC INFERENCE =============================
 
-  props.inferenceJobs.forEach((job) => {
+  props.inferenceJobs.forEach(job => {
     if (!job.maybeResultToken) {
       let cssStyle = "alert alert-secondary mb-0";
       let stateDescription = "Pending...";
@@ -160,7 +161,7 @@ function SessionVoiceConversionResultsList(props: Props) {
                   className="fw-semibold"
                 >
                   <FontAwesomeIcon icon={faLink} className="me-2" />
-                  {t("resultsAudioDownload")}
+                  Download and Share
                 </Link>
               </div>
             </div>

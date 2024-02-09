@@ -4436,6 +4436,7 @@ __metadata:
     "@types/infinite-scroll": ^4.0.3
     "@types/jest": ^24.9.1
     "@types/js-cookie": ^3.0.1
+    "@types/lodash.debounce": ^4.0.9
     "@types/masonry-layout": ^4.2.7
     "@types/node": ^12.12.47
     "@types/react": ^16.9.36
@@ -4459,6 +4460,7 @@ __metadata:
     imagesloaded: ^5.0.0
     infinite-scroll: ^4.0.1
     js-cookie: ^3.0.1
+    lodash.debounce: ^4.0.8
     masonry-layout: ^4.2.2
     posthog-js: ^1.73.1
     pretty-num: ^0.5.2
@@ -4469,9 +4471,11 @@ __metadata:
     react-dom: ^16.13.1
     react-drag-drop-files: ^2.3.9
     react-i18next: ^11.15.4
+    react-iframe: ^1.8.5
     react-infinite-scroll-component: ^6.1.0
     react-paginate: ^8.2.0
     react-range: ^1.8.14
+    react-range-slider-input: ^3.0.7
     react-reveal: ^1.2.2
     react-router-dom: ^5.2.0
     react-scripts: 5.0.0
@@ -5371,6 +5375,22 @@ __metadata:
   version: 0.0.29
   resolution: "@types/json5@npm:0.0.29"
   checksum: e60b153664572116dfea673c5bda7778dbff150498f44f998e34b5886d8afc47f16799280e4b6e241c0472aef1bc36add771c569c68fc5125fc2ae519a3eb9ac
+  languageName: node
+  linkType: hard
+
+"@types/lodash.debounce@npm:^4.0.9":
+  version: 4.0.9
+  resolution: "@types/lodash.debounce@npm:4.0.9"
+  dependencies:
+    "@types/lodash": "*"
+  checksum: 8183a152e01928e3b97ca773f6ae6038b8695e76493ba8bf6b743ec143948a62294fbc9d49fa4a78b52265b3ba4892ef57534e0c13d04aa0f111671b5a944feb
+  languageName: node
+  linkType: hard
+
+"@types/lodash@npm:*":
+  version: 4.14.202
+  resolution: "@types/lodash@npm:4.14.202"
+  checksum: a91acf3564a568c6f199912f3eb2c76c99c5a0d7e219394294213b3f2d54f672619f0fde4da22b29dc5d4c31457cd799acc2e5cb6bd90f9af04a1578483b6ff7
   languageName: node
   linkType: hard
 
@@ -8587,6 +8607,13 @@ __metadata:
   version: 3.20.3
   resolution: "core-js@npm:3.20.3"
   checksum: 2106cdfb1330abf9e27d577666fc0421feafe8c39bb5af90a63af16e9706c767a7e3a82edc21ce3ed6b9d806f3200d1cf6cc3d0597a8c0af12dbec287c781d65
+  languageName: node
+  linkType: hard
+
+"core-js@npm:^3.22.4":
+  version: 3.35.0
+  resolution: "core-js@npm:3.35.0"
+  checksum: 25c224aca3df012b98f08f13ccbd8171ef5852acd33fd5e58e106d27f5f0c97de2fdbc520f0b4364d26253caf2deb3e5d265310f57d2a66ae6cc922850e649f0
   languageName: node
   linkType: hard
 
@@ -17819,6 +17846,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-iframe@npm:^1.8.5":
+  version: 1.8.5
+  resolution: "react-iframe@npm:1.8.5"
+  dependencies:
+    object-assign: ^4.1.1
+  peerDependencies:
+    react: ">=16.x.x"
+  checksum: b2bb08039329035d44d6d85613337e200b7fe6d854dd45a54c34fc53ff4118874f23e17c7dbbb4825cd3d4b874ae4436edcabc819308e1aea4fdc3730ea50df0
+  languageName: node
+  linkType: hard
+
 "react-infinite-scroll-component@npm:^6.1.0":
   version: 6.1.0
   resolution: "react-infinite-scroll-component@npm:6.1.0"
@@ -17875,6 +17913,16 @@ __metadata:
     react: ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0
     react-dom: ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0
   checksum: 74c28dfa77abb9bedde0f83b919e4f3f8694e66f5c90228bd5f72c05b128dedf06cbc3bd30461aa29c5a2139539977cc7628fa7b31ebdbfb536d8a666e8fd494
+  languageName: node
+  linkType: hard
+
+"react-range-slider-input@npm:^3.0.7":
+  version: 3.0.7
+  resolution: "react-range-slider-input@npm:3.0.7"
+  dependencies:
+    clsx: ^1.1.1
+    core-js: ^3.22.4
+  checksum: e304c950e1bd9a3140ae14519522221614d7000a30b8dea112e856fd267264305210cb6d6ffa73179a52f770e852b011d8534127dab44684307e673272cfecf7
   languageName: node
   linkType: hard
 
