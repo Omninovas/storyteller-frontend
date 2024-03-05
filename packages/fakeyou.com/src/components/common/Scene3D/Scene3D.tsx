@@ -1,5 +1,4 @@
-import React from "react";
-import IframeResizer from "iframe-resizer-react";
+import React, { useRef, useEffect, useCallback } from "react";
 import "./Scene3D.scss";
 
 // See the following page for Storyteller Engine's query param documentation:
@@ -23,7 +22,8 @@ export default function Scene3D({
   urlParams,
   className,
 }: Scene3DProps) {
-  let engineUrl = `https://engine.fakeyou.com?mode=${mode}`;
+  const engineBaseUrl = "http://localhost:4200";
+  let engineUrl = `${engineBaseUrl}/?mode=${mode}`;
 
   if (sceneMediaFileToken) {
     const sceneUrlRef = `remote://${sceneMediaFileToken}.scn.ron`;
@@ -32,13 +32,49 @@ export default function Scene3D({
     engineUrl += `&objectId=${objectId}`;
   }
 
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  const onMessage = useCallback((event: MessageEvent) => {
+    if (event.origin !== engineBaseUrl)
+      return;
+
+    if (event.data === "studio-ready") {
+      const studio = iframeRef.current?.contentWindow;
+      if (!studio) return;
+
+      studio.postMessage("save-scene", engineBaseUrl);
+    } else if (
+      typeof event.data === "string"
+      && event.data.startsWith("scene-saved:")
+    ) {
+      const mediaToken = event.data.match(/scene-saved:(.+)/)?.[1];
+      console.log("saved scene media token:", mediaToken);
+    } else if (event.data === "scene-save-failed") {
+      console.error("Failed to save the scene!");
+    }
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("message", onMessage);
+
+    return () => {
+      window.removeEventListener("message", onMessage);
+    }
+  }, [onMessage]);
+
   return (
     <div
       className={`${
         fullScreen ? "fy-scene-3d-fullscreen" : "fy-scene-3d-default"
       } ${className ? className : ""}`.trim()}
     >
-      <IframeResizer src={engineUrl} width="100%" height="100%" id="" />
+      <iframe
+        title="Storyteller Engine"
+        ref={iframeRef}
+        src={engineUrl}
+        width="100%"
+        height="100%"
+      />
     </div>
   );
 }
