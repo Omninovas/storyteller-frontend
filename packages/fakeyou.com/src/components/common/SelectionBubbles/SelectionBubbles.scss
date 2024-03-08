@@ -99,6 +99,23 @@
   color: rgba($white, 0.75);
   white-space: nowrap;
 
+  .bubble-card {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    padding: 10px;
+
+    .bubble-text {
+      color: white; // Adjust text color as needed
+      position: absolute;
+      bottom: 5px; // Position text at the bottom left
+      left: 5px;
+    }
+  }
+
   &:hover {
     background-color: $secondary;
     border-color: $secondary;

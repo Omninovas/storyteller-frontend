@@ -86,12 +86,23 @@ export default function PageVSTApp() {
     Painting: "weight_yqexh77ntqyawzgh9fzash798",
   };
 
-  const handleStyleSelection = (selected: string) => {
-    const selectedSdModelToken = styleMap[selected];
-    setVstValues(curr => ({ ...curr, sdModelToken: selectedSdModelToken }));
-  };
+  const styleOptions = [
+    {
+      label: "Anime",
+      imageUrl: "path/to/anime-image.gif",
+      token: "weight_yqexh77ntqyawzgh9fzash798",
+    },
+  ];
 
-  const styleOptions = Object.keys(styleMap);
+  const handleSelectStyle = (selectedOptionLabel: string) => {
+    const selectedOption = styleOptions.find(
+      option => option.label === selectedOptionLabel
+    );
+    if (selectedOption) {
+      console.log("Selected option:", selectedOption.label);
+      console.log("Weight token:", selectedOption.token);
+    }
+  };
 
   if (!jobToken) {
     history.push("/");
@@ -132,8 +143,9 @@ export default function PageVSTApp() {
               <label className="sub-title">Select a Style</label>
               <SelectionBubbles
                 options={styleOptions}
-                onSelect={handleStyleSelection}
+                onSelect={handleSelectStyle}
                 selectedStyle="outline"
+                variant="card"
               />
             </div>
 

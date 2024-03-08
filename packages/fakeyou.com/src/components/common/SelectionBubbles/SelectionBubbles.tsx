@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import "./SelectionBubbles.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -6,11 +6,18 @@ import {
   faChevronRight,
 } from "@fortawesome/pro-solid-svg-icons";
 
+interface Option {
+  label: string;
+  imageUrl?: string;
+  token?: string;
+}
+
 interface SelectionBubbleProps {
-  options: string[];
+  options: Option[];
   onSelect: (selected: string) => void;
   selectedStyle?: "outline" | "fill";
   mobileSideScroll?: boolean;
+  variant?: "default" | "card";
 }
 
 export default function SelectionBubbles({
@@ -18,10 +25,10 @@ export default function SelectionBubbles({
   onSelect,
   selectedStyle = "outline",
   mobileSideScroll = false,
+  variant = "default",
 }: SelectionBubbleProps) {
-  //Select first one as default on mount
   const [selectedOption, setSelectedOption] = useState<string | null>(
-    options.length > 0 ? options[0] : null
+    options.length > 0 ? options[0].label : null
   );
   const [showGradient, setShowGradient] = useState(true);
   const [showLeftGradient, setShowLeftGradient] = useState(false);
@@ -29,19 +36,18 @@ export default function SelectionBubbles({
 
   const handleSelect = (
     event: React.MouseEvent<HTMLButtonElement>,
-    option: string
+    optionLabel: string
   ) => {
     event.preventDefault();
-    setSelectedOption(option);
-    onSelect(option);
+    setSelectedOption(optionLabel);
+    onSelect(optionLabel);
   };
 
   useEffect(() => {
     if (selectedOption) {
       onSelect(selectedOption);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [selectedOption, onSelect]);
 
   const handleScroll = () => {
     if (bubblesRef.current) {
@@ -64,9 +70,7 @@ export default function SelectionBubbles({
   }, [options]);
 
   useEffect(() => {
-    const handleResize = () => {
-      handleScroll();
-    };
+    const handleResize = () => handleScroll();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
@@ -91,17 +95,20 @@ export default function SelectionBubbles({
         }`.trim()}
         ref={bubblesRef}
       >
-        {options.map(option => (
+        {options.map(({ label, imageUrl }) => (
           <button
-            key={option}
+            key={label}
             className={`bubble-button ${
-              selectedOption === option
+              selectedOption === label
                 ? `selected ${selectedStyle === "fill" ? "fill" : ""}`
                 : ""
-            }`.trim()}
-            onClick={event => handleSelect(event, option)}
+            } ${variant === "card" ? "bubble-card" : ""}`.trim()}
+            onClick={event => handleSelect(event, label)}
           >
-            {option}
+            {variant === "card" && imageUrl && (
+              <img src={imageUrl} alt={label} className="bubble-image" />
+            )}
+            <span className="bubble-text">{label}</span>
           </button>
         ))}
       </div>
