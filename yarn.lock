@@ -4595,6 +4595,7 @@ __metadata:
     "@typeform/embed": ^4.8.1
     "@typeform/embed-react": ^3.15.0
     craco: ^0.0.3
+    crisp-sdk-web: ^1.0.22
     cross-env: ^7.0.3
     husky: ^8.0.3
     lerna: ^4.0.0
@@ -8758,6 +8759,13 @@ __metadata:
   version: 1.1.1
   resolution: "create-require@npm:1.1.1"
   checksum: a9a1503d4390d8b59ad86f4607de7870b39cad43d929813599a23714831e81c520bddf61bcdd1f8e30f05fd3a2b71ae8538e946eb2786dc65c2bbc520f692eff
+  languageName: node
+  linkType: hard
+
+"crisp-sdk-web@npm:^1.0.22":
+  version: 1.0.22
+  resolution: "crisp-sdk-web@npm:1.0.22"
+  checksum: 306618c7d3762a1396b42962db28cfa3efef309d1274498f8ac4f00b4e9dc0aeb611addab21c2dc39cdd7c010be4949a5b4acc7029ca11275bd69c77b5dc04e6
   languageName: node
   linkType: hard
 

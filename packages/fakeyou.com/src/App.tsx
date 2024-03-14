@@ -61,6 +61,7 @@ import { VoiceConversionModelListItem } from "@storyteller/components/src/api/vo
 import HttpBackend from "i18next-http-backend";
 
 import { CoreServicesProvider } from "components/providers";
+import Crisp  from "components/common/SupportChat/crisp";
 
 // NB: We're transitioning over to this instance of i18n-next that loads translations over HTTP from Json Files.
 // The old i18n-next instance (see below) bakes in translations into the compiled javascript blob.
@@ -359,6 +360,7 @@ class App extends React.Component<Props, State> {
         path: "/",
         expires: new Date(Date.now() + 3 * 86400000),
       });
+      Crisp.load();
     } else {
       cookies.remove("logged_in_user_plan", { path: "/" });
     }
