@@ -23,6 +23,7 @@ import useQueuePoll from './useQueuePoll';
 import useRatings from './useRatings';
 import useSdUpload from './useSdUpload';
 import useSession from './useSession';
+import useSessionPoll from './useSessionPoll';
 import useSlides from './useSlides';
 import useStatusPoll from './useStatusPoll';
 import useVideo from './useVideo';
@@ -54,6 +55,7 @@ export {
   useRatings,
   useSdUpload,
   useSession,
+  useSessionPoll,
   useSlides,
   useStatusPoll,
   useVideo,
