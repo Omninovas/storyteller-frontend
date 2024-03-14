@@ -4,15 +4,13 @@ import ServerStatusChecker from "./ServerStatusChecker";
 
 interface Props {
   children?: any,
-  enqueue: any
-  querySession: any,
+  enqueue: any,
   querySubscriptions: any,
   state: any,
 }
 
-export default function CoreServicesProvider({ children, enqueue, querySession, querySubscriptions, state }: Props) {
+export default function CoreServicesProvider({ children, enqueue, querySubscriptions, state }: Props) {
   const sessionProps = {
-    querySession: querySession,
     querySubscriptions,
     sessionSubscriptions: state.sessionSubscriptionsWrapper,
     sessionWrapper: state.sessionWrapper,

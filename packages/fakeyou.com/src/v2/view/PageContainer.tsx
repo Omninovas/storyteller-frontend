@@ -11,7 +11,6 @@ import FaceAnimator from "./pages/face_animator";
 import VideoMocap from "./pages/video_mocap";
 import VideoStyleTransfer from "./pages/video_styletransfer";
 import { ProfileEditFc } from "./pages/profile/profile_edit/ProfileEditFc";
-import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
 import { SignupPage } from "./pages/signup/SignupPage";
 import {
@@ -132,8 +131,6 @@ import DashboardPage from "./pages/dashboard/DashboardPage";
 import { useSession } from "hooks";
 
 interface Props extends RouteComponentProps {
-  sessionWrapper: SessionWrapper;
-  querySessionAction: () => void;
 
   sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
   querySessionSubscriptionsAction: () => void;
@@ -253,7 +250,6 @@ const PageContainer = withRouter(({
   isShowingVocodesNotice,
   maybeSelectedTtsModel,
   maybeSelectedVoiceConversionModel,
-  querySessionAction,
   querySessionSubscriptionsAction,
   selectedCategories,
   selectedTtsLanguageScope,
@@ -280,7 +276,10 @@ const PageContainer = withRouter(({
   w2lTemplateUploadJobs
 }: Props) => {
 
-  const { sessionWrapper } = useSession();
+  const {
+    querySession: querySessionAction,
+    sessionWrapper
+  } = useSession();
 
   const logout = () => {};
 
