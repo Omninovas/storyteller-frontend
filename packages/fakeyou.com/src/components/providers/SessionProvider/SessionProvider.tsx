@@ -40,7 +40,6 @@ interface SessionContextType {
 
 interface Props {
   children?: any;
-  querySession: () => void;
   querySubscriptions: () => void;
   sessionFetched: boolean;
   sessionSubscriptions: SessionSubscriptionsWrapper;
@@ -70,13 +69,12 @@ export const SessionContext = createContext<SessionContextType>({
 
 export default function SessionProvider({
   children,
-  querySession,
   querySubscriptions,
   sessionFetched,
   sessionSubscriptions,
 }: Props) {
-  const sessionWrapper = useSessionPoll();
-  const sessionResponse = sessionWrapper?.sessionStateResponse || { logged_in: false, user: null };
+  const { session, querySession } = useSessionPoll();
+  const sessionResponse = session?.sessionStateResponse || { logged_in: false, user: null };
   const { logged_in: loggedIn, user } = sessionResponse;
   const [view, viewSet] = useState(ModalView.Closed);
   const open = () => viewSet(ModalView.Signup);
@@ -119,7 +117,7 @@ export default function SessionProvider({
           querySubscriptions,
           sessionFetched,
           sessionSubscriptions,
-          sessionWrapper,
+          sessionWrapper: session,
           studioAccessCheck,
           user,
           userTokenMatch,

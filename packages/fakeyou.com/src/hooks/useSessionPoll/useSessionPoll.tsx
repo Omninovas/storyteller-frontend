@@ -13,7 +13,6 @@ export default function useSessionPoll() {
   const [initialized,initializedSet] = useState(false);
   const defaultInt = 60000;
 
-  console.log("🔥",session);
   // const interval = Math.max(defaultInt, session.refresh_interval_millis || defaultInt);
 
   const onTick = ({ currentSession }: { currentSession: SessionWrapper }) => {
@@ -46,6 +45,8 @@ export default function useSessionPoll() {
     });
   };
 
+  const querySession = () =>  new Promise(() => onTick({ currentSession: session }));
+
   useEffect(() => {
     if (!initialized) {
       initializedSet(true);
@@ -56,5 +57,8 @@ export default function useSessionPoll() {
 
   useInterval({ interval: defaultInt, onTick, locked: !initialized, });
 
-  return session;
+  return {
+    session,
+    querySession
+  };
 };
