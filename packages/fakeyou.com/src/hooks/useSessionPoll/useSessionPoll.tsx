@@ -11,7 +11,8 @@ declare const window: Window & { dataLayer: Record<string, unknown>[] };
 export default function useSessionPoll() {
   const [session, sessionSet] = useState<SessionWrapper>(SessionWrapper.emptySession());
   const [initialized,initializedSet] = useState(false);
-  const defaultInt = 60000;
+  const [kill,killSet] = useState(false);
+  const defaultInt = 6000;
 
   // console.log("🟦",initialized);
 
@@ -41,6 +42,7 @@ export default function useSessionPoll() {
       if (!deepEqual(newSession, currentSession)) {
         console.log("😬",{newSession,currentSession});
         sessionSet(newSession);
+        killSet(true);
         // initializedSet(false);
       }
 
@@ -55,9 +57,9 @@ export default function useSessionPoll() {
       onTick({ currentSession: session });
     }
 
-  },[initialized,session]);
+  },[initialized,kill,session]);
 
-  useInterval({ currentSession: session, interval: defaultInt, onTick, locked: !initialized, });
+  useInterval({ currentSession: session, debug: true, interval: defaultInt, onTick, locked: kill || !initialized, });
 
   return {
     session,
