@@ -12,6 +12,7 @@ import { Language } from "@storyteller/components/src/i18n/Language";
 import { BrowserRouter, Route, Switch } from "react-router-dom";
 import PageContainer from "./v2/view/PageContainer";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
+import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
 import {
   TtsInferenceJob,
@@ -291,11 +292,13 @@ class App extends React.Component<Props, State> {
 
   async componentDidMount() {
     await this.queryLanguage();
+    // await this.querySession();
     await this.querySessionSubscriptions();
 
     setInterval(async () => {
       // See warnings in the following methods when adding new methods
       // that affect global "state"
+      // await this.querySession();
       await this.querySessionSubscriptions();
     }, 60000);
     // TODO: Use websockets, this is dumb
@@ -303,6 +306,38 @@ class App extends React.Component<Props, State> {
       this.pollJobs();
     }, 1000);
   }
+
+  // querySession = async () => {
+  //   // WARNING: Making setState calls in this scope without checking existing
+  //   // state can cause the whole site to refresh/worsen UX. Double check if
+  //   // state needs to be set here, or if instead can be refreshed locally on
+  //   // the page where the new "state" needed
+  //   const sessionWrapper = await SessionWrapper.lookupSession();
+  //   const username = sessionWrapper.getDisplayName();
+  //   const cookies = new Cookies();
+
+  //   if (username !== undefined) {
+  //     // Track only logged-in users (for now)
+  //     PosthogClient.enablePosthog();
+  //     PosthogClient.setUsername(username);
+  //     cookies.set("logged_in_username", username, {
+  //       path: "/",
+  //       expires: new Date(Date.now() + 3 * 86400000),
+  //     });
+  //     window.dataLayer.push({
+  //       user_id: username,
+  //     });
+  //   } else {
+  //     cookies.remove("logged_in_username", { path: "/" });
+  //   }
+
+  //   if (!deepEqual(sessionWrapper, this.state.sessionWrapper)) {
+  //     console.log("🍕",);
+  //     this.setState({
+  //       sessionWrapper: sessionWrapper,
+  //     });
+  //   }
+  // };
 
   querySessionSubscriptions = async () => {
     // WARNING: Making setState calls in this scope without checking existing
@@ -372,6 +407,26 @@ class App extends React.Component<Props, State> {
       i18n.changeLanguage(preferredLanguage.languageCode);
       i18n2.changeLanguage(preferredLanguage.languageCode);
     }
+  };
+
+  logoutSession = () => {
+    const api = new ApiConfig();
+    const endpointUrl = api.logout();
+
+    fetch(endpointUrl, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        Accept: "application/json",
+      },
+    })
+      .then(_raw_response => {
+        // this.querySession();
+        this.querySessionSubscriptions();
+      })
+      .catch(e => {
+        /* Ignore. */
+      });
   };
 
   clearVocodesNotice = () => {
@@ -789,18 +844,22 @@ class App extends React.Component<Props, State> {
             <MigrationTopNav
               enableAlpha={this.state.enableAlpha}
               sessionWrapper={this.state.sessionWrapper}
+              querySessionAction={this.querySession}
               />
             */}
 
             <div className="migrationComponentWrapper">
               <CoreServicesProvider {...{
                 enqueue: this.enqueueInferenceJob,
+                // querySession: this.querySession,
                 querySubscriptions: this.querySessionSubscriptions,
                 state: this.state
               }}>
                 <Switch>
                   <Route path="/">
                     <PageContainer
+                      // sessionWrapper={this.state.sessionWrapper}
+                      // querySessionAction={this.querySession}
                       sessionSubscriptionsWrapper={
                         this.state.sessionSubscriptionsWrapper
                       }

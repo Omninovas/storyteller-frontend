@@ -15,18 +15,21 @@ export default function useInterval(props: any) {
 
   useEffect(() => {
     if (!ticker) {
-      let newTicker = setInterval(() => {
-        const { end = 3, index, locked = false, onTick = (e: IntervalEvent) => {}, start = 0 } = config.current;
+      let newTicker = (cfg: any) => setInterval(() => {
+        const { end = 3, index, locked = false, onTick = (e: IntervalEvent, props: any) => {}, start = 0 } = cfg;
         config.current.index = index < end ? index + 1 : start;
 
+        console.log("💧",cfg);
+
         if (!locked) {
-          onTick(config.current);
+          onTick(cfg, props);
         }
       }, props.interval || 500);
 
-      tickerSet(Number(newTicker) || 9999);
+      tickerSet(Number(newTicker(config.current)) || 9999);
     }
     if (ticker && props.locked !== config.current.locked) {
+      console.log("🍉",ticker);
       config.current.locked = props.locked;
       tickerSet(null);
       return () => clearInterval(ticker);
