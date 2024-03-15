@@ -13,6 +13,8 @@ export default function useSessionPoll() {
   const [initialized,initializedSet] = useState(false);
   const defaultInt = 60000;
 
+  // console.log("🟦",initialized);
+
   // const interval = Math.max(defaultInt, session.refresh_interval_millis || defaultInt);
 
   const onTick = ({ currentSession }: { currentSession: SessionWrapper }) => {
@@ -21,8 +23,6 @@ export default function useSessionPoll() {
       const newSession = SessionWrapper.wrapResponse(res);
       const username = newSession.getDisplayName();
       const cookies = new Cookies();
-
-      console.log("😎",username);
 
       if (username !== undefined) {
         // Track only logged-in users (for now)
@@ -39,7 +39,9 @@ export default function useSessionPoll() {
       }
 
       if (!deepEqual(newSession, currentSession)) {
+        console.log("😬",{newSession,currentSession});
         sessionSet(newSession);
+        // initializedSet(false);
       }
 
     });
@@ -55,7 +57,7 @@ export default function useSessionPoll() {
 
   },[initialized,session]);
 
-  useInterval({ interval: defaultInt, onTick, locked: !initialized, });
+  useInterval({ currentSession: session, interval: defaultInt, onTick, locked: !initialized, });
 
   return {
     session,
