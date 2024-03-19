@@ -15,24 +15,24 @@ export default function useSubscriptionsPoll() {
 
   // const interval = Math.max(defaultInt, session.refresh_interval_millis || defaultInt);
 
-  const onTick = ({ currentSession }: { currentSession: SessionWrapper }) => {
+  const onTick = ({ eventProps: { subscriptions: currentSubscriptions } }: { eventProps: { subscriptions: any }}) => {
     ListSubscriptions("",{})
     .then((res: ListSubscriptionsResponse) => {
 
     });
   };
 
-  const querySession = () =>  new Promise(() => onTick({ currentSession: subscriptions }));
+  const querySession = () =>  new Promise(() => onTick({ eventProps: { subscriptions } }));
 
   useEffect(() => {
     if (!initialized) {
       initializedSet(true);
-      onTick({ currentSession: subscriptions });
+      onTick({ eventProps: { subscriptions } });
     }
 
   },[initialized,subscriptions]);
 
-  useInterval({ interval: defaultInt, onTick, locked: !initialized, });
+  useInterval({ eventProps: { subscriptions }, interval: defaultInt, onTick, locked: !initialized, });
 
   return {
     subscriptions,
