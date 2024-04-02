@@ -23,6 +23,9 @@ interface GetEngineUrlArgs {
   //  - Predefined skyboxes, eg. `gum_trees_4k`, `kloofendal_28d_misty_4k`, `meadow_4k`, `promenade_de_vidy_4k`, `scythian_tombs_4k`
   //  - Hex colors, eg. `ff0000` or `1a1a27`.
   skybox?: string,
+
+  // style to display in studio style tab
+  styleMediaToken?: string
 }
 
 // Support multiple "Media File" API response payloads.
@@ -61,6 +64,10 @@ export function GetEngineUrl(args: GetEngineUrlArgs) : string {
   
   if (args.skybox) {
     engineUrl += `&skybox=${args.skybox}`;
+  }
+
+  if (args.styleMediaToken) {
+    engineUrl += `&styleMediaToken=${args.styleMediaToken}`;
   }
 
   if (isMediaFile(args.asset)) {

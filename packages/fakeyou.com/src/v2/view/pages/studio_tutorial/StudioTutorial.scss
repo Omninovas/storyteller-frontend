@@ -5,6 +5,7 @@
   background: $panel;
 
   .studio-tutorial-style {
+    position: relative;
     min-width: fit-content;
     max-width: 50%;
   }
@@ -14,7 +15,12 @@
   }
 
   .tutorial-tab-loading {
+    backdrop-filter: blur(2px);
+    top: 0;
+    background: rgba($panel, .75);
+    position: absolute;
     height: 100%;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;

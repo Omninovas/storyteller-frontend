@@ -29,6 +29,9 @@ interface Scene3DProps {
   // CSS classes to apply to the engine
   className?: string;
 
+  // do stuff with any message event externally
+  onMessage?: (event: MessageEvent) => any;
+
   // Callback when the scene is first loaded
   // Not always 100% true. Sometimes it prematurely fires.
   onSceneReadyCallback?: () => void;
@@ -36,10 +39,14 @@ interface Scene3DProps {
   // Callback called when the scene is saved.
   // It will receive the argument of the new scene media token.
   onSceneSavedCallback?: (mediaToken: string) => void;
+
+  // video style tranfser media to display in style tab
+  styleMediaToken?: string
 }
 
 export default function Scene3D({
   mode,
+  onMessage: externalOnMessage = () => {},
   asset,
   skybox,
   fullScreen = false,
@@ -47,12 +54,15 @@ export default function Scene3D({
   onSceneReadyCallback,
   onSceneSavedCallback,
   overrideURL,
+  styleMediaToken
 }: Scene3DProps) {
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const onMessage = useCallback((event: MessageEvent) => {
-    console.log("🟢 engine message received", event.data, event, onSceneReadyCallback !== undefined);
+    console.log("🟢 engine message received", event.data, event);
+
+    externalOnMessage(event);
 
     if (!overrideURL && event.origin !== CHECK_FRAME_URL)
       return;
@@ -85,7 +95,12 @@ export default function Scene3D({
     } else if (event.data === "scene-save-failed") {
       console.error("Failed to save the scene!");
     }
-  }, [onSceneReadyCallback, onSceneSavedCallback, overrideURL]);
+  }, [
+    externalOnMessage,
+    onSceneReadyCallback,
+    onSceneSavedCallback,
+    overrideURL
+  ]);
 
 
   useEffect(() => {
@@ -99,7 +114,8 @@ export default function Scene3D({
     mode: mode,
     overrideURL,
     asset: asset,
-    skybox: skybox
+    skybox: skybox,
+    styleMediaToken
   });
 
   return (

@@ -54,6 +54,8 @@ export default function StudioTutorial(props: Props) {
   const queryCompositeJob = urlQueries.get("compositeJobToken");
   const queryStyleJob = urlQueries.get("styleJobToken");
 
+  console.log("🔸",queryStyleJob);
+
   // side bar tab state
 
   const [selectedTab,selectedTabSet] = useState("");
@@ -180,7 +182,7 @@ export default function StudioTutorial(props: Props) {
     else if (styleMediaToken) return <div>
       <video controls {...{ src: styleMediaLink }} />
     </div>;
-    else if (sceneIsLoaded) return <StyleEditor {...{ compositorStart, setVstValues, vstValues }}/>;
+    // else if (sceneIsLoaded) return <StyleEditor {...{ compositorStart, setVstValues, vstValues }}/>;
     else return null;
   }
 
@@ -203,7 +205,7 @@ export default function StudioTutorial(props: Props) {
         if (res.success && res.inference_job_token) {
           let newURLQueries = new URLSearchParams({
             compositeJobToken,
-            engineJobToken: res.inference_job_token
+            styleJobToken: res.inference_job_token
           }).toString();
           // enqueue(res.inference_job_token,false,FrontendInferenceJobType.VideoStyleTransfer);
           styleJobTokenSet(res.inference_job_token);
@@ -216,7 +218,8 @@ export default function StudioTutorial(props: Props) {
       });
     };
 
-    if (compositeMediaToken && !styleEnqueued) {
+    if (compositeMediaToken && !styleEnqueued && !styleJobToken) {
+      console.log("💥",styleJobToken);
       styleEnqueuedSet(true);
       enqueueStyle();
     }
@@ -228,7 +231,7 @@ export default function StudioTutorial(props: Props) {
     if (compositeJobToken && !compositeJobStatus && !refreshedCompositor) {
       console.log("🧱","compositor refreshed");
       refreshedCompositorSet(true);
-      enqueue(compositeJobToken,false,FrontendInferenceJobType.EngineComposition);
+      enqueue(compositeJobToken,true,FrontendInferenceJobType.EngineComposition);
     }
 
     if (styleJobToken && !styleJobStatus && !refreshedStyle) {
@@ -277,9 +280,23 @@ export default function StudioTutorial(props: Props) {
       <Scene3D {...{
         asset: assetDescriptor,
         mode: EngineMode.Studio,
+        onMessage: (event: MessageEvent) => {
+          const subMessage = event.data.match(/studio-scene-composited:(.+)/)?.[1] || "";
+          const { compositeJobToken: iframeCompositeToken } = subMessage.split(",").reduce((obj = {},seperated: string) => {
+            let keyValuePair = seperated.split(":");
+            return {
+              ...obj,
+              [keyValuePair[0]]: keyValuePair[1]
+            };
+          },{});
+
+          console.log("😎",iframeCompositeToken);
+          if (iframeCompositeToken) compositeJobTokenSet(iframeCompositeToken);
+        },
         onSaveCallback,
         onSceneReadyCallback,
-        // overrideURL: "http://127.0.0.1:4200", // COMMENT OUT BEFORE PUSHING
+        overrideURL: "http://127.0.0.1:4200", // COMMENT OUT BEFORE PUSHING
+        styleMediaToken
       }}/>
       <div {...{ className: "studio-tutorial-style" }}>
         <BasicTabs {...{
@@ -290,6 +307,7 @@ export default function StudioTutorial(props: Props) {
         {
           tabContent()
         }
+        <StyleEditor {...{ compositorStart, setVstValues, vstValues }}/>
       </div>
     </div>;
 };
