@@ -132,6 +132,7 @@ import StudioTutorial from "./pages/studio_tutorial/StudioTutorial";
 import DashboardPage from "./pages/dashboard/DashboardPage";
 import DevUploadAlt from "./pages/dev_upload/DevUploadAlt";
 import { ModerationTokenInfoPage } from "./pages/moderation/ModerationTokenInfoPage";
+import SimpleVideoStyleTransferPage from "./pages/video_style_transfer_simple/SimpleVideoStyleTransferPage";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -803,6 +804,10 @@ class PageContainer extends React.Component<
                         this.props.sessionSubscriptionsWrapper
                       }
                     />
+                  </Route>
+
+                  <Route path="/style/:mediaToken">
+                    <SimpleVideoStyleTransferPage />
                   </Route>
 
                   <Route path="/commissions">
