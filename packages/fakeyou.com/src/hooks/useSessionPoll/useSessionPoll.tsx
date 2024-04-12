@@ -21,6 +21,7 @@ export default function useSessionPoll() {
   // const interval = Math.max(defaultInt, session.refresh_interval_millis || defaultInt);
 
   const onTick = ({ eventProps: { session: currentSession } }: sessionOnTickEvent) => {
+
     GetSession("",{})
     .then((res: GetSessionResponse) => {
       const newSession = SessionWrapper.wrapResponse(res);
@@ -53,6 +54,7 @@ export default function useSessionPoll() {
           a: newSession.sessionStateResponse,
           b: currentSession.sessionStateResponse
         });
+
         sessionSet(newSession);
         killSet(true);
         // initializedSet(false);
@@ -60,6 +62,7 @@ export default function useSessionPoll() {
 
     });
   };
+
 
   const querySession = () =>  new Promise(() => onTick({ eventProps: { session } }));
 

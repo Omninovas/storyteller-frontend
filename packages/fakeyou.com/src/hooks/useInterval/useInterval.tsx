@@ -31,6 +31,7 @@ export default function useInterval({
   const config = useRef({  index: start || 0 });
 
   useEffect(() => {
+    
     if (debug) console.log("🌈",ticker,locked);
     if (!ticker && !locked) {
       let newTicker = (cfg: any) => setInterval(() => {
@@ -48,7 +49,6 @@ export default function useInterval({
     }
     if (ticker && locked) {
       if (debug) console.log("🍉 ticker is locked, removing number: ",ticker);
-
       tickerSet(null);
       return () => clearInterval(ticker);
     }
