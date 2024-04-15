@@ -16,7 +16,7 @@ export default function useSessionPoll() {
   const [kill,killSet] = useState(false);
   const defaultInt = 6000;
 
-  console.log("🟦",initialized,kill);
+  // console.log("🟦",initialized,kill);
 
   // const interval = Math.max(defaultInt, session.refresh_interval_millis || defaultInt);
 
@@ -27,8 +27,16 @@ export default function useSessionPoll() {
       const newSession = SessionWrapper.wrapResponse(res);
       const username = newSession.getDisplayName();
       const cookies = new Cookies();
+      const sessionsMatch = deepEqual(
+        newSession.sessionStateResponse,
+        currentSession.sessionStateResponse
+      );
 
-      console.log("😎",currentSession, newSession);
+      // console.log("😎",{
+      //   sessionsMatch,
+      //   currentSession,
+      //   newSession
+      // });
 
       if (username !== undefined) {
         // Track only logged-in users (for now)
@@ -44,20 +52,9 @@ export default function useSessionPoll() {
         cookies.remove("logged_in_username", { path: "/" });
       }
 
-      const { maybe_feature_flags, ...currentThing } = currentSession.sessionStateResponse?.user || { maybe_feature_flags: [] };
-      const { maybe_feature_flags: abx, ...newThing } = newSession.sessionStateResponse?.user || { maybe_feature_flags: [] };
-
-      console.log("🟢",deepEqual(currentThing,newThing), currentThing,newThing );
-
-      if (!deepEqual(newSession.sessionStateResponse, currentSession.sessionStateResponse)) {
-        console.log("😬",{
-          a: newSession.sessionStateResponse,
-          b: currentSession.sessionStateResponse
-        });
-
+      if (!sessionsMatch) {
         sessionSet(newSession);
         killSet(true);
-        // initializedSet(false);
       }
 
     });
