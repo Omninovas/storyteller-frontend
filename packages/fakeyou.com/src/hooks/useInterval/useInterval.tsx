@@ -2,42 +2,58 @@ import { useEffect, useRef, useState } from "react";
 
 export interface IntervalEvent {
   end: number,
+  eventProps: any,
   index: number,
-  start: number,
+  locked: boolean,
+  start: number
 }
 
-export default function useInterval(props: any) {
+export interface Props {
+  debug?: string,
+  end?: number,
+  eventProps?: any,
+  interval?: number,
+  locked?: boolean,
+  onTick?: (tickerState: IntervalEvent) => any,
+  start?: number
+}
+
+export default function useInterval({
+  debug,
+  end = 3,
+  eventProps,
+  interval,
+  locked = false,
+  onTick = () => {},
+  start = 0
+}: Props) {
   const [ticker,tickerSet] = useState<number|null>(null);
-  const config = useRef({
-    index: props.start || 0,
-    ...props
-  });
+  const config = useRef({  index: start || 0 });
 
   useEffect(() => {
-    if (!ticker) {
-      let newTicker = (cfg: any, props: any) => setInterval(() => {
-        const { end = 3, index, locked = false, onTick = (e: IntervalEvent, props: any) => {}, start = 0 } = cfg;
+    if (debug) console.log("🌈",ticker,locked);
+    if (!ticker && !locked) {
+      let newTicker = (cfg: any) => setInterval(() => {
+        const { index } = cfg;
+        const intervalEvent = { end, eventProps, index, locked, start };
+
         config.current.index = index < end ? index + 1 : start;
 
-        console.log("💧",props);
+        if (debug) console.log(`⏱️ useInterval at ${ debug }: `, intervalEvent);
 
-        if (!locked) {
-          onTick(cfg, props);
-        }
-      }, props.interval || 500);
+        if (!locked) { onTick(intervalEvent) }
+      }, interval || 500);
 
-      if (props.debug) console.log("👩🏻‍🚒",config.current);
-
-      tickerSet(Number(newTicker(config.current, props)) || 9999);
+      tickerSet(Number(newTicker(config.current)) || 9999);
     }
-    if (ticker && props.locked !== config.current.locked) {
-      console.log("🍉",ticker);
-      config.current.locked = props.locked;
+    if (ticker && locked) {
+      if (debug) console.log("🍉 ticker is locked, removing number: ",ticker);
+
       tickerSet(null);
       return () => clearInterval(ticker);
     }
 
-  },[props,ticker]);
+  },[debug, end, eventProps, interval, locked, onTick, start, ticker]);
 
   return config.current;
 };

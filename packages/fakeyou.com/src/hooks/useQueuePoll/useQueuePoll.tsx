@@ -8,7 +8,7 @@ export default function useQueuePoll() {
 
   const interval = Math.max(QueuePollRefreshDefault, queueStats.refresh_interval_millis);
 
-  const onTick = ({ currentQueue }: { currentQueue: GetQueuesResponse }) => {
+  const onTick = ({ eventProps: { queueStats: currentQueue } }: { eventProps: { queueStats: GetQueuesResponse }}) => {
     GetQueues("",{})
     .then((res: GetQueuesResponse) => {
       if (res.cache_time) {
@@ -24,11 +24,11 @@ export default function useQueuePoll() {
   useEffect(() => {
     if (!initialized) {
       initializedSet(true);
-      onTick({ currentQueue: queueStats });
+      onTick({ eventProps: { queueStats } });
     }
   },[initialized,queueStats]);
 
-  useInterval({ currentQueue: queueStats, interval, onTick, initialized, locked: !initialized, });
+  useInterval({ eventProps: { queueStats }, interval, onTick, locked: !initialized, });
 
   return queueStats;
 };

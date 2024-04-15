@@ -6,6 +6,8 @@ import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapp
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import { useInterval } from "hooks";
 
+export interface sessionOnTickEvent { eventProps: { session: SessionWrapper } };
+
 declare const window: Window & { dataLayer: Record<string, unknown>[] };
 
 export default function useSessionPoll() {
@@ -14,16 +16,18 @@ export default function useSessionPoll() {
   const [kill,killSet] = useState(false);
   const defaultInt = 6000;
 
-  // console.log("🟦",initialized);
+  console.log("🟦",initialized,kill);
 
   // const interval = Math.max(defaultInt, session.refresh_interval_millis || defaultInt);
 
-  const onTick = ({ currentSession }: { currentSession: SessionWrapper }) => {
+  const onTick = ({ eventProps: { session: currentSession } }: sessionOnTickEvent) => {
     GetSession("",{})
     .then((res: GetSessionResponse) => {
       const newSession = SessionWrapper.wrapResponse(res);
       const username = newSession.getDisplayName();
       const cookies = new Cookies();
+
+      console.log("😎",currentSession, newSession);
 
       if (username !== undefined) {
         // Track only logged-in users (for now)
@@ -39,8 +43,16 @@ export default function useSessionPoll() {
         cookies.remove("logged_in_username", { path: "/" });
       }
 
-      if (!deepEqual(newSession, currentSession)) {
-        console.log("😬",{newSession,currentSession});
+      const { maybe_feature_flags, ...currentThing } = currentSession.sessionStateResponse?.user || { maybe_feature_flags: [] };
+      const { maybe_feature_flags: abx, ...newThing } = newSession.sessionStateResponse?.user || { maybe_feature_flags: [] };
+
+      console.log("🟢",deepEqual(currentThing,newThing), currentThing,newThing );
+
+      if (!deepEqual(newSession.sessionStateResponse, currentSession.sessionStateResponse)) {
+        console.log("😬",{
+          a: newSession.sessionStateResponse,
+          b: currentSession.sessionStateResponse
+        });
         sessionSet(newSession);
         killSet(true);
         // initializedSet(false);
@@ -49,17 +61,27 @@ export default function useSessionPoll() {
     });
   };
 
-  const querySession = () =>  new Promise(() => onTick({ currentSession: session }));
+  const querySession = () =>  new Promise(() => onTick({ eventProps: { session } }));
 
   useEffect(() => {
     if (!initialized) {
       initializedSet(true);
-      onTick({ currentSession: session });
+      onTick({ eventProps: { session } });
+    }
+
+    if (kill) {
+      killSet(false);
     }
 
   },[initialized,kill,session]);
 
-  useInterval({ currentSession: session, debug: true, interval: defaultInt, onTick, locked: kill || !initialized, });
+  useInterval({
+    debug: "useSessionPoll",
+    eventProps: { session },
+    interval: defaultInt,
+    locked: kill || !initialized,
+    onTick
+  });
 
   return {
     session,
