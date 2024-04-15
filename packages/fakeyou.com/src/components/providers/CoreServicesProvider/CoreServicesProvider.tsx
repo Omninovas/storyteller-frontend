@@ -27,8 +27,19 @@ export default function CoreServicesProvider({ children, enqueue, querySession, 
   return <SessionProvider {...sessionProps} >
     <InferenceJobsProvider {...inferenceJobsProps}>
       <NotificationProvider>
-        <ServerStatusChecker />
         <ModalProvider>
+
+          {
+
+          // These components wrappers for useSessionPoll and useStatusPoll
+          // Hooks need to be declared within components
+          // And they must be within the providers to utilize their services -V
+
+          }
+
+          <ServerStatusChecker />
+
+
           { children }
         </ModalProvider>
       </NotificationProvider>

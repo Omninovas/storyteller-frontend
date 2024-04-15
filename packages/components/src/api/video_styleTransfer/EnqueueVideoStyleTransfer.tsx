@@ -1,13 +1,7 @@
 import { ApiConfig } from "@storyteller/components";
 
-export interface EnqueueVideoStyleTransferRequest {
-  "uuid_idempotency_token":string;
-  "maybe_sd_model": string;           // SD Token
-  "maybe_workflow_config": string;    // Workflow Toekn
-  "maybe_input_file": string;         // Input File Token
-  "maybe_output_path": string;        // Result Path
-  "creator_set_visibility": string;   // Result Privacy
-  "maybe_json_modifications": {
+export interface JsonModifications {
+
     "$.154.inputs.Value": number;  // input FPS
     "$.510.inputs.Text": string;   // positive Prompt
     "$.8.inputs.text": string;     // negative Prompt
@@ -37,7 +31,16 @@ export interface EnqueueVideoStyleTransferRequest {
     // "$.1449.inputs.filename_prefix": string;   // Output Path Prefix
     // "$.208.inputs.lora_01": string;            // LoRA Model Token
     // "$.208.inputs.strength_01": number;        // LoRA Model Strength
-  }
+}
+
+export interface EnqueueVideoStyleTransferRequest {
+  "uuid_idempotency_token":string;
+  "maybe_sd_model": string;           // SD Token
+  "maybe_workflow_config": string;    // Workflow Toekn
+  "maybe_input_file": string;         // Input File Token
+  "maybe_output_path": string;        // Result Path
+  "creator_set_visibility": string;   // Result Privacy
+  "maybe_json_modifications": JsonModifications
 }
 
 export interface EnqueueVideoStyleTransferResponse {
