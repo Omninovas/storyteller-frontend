@@ -23,8 +23,8 @@ interface ModalProps { // this too
 
 interface SessionContextType {
   canAccessStudio: () => boolean;
-  canEditTtsModel: (token: string) => boolean;
   canEditMediaFile: (token: string) => boolean;
+  canEditTtsModel: (token: string) => boolean;
   canBanUsers: () => boolean;
   check: () => boolean;
   loggedIn: boolean;
@@ -53,8 +53,8 @@ interface Props {
 
 export const SessionContext = createContext<SessionContextType>({
   canAccessStudio: () => false,
-  canEditTtsModel: () => false,
   canEditMediaFile: () => false,
+  canEditTtsModel: () => false,
   canBanUsers: () => false,
   check: () => false,
   loggedIn: false,
@@ -75,13 +75,8 @@ export default function SessionProvider({
   sessionFetched,
   sessionSubscriptions,
 }: Props) {
-<<<<<<< HEAD
   const { session, querySession } = useSessionPoll();
   const sessionResponse = session?.sessionStateResponse || { logged_in: false, user: null };
-=======
-  const sessionWrapper = useSessionPoll();
-  const sessionResponse = sessionWrapper?.sessionStateResponse || { logged_in: false, user: null };
->>>>>>> f074da6b (setup session polling and rewrote PageContainer as a functional component)
   const { logged_in: loggedIn, user } = sessionResponse;
   const [view, viewSet] = useState(ModalView.Closed);
   const open = () => viewSet(ModalView.Signup);
@@ -97,10 +92,10 @@ export default function SessionProvider({
   };
   const userTokenMatch = (otherUserToken: string) =>
     !otherUserToken || !user?.user_token ? false : user.user_token === otherUserToken;
-  const canEditTtsModel = (userToken: string) =>
-    user?.can_delete_other_users_tts_models || userTokenMatch(userToken);
   const canEditMediaFile = (userToken: string) =>
     user?.can_delete_other_users_tts_results || userTokenMatch(userToken);
+  const canEditTtsModel = (userToken: string) =>
+    user?.can_delete_other_users_tts_models || userTokenMatch(userToken);
   const canBanUsers = () => user?.can_ban_users || false;
   const canAccessStudio = () => {
     const hostnameAllowed = StudioRolloutHostnameAllowed();
@@ -117,8 +112,8 @@ export default function SessionProvider({
       {...{
         value: {
           canAccessStudio,
-          canEditTtsModel,
           canEditMediaFile,
+          canEditTtsModel,
           canBanUsers,
           check,
           loggedIn,
@@ -127,11 +122,7 @@ export default function SessionProvider({
           querySubscriptions,
           sessionFetched,
           sessionSubscriptions,
-<<<<<<< HEAD
           sessionWrapper: session,
-=======
-          sessionWrapper,
->>>>>>> f074da6b (setup session polling and rewrote PageContainer as a functional component)
           studioAccessCheck,
           user,
           userTokenMatch,
