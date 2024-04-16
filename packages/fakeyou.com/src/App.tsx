@@ -12,6 +12,7 @@ import { Language } from "@storyteller/components/src/i18n/Language";
 import { BrowserRouter, Route, Switch } from "react-router-dom";
 import PageContainer from "./v2/view/PageContainer";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
+import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
 import {
   TtsInferenceJob,
@@ -291,11 +292,13 @@ class App extends React.Component<Props, State> {
 
   async componentDidMount() {
     await this.queryLanguage();
+    // await this.querySession();
     await this.querySessionSubscriptions();
 
     setInterval(async () => {
       // See warnings in the following methods when adding new methods
       // that affect global "state"
+      // await this.querySession();
       await this.querySessionSubscriptions();
     }, 60000);
     // TODO: Use websockets, this is dumb
@@ -303,7 +306,6 @@ class App extends React.Component<Props, State> {
       this.pollJobs();
     }, 1000);
   }
-
 
   // querySession = async () => {
   //   // WARNING: Making setState calls in this scope without checking existing
@@ -842,18 +844,22 @@ class App extends React.Component<Props, State> {
             <MigrationTopNav
               enableAlpha={this.state.enableAlpha}
               sessionWrapper={this.state.sessionWrapper}
+              querySessionAction={this.querySession}
               />
             */}
 
             <div className="migrationComponentWrapper">
               <CoreServicesProvider {...{
                 enqueue: this.enqueueInferenceJob,
+                // querySession: this.querySession,
                 querySubscriptions: this.querySessionSubscriptions,
                 state: this.state
               }}>
                 <Switch>
                   <Route path="/">
                     <PageContainer
+                      // sessionWrapper={this.state.sessionWrapper}
+                      // querySessionAction={this.querySession}
                       sessionSubscriptionsWrapper={
                         this.state.sessionSubscriptionsWrapper
                       }
