@@ -75,8 +75,13 @@ export default function SessionProvider({
   sessionFetched,
   sessionSubscriptions,
 }: Props) {
+<<<<<<< HEAD
   const { session, querySession } = useSessionPoll();
   const sessionResponse = session?.sessionStateResponse || { logged_in: false, user: null };
+=======
+  const sessionWrapper = useSessionPoll();
+  const sessionResponse = sessionWrapper?.sessionStateResponse || { logged_in: false, user: null };
+>>>>>>> f074da6b (setup session polling and rewrote PageContainer as a functional component)
   const { logged_in: loggedIn, user } = sessionResponse;
   const [view, viewSet] = useState(ModalView.Closed);
   const open = () => viewSet(ModalView.Signup);
@@ -122,7 +127,11 @@ export default function SessionProvider({
           querySubscriptions,
           sessionFetched,
           sessionSubscriptions,
+<<<<<<< HEAD
           sessionWrapper: session,
+=======
+          sessionWrapper,
+>>>>>>> f074da6b (setup session polling and rewrote PageContainer as a functional component)
           studioAccessCheck,
           user,
           userTokenMatch,

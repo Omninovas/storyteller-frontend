@@ -6,13 +6,17 @@ import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapp
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import { useInterval } from "hooks";
 
+<<<<<<< HEAD
 export interface sessionOnTickEvent { eventProps: { session: SessionWrapper } };
 
+=======
+>>>>>>> f074da6b (setup session polling and rewrote PageContainer as a functional component)
 declare const window: Window & { dataLayer: Record<string, unknown>[] };
 
 export default function useSessionPoll() {
   const [session, sessionSet] = useState<SessionWrapper>(SessionWrapper.emptySession());
   const [initialized,initializedSet] = useState(false);
+<<<<<<< HEAD
   const [kill,killSet] = useState(false);
   const defaultInt = 6000;
 
@@ -21,13 +25,25 @@ export default function useSessionPoll() {
   // const interval = Math.max(defaultInt, session.refresh_interval_millis || defaultInt);
 
   const onTick = ({ eventProps: { session: currentSession } }: sessionOnTickEvent) => {
+=======
+  const defaultInt = 60000;
+
+  console.log("🔥",session);
+  // const interval = Math.max(defaultInt, session.refresh_interval_millis || defaultInt);
+
+  const onTick = ({ currentSession }: { currentSession: SessionWrapper }) => {
+>>>>>>> f074da6b (setup session polling and rewrote PageContainer as a functional component)
     GetSession("",{})
     .then((res: GetSessionResponse) => {
       const newSession = SessionWrapper.wrapResponse(res);
       const username = newSession.getDisplayName();
       const cookies = new Cookies();
 
+<<<<<<< HEAD
       console.log("😎",currentSession, newSession);
+=======
+      console.log("😎",username);
+>>>>>>> f074da6b (setup session polling and rewrote PageContainer as a functional component)
 
       if (username !== undefined) {
         // Track only logged-in users (for now)
@@ -43,6 +59,7 @@ export default function useSessionPoll() {
         cookies.remove("logged_in_username", { path: "/" });
       }
 
+<<<<<<< HEAD
       const { maybe_feature_flags, ...currentThing } = currentSession.sessionStateResponse?.user || { maybe_feature_flags: [] };
       const { maybe_feature_flags: abx, ...newThing } = newSession.sessionStateResponse?.user || { maybe_feature_flags: [] };
 
@@ -56,11 +73,16 @@ export default function useSessionPoll() {
         sessionSet(newSession);
         killSet(true);
         // initializedSet(false);
+=======
+      if (!deepEqual(newSession, currentSession)) {
+        sessionSet(newSession);
+>>>>>>> f074da6b (setup session polling and rewrote PageContainer as a functional component)
       }
 
     });
   };
 
+<<<<<<< HEAD
   const querySession = () =>  new Promise(() => onTick({ eventProps: { session } }));
 
   useEffect(() => {
@@ -87,4 +109,17 @@ export default function useSessionPoll() {
     session,
     querySession
   };
+=======
+  useEffect(() => {
+    if (!initialized) {
+      initializedSet(true);
+      onTick({ currentSession: session });
+    }
+
+  },[initialized,session]);
+
+  useInterval({ interval: defaultInt, onTick, locked: !initialized, });
+
+  return session;
+>>>>>>> f074da6b (setup session polling and rewrote PageContainer as a functional component)
 };

@@ -136,7 +136,6 @@ import StyleVideo from "./pages/style-video";
 import { useSession } from "hooks";
 
 interface Props extends RouteComponentProps {
-
   sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
   querySessionSubscriptionsAction: () => void;
 
@@ -430,8 +429,7 @@ const PageContainer = withRouter(({
                   </Route>
 
                   <Route path="/media/rename/:media_file_token">
-                    <MediaRenamePage 
-                    />
+                    <MediaRenamePage />
                   </Route>
 
                   <Route path="/media/:token">
@@ -691,6 +689,7 @@ const PageContainer = withRouter(({
                       sessionWrapper={sessionWrapper}
                     />
                   </Route>
+
                   <Route path="/moderation/token_info">
                     <ModerationTokenInfoPage
                       sessionWrapper={sessionWrapper}
@@ -1148,6 +1147,7 @@ const PageContainer = withRouter(({
                       }
                     />
                   </Route>
+
 
                   <Route path="/w2l/:templateSlug">
                     <W2lTemplateViewPage
