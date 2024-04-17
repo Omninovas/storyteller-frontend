@@ -50,7 +50,6 @@ function LandingPage(props: Props) {
 
   // DO NOT LEAK THIS YET!!
   let protectedStudioOnboarding = <></>;
-
   if (props.sessionWrapper.canAccessStudio()) {
     protectedStudioOnboarding = (
       <>

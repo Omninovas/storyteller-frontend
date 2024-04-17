@@ -1148,7 +1148,6 @@ const PageContainer = withRouter(({
                     />
                   </Route>
 
-
                   <Route path="/w2l/:templateSlug">
                     <W2lTemplateViewPage
                       sessionWrapper={sessionWrapper}
