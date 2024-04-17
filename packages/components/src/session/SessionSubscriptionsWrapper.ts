@@ -88,6 +88,12 @@ export class SessionSubscriptionsWrapper {
     return undefined;
   }
 
+  public static wrapResponse(
+    listActiveSubscriptionResponse: ListActiveSubscriptionsSuccessResponse
+  ): SessionSubscriptionsWrapper {
+    return new SessionSubscriptionsWrapper(listActiveSubscriptionResponse);
+  }
+
   private findActiveSubscription(
     namespace: string,
     product_slug: string

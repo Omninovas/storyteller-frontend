@@ -26,6 +26,7 @@ import useSession from './useSession';
 import useSessionPoll from './useSessionPoll';
 import useSlides from './useSlides';
 import useStatusPoll from './useStatusPoll';
+import useSubscriptionsPoll from './useSubscriptionsPoll';
 import useVideo from './useVideo';
 import useWeightFetch from './useWeightFetch';
 
@@ -58,6 +59,7 @@ export {
   useSessionPoll,
   useSlides,
   useStatusPoll,
+  useSubscriptionsPoll,
   useVideo,
   useWeightFetch
 };

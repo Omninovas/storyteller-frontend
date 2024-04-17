@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import deepEqual from "deep-equal";
 import Cookies from "universal-cookie";
 import { GetSession, GetSessionResponse } from "@storyteller/components/src/api/account/GetSession";
@@ -6,37 +6,21 @@ import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapp
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import { useInterval } from "hooks";
 
-export interface sessionOnTickEvent { eventProps: { session: SessionWrapper } };
+export interface sessionOnTickEvent { restart?: () => void };
 
 declare const window: Window & { dataLayer: Record<string, unknown>[] };
 
 export default function useSessionPoll() {
   const [session, sessionSet] = useState<SessionWrapper>(SessionWrapper.emptySession());
-  const [initialized,initializedSet] = useState(false);
-  const [kill,killSet] = useState(false);
-  const defaultInt = 6000;
 
-  // console.log("🟦",initialized,kill);
-
-  // const interval = Math.max(defaultInt, session.refresh_interval_millis || defaultInt);
-
-  const onTick = ({ eventProps: { session: currentSession } }: sessionOnTickEvent) => {
+  const onTick = ({ restart }: sessionOnTickEvent) => {
 
     GetSession("",{})
     .then((res: GetSessionResponse) => {
       const newSession = SessionWrapper.wrapResponse(res);
       const username = newSession.getDisplayName();
       const cookies = new Cookies();
-      const sessionsMatch = deepEqual(
-        newSession.sessionStateResponse,
-        currentSession.sessionStateResponse
-      );
-
-      // console.log("😎",{
-      //   sessionsMatch,
-      //   currentSession,
-      //   newSession
-      // });
+      const sessionsMatch = deepEqual(newSession,session);
 
       if (username !== undefined) {
         // Track only logged-in users (for now)
@@ -52,34 +36,19 @@ export default function useSessionPoll() {
         cookies.remove("logged_in_username", { path: "/" });
       }
 
-      if (!sessionsMatch) {
+      if (restart && !sessionsMatch) {
         sessionSet(newSession);
-        killSet(true);
+        restart();
       }
 
     });
   };
 
-
-  const querySession = () =>  new Promise(() => onTick({ eventProps: { session } }));
-
-  useEffect(() => {
-    if (!initialized) {
-      initializedSet(true);
-      onTick({ eventProps: { session } });
-    }
-
-    if (kill) {
-      killSet(false);
-    }
-
-  },[initialized,kill,session]);
+  const querySession = () =>  new Promise(() => onTick({}));
 
   useInterval({
     debug: "useSessionPoll",
-    eventProps: { session },
-    interval: defaultInt,
-    locked: kill || !initialized,
+    interval: 6000,
     onTick
   });
 

@@ -1,7 +1,7 @@
 import React, { createContext, useState } from "react";
 // import { SessionContext } from "context";
 import { Modal } from "components/common";
-import { useSessionPoll } from "hooks";
+import { useSessionPoll, useSubscriptionsPoll } from "hooks";
 import AccountModal from "components/layout/AccountModal";
 // import { ModalView } from "context/SessionContext";
 import { StudioNotAvailable } from "v2/view/_common/StudioNotAvailable";
@@ -71,11 +71,10 @@ export const SessionContext = createContext<SessionContextType>({
 
 export default function SessionProvider({
   children,
-  querySubscriptions,
   sessionFetched,
-  sessionSubscriptions,
 }: Props) {
   const { session, querySession } = useSessionPoll();
+  const { subscriptions, querySubscriptions } = useSubscriptionsPoll();
   const sessionResponse = session?.sessionStateResponse || { logged_in: false, user: null };
   const { logged_in: loggedIn, user } = sessionResponse;
   const [view, viewSet] = useState(ModalView.Closed);
@@ -121,7 +120,7 @@ export default function SessionProvider({
           querySession,
           querySubscriptions,
           sessionFetched,
-          sessionSubscriptions,
+          sessionSubscriptions: subscriptions,
           sessionWrapper: session,
           studioAccessCheck,
           user,

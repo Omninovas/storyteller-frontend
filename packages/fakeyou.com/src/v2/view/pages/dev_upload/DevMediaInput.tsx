@@ -51,7 +51,7 @@ export default function DevMediaInput({ value }: Props) {
   const options = EntityFilterOptions();
   const filterOptions = EntityFilterOptions(inputMode);
 
-  console.log("❌", mode, inputMode, filterOptions, filters[mode]);
+  // console.log("❌", mode, inputMode, filterOptions, filters[mode]);
 
   const changeFilter = ({ target }: { target: any }) => filtersSet({ ...filters, [mode]: target.value });
   const openModal = () => open({ component: InferenceJobsModal });

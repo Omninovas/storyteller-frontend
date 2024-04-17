@@ -1,41 +1,54 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import deepEqual from "deep-equal";
 import Cookies from "universal-cookie";
 import { ListSubscriptions, ListSubscriptionsResponse } from "@storyteller/components/src/api/premium/ListSubscriptions";
-import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
-import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
+import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
 import { useInterval } from "hooks";
 
-declare const window: Window & { dataLayer: Record<string, unknown>[] };
+export interface SubscriptionOnTickEvent {
+  restart?: () => void
+};
 
 export default function useSubscriptionsPoll() {
-  const [subscriptions, subscriptionsSet] = useState<SessionWrapper>(SessionWrapper.emptySession());
-  const [initialized,initializedSet] = useState(false);
-  const defaultInt = 60000;
+  const [subscriptions, subscriptionsSet] = useState<SessionSubscriptionsWrapper>( SessionSubscriptionsWrapper.emptySubscriptions());
 
-  // const interval = Math.max(defaultInt, session.refresh_interval_millis || defaultInt);
-
-  const onTick = ({ eventProps: { subscriptions: currentSubscriptions } }: { eventProps: { subscriptions: any }}) => {
+  const onTick = ({ restart }: SubscriptionOnTickEvent) => {
     ListSubscriptions("",{})
     .then((res: ListSubscriptionsResponse) => {
+      const newSubscriptions = SessionSubscriptionsWrapper.wrapResponse(res);
+      const plan = newSubscriptions.getActiveProductSlug();
+      const cookies = new Cookies();
+      const subscriptionsMatch = deepEqual(subscriptions,newSubscriptions);
 
+      // console.log("🩵",{ subscriptions,newSubscriptions, subscriptionsMatch});
+
+      if (plan !== undefined) {
+        cookies.set("logged_in_user_plan", plan, {
+          path: "/",
+          expires: new Date(Date.now() + 3 * 86400000),
+        });
+      } else {
+        cookies.remove("logged_in_user_plan", { path: "/" });
+      }
+
+      if (!subscriptionsMatch && restart) {
+        // console.log("👩🏻‍🎤",restart);
+        subscriptionsSet(newSubscriptions);
+        restart();
+      }
     });
   };
 
-  const querySession = () =>  new Promise(() => onTick({ eventProps: { subscriptions } }));
+  const querySubscriptions = () =>  new Promise(() => onTick({}));
 
-  useEffect(() => {
-    if (!initialized) {
-      initializedSet(true);
-      onTick({ eventProps: { subscriptions } });
-    }
-
-  },[initialized,subscriptions]);
-
-  useInterval({ eventProps: { subscriptions }, interval: defaultInt, onTick, locked: !initialized, });
+  useInterval({
+    debug: "subscriptions",
+    interval: 6000,
+    onTick
+  });
 
   return {
     subscriptions,
-    querySession
+    querySubscriptions
   };
 };
