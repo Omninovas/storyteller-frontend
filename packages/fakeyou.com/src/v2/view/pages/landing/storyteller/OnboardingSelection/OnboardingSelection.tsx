@@ -253,7 +253,7 @@ export default function OnboardingSelection(props: OnboardingSelectionProps) {
               </div>
             ))}
           </div>
-          <hr className="my-5" />
+          {/* <hr className="my-5" />
           <h4>Developer Scenes</h4>
           <p>
             These scenes work, but you'll have to build your own animation
@@ -273,7 +273,7 @@ export default function OnboardingSelection(props: OnboardingSelectionProps) {
                 />
               </div>
             ))}
-          </div>
+          </div> */}
         </animated.div>
         <div className="d-flex justify-content-center mt-4">
           <Button
