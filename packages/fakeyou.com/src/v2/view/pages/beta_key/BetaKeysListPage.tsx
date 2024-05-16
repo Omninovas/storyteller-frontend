@@ -17,6 +17,7 @@ import {
 } from "@storyteller/components/src/api/beta_key/ListBetaKeys";
 import "./BetaKey.scss";
 import { Gravatar } from "@storyteller/components/src/elements/Gravatar";
+import { useSession } from "hooks";
 
 interface CustomColumnMeta {
   className?: string;
@@ -26,13 +27,22 @@ interface CustomColumnMeta {
 export default function BetaKeysListPage() {
   const [data, setData] = useState<BetaKey[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentUser, setCurrentUser] = useState<string | null>(null);
+  const { user } = useSession();
+
+  useEffect(() => {
+    const fetchCurrentUser = async () => {
+      setCurrentUser(user.username ?? null);
+    };
+
+    fetchCurrentUser();
+  }, [user]);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response: ListBetaKeysResponse = await ListBetaKeys("", {});
         if (response.success) {
-          console.log("success listing keys");
           setData(response.beta_keys);
         } else {
           console.error("Error fetching data: API call unsuccessful");
@@ -67,7 +77,20 @@ export default function BetaKeysListPage() {
     }),
     columnHelper.accessor("key_value", {
       header: "Key",
-      cell: info => info.getValue(),
+      cell: info => {
+        const key = info.getValue();
+        const referrer = info.row.original.maybe_referrer?.username;
+        const creator = info.row.original.creator.username;
+
+        if (
+          currentUser &&
+          (currentUser === referrer || currentUser === creator)
+        ) {
+          return key;
+        } else {
+          return "********";
+        }
+      },
     }),
     columnHelper.accessor("maybe_referrer.username", {
       header: "Referrer",
@@ -155,7 +178,7 @@ export default function BetaKeysListPage() {
 
   return (
     <>
-      <Container type="panel">
+      <Container type="panel-full">
         <PageHeader title="List of Beta Keys" />
         <Panel padding={true}>
           <div>
@@ -163,44 +186,46 @@ export default function BetaKeysListPage() {
               <div>Loading...</div>
             ) : (
               <>
-                <table className="table w-100">
-                  <thead>
-                    {table.getHeaderGroups().map(headerGroup => (
-                      <tr key={headerGroup.id}>
-                        {headerGroup.headers.map(header => (
-                          <th scope="row" key={header.id}>
-                            {header.isPlaceholder
-                              ? null
-                              : flexRender(
-                                  header.column.columnDef.header,
-                                  header.getContext()
-                                )}
-                          </th>
-                        ))}
-                      </tr>
-                    ))}
-                  </thead>
-                  <tbody>
-                    {table.getRowModel().rows.map(row => (
-                      <tr key={row.id}>
-                        {row.getVisibleCells().map(cell => (
-                          <td
-                            key={cell.id}
-                            className={
-                              (cell.column.columnDef.meta as CustomColumnMeta)
-                                ?.className
-                            }
-                          >
-                            {flexRender(
-                              cell.column.columnDef.cell,
-                              cell.getContext()
-                            )}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <div className="table-responsive">
+                  <table className="table w-100">
+                    <thead>
+                      {table.getHeaderGroups().map(headerGroup => (
+                        <tr key={headerGroup.id}>
+                          {headerGroup.headers.map(header => (
+                            <th scope="row" key={header.id}>
+                              {header.isPlaceholder
+                                ? null
+                                : flexRender(
+                                    header.column.columnDef.header,
+                                    header.getContext()
+                                  )}
+                            </th>
+                          ))}
+                        </tr>
+                      ))}
+                    </thead>
+                    <tbody>
+                      {table.getRowModel().rows.map(row => (
+                        <tr key={row.id}>
+                          {row.getVisibleCells().map(cell => (
+                            <td
+                              key={cell.id}
+                              className={
+                                (cell.column.columnDef.meta as CustomColumnMeta)
+                                  ?.className
+                              }
+                            >
+                              {flexRender(
+                                cell.column.columnDef.cell,
+                                cell.getContext()
+                              )}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
                 {data.length === 0 && (
                   <div className="mt-5">No data available</div>
                 )}
