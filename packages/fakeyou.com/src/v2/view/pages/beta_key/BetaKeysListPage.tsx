@@ -32,7 +32,7 @@ export default function BetaKeysListPage() {
 
   useEffect(() => {
     const fetchCurrentUser = async () => {
-      setCurrentUser(user.username ?? null);
+      setCurrentUser(user?.username ?? null);
     };
 
     fetchCurrentUser();
@@ -189,27 +189,32 @@ export default function BetaKeysListPage() {
                 <div className="table-responsive">
                   <table className="table w-100">
                     <thead>
-                      {table.getHeaderGroups().map(headerGroup => (
-                        <tr key={headerGroup.id}>
-                          {headerGroup.headers.map(header => (
-                            <th scope="row" key={header.id}>
-                              {header.isPlaceholder
-                                ? null
-                                : flexRender(
-                                    header.column.columnDef.header,
-                                    header.getContext()
-                                  )}
-                            </th>
-                          ))}
-                        </tr>
-                      ))}
+                      {table
+                        .getHeaderGroups()
+                        .map((headerGroup, headerGroupIndex) => (
+                          <tr key={headerGroup.id}>
+                            {headerGroup.headers.map((header, headerIndex) => (
+                              <th
+                                key={`${headerGroup.id}_${header.id}_${headerGroupIndex}_${headerIndex}`}
+                                scope="row"
+                              >
+                                {header.isPlaceholder
+                                  ? null
+                                  : flexRender(
+                                      header.column.columnDef.header,
+                                      header.getContext()
+                                    )}
+                              </th>
+                            ))}
+                          </tr>
+                        ))}
                     </thead>
                     <tbody>
-                      {table.getRowModel().rows.map(row => (
+                      {table.getRowModel().rows.map((row, rowIndex) => (
                         <tr key={row.id}>
-                          {row.getVisibleCells().map(cell => (
+                          {row.getVisibleCells().map((cell, cellIndex) => (
                             <td
-                              key={cell.id}
+                              key={`${row.id}_${cell.id}_${rowIndex}_${cellIndex}`}
                               className={
                                 (cell.column.columnDef.meta as CustomColumnMeta)
                                   ?.className
