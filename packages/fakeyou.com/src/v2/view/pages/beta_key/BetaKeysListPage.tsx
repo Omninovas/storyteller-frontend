@@ -6,9 +6,14 @@ import {
   createColumnHelper,
   flexRender,
   getCoreRowModel,
+  getFilteredRowModel,
+  getSortedRowModel,
   useReactTable,
+  ColumnFiltersState,
+  SortingState,
+  Column,
 } from "@tanstack/react-table";
-import { Container, Panel } from "components/common";
+import { Container, Panel, TempInput } from "components/common";
 import PageHeader from "components/layout/PageHeader";
 import {
   BetaKey,
@@ -22,13 +27,46 @@ import { useSession } from "hooks";
 interface CustomColumnMeta {
   className?: string;
   headerClassName?: string;
+  canFilter?: boolean;
 }
+
+const Filter = ({ column }: { column: Column<BetaKey, unknown> }) => {
+  const columnFilterValue = column.getFilterValue();
+
+  if (column.id === "maybe_redeemed_at") {
+    return (
+      // <TempSelect
+      //   value={(columnFilterValue ?? "") as string}
+      //   onChange={e => column.setFilterValue(e.target.value)}
+      //   className="my-2 py-1"
+      //   options={[
+      //     { value: "", label: "All" },
+      //     { value: "redeemed", label: "Redeemed" },
+      //     { value: "not_redeemed", label: "Not Redeemed" },
+      //   ]}
+      // />\
+      null
+    );
+  }
+  return (
+    <TempInput
+      type="text"
+      value={(columnFilterValue ?? "") as string}
+      onChange={e => column.setFilterValue(e.target.value)}
+      placeholder={`Search...`}
+      className="my-2 py-1"
+    />
+  );
+};
 
 export default function BetaKeysListPage() {
   const [data, setData] = useState<BetaKey[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentUser, setCurrentUser] = useState<string | null>(null);
   const { user } = useSession();
+
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [sorting, setSorting] = useState<SortingState>([]);
 
   useEffect(() => {
     const fetchCurrentUser = async () => {
@@ -73,7 +111,18 @@ export default function BetaKeysListPage() {
       meta: {
         className: "status-cell",
         headerClassName: "status-header",
+        canFilter: true,
       } as CustomColumnMeta,
+      filterFn: (row, columnId, filterValue) => {
+        const redeemed = row.getValue(columnId);
+        if (filterValue === "redeemed") {
+          return !!redeemed;
+        }
+        if (filterValue === "not_redeemed") {
+          return !redeemed;
+        }
+        return true;
+      },
     }),
     columnHelper.accessor("key_value", {
       header: "Key",
@@ -173,72 +222,102 @@ export default function BetaKeysListPage() {
   const table = useReactTable({
     data,
     columns,
+    state: {
+      columnFilters,
+      sorting,
+    },
+    onColumnFiltersChange: setColumnFilters,
+    onSortingChange: setSorting,
     getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getSortedRowModel: getSortedRowModel(),
   });
 
   return (
-    <>
-      <Container type="panel-full">
-        <PageHeader title="List of Beta Keys" />
-        <Panel padding={true}>
-          <div>
-            {loading ? (
-              <div>Loading...</div>
-            ) : (
-              <>
-                <div className="table-responsive">
-                  <table className="table w-100">
-                    <thead>
-                      {table
-                        .getHeaderGroups()
-                        .map((headerGroup, headerGroupIndex) => (
-                          <tr key={headerGroup.id}>
-                            {headerGroup.headers.map((header, headerIndex) => (
-                              <th
-                                key={`${headerGroup.id}_${header.id}_${headerGroupIndex}_${headerIndex}`}
-                                scope="row"
-                              >
-                                {header.isPlaceholder
-                                  ? null
-                                  : flexRender(
-                                      header.column.columnDef.header,
-                                      header.getContext()
-                                    )}
-                              </th>
-                            ))}
-                          </tr>
+    <Container type="panel-full">
+      <PageHeader title="Beta Keys List" subText="List of beta keys created" />
+      <Panel padding={true}>
+        <div>
+          {loading ? (
+            <div>Loading...</div>
+          ) : (
+            <>
+              <div className="table-responsive">
+                <table className="table w-100" style={{ minHeight: "200px" }}>
+                  <thead>
+                    {table.getHeaderGroups().map(headerGroup => (
+                      <tr key={headerGroup.id}>
+                        {headerGroup.headers.map(header => (
+                          <th key={header.id} colSpan={header.colSpan}>
+                            {header.isPlaceholder ? null : (
+                              <>
+                                <div
+                                  {...{
+                                    className: header.column.getCanSort()
+                                      ? "cursor-pointer select-none"
+                                      : "",
+                                    onClick:
+                                      header.column.getToggleSortingHandler(),
+                                  }}
+                                >
+                                  {flexRender(
+                                    header.column.columnDef.header,
+                                    header.getContext()
+                                  )}
+                                  {(header.column.getIsSorted() as
+                                    | "asc"
+                                    | "desc")
+                                    ? {
+                                        asc: " 🔼",
+                                        desc: " 🔽",
+                                      }[
+                                        header.column.getIsSorted() as
+                                          | "asc"
+                                          | "desc"
+                                      ]
+                                    : null}
+                                </div>
+                                {header.column.getCanFilter() ? (
+                                  <div>
+                                    <Filter column={header.column} />
+                                  </div>
+                                ) : null}
+                              </>
+                            )}
+                          </th>
                         ))}
-                    </thead>
-                    <tbody>
-                      {table.getRowModel().rows.map((row, rowIndex) => (
-                        <tr key={row.id}>
-                          {row.getVisibleCells().map((cell, cellIndex) => (
-                            <td
-                              key={`${row.id}_${cell.id}_${rowIndex}_${cellIndex}`}
-                              className={
-                                (cell.column.columnDef.meta as CustomColumnMeta)
-                                  ?.className
-                              }
-                            >
-                              {flexRender(
-                                cell.column.columnDef.cell,
-                                cell.getContext()
-                              )}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                {data.length === 0 && (
-                  <div className="mt-5">No data available</div>
-                )}
-              </>
-            )}
-          </div>
-        </Panel>
-      </Container>
-    </>
+                      </tr>
+                    ))}
+                  </thead>
+                  <tbody>
+                    {table.getRowModel().rows.map(row => (
+                      <tr key={row.id}>
+                        {row.getVisibleCells().map(cell => (
+                          <td
+                            key={cell.id}
+                            className={
+                              (cell.column.columnDef.meta as CustomColumnMeta)
+                                ?.className
+                            }
+                          >
+                            {flexRender(
+                              cell.column.columnDef.cell,
+                              cell.getContext()
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {data.length === 0 && (
+                <div className="mt-5">No data available</div>
+              )}
+            </>
+          )}
+        </div>
+      </Panel>
+    </Container>
   );
 }
