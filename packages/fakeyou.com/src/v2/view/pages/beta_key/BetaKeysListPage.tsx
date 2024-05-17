@@ -1,7 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faTimes } from "@fortawesome/pro-solid-svg-icons";
+import {
+  faCar,
+  faCaretDown,
+  faCaretUp,
+  faCheck,
+  faChevronDown,
+  faChevronUp,
+  faTimes,
+} from "@fortawesome/pro-solid-svg-icons";
 import {
   createColumnHelper,
   flexRender,
@@ -48,6 +56,7 @@ const Filter = ({ column }: { column: Column<BetaKey, unknown> }) => {
       null
     );
   }
+
   return (
     <TempInput
       type="text"
@@ -182,7 +191,7 @@ export default function BetaKeysListPage() {
             <Link to={`/profile/${username}`}>{username}</Link>
           </div>
         ) : (
-          ""
+          "-"
         );
       },
     }),
@@ -194,7 +203,7 @@ export default function BetaKeysListPage() {
       header: "Redemption Date",
       cell: info => {
         const value = info.getValue();
-        return value ? new Date(value).toLocaleDateString() : "";
+        return value ? new Date(value).toLocaleDateString() : "-";
       },
     }),
     columnHelper.accessor("creator.username", {
@@ -248,7 +257,11 @@ export default function BetaKeysListPage() {
                     {table.getHeaderGroups().map(headerGroup => (
                       <tr key={headerGroup.id}>
                         {headerGroup.headers.map(header => (
-                          <th key={header.id} colSpan={header.colSpan}>
+                          <th
+                            key={header.id}
+                            colSpan={header.colSpan}
+                            style={{ cursor: "pointer" }}
+                          >
                             {header.isPlaceholder ? null : (
                               <>
                                 <div
@@ -264,18 +277,19 @@ export default function BetaKeysListPage() {
                                     header.column.columnDef.header,
                                     header.getContext()
                                   )}
-                                  {(header.column.getIsSorted() as
-                                    | "asc"
-                                    | "desc")
-                                    ? {
-                                        asc: " 🔼",
-                                        desc: " 🔽",
-                                      }[
-                                        header.column.getIsSorted() as
-                                          | "asc"
-                                          | "desc"
-                                      ]
-                                    : null}
+                                  {header.column.getIsSorted() ? (
+                                    header.column.getIsSorted() === "asc" ? (
+                                      <FontAwesomeIcon
+                                        icon={faCaretUp}
+                                        className="ms-2 opacity-75"
+                                      />
+                                    ) : (
+                                      <FontAwesomeIcon
+                                        icon={faCaretDown}
+                                        className="ms-2 opacity-75"
+                                      />
+                                    )
+                                  ) : null}
                                 </div>
                                 {header.column.getCanFilter() ? (
                                   <div>
