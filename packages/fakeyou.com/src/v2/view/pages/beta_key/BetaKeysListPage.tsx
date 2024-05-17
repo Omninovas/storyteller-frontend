@@ -27,7 +27,6 @@ import {
 } from "@storyteller/components/src/api/beta_key/ListBetaKeys";
 import "./BetaKey.scss";
 import { Gravatar } from "@storyteller/components/src/elements/Gravatar";
-import { useSession } from "hooks";
 
 interface CustomColumnMeta {
   className?: string;
@@ -68,19 +67,9 @@ const Filter = ({ column }: { column: Column<BetaKey, unknown> }) => {
 export default function BetaKeysListPage() {
   const [data, setData] = useState<BetaKey[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentUser, setCurrentUser] = useState<string | null>(null);
-  const { user } = useSession();
 
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [sorting, setSorting] = useState<SortingState>([]);
-
-  useEffect(() => {
-    const fetchCurrentUser = async () => {
-      setCurrentUser(user?.username ?? null);
-    };
-
-    fetchCurrentUser();
-  }, [user]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -134,13 +123,8 @@ export default function BetaKeysListPage() {
       header: "Key",
       cell: info => {
         const key = info.getValue();
-        const referrer = info.row.original.maybe_referrer?.username;
-        const creator = info.row.original.creator.username;
 
-        if (
-          currentUser &&
-          (currentUser === referrer || currentUser === creator)
-        ) {
+        if (key) {
           return key;
         } else {
           return "********";
@@ -249,7 +233,7 @@ export default function BetaKeysListPage() {
           ) : (
             <>
               <div className="table-responsive">
-                <table className="table w-100" style={{ minHeight: "200px" }}>
+                <table className="table w-100">
                   <thead>
                     {table.getHeaderGroups().map(headerGroup => (
                       <tr key={headerGroup.id}>
