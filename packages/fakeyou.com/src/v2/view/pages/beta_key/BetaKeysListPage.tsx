@@ -2,12 +2,9 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faCar,
   faCaretDown,
   faCaretUp,
   faCheck,
-  faChevronDown,
-  faChevronUp,
   faTimes,
 } from "@fortawesome/pro-solid-svg-icons";
 import {
