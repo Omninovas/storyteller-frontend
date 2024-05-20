@@ -309,7 +309,8 @@ export default function UserProfileInfo(props: UserProfileInfoProps) {
 
   return (
     <>
-      <div className="py-4 px-3 d-flex flex-column align-items-center">
+      {/* DESKTOP */}
+      <div className="py-4 px-3 d-none d-lg-flex flex-column align-items-center">
         <Gravatar
           size={150}
           username={userData.display_name}
@@ -336,6 +337,38 @@ export default function UserProfileInfo(props: UserProfileInfoProps) {
             </div>
           )}
         </>
+      </div>
+      {/* MOBILE */}
+      <div className="px-3 d-flex d-lg-none flex-column">
+        <div className="d-flex gap-3 align-items-center">
+          <Gravatar
+            size={48}
+            username={userData.display_name}
+            email_hash={userData.email_gravatar_hash}
+            avatarIndex={userData.default_avatar_index}
+            backgroundIndex={userData.default_avatar_color_index}
+          />
+          <div>
+            <h3 className="fw-bold mb-1">
+              {userData.display_name || "Profile Name"}
+            </h3>
+            <div className="opacity-75 mb- fs-7">{profileJoinDate}</div>
+          </div>
+        </div>
+
+        {/* <div style={{ fontSize: "15px" }}>{profileDesc}</div> */}
+
+        <div className="my-3 d-flex gap-3 gap-lg-3 profile-social-icons">
+          {profileRows}
+        </div>
+
+        {props.sessionWrapper.isLoggedIn() && (
+          <div className="gap-2 d-flex w-100">
+            {editProfileButton}
+            {banUserButton}
+            {upgradeButton}
+          </div>
+        )}
       </div>
     </>
   );

@@ -31,6 +31,7 @@ import BookmarksTab from "./tabs/BookmarksTab";
 import { CommentComponent } from "v2/view/_common/comments/CommentComponent";
 import VideosTab from "./tabs/VideosTab";
 import AudiosTab from "./tabs/AudiosTab";
+import UserProfileInfo from "components/layout/ProfileSidePanel/UserProfileInfo";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -143,10 +144,22 @@ function ProfilePageV3(this: any, props: Props) {
 
   return (
     <Container type="panel-full">
-      <div className="d-flex gap-4 mt-3" style={{ position: "relative" }}>
+      <div className="d-flex gap-4 mt-3">
         <div className="flex-grow-1">
-          <h1 className="fw-bold mb-3">Creations</h1>
-          <Panel mb={true}>
+          <Panel clear={true} className="d-lg-none mb-4">
+            <div className="profile-sidebar-panel py-3">
+              <UserProfileInfo
+                sessionWrapper={props.sessionWrapper}
+                sessionSubscriptionsWrapper={props.sessionSubscriptionsWrapper}
+              />
+            </div>
+          </Panel>
+
+          <Panel clear={true}>
+            <h1 className="fw-bold mb-3">Creations</h1>
+          </Panel>
+
+          <Panel>
             <Tabs tabs={tabs} />
           </Panel>
         </div>

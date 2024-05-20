@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Card from "../Card";
 import useTimeAgo from "hooks/useTimeAgo";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faPlayCircle } from "@fortawesome/pro-solid-svg-icons";
+import { faArrowRight } from "@fortawesome/pro-solid-svg-icons";
 import Badge from "components/common/Badge";
 import Button from "components/common/Button";
-import { CardFooter } from "components/entities";
 import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
 import { Link } from "react-router-dom";
 import getCardUrl from "../getCardUrl";
