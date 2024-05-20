@@ -310,7 +310,7 @@ export default function UserProfileInfo(props: UserProfileInfoProps) {
   return (
     <>
       {/* DESKTOP */}
-      <div className="py-4 px-3 d-none d-lg-flex flex-column align-items-center">
+      <div className="py-4 px-4 d-none d-lg-flex flex-column align-items-center">
         <Gravatar
           size={150}
           username={userData.display_name}
