@@ -342,14 +342,14 @@ export default function UserProfileInfo(props: UserProfileInfoProps) {
       <div className="px-3 d-flex d-lg-none flex-column">
         <div className="d-flex gap-3 align-items-center">
           <Gravatar
-            size={48}
+            size={50}
             username={userData.display_name}
             email_hash={userData.email_gravatar_hash}
             avatarIndex={userData.default_avatar_index}
             backgroundIndex={userData.default_avatar_color_index}
           />
           <div>
-            <h3 className="fw-bold mb-1">
+            <h3 className="fw-bold mb-0">
               {userData.display_name || "Profile Name"}
             </h3>
             <div className="opacity-75 mb- fs-7">{profileJoinDate}</div>
