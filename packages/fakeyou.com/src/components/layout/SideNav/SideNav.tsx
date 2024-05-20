@@ -117,7 +117,7 @@ export default function SideNav({
   const shouldNotShowSidebar =
     (!isLoggedIn && (isOnLandingPage || isOnLoginPage || isOnSignUpPage)) ||
     isOnStudioPage ||
-    (domain.website === Website.StorytellerAi && isOnLandingPage) ||
+    domain.website === Website.StorytellerAi ||
     isOnBetaKeyRedeemPage;
   const shouldShowSidebar = windowWidth >= 992 && !shouldNotShowSidebar;
   const sidebarClassName = `sidebar ${
@@ -336,6 +336,10 @@ export default function SideNav({
       </li>
     </>
   );
+
+  if (domain.website === Website.StorytellerAi) {
+    return null;
+  }
 
   return (
     <>

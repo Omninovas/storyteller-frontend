@@ -10,6 +10,7 @@ import {
   faClipboardList,
   faChevronLeft,
   faMessageImage,
+  faPortalEnter,
 } from "@fortawesome/pro-solid-svg-icons";
 import { Button } from "components/common";
 import SearchBar from "components/common/SearchBar";
@@ -56,7 +57,8 @@ export default function TopNav({
   const [isScrolled, setIsScrolled] = useState(false);
   const loggedIn = sessionWrapper.isLoggedIn();
   const showNavItem =
-    !loggedIn && (isOnLandingPage || isOnLoginPage || isOnSignUpPage);
+    (!loggedIn && (isOnLandingPage || isOnLoginPage || isOnSignUpPage)) ||
+    domain.titlePart === "Storyteller AI";
 
   const handleMenuButtonClick = () => {
     if (window.innerWidth < 1200) {
@@ -240,6 +242,16 @@ export default function TopNav({
                 className="mb-0 d-block d-lg-none"
               />
             </Link>
+            {domain.titlePart === "Storyteller AI" && (
+              <div className="d-none d-lg-block">
+                <NavItem
+                  icon={faPortalEnter}
+                  isHoverable={false}
+                  label="Enter Storyteller Studio"
+                  externalLink="https://studio.storyteller.ai/"
+                />
+              </div>
+            )}
             {showNavItem && (
               <div className="d-none d-lg-block">
                 <NavItem
@@ -265,25 +277,29 @@ export default function TopNav({
         <div className="topbar-nav-center">
           {/* Search Bar */}
           <div className="d-none d-lg-block">
-            {(!isOnLandingPage &&
-              !isOnLoginPage &&
-              !isOnSignUpPage &&
-              !isOnStudioPage) ||
-            (loggedIn &&
-              !isOnLoginPage &&
-              !isOnSignUpPage &&
-              !isOnStudioPage) ||
-            (isOnLandingPage &&
-              isScrolled &&
-              !isOnLoginPage &&
-              !isOnSignUpPage &&
-              !isOnStudioPage) ? (
-              <SearchBar
-                onFocus={onFocusHandler}
-                onBlur={onBlurHandler}
-                isFocused={isFocused}
-              />
-            ) : null}
+            {domain.titlePart === "FakeYou" && (
+              <>
+                {(!isOnLandingPage &&
+                  !isOnLoginPage &&
+                  !isOnSignUpPage &&
+                  !isOnStudioPage) ||
+                (loggedIn &&
+                  !isOnLoginPage &&
+                  !isOnSignUpPage &&
+                  !isOnStudioPage) ||
+                (isOnLandingPage &&
+                  isScrolled &&
+                  !isOnLoginPage &&
+                  !isOnSignUpPage &&
+                  !isOnStudioPage) ? (
+                  <SearchBar
+                    onFocus={onFocusHandler}
+                    onBlur={onBlurHandler}
+                    isFocused={isFocused}
+                  />
+                ) : null}
+              </>
+            )}
           </div>
         </div>
 
