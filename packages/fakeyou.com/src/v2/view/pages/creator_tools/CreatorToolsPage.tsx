@@ -1,19 +1,14 @@
 import {
   faFlask,
-  faImage,
-  faMessageDots,
   faPortalEnter,
   faScrewdriverWrench,
   faSparkles,
-  faWaveform,
-  faWaveformLines,
 } from "@fortawesome/pro-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { Button, Container, Panel } from "components/common";
 import { useLocalize } from "hooks";
 import React from "react";
-import { Link } from "react-router-dom";
 import DashboardRow from "../landing/components/DashboardRow";
 import "./CreatorTools.scss";
 
@@ -24,50 +19,6 @@ interface CreatorToolsPageProps {
 export default function CreatorToolsPage(props: CreatorToolsPageProps) {
   const { t } = useLocalize("LandingPage");
   const isLoggedIn = props.sessionWrapper.isLoggedIn();
-
-  let uploadModelSection = <></>;
-
-  if (isLoggedIn) {
-    uploadModelSection = (
-      <>
-        <h2 className="fw-bold mb-4 mt-5 pt-4">Upload Weights</h2>
-        <div className="panel p-4 rounded">
-          <div className="row gy-3 zi-2">
-            <div className="col-12 col-lg-4">
-              <Link to="/upload/tts" className="btn btn-secondary">
-                <FontAwesomeIcon icon={faMessageDots} className="me-2" />
-                Upload TTS Model
-              </Link>
-            </div>
-            <div className="col-12 col-lg-4">
-              <Link to="/upload/voice_conversion" className="btn btn-secondary">
-                <FontAwesomeIcon icon={faWaveformLines} className="me-2" />
-                Upload V2V Model
-              </Link>
-            </div>
-            <div className="col-12 col-lg-4">
-              <Link to="/upload/vocoder" className="btn btn-secondary">
-                <FontAwesomeIcon icon={faWaveform} className="me-2" />
-                Upload Vocoder
-              </Link>
-            </div>
-            <div className="col-12 col-lg-4">
-              <Link to="/upload/sd" className="btn btn-secondary">
-                <FontAwesomeIcon icon={faImage} className="me-2" />
-                Upload Stable Diffusion Weight
-              </Link>
-            </div>
-            <div className="col-12 col-lg-4">
-              <Link to="/upload/lora" className="btn btn-secondary">
-                <FontAwesomeIcon icon={faImage} className="me-2" />
-                Upload LoRA weight
-              </Link>
-            </div>
-          </div>
-        </div>
-      </>
-    );
-  }
 
   const videoProducts = [
     {
@@ -135,11 +86,8 @@ export default function CreatorToolsPage(props: CreatorToolsPageProps) {
   return (
     <Container type="panel">
       <Panel clear={true} className={`${!isLoggedIn ? "section" : "mt-4"}`}>
-        <h1 className="fw-bold mb-4 display-5">
-          <FontAwesomeIcon
-            icon={faScrewdriverWrench}
-            className="me-3 display-6"
-          />
+        <h1 className="fw-bold mb-4">
+          <FontAwesomeIcon icon={faScrewdriverWrench} className="me-3" />
           Creator Tools
         </h1>
 
@@ -186,7 +134,7 @@ export default function CreatorToolsPage(props: CreatorToolsPageProps) {
               </div>
               <div className="d-flex flex-column gap-3 flex-lg-row align-items-start align-items-lg-center mt-5">
                 <div className="flex-grow-1">
-                  <h1 className="fw-bold mb-2">Storyteller Studio</h1>
+                  <h1 className="fw-bold mb-2 display-5">Storyteller Studio</h1>
                   <h5 className="fw-normal opacity-75">
                     Easily create your own movie in any style with our AI 3D
                     Engine.
@@ -197,6 +145,7 @@ export default function CreatorToolsPage(props: CreatorToolsPageProps) {
                   label="Enter Storyteller Studio"
                   icon={faPortalEnter}
                   className="enter-storyteller-button"
+                  href="https://studio.storyteller.ai/"
                 />
               </div>
             </Panel>
@@ -210,8 +159,6 @@ export default function CreatorToolsPage(props: CreatorToolsPageProps) {
             <DashboardRow items={voiceProducts} />
           </div>
         </div>
-
-        {uploadModelSection}
       </Panel>
     </Container>
   );
