@@ -8,7 +8,13 @@ import {
   useReactTable,
   getCoreRowModel,
 } from "@tanstack/react-table";
-import { Container, Pagination, Panel, TempInput } from "components/common";
+import {
+  Button,
+  Container,
+  Pagination,
+  Panel,
+  TempInput,
+} from "components/common";
 import PageHeader from "components/layout/PageHeader";
 import {
   BetaKey,
@@ -27,17 +33,16 @@ export default function BetaKeysListPage() {
   const { pathname: search } = useLocation();
   const urlQueries = new URLSearchParams(search);
   const [list, listSet] = useState<BetaKey[]>([]);
-  const [username, usernameSet] = useState("all");
-  const [referrerUsername, referrerUsernameSet] = useState(
-    urlQueries.get("maybe_referrer_username") || username
-  );
+  const [username, usernameSet] = useState("");
 
   const keysList = useListContent({
     addQueries: {
       page_size: urlQueries.get("page_size") || "20",
-      ...prepFilter(referrerUsername, "maybe_referrer_username"),
+      ...(username.trim()
+        ? prepFilter(username, "maybe_referrer_username")
+        : {}),
     },
-    addSetters: { referrerUsernameSet },
+    addSetters: { usernameSet },
     debug: "ListBetaKeys",
     fetcher: ListBetaKeys,
     list,
@@ -170,11 +175,24 @@ export default function BetaKeysListPage() {
       <PageHeader title="Beta Keys List" subText="List of beta keys created" />
       <Panel padding={true}>
         <div>
-          <TempInput
-            placeholder="Search by Referrer Username"
-            value={username}
-            onChange={handleSetUsername}
-          />
+          <div className="d-flex flex-column flex-lg-row">
+            <div className="d-flex gap-1 flex-grow-1">
+              <TempInput
+                placeholder="Search by Referrer Username"
+                value={username}
+                onChange={handleSetUsername}
+                style={{ width: "240px" }}
+                onKeyPress={event => {
+                  if (event.key === "Enter") {
+                    keysList.reFetch();
+                  }
+                }}
+              />
+              <Button label="Search" onClick={keysList.reFetch} />
+            </div>
+            <Pagination {...paginationProps} />
+          </div>
+
           {loading ? (
             <div className="py-5">
               <LoadingSpinner />
@@ -182,7 +200,7 @@ export default function BetaKeysListPage() {
           ) : (
             <>
               <div className="table-responsive mt-4 mb-4">
-                <table className="table w-100">
+                <table className="table w-100 overflow-hidden">
                   <thead>
                     {table.getHeaderGroups().map(headerGroup => (
                       <tr key={headerGroup.id}>
@@ -213,9 +231,9 @@ export default function BetaKeysListPage() {
                   </tbody>
                 </table>
               </div>
-              {/* {data.length === 0 && (
-                <div className="mt-5">No data available</div>
-              )} */}
+              {list.length === 0 && (
+                <div className="my-5 text-center">No data available</div>
+              )}
             </>
           )}
           <div className="d-flex justify-content-end">
