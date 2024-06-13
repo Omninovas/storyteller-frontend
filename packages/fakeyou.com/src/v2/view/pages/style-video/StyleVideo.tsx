@@ -52,8 +52,8 @@ export default function StyleVideo() {
         if (res.success && res.inference_job_token) {
           enqueue(
             res.inference_job_token,
-            true,
-            FrontendInferenceJobType.VideoStyleTransfer
+            FrontendInferenceJobType.VideoStyleTransfer,
+            true
           );
         } else {
           console.log("Failed to enqueue job", res);
@@ -143,26 +143,30 @@ export default function StyleVideo() {
         <h6>Quality Options</h6>
         <div {...{ className: "prompt-row" }}>
           <div className="form-check form-switch w-100">
-            <input 
-              className="form-check-input" 
-              type="checkbox" 
-              id="useFaceDetailer" 
+            <input
+              className="form-check-input"
+              type="checkbox"
+              id="useFaceDetailer"
               checked={useFaceDetailer}
               onChange={() => setUseFaceDetailer(!useFaceDetailer)}
-              />
-            <label className="form-check-label" htmlFor="useFaceDetailer">Use Face Detailer</label>
+            />
+            <label className="form-check-label" htmlFor="useFaceDetailer">
+              Use Face Detailer
+            </label>
           </div>
         </div>
         <div {...{ className: "prompt-row" }}>
           <div className="form-check form-switch w-100">
-            <input 
-              className="form-check-input" 
-              type="checkbox" 
-              id="useUpscaler" 
+            <input
+              className="form-check-input"
+              type="checkbox"
+              id="useUpscaler"
               checked={useUpscaler}
               onChange={() => setUseUpscaler(!useUpscaler)}
-              />
-            <label className="form-check-label" htmlFor="useUpscaler">Use Upscaler</label>
+            />
+            <label className="form-check-label" htmlFor="useUpscaler">
+              Use Upscaler
+            </label>
           </div>
         </div>
 
