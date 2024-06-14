@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { JobState } from "@storyteller/components/src/jobs/JobStates";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
-import { InferenceJobsContext } from "context";
+import { InferenceJobsContext } from "components/providers";
 import { useModal } from "hooks";
 import { InferenceJobsModal } from "components/modals";
 

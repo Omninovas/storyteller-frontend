@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   JobsBySession,
   JobsBySessionResponse,
@@ -14,6 +14,8 @@ import {
   GetJobStatusResponse,
 } from "@storyteller/components/src/api/model_inference/GetJobStatus";
 import { useInterval } from "hooks";
+
+export type CategoryMap = Map<FrontendInferenceJobType, InferenceJob[]>;
 
 const JobCategoryToType = (jobCategory: string) => {
   switch (jobCategory) {
@@ -43,10 +45,10 @@ export interface JobsPollingProps {
   sessionWrapper: SessionWrapper;
 }
 
-const newJobCategoryMap = (): Map<FrontendInferenceJobType, InferenceJob[]> => {
+const newJobCategoryMap = (): CategoryMap => {
   let inferenceJobsByCategory = new Map();
   Object.keys(FrontendInferenceJobType)
-    .filter(key => !isNaN(Number(key)))
+    .filter(key => !isNaN(Number(key))) // remove string keys
     .forEach(key => inferenceJobsByCategory.set(Number(key), []));
 
   return inferenceJobsByCategory;
@@ -60,65 +62,96 @@ export default function useInferenceJobsPolling({
 
   const [inferenceJobs, inferenceJobsSet] = useState<InferenceJob[]>();
   const [byCategory, byCategorySet] = useState(newJobCategoryMap());
+  const [initialized, initializedSet] = useState(false);
 
   // this boolean when set to true starts a useInterval loop, when false it runs clearInterval on that loop
   // this is to prevent memory leaks, and to update params provided to useInterval's onTick event.
   const [keepAlive, keepAliveSet] = useState(!!user);
 
+  // if this interval value is state set by the server response, useInterval will adjust accordingly
   const interval = 2500;
 
+  // this is to acccomodate async session loading
+  useEffect(() => {
+    if (!initialized && user && !keepAlive) {
+      initializedSet(true);
+      keepAliveSet(true);
+    }
+  }, [initialized, keepAlive, user]);
+
   if (debug) console.log("☠️ keepAlive", keepAlive, inferenceJobs, byCategory);
+
+  const updateCategoryMap = (
+    categoryMap: CategoryMap,
+    updatedJob: InferenceJob,
+    frontendJobType: FrontendInferenceJobType
+  ) => {
+    categoryMap.set(frontendJobType, [
+      ...(categoryMap.get(frontendJobType) || []),
+      updatedJob,
+    ]);
+  };
+
+  const updateState = (
+    updatedJobs: InferenceJob[],
+    categoryMap: CategoryMap
+  ) => {
+    inferenceJobsSet(updatedJobs);
+    byCategorySet(categoryMap);
+    if (!updatedJobs.some(job => jobStateCanChange(job.jobState))) {
+      keepAliveSet(false);
+    }
+  };
+
+  const sessionJobs = () =>
+    JobsBySession("", {}).then((res: JobsBySessionResponse) => {
+      if (res && res.jobs) {
+        let categoryMap = new Map(newJobCategoryMap());
+        const updatedJobs = res.jobs.map((job, i) => {
+          const frontendJobType = JobCategoryToType(
+            job.request.inference_category
+          );
+
+          const updatedJob = InferenceJob.fromResponse(job, frontendJobType);
+
+          updateCategoryMap(categoryMap, updatedJob, frontendJobType);
+
+          return updatedJob;
+        });
+
+        updateState(updatedJobs, categoryMap);
+      }
+    });
+
+  const noSessionJobs = async (currentQueue: InferenceJob[]) => {
+    let categoryMap = new Map(newJobCategoryMap());
+    const updatedJobs = await Promise.all(
+      currentQueue.map(async (job: InferenceJob) => {
+        return GetJobStatus(job.jobToken, {}).then(
+          (res: GetJobStatusResponse) => {
+            const updatedJob = InferenceJob.fromResponse(
+              res.state!,
+              job.frontendJobType
+            );
+            updateCategoryMap(categoryMap, updatedJob, job.frontendJobType);
+            return updatedJob;
+          }
+        );
+      })
+    );
+
+    updateState(updatedJobs, categoryMap);
+  };
 
   const onTick = async ({
     eventProps: { inferenceJobs: currentQueue },
   }: {
-    eventProps: { inferenceJobs: JobsBySessionResponse };
+    eventProps: { inferenceJobs: InferenceJob[] };
   }) => {
     if (user) {
-      JobsBySession("", {}).then((res: JobsBySessionResponse) => {
-        if (res && res.jobs) {
-          let newMap = new Map(newJobCategoryMap());
-          const updatedJobs = res.jobs.map((job, i) => {
-            const frontendJobType = JobCategoryToType(
-              job.request.inference_category
-            );
-
-            const remappedJob = InferenceJob.fromResponse(job, frontendJobType);
-
-            newMap.set(frontendJobType, [
-              ...(newMap.get(frontendJobType) || []),
-              remappedJob,
-            ]);
-
-            return remappedJob;
-          });
-
-          inferenceJobsSet(updatedJobs);
-          byCategorySet(newMap);
-          if (!updatedJobs.some(job => jobStateCanChange(job.jobState))) {
-            keepAliveSet(false);
-          }
-        }
-      });
+      sessionJobs();
     } else if (inferenceJobs && inferenceJobs.length) {
-      const updatedJobs = await Promise.all(
-        inferenceJobs.map(async (existingJob: InferenceJob) => {
-          // const thing = await GetJobStatus(existingJob.jobToken, {});
-          // return thing;
-          return GetJobStatus(existingJob.jobToken, {}).then(
-            (res: GetJobStatusResponse) => {
-              const updatedJob = InferenceJob.fromResponse(
-                res.state!,
-                existingJob.frontendJobType
-              );
-              return updatedJob;
-            }
-          );
-        })
-      );
-
-      console.log("🔵", updatedJobs);
-      inferenceJobsSet(updatedJobs);
+      noSessionJobs(currentQueue);
     }
   };
 
