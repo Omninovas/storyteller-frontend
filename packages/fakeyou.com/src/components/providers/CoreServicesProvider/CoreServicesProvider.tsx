@@ -22,7 +22,7 @@ export default function CoreServicesProvider({
   state,
 }: Props) {
   const { byCategory, enqueueInferenceJob, inferenceJobs } =
-    useInferenceJobsPolling({});
+    useInferenceJobsPolling({ sessionWrapper: state.sessionWrapper });
 
   const sessionProps = {
     querySession: querySession,
