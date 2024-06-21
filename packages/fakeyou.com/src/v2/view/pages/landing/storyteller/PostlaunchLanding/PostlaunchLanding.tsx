@@ -463,11 +463,48 @@ export default function PostlaunchLanding(props: PostlaunchLandingProps) {
                 </div>
               </div>
             </div>
+          </div>
 
+          <div
+            className="d-flex justify-content-center"
+            style={{
+              marginTop: !isSmallScreen ? "0px" : "-120px",
+              marginBottom: !isSmallScreen ? "140px" : "160px",
+              backgroundColor: "rgba(255, 255, 255, 0.02)",
+              paddingTop: "60px",
+              paddingBottom: "60px",
+            }}
+          >
+            <div className="d-flex align-items-center">
+              <video
+                poster="/images/landing/storyteller/Landing_Reel_Poster.png"
+                preload="metadata"
+                style={{
+                  width: "100%",
+                  maxWidth: "1000px",
+                  borderRadius: "1rem",
+                  overflow: "hidden",
+                  border: "2px solid rgba(255, 255, 255, 0.1)",
+                }}
+                autoPlay={true}
+                controls={false}
+                muted={true}
+                loop={true}
+                playsInline={true}
+              >
+                <source
+                  src="/videos/landing/landing_reel.mp4"
+                  type="video/mp4"
+                />
+              </video>
+            </div>
+          </div>
+
+          <div className="container">
             <div className="text-center">
               <h1
                 className="fw-bold display-4"
-                style={{ marginTop: !isSmallScreen ? "-40px" : "-120px" }}
+                // style={{ marginTop: !isSmallScreen ? "-40px" : "-120px" }}
               >
                 {fourthTitle}
               </h1>
@@ -524,39 +561,38 @@ export default function PostlaunchLanding(props: PostlaunchLandingProps) {
                 </div>
               </div>
             </div>
+          </div>
 
-            <div
-              className="container d-flex flex-column align-items-center"
-              style={{ marginTop: !isSmallScreen ? "0px" : "-100px" }}
+          <div
+            className="container d-flex flex-column align-items-center"
+            style={{ marginTop: !isSmallScreen ? "0px" : "-100px" }}
+          >
+            <h1 className="display-5 fw-bold">Showcase</h1>
+            <p className="lead fw-medium opacity-75 fs-4 mb-5">
+              Videos created with Storyteller Studio.
+            </p>
+            <video
+              poster="/images/landing/storyteller/Landing_Reel_Poster.png"
+              preload="metadata"
+              style={{
+                width: "100%",
+                maxWidth: "1000px",
+                borderRadius: "1rem",
+                overflow: "hidden",
+                border: "2px solid rgba(255, 255, 255, 0.1)",
+              }}
+              autoPlay={true}
+              controls={false}
+              muted={true}
+              loop={true}
+              playsInline={true}
             >
-              <h1 className="display-5 fw-bold">Showcase</h1>
-              <p className="lead fw-medium opacity-75 fs-4 mb-5">
-                Videos created with Storyteller Studio.
-              </p>
-              <video
-                poster="/images/landing/storyteller/Landing_Reel_Poster.png"
-                preload="metadata"
-                style={{
-                  width: "100%",
-                  maxWidth: "900px",
-                  borderRadius: "1rem",
-                  overflow: "hidden",
-                  border: "2px solid rgba(255, 255, 255, 0.1)",
-                }}
-                autoPlay={true}
-                controls={false}
-                muted={true}
-                loop={true}
-                playsInline={true}
-              >
-                <source
-                  src="/videos/landing/landing_reel.mp4"
-                  type="video/mp4"
-                />
-              </video>
-              {props.sessionWrapper.isLoggedIn() && ctaButton}
-            </div>
+              <source src="/videos/landing/landing_reel.mp4" type="video/mp4" />
+            </video>
+            {props.sessionWrapper.isLoggedIn() && ctaButton}
+          </div>
 
+          <div className="container">
             {!props.sessionWrapper.canAccessStudio() ? (
               <div style={{ marginTop: "260px" }}>
                 <EmailSignUp />
