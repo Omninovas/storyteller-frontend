@@ -16,7 +16,7 @@ import {
   getMediaTypesByCategory,
   isSelectedType,
   mediaCategoryfromString,
-  MediaFilters,
+  MediaCategories,
 } from "components/entities/EntityTypes";
 import { FontAwesomeIcon as Icon } from "@fortawesome/react-fontawesome";
 import {
@@ -45,13 +45,13 @@ export default function EntityInputEmpty({
 }: EmptySlideProps) {
   const { open } = useModal();
   const { user } = useSession();
-  console.log("😎", user);
   const accepted = Array.isArray(accept) ? accept : [accept];
   const inputMode = EntityInputMode[type];
   const isMedia = inputMode === EntityInputMode.media;
   const fileTypes = isMedia
     ? accepted
         .map((mediaCategory, i) => {
+          console.log("🥶", mediaCategory, type);
           return mediaCategory
             ? getMediaTypesByCategory(mediaCategoryfromString(mediaCategory))
             : [];
@@ -73,11 +73,11 @@ export default function EntityInputEmpty({
     });
 
   const mediaIcons = () => {
-    if (isSelectedType(MediaFilters.audio, accepted[0])) return faWaveform;
-    if (isSelectedType(MediaFilters.engine_asset, accepted[0]))
+    if (isSelectedType(MediaCategories.audio, accepted[0])) return faWaveform;
+    if (isSelectedType(MediaCategories.engine_asset, accepted[0]))
       return faPersonWalking;
-    if (isSelectedType(MediaFilters.image, accepted[0])) return faImage;
-    if (isSelectedType(MediaFilters.video, accepted[0])) return faFile;
+    if (isSelectedType(MediaCategories.image, accepted[0])) return faImage;
+    if (isSelectedType(MediaCategories.video, accepted[0])) return faFile;
     return faFile;
   };
 

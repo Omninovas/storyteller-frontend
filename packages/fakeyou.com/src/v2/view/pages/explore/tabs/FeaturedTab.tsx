@@ -12,18 +12,15 @@ import SkeletonCard from "components/common/Card/SkeletonCard";
 import { MediaFile } from "@storyteller/components/src/api/media_files/GetMedia";
 import {
   useBookmarks,
+  useEntityFilters,
   useLazyLists,
-  useLocalize,
   useOnScreen,
   useRatings,
 } from "hooks";
 import InfiniteScroll from "react-infinite-scroll-component";
 import prepFilter from "resources/prepFilter";
 import { ListFeaturedMediaFiles } from "@storyteller/components/src/api/media_files/ListFeaturedMediaFiles";
-import {
-  EntityInputMode,
-  EntityFilterOptions,
-} from "components/entities/EntityTypes";
+import { EntityInputMode } from "components/entities/EntityTypes";
 
 export default function MediaTab() {
   const { pathname: source, search } = useLocation();
@@ -32,7 +29,7 @@ export default function MediaTab() {
   const ratings = useRatings();
   const toTopBtnRef = useRef<HTMLDivElement | null>(null);
   const onScreen = useOnScreen(toTopBtnRef, "0px");
-  const { t } = useLocalize("EntityGeneral");
+  const { categoryOptions } = useEntityFilters();
 
   const gridContainerRef = useRef<HTMLDivElement | null>(null);
   const [mediaType, mediaTypeSet] = useState(
@@ -58,8 +55,6 @@ export default function MediaTab() {
     requestList: true,
   });
 
-  const filterOptions = EntityFilterOptions(EntityInputMode.media, t);
-
   const sortOptions = [
     { value: false, label: "Newest" },
     { value: true, label: "Oldest" },
@@ -82,7 +77,7 @@ export default function MediaTab() {
           <Select
             {...{
               icon: faFilter,
-              options: filterOptions,
+              options: categoryOptions(EntityInputMode.media),
               name: "mediaType",
               onChange: media.onChange,
               value: mediaType,

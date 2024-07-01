@@ -7,6 +7,7 @@ import useBookmarks, { MakeBookmarksProps } from "./useBookmarks";
 import useChanger from "./useChanger";
 import useCoverImgUpload from "./useCoverImgUpload";
 import useDebounce from "./useDebounce";
+import useEntityFilters from "./useEntityFilters";
 import useFile from "./useFile";
 import useHover from "./useHover";
 import useId from "./useId";
@@ -41,6 +42,7 @@ export {
   useChanger,
   useCoverImgUpload,
   useDebounce,
+  useEntityFilters,
   useFile,
   useHover,
   useId,

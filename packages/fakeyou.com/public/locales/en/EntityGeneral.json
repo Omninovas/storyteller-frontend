@@ -1,10 +1,20 @@
 {
-  "MediaCategories": {
+  "EntityInputMode": {
+    "bookmarks": "Bookmarks",
+    "media": "Media",
+    "weights": "Weights",
+    "searchWeights": "Search Weights"
+  },
+  "EntityCategories": {
     "all": "All",
     "audio": "Audio",
     "image": "Image",
     "video": "Video",
-    "engine_asset": "3D Asset"
+    "engine_asset": "3D Asset",
+    "engine_scene": "3D Scene",
+    "faceAnimation": "Face Animator",
+    "tts": "Text to speech",
+    "voiceConversion": "Voice conversion"
   },
   "MediaCategoriesPlural": {
     "all": "All",
@@ -12,12 +22,6 @@
     "image": "Images",
     "video": "Videos",
     "engine_asset": "3D Assets"
-  },
-  "WeightsCategories": {
-    "all": "All",
-    "faceAnimation": "Face Animator",
-    "tts": "Text to speech",
-    "voiceConversion": "Voice conversion"
   },
   "WeightTypes": {
     "all": "All weights",

@@ -8,7 +8,7 @@ import {
   AcceptTypes,
   EntityModeProp,
   mediaCategoryfromString,
-  MediaFilters,
+  MediaCategories,
   UploaderResponse,
 } from "components/entities/EntityTypes";
 import { useMedia, useMediaUploader } from "hooks";
@@ -51,8 +51,10 @@ const EntityInputFull = ({ media, clear }: SlideProps) => {
     : "";
   const mediaType = mediaCategoryfromString(media?.media_type || "");
 
+  console.log("🌈", media?.media_type, mediaType);
+
   switch (mediaType) {
-    case MediaFilters.image:
+    case MediaCategories.image:
       return (
         <>
           <img {...{ src: mediaUrl, alt: "Selected media file" }} />
@@ -68,7 +70,7 @@ const EntityInputFull = ({ media, clear }: SlideProps) => {
           </div>
         </>
       );
-    case MediaFilters.video:
+    case MediaCategories.video:
       return (
         <>
           <video controls {...{ src: mediaUrl }} />
@@ -84,7 +86,7 @@ const EntityInputFull = ({ media, clear }: SlideProps) => {
           </div>
         </>
       );
-    case MediaFilters.engine_asset:
+    case MediaCategories.engine_asset:
       return (
         <>
           <Iframe

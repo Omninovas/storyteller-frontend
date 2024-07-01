@@ -13,8 +13,13 @@ import Pagination from "components/common/Pagination";
 
 import { GetMediaByUser } from "@storyteller/components/src/api/media_files/GetMediaByUser";
 import { MediaFile } from "@storyteller/components/src/api/media_files/GetMedia";
-import { mediaClassOptions } from "components/entities/EntityTypes";
-import { useBookmarks, useListContent, useLocalize, useRatings } from "hooks";
+import { EntityInputMode } from "components/entities/EntityTypes";
+import {
+  useBookmarks,
+  useEntityFilters,
+  useListContent,
+  useRatings,
+} from "hooks";
 import prepFilter from "resources/prepFilter";
 
 export default function MediaTab({ username }: { username: string }) {
@@ -25,14 +30,15 @@ export default function MediaTab({ username }: { username: string }) {
   const gridContainerRef = useRef<HTMLDivElement | null>(null);
   const [showMasonryGrid, setShowMasonryGrid] = useState(true);
   const [mediaType, mediaTypeSet] = useState(
-    urlQueries.get("filter_media_classes") || "unknown"
+    urlQueries.get("filter_media_type") || "all"
   );
+
   const [list, listSet] = useState<MediaFile[]>([]);
 
   const media = useListContent({
     addQueries: {
       page_size: urlQueries.get("page_size") || "24",
-      ...prepFilter(mediaType, "filter_media_classes"),
+      ...prepFilter(mediaType, "filter_media_type"),
     },
     addSetters: { mediaTypeSet },
     // debug: "profile media",
@@ -48,7 +54,7 @@ export default function MediaTab({ username }: { username: string }) {
     requestList: true,
     urlParam: username.toLowerCase(),
   });
-  const { t } = useLocalize("EntityGeneral");
+  const { categoryOptions } = useEntityFilters();
 
   const handlePageClick = (selectedItem: { selected: number }) => {
     media.pageChange(selectedItem.selected);
@@ -59,8 +65,6 @@ export default function MediaTab({ username }: { username: string }) {
     pageCount: media.pageCount,
     currentPage: media.page,
   };
-
-  const filterOptions = mediaClassOptions(t);
 
   const sortOptions = [
     { value: false, label: "Newest" },
@@ -75,16 +79,17 @@ export default function MediaTab({ username }: { username: string }) {
           <TempSelect
             {...{
               icon: faArrowDownWideShort,
-              options: sortOptions,
               name: "sort",
+              options: sortOptions,
               onChange: media.onChange,
+              placeholder: "All",
               value: media.sort,
             }}
           />
           <TempSelect
             {...{
               icon: faFilter,
-              options: filterOptions,
+              options: categoryOptions(EntityInputMode.media),
               name: "mediaType",
               onChange: media.onChange,
               value: mediaType,

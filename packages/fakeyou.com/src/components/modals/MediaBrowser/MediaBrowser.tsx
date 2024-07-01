@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { MediaList } from "components/entities";
-import { AcceptTypes, EntityInputMode, EntityFilterOptions, } from "components/entities/EntityTypes";
+import { AcceptTypes, EntityInputMode } from "components/entities/EntityTypes";
 import { ModalUtilities, Pagination, TempSelect } from "components/common";
 import AudioPlayerProvider from "components/common/AudioPlayer/AudioPlayerContext";
 import SkeletonCard from "components/common/Card/SkeletonCard";
@@ -10,10 +10,16 @@ import { GetWeightsByUser } from "@storyteller/components/src/api/weights/GetWei
 import { SearchWeight } from "@storyteller/components/src/api/weights/Search";
 import { MediaFile } from "@storyteller/components/src/api/media_files/GetMedia";
 import { Weight } from "@storyteller/components/src/api/weights/GetWeight";
-import { useDebounce, useListContent,
+import {
+  useEntityFilters,
+  useDebounce,
+  useListContent,
   // useRatings
 } from "hooks";
-import { faArrowDownWideShort, faFilter } from "@fortawesome/pro-solid-svg-icons";
+import {
+  faArrowDownWideShort,
+  faFilter,
+} from "@fortawesome/pro-solid-svg-icons";
 import prepFilter from "resources/prepFilter";
 import ModalHeader from "../ModalHeader";
 import "./MediaBrowser.scss";
@@ -21,7 +27,7 @@ import "./MediaBrowser.scss";
 const n = () => {};
 
 export interface MediaBrowserProps {
-  accept?: AcceptTypes[],
+  accept?: AcceptTypes[];
   inputMode: EntityInputMode;
   onSearchChange?: (e: any) => void;
   onSelect?: any;
@@ -40,21 +46,22 @@ export default function MediaBrowser({
   onSelect,
   owner,
   search,
-  username
+  username,
 }: MediaBrowserInternal) {
-
-  console.log(
-    "🐢",
-    inputMode,
-    // getMediaTypesByCategory(inputMode)
-  );
   // const ratings = useRatings();
   const [showMasonryGrid, setShowMasonryGrid] = useState(true);
   const [filterType, filterTypeSet] = useState(accept ? accept[0] : "all");
   const [list, listSet] = useState<MediaFile | Weight[]>([]);
-  const [localSearch,localSearchSet] = useState(search);
-  const [searchUpdated,searchUpdatedSet] = useState(false);
-  const fetcher = [GetBookmarksByUser,GetMediaByUser,GetWeightsByUser,SearchWeight][inputMode];
+  const [localSearch, localSearchSet] = useState(search);
+  const [searchUpdated, searchUpdatedSet] = useState(false);
+  const fetcher = [
+    GetBookmarksByUser,
+    GetMediaByUser,
+    GetWeightsByUser,
+    SearchWeight,
+  ][inputMode];
+
+  const { categoryOptions } = useEntityFilters();
 
   const entities = useListContent({
     debug: "media browser",
@@ -62,7 +69,12 @@ export default function MediaBrowser({
       ...(localSearch ? {} : { page_size: 24 }),
       ...prepFilter(
         filterType,
-        ["maybe_scoped_weight_type", "filter_media_type", "maybe_scoped_weight_type","abc"][inputMode]
+        [
+          "maybe_scoped_weight_type",
+          "filter_media_type",
+          "maybe_scoped_weight_type",
+          "abc",
+        ][inputMode]
       ),
     },
     addSetters: { filterTypeSet },
@@ -87,8 +99,8 @@ export default function MediaBrowser({
     onTimeout: () => {
       searchUpdatedSet(false);
       entities.reFetch();
-    }
-  })
+    },
+  });
 
   const localSearchChange = ({ target }: { target: any }) => {
     searchUpdatedSet(true);
@@ -113,13 +125,14 @@ export default function MediaBrowser({
     // { value: "mostliked", label: "Most Liked" },
   ];
 
-  const onwerTxt = (entityName: string) => `${ owner ? owner + "'s " : "" }${ entityName }`;
+  const onwerTxt = (entityName: string) =>
+    `${owner ? owner + "'s " : ""}${entityName}`;
 
   const title = [
     onwerTxt("Bookmarks"),
     onwerTxt("Media"),
     onwerTxt("Weights"),
-    "Search"
+    "Search",
   ][inputMode];
 
   const onClick = (data: any) => {
@@ -127,19 +140,23 @@ export default function MediaBrowser({
     handleClose();
   };
 
-  const filterOptions = accept ? accept.map((value: string) => ({
-      value,
-      label: value
-    })) : EntityFilterOptions(inputMode);
+  const filterOptions = accept
+    ? accept.map((value: string) => ({
+        value,
+        label: value,
+      }))
+    : categoryOptions(inputMode);
 
   return (
     <>
-      <ModalHeader {...{
-        onSearchChange: localSearchChange,
-        handleClose,
-        search: localSearch,
-        title
-      }}>
+      <ModalHeader
+        {...{
+          onSearchChange: localSearchChange,
+          handleClose,
+          search: localSearch,
+          title,
+        }}
+      >
         <TempSelect
           {...{
             icon: faArrowDownWideShort,
@@ -149,7 +166,7 @@ export default function MediaBrowser({
             value: entities.sort,
           }}
         />
-        {(!accept || (accept && accept.length) ) && (
+        {(!accept || (accept && accept.length)) && (
           <TempSelect
             {...{
               icon: faFilter,

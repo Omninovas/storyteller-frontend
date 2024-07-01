@@ -48,7 +48,7 @@ import SplitPanel from "./SplitPanel";
 import Tabs, { NonRouteTabs } from "./Tabs";
 import TempAudioPlayer from "./TempAudioPlayer";
 import TempInput from "./TempInput";
-import TempSelect from "./TempSelect";
+import TempSelect, { BaseOption } from "./TempSelect";
 import TempTextArea from "./TempTextArea";
 import TextArea from "./TextArea";
 import TextAreaV2 from "./TextAreaV2";
@@ -125,4 +125,10 @@ export {
   WeightCoverImage,
 };
 
-export type { ActionButtonProps, ModalUtilities, SelectModalData, Socials };
+export type {
+  ActionButtonProps,
+  BaseOption,
+  ModalUtilities,
+  SelectModalData,
+  Socials,
+};

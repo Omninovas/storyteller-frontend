@@ -38,6 +38,7 @@ export default function Select({
   required,
   ...rest
 }: SelectProps) {
+  console.log("🌈", options, { value });
   const isMulti = Array.isArray(value);
   const findVal = (opts: Option[], nest = 0): Option | undefined => {
     let val: Option | undefined;
@@ -104,14 +105,20 @@ export default function Select({
               name,
               onChange,
               options,
-              ...(value &&
-                (isMulti
+              ...(value
+                ? isMulti
                   ? {
                       value: Array.isArray(value)
-                        ? value.map((val: any) => ({ label: val, value: val }))
+                        ? value.map((val: any, i) => ({
+                            label:
+                              options.find(option => val === option.value)
+                                ?.label || "",
+                            value: val,
+                          }))
                         : [],
                     }
-                  : { value: { label: valueLabel, value } })),
+                  : { value: { label: valueLabel, value } }
+                : {}),
               ...rest,
             }}
           />
