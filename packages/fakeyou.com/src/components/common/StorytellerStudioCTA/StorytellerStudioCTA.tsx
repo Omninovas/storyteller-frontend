@@ -39,12 +39,12 @@ const StorytellerStudioCTA = (props: StorytellerStudioCTAProps) => {
               iconFlip={true}
               onClick={openModal}
             />
-            <Button
-              label="Go to Storyteller.ai"
+            {/* <Button
+              label="Visit Storyteller.ai"
               iconFlip={true}
               href="https://storyteller.ai/"
               variant="secondary"
-            />
+            /> */}
           </div>
         </div>
         <div className="col-12 col-lg-6 d-flex flex-column justify-content-center">
