@@ -9,8 +9,9 @@ import Dashboard from "./Dashboard";
 import { useDomainConfig } from "context/DomainConfigContext";
 // import LandingVideoReel from "./components/LandingVideoReel/LandingVideoReel";
 import "./LandingPage.scss";
-// import VstSectionV1 from "./components/VstSectionV1";
-import VstSectionV2 from "./components/VstSectionV2";
+import VstSectionV1 from "./components/VstSectionV1";
+import MentionsSection from "./components/MentionsSection";
+// import VstSectionV2 from "./components/VstSectionV2";
 import FakeYouLandingBody from "./fakeyou/FakeYouLandingBody";
 import {
   WebsiteConfig,
@@ -69,7 +70,8 @@ function LandingPage(props: Props) {
                     }
                   />
                   {/* <VstSectionV1 /> */}
-                  <VstSectionV2 />
+                  <VstSectionV1 />
+                  <MentionsSection />
                 </>
               )}
 

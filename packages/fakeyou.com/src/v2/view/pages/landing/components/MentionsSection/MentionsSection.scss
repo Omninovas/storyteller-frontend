@@ -1,0 +1,143 @@
+.mentions-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+
+  .marquee-title {
+    font-size: 2rem;
+    white-space: nowrap;
+
+    .text-outline {
+      -webkit-text-stroke: 1px black;
+      color: white;
+    }
+
+    .text-red {
+      color: red;
+    }
+
+    .d-flex {
+      display: flex;
+    }
+
+    .gap-3 {
+      gap: 1rem;
+    }
+
+    .gap-md-4 {
+      gap: 1.5rem;
+    }
+
+    .gap-lg-5 {
+      gap: 3rem;
+    }
+
+    .mt-0 {
+      margin-top: 0;
+    }
+
+    .me-3 {
+      margin-right: 1rem;
+    }
+
+    .me-md-4 {
+      margin-right: 1.5rem;
+    }
+
+    .me-lg-5 {
+      margin-right: 3rem;
+    }
+  }
+
+  .swiper {
+    margin-top: 2rem;
+
+    .swiper-card {
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      position: relative;
+
+      &.bg-dark-solid {
+        background-color: #343a40;
+        color: white;
+      }
+
+      .mention-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.9rem;
+      }
+
+      .mention-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        .mention-logo {
+          margin-bottom: 1rem;
+        }
+
+        .swiper-text {
+          font-size: 1rem;
+          line-height: 1.5;
+        }
+      }
+
+      .d-flex {
+        display: flex;
+
+        &.flex-column {
+          flex-direction: column;
+        }
+
+        &.gap-4 {
+          gap: 1.5rem;
+        }
+
+        &.w-100 {
+          width: 100%;
+        }
+
+        &.align-items-start {
+          align-items: flex-start;
+        }
+      }
+
+      img {
+        margin-bottom: 1rem;
+
+        &.mb-2 {
+          margin-bottom: 0.5rem;
+        }
+
+        &.mb-3 {
+          margin-bottom: 1rem;
+        }
+      }
+
+      .swiper-text {
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+    }
+
+    &.mentions-swiper-main {
+      width: 100%;
+      margin: 0;
+      margin-left: auto;
+      margin-right: auto;
+      user-select: none;
+      -moz-user-select: none;
+      -khtml-user-select: none;
+      -webkit-user-select: none;
+      height: auto !important;
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+  }
+}
