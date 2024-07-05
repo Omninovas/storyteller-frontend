@@ -128,7 +128,9 @@ function LoginPage(props: Props) {
 
         <div className="col-12 col-lg-6 col-xl-5 d-flex flex-column justify-content-center align-items-center align-items-lg-start order-lg-2 order-1 auth-page-right">
           <h2 className="fw-bold mb-0 mt-5 mb-4">
-            Login to {domain.titlePart}
+            {betaKeyRedirect
+              ? "Login to Redeem Beta Key"
+              : `Login to ${domain.titlePart}`}
           </h2>
 
           <Panel padding={true} className="login-panel rounded">
