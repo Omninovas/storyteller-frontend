@@ -176,8 +176,8 @@ function LoginPage(props: Props) {
                     </Link>
                     <span className="form-text text-link">
                       <div className="d-flex gap-1">
-                        <div className="d-block d-lg-none">No account? </div>
-                        <div className="d-none d-lg-block">
+                        <div className="d-block d-xxl-none">No account? </div>
+                        <div className="d-none d-xxl-block">
                           Don't have an account?
                         </div>
                         <Link to="/signup">Sign up</Link>
