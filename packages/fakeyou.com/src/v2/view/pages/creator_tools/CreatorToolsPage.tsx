@@ -87,8 +87,8 @@ export default function CreatorToolsPage(props: CreatorToolsPageProps) {
     },
   ];
 
-  const storytellerLink = GetWebsite().website === Website.FakeYou ? 
-    WEBSITE.storyteller.link : 
+  const storytellerLink = GetWebsite().website === Website.FakeYou ?
+    WEBSITE.storyteller.link :
     WEBSITE.storyteller_studio.link;
 
   return (
@@ -99,8 +99,18 @@ export default function CreatorToolsPage(props: CreatorToolsPageProps) {
           Creator Tools
         </h1>
 
+
         <div className="d-flex flex-column gap-5">
           <div>
+            <h2 className="fw-bold mb-3 mt-4">Video</h2>
+            <DashboardRow items={videoProducts} />
+          </div>
+          <div>
+            <h2 className="fw-bold mb-3 mt-4">Voice & Audio</h2>
+            <DashboardRow items={voiceProducts} />
+          </div>
+          <div>
+            <h2 className="fw-bold mb-3 mt-4">High-Fidelity, Controllable Video Generation</h2>
             <Panel padding={true} className="p-3 p-lg-4 rounded">
               <div className="row g-3 g-lg-4">
                 <div className="col-6 col-lg-3">
@@ -154,17 +164,9 @@ export default function CreatorToolsPage(props: CreatorToolsPageProps) {
                   icon={faPortalEnter}
                   className="enter-storyteller-button"
                   href={storytellerLink}
-                  />
+                />
               </div>
             </Panel>
-          </div>
-          <div>
-            <h2 className="fw-bold mb-3 mt-4">Video</h2>
-            <DashboardRow items={videoProducts} />
-          </div>
-          <div>
-            <h2 className="fw-bold mb-3 mt-4">Voice & Audio</h2>
-            <DashboardRow items={voiceProducts} />
           </div>
         </div>
       </Panel>

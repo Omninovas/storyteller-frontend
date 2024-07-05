@@ -69,12 +69,11 @@ function LandingPage(props: Props) {
                 />
                 {/* <VstSectionV1 /> */}
                 {/* <VstSectionV2 /> */}
+                <div className="py-5">
+                  <StorytellerStudioCTA />
+                </div>
               </>
             )}
-
-            <div className="py-5">
-              <StorytellerStudioCTA />
-            </div>
 
             <Dashboard sessionWrapper={props.sessionWrapper} />
 
@@ -87,6 +86,14 @@ function LandingPage(props: Props) {
           {!isLoggedIn && (
             <>
               <MentionsSection />
+            </>
+
+          )}
+          {isLoggedIn && (
+            <>
+              <div className="py-5">
+                <StorytellerStudioCTA />
+              </div>
             </>
           )}
         </>
