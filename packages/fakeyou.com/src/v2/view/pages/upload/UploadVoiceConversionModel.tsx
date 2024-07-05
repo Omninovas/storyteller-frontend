@@ -14,6 +14,8 @@ import { WebUrl } from "../../../../common/WebUrl";
 import { VoiceConversionModelUploadJob } from "@storyteller/components/src/jobs/VoiceConversionModelUploadJob";
 import { SessionVoiceConversionModelUploadResultList } from "../../_common/SessionVoiceConversionModelUploadResultsList";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
+import MentionsSection from "components/common/MentionsSection";
+import StorytellerStudioCTA from "components/common/StorytellerStudioCTA";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -188,6 +190,12 @@ function UploadVoiceConversionModel(props: Props) {
       <SessionVoiceConversionModelUploadResultList
         voiceConversionModelUploadJobs={props.voiceConversionModelUploadJobs}
       />
+      <>
+        <MentionsSection />
+      </>
+      <div className="py-5">
+        <StorytellerStudioCTA />
+      </div>
     </div>
   );
 }

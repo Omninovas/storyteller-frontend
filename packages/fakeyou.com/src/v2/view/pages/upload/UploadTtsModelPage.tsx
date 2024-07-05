@@ -12,6 +12,8 @@ import { WebUrl } from "../../../../common/WebUrl";
 import { useInferenceJobs } from "hooks";
 
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
+import MentionsSection from "components/common/MentionsSection";
+import StorytellerStudioCTA from "components/common/StorytellerStudioCTA";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -243,6 +245,12 @@ function UploadTtsModelPage(props: Props) {
       </form>
 
       <SessionTtsModelUploadResultList />
+      <>
+        <MentionsSection />
+      </>
+      <div className="py-5">
+        <StorytellerStudioCTA />
+      </div>
     </div>
   );
 }
