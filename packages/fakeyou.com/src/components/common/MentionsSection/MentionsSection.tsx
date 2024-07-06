@@ -13,7 +13,7 @@ const MentionsSection: React.FC<MentionsSectionProps> = () => {
     <div className="mentions-section text-center px-4 px-lg-0">
       <h1 className="fw-bold pb-0">Media Mentions</h1>
       <p className="pb-5 opacity-75 mb-3 fs-5">
-        Trusted by over 500 million people around world.
+        Trusted by over 10 million satisfied users around the world.
       </p>
       <div className="mentions-swiper">
         <Swiper
