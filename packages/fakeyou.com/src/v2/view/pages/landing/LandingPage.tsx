@@ -84,17 +84,16 @@ function LandingPage(props: Props) {
             )}
           </Container>
           {!isLoggedIn && (
-            <>
+            <Container type="panel">
               <MentionsSection />
-            </>
-
+            </Container>
           )}
           {isLoggedIn && (
-            <>
+            <Container type="panel" className="pt-5">
               <div className="py-5">
                 <StorytellerStudioCTA />
               </div>
-            </>
+            </Container>
           )}
         </>
       )}

@@ -363,7 +363,6 @@ function SignupPage(props: Props) {
       break;
   }
 
-
   return (
     <div className="overflow-hidden auth-page-left">
       <div className="row h-100 g-0">
@@ -388,10 +387,16 @@ function SignupPage(props: Props) {
 
           {!betaKeyRedirect && (
             <p className="fs-7 mt-5">
-              Interested? Join the {" "}
-              <span onClick={openModal} className="text-red" style={{ cursor: 'pointer' }}>
+              Interested? Join the
+              <span
+                onClick={openModal}
+                className="text-red"
+                style={{ cursor: "pointer" }}
+              >
+                {" "}
                 waitlist
-              </span>
+              </span>{" "}
+              now!
             </p>
           )}
         </div>

@@ -223,7 +223,9 @@ function PricingPage(props: Props) {
             {/* Plus Tier */}
             <div className="col-12 col-sm-6 col-lg-4">
               <div className="rounded panel padding h-100">
-                <h2 className="text-center my-2 fw-bold mb-4">{FYP.plus.tier}</h2>
+                <h2 className="text-center my-2 fw-bold mb-4">
+                  {FYP.plus.tier}
+                </h2>
                 <button
                   onClick={() =>
                     beginStripeFlow(FYP.plus.internal_plan_key[planKey], "plus")
@@ -323,7 +325,9 @@ function PricingPage(props: Props) {
             {/* Pro Tier */}
             <div className="col-12 col-sm-6 col-lg-4">
               <div className={proBorderCss}>
-                <h2 className="text-center my-2 fw-bold mb-4">{FYP.pro.tier}</h2>
+                <h2 className="text-center my-2 fw-bold mb-4">
+                  {FYP.pro.tier}
+                </h2>
                 <button
                   onClick={() =>
                     beginStripeFlow(FYP.pro.internal_plan_key[planKey], "pro")
@@ -478,7 +482,10 @@ function PricingPage(props: Props) {
                 </h2>
                 <button
                   onClick={() =>
-                    beginStripeFlow(FYP.elite.internal_plan_key[planKey], "elite")
+                    beginStripeFlow(
+                      FYP.elite.internal_plan_key[planKey],
+                      "elite"
+                    )
                   }
                   className="btn btn-primary w-100 fs-6"
                   disabled={eliteButtonDisabled}
@@ -743,12 +750,11 @@ function PricingPage(props: Props) {
         </div> */}
         </Panel>
       </Container>
-      <>
+
+      <Container type="panel" className="py-5 mt-5 d-flex flex-column gap-5">
         <MentionsSection />
-      </>
-      <div className="py-5">
         <StorytellerStudioCTA />
-      </div>
+      </Container>
     </>
   );
 }

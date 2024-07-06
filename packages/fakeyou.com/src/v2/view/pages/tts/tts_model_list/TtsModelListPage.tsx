@@ -1,7 +1,7 @@
 import React, { useEffect, useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { SessionTtsInferenceResultList } from "../../../_common/SessionTtsInferenceResultsList";
-import { SessionTtsModelUploadResultList } from "../../../_common/SessionTtsModelUploadResultsList";
+// import { SessionTtsModelUploadResultList } from "../../../_common/SessionTtsModelUploadResultsList";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { v4 as uuidv4 } from "uuid";
@@ -320,8 +320,8 @@ function TtsModelListPage(props: Props) {
     const modelLink = `/weight/${props.maybeSelectedTtsModel.model_token}`;
     const modelLanguage =
       AVAILABLE_TTS_LANGUAGE_CATEGORY_MAP[
-      props.maybeSelectedTtsModel
-        .ietf_primary_language_subtag as AvailableTtsLanguageKey
+        props.maybeSelectedTtsModel
+          .ietf_primary_language_subtag as AvailableTtsLanguageKey
       ] || ENGLISH_LANGUAGE;
 
     let ratingButtons = <></>;
@@ -584,7 +584,10 @@ function TtsModelListPage(props: Props) {
                 <div className="col-12 col-lg-6">
                   <div className="d-flex flex-column gap-3">
                     <h4 className="text-center text-lg-start">
-                      <FontAwesomeIcon icon={faBarsStaggered} className="me-3" />
+                      <FontAwesomeIcon
+                        icon={faBarsStaggered}
+                        className="me-3"
+                      />
                       {t("ttsResultsTitle")}
                     </h4>
                     <div className="d-flex flex-column gap-3 session-tts-section">
@@ -606,14 +609,13 @@ function TtsModelListPage(props: Props) {
         </div> */}
         </Panel>
 
-        <SessionTtsModelUploadResultList />
+        {/* <SessionTtsModelUploadResultList /> */}
       </Container>
-      <>
+
+      <Container type="panel" className="py-5 mt-5 d-flex flex-column gap-5">
         <MentionsSection />
-      </>
-      <div className="py-5">
         <StorytellerStudioCTA />
-      </div>
+      </Container>
     </>
   );
 }

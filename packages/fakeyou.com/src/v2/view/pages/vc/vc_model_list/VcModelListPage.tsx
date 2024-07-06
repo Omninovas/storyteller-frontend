@@ -495,7 +495,10 @@ function VcModelListPage(props: Props) {
                 <div className="col-12 col-lg-6">
                   <div className="d-flex flex-column gap-3">
                     <h4 className="text-center text-lg-start">
-                      <FontAwesomeIcon icon={faBarsStaggered} className="me-3" />
+                      <FontAwesomeIcon
+                        icon={faBarsStaggered}
+                        className="me-3"
+                      />
                       {t("vcResultsTitle")}
                     </h4>
                     <div className="d-flex flex-column gap-3 session-tts-section session-vc-section">
@@ -516,12 +519,11 @@ function VcModelListPage(props: Props) {
         </div> */}
         </Panel>
       </Container>
-      <>
+
+      <Container type="panel" className="py-5 mt-5 d-flex flex-column gap-5">
         <MentionsSection />
-      </>
-      <div className="py-5">
         <StorytellerStudioCTA />
-      </div>
+      </Container>
     </>
   );
 }

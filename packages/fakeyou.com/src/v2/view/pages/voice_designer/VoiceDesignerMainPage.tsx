@@ -89,19 +89,19 @@ function VoiceDesignerMainPage() {
   // these need to be abstracted to use over again -V
   const voiceClick =
     (todo: any, type: string) =>
-      ({ target }: { target: any }) => {
-        let voiceToken =
-          voices.list[target.name.split(",")[0].split(":")[1]].voice_token;
-        todo(voiceToken, type);
-      };
+    ({ target }: { target: any }) => {
+      let voiceToken =
+        voices.list[target.name.split(",")[0].split(":")[1]].voice_token;
+      todo(voiceToken, type);
+    };
 
   const datasetClick =
     (todo: any, type: string) =>
-      ({ target }: { target: any }) => {
-        let datasetToken =
-          datasets.list[target.name.split(",")[0].split(":")[1]].dataset_token;
-        todo(datasetToken, type);
-      };
+    ({ target }: { target: any }) => {
+      let datasetToken =
+        datasets.list[target.name.split(",")[0].split(":")[1]].dataset_token;
+      todo(datasetToken, type);
+    };
 
   const actionDataSets = datasets.list.map((dataset, i) => {
     return {
@@ -294,12 +294,11 @@ function VoiceDesignerMainPage() {
           onConfirm={handleDelete}
         />
       </Container>
-      <>
+
+      <Container type="panel" className="py-5 mt-5 d-flex flex-column gap-5">
         <MentionsSection />
-      </>
-      <div className="py-5">
         <StorytellerStudioCTA />
-      </div>
+      </Container>
     </>
   );
 }

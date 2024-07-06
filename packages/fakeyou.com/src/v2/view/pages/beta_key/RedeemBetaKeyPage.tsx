@@ -129,10 +129,16 @@ export default function RedeemBetaKeyPage() {
             </div>
           </Panel>
           <p className="fs-9 mt-5">
-            Don't have a Beta Key? Join the {" "}
-            <span onClick={openModal} className="text-red" style={{ cursor: 'pointer' }}>
+            Don't have a beta key? Join the
+            <span
+              onClick={openModal}
+              className="text-red"
+              style={{ cursor: "pointer" }}
+            >
+              {" "}
               waitlist
-            </span>
+            </span>{" "}
+            now!
           </p>
         </Container>
 
