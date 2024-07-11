@@ -70,7 +70,7 @@ const HoverVideoCard: React.FC<HoverVideoCardProps> = ({
           borderWidth: "2px",
           borderColor: "transparent",
           borderStyle: "solid",
-          ...(isHovered ? { borderColor: "#e66462" } : {}),
+          ...(isHovered ? { borderColor: "#7c72e3" } : {}),
           transition: "border-color 0.2s",
         }}
       >

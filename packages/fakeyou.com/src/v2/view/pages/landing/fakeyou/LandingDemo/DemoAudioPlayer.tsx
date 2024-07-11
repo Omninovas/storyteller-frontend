@@ -24,9 +24,9 @@ export default function DemoTtsAudioPlayer(props: Props) {
         pos={position}
         src={props.filename || ""}
         height={36}
-        progressColor="#fc8481"
-        waveColor="#b09e9e"
-        cursorColor="#fc8481"
+        progressColor="#7c72e3"
+        waveColor="#7c72e3"
+        cursorColor="#7c72e3"
         playing={props.play}
         responsive={true}
         normalize={true}

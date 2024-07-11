@@ -17,7 +17,6 @@ function PitchShiftComponent({
   value,
   onPitchChange,
 }: PitchShiftProps) {
-  
   const handlePitchChange = (newValue: number[]) => {
     onPitchChange(newValue[0]);
   };
@@ -51,7 +50,7 @@ function PitchShiftComponent({
           height: "22px",
           width: "22px",
           borderRadius: "50%",
-          backgroundColor: isHovered ? "#fff" : "#e66462",
+          backgroundColor: isHovered ? "#fff" : "#7c72e3",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",

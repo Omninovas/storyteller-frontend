@@ -48,7 +48,7 @@ export default function FeatureTitle({
           backgroundColor: "#242433",
           border: !isInView
             ? "2px solid rgba(255, 255, 255, 0.04)"
-            : "2px solid #e66462",
+            : "2px solid #7c72e3",
           borderRadius: "1rem",
           position: "relative",
           zIndex: 2,

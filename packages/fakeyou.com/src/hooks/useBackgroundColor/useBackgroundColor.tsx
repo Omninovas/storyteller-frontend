@@ -1,7 +1,7 @@
 export default function useBackgroundColor(backgroundIndex?: number): string {
   switch (backgroundIndex) {
     case 0:
-      return "#E66462";
+      return "#7c72e3";
     case 1:
       return "#FD881B";
     case 2:

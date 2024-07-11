@@ -85,7 +85,7 @@ export default function RedeemBetaKeyPage() {
           className="narrow-container d-flex flex-column align-items-center justify-content-center gap-4 mt-5"
         >
           <img
-            src="/fakeyou/Storyteller-Logo-1.png"
+            src="/fakeyou/Storyteller-Logo.png"
             alt="Storyteller Logo"
             style={{ maxWidth: "280px" }}
           />
@@ -174,7 +174,7 @@ export default function RedeemBetaKeyPage() {
         <div className="d-flex flex-column align-items-center justify-content-center vh-100 gap-4">
           <div className="px-4 d-flex flex-column align-items-center">
             <img
-              src="/fakeyou/Storyteller-Logo-1.png"
+              src="/fakeyou/Storyteller-Logo.png"
               alt="Storyteller Logo"
               className="mb-5 pb-3 pb-lg-5"
               style={{ maxWidth: "100%" }}

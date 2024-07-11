@@ -39,7 +39,7 @@ export default function WaitlistSuccessPage() {
         style={{ maxWidth: "880px" }}
       >
         <img
-          src="/fakeyou/Storyteller-Logo-1.png"
+          src="/fakeyou/Storyteller-Logo.png"
           alt="Storyteller Logo"
           style={{ maxWidth: "280px" }}
           className="mb-4"
@@ -48,7 +48,7 @@ export default function WaitlistSuccessPage() {
           style={{
             backgroundColor: "#242433",
             borderRadius: "1rem",
-            borderTop: "3px solid #e66462",
+            borderTop: "3px solid #7c72e3",
             paddingLeft: isMobile ? "1.5rem" : "3rem",
             paddingRight: isMobile ? "1.5rem" : "3rem",
           }}
@@ -99,7 +99,7 @@ export default function WaitlistSuccessPage() {
             <br />
             <a
               href="mailto:support@storyteller.ai"
-              style={{ color: "#e66462" }}
+              style={{ color: "#7c72e3" }}
             >
               support@storyteller.ai
             </a>

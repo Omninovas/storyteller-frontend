@@ -108,7 +108,7 @@ function LoginPage(props: Props) {
         <div className="col-12 col-lg-6 col-xl-7 bg-panel d-flex flex-column align-items-center justify-content-center order-2 order-lg-1 p-5 p-lg-0">
           <a href="https://storyteller.ai" style={{ marginBottom: "20px" }}>
             <img
-              src="/fakeyou/Storyteller-Logo-1.png"
+              src="/fakeyou/Storyteller-Logo.png"
               alt="Storyteller Logo"
               style={{ maxWidth: "280px" }}
             />

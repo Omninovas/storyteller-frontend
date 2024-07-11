@@ -8,7 +8,7 @@ $secondary: #36364e;
 $white: #ffffff;
 
 $heading-font-family: "Poppins", sans-serif;
-$body-font-family: "Fira Sans", sans-serif;
+$body-font-family: "Hanken Grotesk", sans-serif;
 
 html {
   // cursor: none;
@@ -839,7 +839,10 @@ $font: montserrat, sans-serif;
   height: 0%;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s, visibility 0.3s, height 0.3s;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s,
+    height 0.3s;
   overflow: hidden;
   font-weight: 300;
   z-index: 12;

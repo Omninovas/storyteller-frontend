@@ -8,11 +8,11 @@
 $light-text-color: rgba($white, 0.8);
 $button-text-color: #666;
 
-$body-font-family: "Fira Sans", sans-serif;
-$nav-font-family: "Fira Sans", sans-serif;
-$footer-font-family: "Fira Sans Condensed", sans-serif;
-$textarea-font-family: "Fira Sans", sans-serif;
-$headings-font-family: "Fira Sans", sans-serif;
+$body-font-family: "Hanken Grotesk", sans-serif;
+$nav-font-family: "Hanken Grotesk", sans-serif;
+$footer-font-family: "Hanken Grotesk Condensed", sans-serif;
+$textarea-font-family: "Hanken Grotesk", sans-serif;
+$headings-font-family: "Hanken Grotesk", sans-serif;
 
 // Old design parents all elements with class "fakeyou-old"
 // Refresh design parents all elements with class "fakeyou-refresh"
@@ -25,7 +25,7 @@ $headings-font-family: "Fira Sans", sans-serif;
 .fakeyou-refresh {
   body {
     font-family: $body-font-family;
-    font-weight: 400; // For Fira Sans
+    font-weight: 400; // For Hanken Grotesk
     color: $white;
   }
 
@@ -94,7 +94,7 @@ $headings-font-family: "Fira Sans", sans-serif;
 
     a:link.nav-link-red,
     a:visited.nav-link-red {
-      color: #e66462 !important;
+      color: #7c72e3 !important;
     }
 
     a:hover.nav-link-red,

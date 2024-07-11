@@ -153,7 +153,7 @@ function PrelaunchLanding(props: Props) {
             i === customGridItemIndex ? (
               <img
                 className="logo"
-                src="/fakeyou/Storyteller-Logo-1.png"
+                src="/fakeyou/Storyteller-Logo.png"
                 alt="Storyteller Logo"
               />
             ) : null

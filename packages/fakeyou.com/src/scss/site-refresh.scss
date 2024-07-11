@@ -103,14 +103,18 @@ styles with important tags:
 
   a {
     font-weight: 400;
-    color: $primary;
+    color: $primary-light;
     text-decoration: none;
     cursor: pointer;
     transition: 0.1s;
 
     &:hover {
-      color: lighten($primary, 5%);
+      color: lighten($primary-light, 5%);
     }
+  }
+
+  .fw-bold {
+    font-weight: 800 !important;
   }
 
   .page-title {
@@ -118,7 +122,7 @@ styles with important tags:
   }
 
   .btn-link {
-    color: $primary;
+    color: $primary-light;
     text-decoration: none;
     cursor: pointer;
     transition: 0.1s;
@@ -126,7 +130,7 @@ styles with important tags:
     border: none;
 
     &:hover {
-      color: lighten($primary, 5%);
+      color: lighten($primary-light, 5%);
     }
   }
 

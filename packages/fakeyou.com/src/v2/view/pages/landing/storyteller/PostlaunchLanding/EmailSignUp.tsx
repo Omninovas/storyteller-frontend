@@ -34,7 +34,7 @@ export function EmailSignUp({
           paddingTop: mobile ? "0px" : "60px",
           backgroundColor: "#242433",
           borderRadius: "1rem",
-          borderTop: handleClose ? "none" : "3px solid #e66462",
+          borderTop: handleClose ? "none" : "3px solid #7c72e3",
           position: "relative",
         }}
       >

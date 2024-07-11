@@ -21,19 +21,19 @@ export interface WebsiteConfig {
 export const WEBSITE: Record<string, WebsiteConfig> = {
   storyteller: {
     website: Website.StorytellerAi,
-    logo: "/fakeyou/Storyteller-Logo-1.png",
+    logo: "/fakeyou/Storyteller-Logo.png",
     titlePart: "Storyteller AI",
     link: "https://storyteller.ai",
   },
   storyteller_studio: {
     website: Website.StorytellerStudio,
-    logo: "/fakeyou/Storyteller-Logo-1.png",
+    logo: "/fakeyou/Storyteller-Logo.png",
     titlePart: "Storyteller Studio",
     link: "https://studio.storyteller.ai",
   },
   fakeyou: {
     website: Website.FakeYou,
-    logo: "/fakeyou/FakeYou-Logo-2.png",
+    logo: "/fakeyou/FakeYou-Logo.png",
     titlePart: "FakeYou",
     link: "https://fakeyou.com",
   },
@@ -62,7 +62,7 @@ const determineWebsite = (): WebsiteConfig => {
   }
 };
 
-const CURRENT_WEBSITE : WebsiteConfig = determineWebsite();
+const CURRENT_WEBSITE: WebsiteConfig = determineWebsite();
 
 export const GetWebsite = (): WebsiteConfig => {
   return CURRENT_WEBSITE;

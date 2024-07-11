@@ -27,7 +27,7 @@ export default function DeviceNotSupported({
               width: "56px",
               height: "56px",
               borderRadius: "100%",
-              backgroundColor: "#E66462",
+              backgroundColor: "#7c72e3",
               color: "white",
               display: "flex",
               justifyContent: "center",
