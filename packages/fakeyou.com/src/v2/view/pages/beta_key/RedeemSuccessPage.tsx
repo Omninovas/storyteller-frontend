@@ -47,7 +47,7 @@ export default function RedeemSuccessPage() {
         <DeviceNotSupported />
       ) : (
         <>
-          <Container type="panel" className="pt-3">
+          <Container type="panel">
             <Panel padding={true}>
               <div className="d-flex flex-column align-items-center text-center">
                 <h3 className="fw-bold mb-1">Let's get started</h3>
