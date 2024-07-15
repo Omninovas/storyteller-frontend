@@ -17,6 +17,7 @@ import { useDomainConfig } from "context/DomainConfigContext";
 import ScrollingSceneCarousel from "../landing/storyteller/PostlaunchLanding/ScrollingSceneCarousel";
 import useModal from "hooks/useModal";
 import EmailSignUp from "v2/view/pages/landing/storyteller/PostlaunchLanding/EmailSignUp";
+import { SSOLoginButtons } from "components/common";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -141,14 +142,20 @@ function LoginPage(props: Props) {
         </div>
 
         <div className="col-12 col-lg-6 col-xl-5 d-flex flex-column justify-content-center align-items-center align-items-lg-start order-lg-2 order-1 auth-page-right">
-          <h2 className="fw-bold mb-0 mt-5 mb-4">
+          <h2 className="fw-bold mt-5 mb-2">
             {betaKeyRedirect
               ? "Login to Redeem Beta Key"
               : `Login to ${domain.titlePart}`}
           </h2>
 
+          <p className="mb-4 opacity-75">
+            Sign in to your account to continue.
+          </p>
+
           <Panel padding={true} className="login-panel rounded">
             {errorWarning}
+
+            <SSOLoginButtons />
 
             <form onSubmit={handleFormSubmit}>
               <div className="d-flex flex-column gap-3">

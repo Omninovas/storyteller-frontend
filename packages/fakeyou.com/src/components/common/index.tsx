@@ -47,6 +47,7 @@ import Slider from "./Slider";
 import SocialButton, { Socials } from "./SocialButton";
 import Spinner from "./Spinner";
 import SplitPanel from "./SplitPanel";
+import SSOLoginButtons from "./SSOLoginButtons";
 import Tabs, { NonRouteTabs } from "./Tabs";
 import TempAudioPlayer from "./TempAudioPlayer";
 import TempInput from "./TempInput";
@@ -115,6 +116,7 @@ export {
   SocialButton,
   Spinner,
   SplitPanel,
+  SSOLoginButtons,
   Tabs,
   TempAudioPlayer,
   TempInput,

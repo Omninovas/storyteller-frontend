@@ -42,6 +42,9 @@ export default function Button({
   if (variant === "discord") {
     variant = "discord";
   }
+  if (variant === "google") {
+    variant = "google";
+  }
   let iconMarginClass = !square && label ? (iconFlip ? "ms-2" : "me-2") : "";
   let IconComponent = icon ? (
     <FontAwesomeIcon icon={icon} className={iconMarginClass} />

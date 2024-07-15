@@ -99,6 +99,23 @@
   border-color: #6b78ff;
 }
 
+.button-google,
+.button-google:focus,
+.button-google:active {
+  background-color: #4285f4;
+  color: $white !important;
+  border: 2.5px solid;
+  border-color: #4285f4;
+  transition: 0.2s;
+}
+
+.button-google:hover {
+  background-color: #5a99ff;
+  color: $white !important;
+  border: 2.5px solid;
+  border-color: #5a99ff;
+}
+
 .button-danger,
 .button-danger:focus,
 .button-danger:active {
