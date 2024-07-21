@@ -230,7 +230,7 @@ export default function StyleVideo() {
                   <div>
                     <TextArea
                       {...{
-                        label: "Positive Prompt",
+                        label: "Text Prompt",
                         placeholder: "Describe your video here...",
                         rows: 2,
                         onChange: ({ target }: { target: any }) => {
