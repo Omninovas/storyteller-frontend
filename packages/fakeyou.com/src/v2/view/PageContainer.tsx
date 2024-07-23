@@ -728,7 +728,11 @@ class PageContainer extends React.Component<
                   </Route>
 
                   <Route path="/dev-tts">
-                    <DevTTS />
+                    <DevTTS
+                      sessionSubscriptionsWrapper={
+                        this.props.sessionSubscriptionsWrapper
+                      }
+                    />
                   </Route>
 
                   {/* Route for initial voice creation */}
