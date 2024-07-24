@@ -1,22 +1,17 @@
-import React, { useEffect, useState } from "react";
-import { Link, useHistory, useParams } from "react-router-dom";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { MediaBrowser } from "components/modals";
 import { CardBadge } from "components/entities";
 import {
   Button,
   Container,
+  Input,
   Label,
   Panel,
   TextArea,
   WeightCoverImage,
 } from "components/common";
-import {
-  useDebounce,
-  useInferenceJobs,
-  useModal,
-  // useSession,
-  useWeightFetch,
-} from "hooks";
+import { useDebounce, useInferenceJobs, useModal } from "hooks";
 import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
 import { Weight } from "@storyteller/components/src/api/weights/GetWeight";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -25,7 +20,9 @@ import {
   faBell,
   faChevronRight,
   faDeleteLeft,
+  faSearch,
   faWaveformLines,
+  faXmark,
 } from "@fortawesome/pro-solid-svg-icons";
 import "./DevTTS.scss";
 import { FeaturedVoice } from "./FeaturedVoice";
@@ -39,14 +36,9 @@ import {
   GenerateTtsAudioIsOk,
 } from "@storyteller/components/src/api/tts/GenerateTtsAudio";
 import { v4 as uuidv4 } from "uuid";
-import moment from "moment";
 import { WeightType } from "@storyteller/components/src/api/_common/enums";
 import useWeightTypeInfo from "hooks/useWeightTypeInfo";
-import { WeightCategory } from "@storyteller/components/src/api/_common/enums/WeightCategory";
-import DataTable from "components/common/DataTable";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
-import LoadingSpinner from "components/common/LoadingSpinner";
-import { CommentComponent } from "v2/view/_common/comments/CommentComponent";
 
 interface Props {
   sessionSubscriptionsWrapper: any;
@@ -75,73 +67,11 @@ export default function DevTTS({ sessionSubscriptionsWrapper }: Props) {
       ? selectedVoice.title + " Text to Speech"
       : "FakeYou. Deep Fake Text to Speech."
   );
-  //Selected Weight Details
-  const { weight_token } = useParams<{ weight_token: string }>();
-  // const { canEditTtsModel, canBanUsers, user } = useSession();
-  const history = useHistory();
-  const fetchedWeight = useWeightFetch({
-    token: weight_token,
-  });
-  const { data: weight, isLoading: isLoadingVoiceDetails } = fetchedWeight;
-  const dateUpdated = moment(weight?.updated_at || "").format("LLL");
-  const dateCreated = moment(weight?.created_at || "").format("LLL");
 
   const weightTypeInfo = useWeightTypeInfo(
-    weight?.weight_type || WeightType.NONE
+    selectedVoice?.weight_type || WeightType.NONE
   );
-  const {
-    label: weightType,
-    color: weightTagColor,
-    fullLabel: weightTypeFull,
-  } = weightTypeInfo;
-
-  const weightCategoryMap: Record<WeightCategory, { weightCategory: string }> =
-    {
-      [WeightCategory.TTS]: { weightCategory: "Text to Speech" },
-      [WeightCategory.VC]: { weightCategory: "Voice to Voice" },
-      [WeightCategory.SD]: { weightCategory: "Image Generation" },
-      [WeightCategory.ZS]: { weightCategory: "Voice Designer" },
-      [WeightCategory.VOCODER]: { weightCategory: "Vocoder" },
-      [WeightCategory.WF]: { weightCategory: "Workflow Config" },
-    };
-
-  let weightCategory = "none";
-  if (weight?.weight_category !== undefined) {
-    weightCategory =
-      weightCategoryMap[weight.weight_category]?.weightCategory || "none";
-  }
-
-  const [voiceDetails, setVoiceDetails] = useState([
-    { property: "Type", value: WeightType.NONE },
-    { property: "Category", value: "none" },
-    { property: "Visibility", value: "" },
-    { property: "Created at", value: "" },
-    { property: "Updated at", value: "" },
-  ]);
-
-  // Load selected voice and update details when URL token changes
-  useEffect(() => {
-    if (weight) {
-      selectedVoiceSet(weight);
-      setVoiceDetails([
-        { property: "Type", value: weightTypeFull || WeightType.NONE },
-        { property: "Category", value: weightCategory },
-        {
-          property: "Visibility",
-          value: weight?.creator_set_visibility || "",
-        },
-        { property: "Created at", value: dateCreated || "" },
-        { property: "Updated at", value: dateUpdated || "" },
-      ]);
-    }
-  }, [weight, weightTypeFull, weightCategory, dateCreated, dateUpdated]);
-
-  // Update URL when selected voice changes
-  useEffect(() => {
-    if (selectedVoice && selectedVoice.weight_token !== weight_token) {
-      history.push(`/dev-tts/${selectedVoice.weight_token}`);
-    }
-  }, [selectedVoice, weight_token, history]);
+  const { label: weightType, color: weightTagColor } = weightTypeInfo;
 
   const searchChange =
     (setUpdate = true) =>
@@ -226,16 +156,9 @@ export default function DevTTS({ sessionSubscriptionsWrapper }: Props) {
     <>
       <Container type="panel" className="mt-3 mt-lg-5">
         <Panel padding={true}>
-          <h1 className="fw-bold mb-1">
-            {/* <FontAwesomeIcon icon={faWaveformLines} className="me-3 fs-2" /> */}
-            {selectedVoice
-              ? selectedVoice.title + " Text to Speech"
-              : "Text to Speech"}
-          </h1>
+          <h1 className="fw-bold mb-1">Text to Speech</h1>
           <p className="mb-4 opacity-75 fw-medium">
-            {selectedVoice
-              ? "Start typing to make this character speak!"
-              : "Make your favorite characters speak!"}
+            Make your favorite characters speak!
           </p>
 
           <div className="d-flex flex-column gap-4">
@@ -256,7 +179,7 @@ export default function DevTTS({ sessionSubscriptionsWrapper }: Props) {
               <div className="d-flex flex-column gap-3 col-12 col-lg-6">
                 <div>
                   <div className="d-flex align-items-center">
-                    {!selectedVoice && !weight_token && (
+                    {!selectedVoice && (
                       <div className="mb-2">
                         <div className="focus-point" />
                       </div>
@@ -266,23 +189,47 @@ export default function DevTTS({ sessionSubscriptionsWrapper }: Props) {
                       <div className="flex-grow-1">
                         <Label
                           label={`${
-                            selectedVoice && weight_token
-                              ? "Selected Voice"
-                              : "Select a Voice"
+                            selectedVoice ? "Selected Voice" : "Select a Voice"
                           }`}
                         />
                       </div>
-                      {selectedVoice && (
-                        <Button
-                          icon={faBell}
-                          variant="link"
-                          label="Notify me when this voice improves"
-                          className="fs-7"
-                        />
-                      )}
+
+                      <div className="d-flex gap-2">
+                        {selectedVoice && (
+                          <Button
+                            icon={faBell}
+                            variant="link"
+                            label="Notify me when this voice improves"
+                            className="fs-7"
+                          />
+                        )}
+                      </div>
                     </div>
                   </div>
 
+                  <div className="position-relative">
+                    <Input
+                      autoFocus
+                      icon={faSearch}
+                      placeholder={"Search from 3000+ voices"}
+                      onChange={searchChange()}
+                      value={search}
+                      style={{ borderRadius: "0.5rem 0.5rem 0 0" }}
+                    />
+                    {search && (
+                      <FontAwesomeIcon
+                        icon={faXmark}
+                        className="position-absolute opacity-75 fs-5"
+                        style={{
+                          right: "1rem",
+                          top: "50%",
+                          transform: "translateY(-50%)",
+                          cursor: "pointer",
+                        }}
+                        onClick={() => searchSet("")}
+                      />
+                    )}
+                  </div>
                   <div className="fy-weight-picker-preview" onClick={openModal}>
                     <WeightCoverImage
                       {...{ src: preview, height: 80, width: 80 }}
@@ -344,7 +291,7 @@ export default function DevTTS({ sessionSubscriptionsWrapper }: Props) {
                     </div>
                     <FontAwesomeIcon
                       icon={faChevronRight}
-                      className="fs-5 me-2"
+                      className="fs-5 me-1"
                     />
                   </div>
                 </div>
@@ -388,64 +335,6 @@ export default function DevTTS({ sessionSubscriptionsWrapper }: Props) {
             </div>
           </div>
         </Panel>
-
-        {weight_token && (
-          <Panel padding={true} className="mt-5">
-            <div className="row">
-              <div className="col-12 col-lg-6">
-                <div className="d-flex flex-column gap-4">
-                  <div>
-                    <h5 className="fw-bold">Description</h5>
-                    {!isLoadingVoiceDetails ? (
-                      <>
-                        {weight?.description_rendered_html ? (
-                          <p
-                            className="fs-7"
-                            dangerouslySetInnerHTML={{
-                              __html: weight.description_rendered_html || "",
-                            }}
-                          />
-                        ) : (
-                          <div className="opacity-50">
-                            This voice has no description.
-                          </div>
-                        )}
-                      </>
-                    ) : (
-                      <LoadingSpinner />
-                    )}
-                  </div>
-                  <div>
-                    <h5 className="fw-bold mb-3">Comments</h5>
-                    {!isLoadingVoiceDetails ? (
-                      <>
-                        {weight && (
-                          <CommentComponent
-                            entityType="model_weight"
-                            entityToken={weight.weight_token}
-                          />
-                        )}
-                      </>
-                    ) : (
-                      <LoadingSpinner />
-                    )}
-                  </div>
-                </div>
-              </div>
-              <div className="col-12 col-lg-6">
-                <h5 className="fw-bold mb-3">Voice Details</h5>
-                {!isLoadingVoiceDetails ? (
-                  <DataTable
-                    data={voiceDetails}
-                    key={weight_token + "_details"}
-                  />
-                ) : (
-                  <LoadingSpinner />
-                )}
-              </div>
-            </div>
-          </Panel>
-        )}
       </Container>
 
       <Container type="panel" className="py-5 mt-5 d-flex flex-column gap-5">
