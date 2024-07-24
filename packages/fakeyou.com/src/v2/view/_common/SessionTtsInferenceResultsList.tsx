@@ -20,7 +20,10 @@ import {
 } from "@storyteller/components/src/jobs/InferenceJob";
 import { useInferenceJobs, useLocalize } from "hooks";
 import { Button } from "components/common";
-import { faArrowDownToLine } from "@fortawesome/pro-solid-svg-icons";
+import {
+  faArrowDownToLine,
+  faArrowRight,
+} from "@fortawesome/pro-solid-svg-icons";
 
 interface Props {
   sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
@@ -141,7 +144,20 @@ function SessionTtsInferenceResultList(props: Props) {
             <div>
               <div className="panel panel-tts-results p-3 gap-3 d-flex flex-column">
                 <div>
-                  <h6 className="mb-1 fw-semibold">{job.maybeModelTitle}</h6>
+                  <div className="d-flex align-items-center gap-1">
+                    <h6 className="mb-1 fw-semibold flex-grow-1">
+                      {job.maybeModelTitle}
+                    </h6>
+                    <Button
+                      iconFlip={true}
+                      variant="link"
+                      label="More details"
+                      className="fs-7"
+                      icon={faArrowRight}
+                      to={ttsPermalink}
+                    />
+                  </div>
+
                   <p className="fs-7">{job.maybeRawInferenceText}</p>
                 </div>
 
