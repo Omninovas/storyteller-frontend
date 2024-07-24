@@ -1,8 +1,10 @@
+import { WeightType } from "@storyteller/components/src/api/_common/enums";
 import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
 import LoadingSpinner from "components/common/LoadingSpinner";
 import WeightCoverImage from "components/common/WeightCoverImage";
 import { CardBadge } from "components/entities";
 import { useWeightFetch } from "hooks";
+import useWeightTypeInfo from "hooks/useWeightTypeInfo";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -21,6 +23,11 @@ export const FeaturedVoice = ({ token, onClick }: FeaturedVoiceProps) => {
   const { data: weight } = fetchedWeight;
 
   const bucketConfig = new BucketConfig();
+
+  const weightTypeInfo = useWeightTypeInfo(
+    weight?.weight_type || WeightType.NONE
+  );
+  const { label: weightType, color: weightTagColor } = weightTypeInfo;
 
   const coverImage = weight?.cover_image?.maybe_cover_image_public_bucket_path
     ? bucketConfig.getCdnUrl(
@@ -47,7 +54,11 @@ export const FeaturedVoice = ({ token, onClick }: FeaturedVoiceProps) => {
             <div className="d-flex flex-column justify-content-center">
               <h6 className="mb-1 fw-semibold d-flex align-items-center gap-2">
                 {weight?.title}
-                <CardBadge label="TT2" small={true} />
+                <CardBadge
+                  label={weightType}
+                  color={weightTagColor}
+                  small={true}
+                />
               </h6>
               <span className="fs-7 fw-medium">
                 by{" "}
