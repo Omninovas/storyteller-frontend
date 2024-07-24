@@ -1,10 +1,10 @@
 import React from "react"
 import { graphql, Link } from "gatsby"
-import type { HeadFC } from "gatsby"
+import type { HeadFC, PageProps } from "gatsby"
 import Layout from "../components/layout"
 
 
-export default function IndexPage({ data }:{data:any}) {
+const IndexPage = ({data}:PageProps<Queries.IndexPageQuery>) =>{
   console.log(data)
   return(
     <Layout>
@@ -19,14 +19,15 @@ export default function IndexPage({ data }:{data:any}) {
     </Layout>
   )
 }
-function BlogRoll ({posts}:{posts:any}){
+function BlogRoll ({posts}:{posts:Queries.IndexPageQuery["allMdx"]["nodes"]}){
   if (posts.length > 0){
     return(
       <ul>
-        {posts.map((post:any)=>(
-          <li key={post.id}>
-            <Link to={post.frontmatter.slug}>{post.frontmatter.title}</Link>
-          </li>
+        {posts.map((post)=>(
+          post.frontmatter && post.frontmatter.slug &&
+            <li key={post.id}>
+              <Link to={post.frontmatter.slug}>{post.frontmatter.title}</Link>
+            </li>
         ))}
       </ul>
     );
@@ -35,7 +36,7 @@ function BlogRoll ({posts}:{posts:any}){
 }
 
 export const query = graphql`
-  query {
+  query IndexPage {
       allMdx {
         nodes {
           id
@@ -51,5 +52,5 @@ export const query = graphql`
       }
     }
   `
-
+export default IndexPage;
 export const Head: HeadFC = () => <title>Home Page</title>

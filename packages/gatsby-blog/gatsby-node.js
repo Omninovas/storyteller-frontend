@@ -1,6 +1,6 @@
 
 const path = require("path")
-const postTemplate = path.resolve(`./src/components/postTemplate.tsx`)
+const postTemplate = path.resolve(`${__dirname}/src/components/postTemplate.tsx`)
 
 exports.createPages = async ({ graphql, actions, reporter }) => {
   const { createPage } = actions
