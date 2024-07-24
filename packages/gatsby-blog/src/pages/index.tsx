@@ -1,6 +1,8 @@
 import React from "react"
 import { graphql, Link } from "gatsby"
 import type { HeadFC, PageProps } from "gatsby"
+import { GatsbyImage, getImage } from "gatsby-plugin-image"
+
 import Layout from "../components/layout"
 
 
@@ -23,12 +25,29 @@ function BlogRoll ({posts}:{posts:Queries.IndexPageQuery["allMdx"]["nodes"]}){
   if (posts.length > 0){
     return(
       <ul>
-        {posts.map((post)=>(
-          post.frontmatter && post.frontmatter.slug &&
-            <li key={post.id}>
-              <Link to={post.frontmatter.slug}>{post.frontmatter.title}</Link>
-            </li>
-        ))}
+        {posts.map((post)=>{
+          const postProps = post.frontmatter;
+          if(postProps && postProps.slug && postProps.title){
+            const featuredImage = postProps.featuredImage?.childImageSharp?.gatsbyImageData && getImage(postProps.featuredImage.childImageSharp.gatsbyImageData);
+            return(
+              <li key={post.id} className="border border-black my-2 p-2">
+                <Link to={postProps.slug}>
+                  <div className="flex justify-between">
+                    <h3>{postProps.title}</h3>
+                    <h4>{postProps.date}</h4>
+                  </div>
+                  {featuredImage &&
+                    <GatsbyImage
+                      alt={`${postProps.title} featured image`}
+                      image={featuredImage}
+                    />
+                  }
+                  <p className="italic">by {postProps.author ?? "unknown"}</p>
+                </Link>
+              </li>
+            );
+          }
+        })}
       </ul>
     );
   }
@@ -42,8 +61,18 @@ export const query = graphql`
           id
           frontmatter {
             title
+            author
             slug
             date(formatString: "MMMM DD, YYYY")
+            featuredImage{
+              childImageSharp {
+                gatsbyImageData(
+                  width: 800
+                  placeholder: BLURRED
+                )
+              }
+            }
+       
           }
           internal {
             contentFilePath
