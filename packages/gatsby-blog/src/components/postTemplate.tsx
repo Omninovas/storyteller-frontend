@@ -1,7 +1,6 @@
 import React from "react"
-import { graphql } from "gatsby"
 import { MDXProvider } from "@mdx-js/react"
-import { Link } from "gatsby"
+import { graphql, Link } from "gatsby"
 import type { PageProps } from "gatsby"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
 
@@ -14,7 +13,10 @@ const shortcodes = { Link, Youtube } // Provide common components here
 
 export default function PostTemplate({ data, children }:PageProps<Queries.PostTemplateQuery>) {
   const post = data.mdx;
-  const featuredImage = post?.frontmatter?.featuredImage?.childImageSharp?.gatsbyImageData && getImage(post.frontmatter.featuredImage.childImageSharp.gatsbyImageData);
+  const featuredImage =
+    post?.frontmatter?.featuredImage?.childImageSharp?.gatsbyImageData &&
+    getImage(post.frontmatter.featuredImage.childImageSharp.gatsbyImageData);
+
   return (
     <Layout>
       <h2>POST TEMPLATE</h2>
@@ -44,9 +46,6 @@ export default function PostTemplate({ data, children }:PageProps<Queries.PostTe
         }}>
           {children}
         </MDXProvider>
-        {/* <MDXProvider components={shortcodes}>
-          {children}
-        </MDXProvider> */}
       </div>
     </Layout>
   )

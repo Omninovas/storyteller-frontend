@@ -22,6 +22,7 @@ export const Youtube = ({
         src={`https://www.youtube.com/embed/${videoId}`}
         title={title ?? "YouTube video player"}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        loading="lazy"
         sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen
