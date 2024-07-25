@@ -6,8 +6,11 @@ import type { PageProps } from "gatsby"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
 
 import Layout from "./layout"
+import { Youtube } from "./Youtube"
+import * as MdTypography from "./MdTypography";
 
-const shortcodes = { Link } // Provide common components here
+
+const shortcodes = { Link, Youtube } // Provide common components here
 
 export default function PostTemplate({ data, children }:PageProps<Queries.PostTemplateQuery>) {
   const post = data.mdx;
@@ -27,9 +30,24 @@ export default function PostTemplate({ data, children }:PageProps<Queries.PostTe
       <br/>
       <br/>
       <h4>POST MD 👇</h4>
-      <MDXProvider components={shortcodes}>
-        {children}
-      </MDXProvider>
+      <div className="mdx-styles">
+        <MDXProvider components={{
+          // Map HTML element tag to React component
+          h1: MdTypography.H1,
+          h2: MdTypography.H2,
+          h3: MdTypography.H3,
+          h4: MdTypography.H4,
+          h5: MdTypography.H5,
+          h6: MdTypography.H6,
+          p: MdTypography.P,
+          ...shortcodes
+        }}>
+          {children}
+        </MDXProvider>
+        {/* <MDXProvider components={shortcodes}>
+          {children}
+        </MDXProvider> */}
+      </div>
     </Layout>
   )
 }
