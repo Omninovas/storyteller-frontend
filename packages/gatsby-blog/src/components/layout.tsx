@@ -1,27 +1,18 @@
-import { GatsbyImage, getImage } from "gatsby-plugin-image";
-import { useStaticQuery, graphql, Link } from "gatsby";
+import { StaticImage } from "gatsby-plugin-image";
+import { Link } from "gatsby";
 import React, { ReactNode } from "react";
 import SocialIcons from "./SocialIcons";
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const data = useStaticQuery(graphql`
-    query {
-      logo: file(relativePath: { eq: "Storyteller-Logo.png" }) {
-        childImageSharp {
-          gatsbyImageData(height: 36, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
-        }
-      }
-    }
-  `);
-
-  const logoImage = getImage(data.logo);
 
   return (
     <div className="font-sans min-h-screen flex flex-col">
       <nav className="bg-panel">
         <div className="mx-auto max-w-screen-xl py-3.5 px-4 flex items-center">
           <div className="grow">
-            <Link to="/">{logoImage && <GatsbyImage image={logoImage} alt="Logo" />}</Link>
+            <Link to="/">
+               <StaticImage alt="Logo" src="../images/Storyteller-Logo.png" height={36} />
+            </Link>
           </div>
           <SocialIcons />
         </div>
