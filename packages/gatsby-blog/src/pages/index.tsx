@@ -18,7 +18,11 @@ const IndexPage = ({data}:PageProps<Queries.IndexPageQuery>) =>{
         </div>
         <Link to="/">
           <div className="grid grid-cols-5 rounded-lg overflow-hidden h-72 group">
-              <div className="col-span-3 bg-panel/20 flex items-center justify-center">Featured Post Image Here</div>
+              <div className="col-span-3 bg-panel/20">
+                <div className="w-full h-full object-cover group-hover:scale-105 transition-all duration-[400ms] flex items-center justify-center">
+                  Featured Post Image Here
+                </div>
+              </div>
               <div className="col-span-2 p-6 bg-panel/5 flex flex-col justify-center">
                 <MdTypography.P className="text-sm font-bold opacity-70 hover:text-link transition-all uppercase">Category</MdTypography.P>
                 <MdTypography.H2 className="group-hover:text-link transition-all">Featured Post Title</MdTypography.H2>
