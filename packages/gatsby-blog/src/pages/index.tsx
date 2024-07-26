@@ -17,16 +17,16 @@ const IndexPage = ({data}:PageProps<Queries.IndexPageQuery>) =>{
           <MdTypography.P>Tutorials, tips and tricks on how to create better content.</MdTypography.P>
         </div>
         <Link to="/">
-          <div className="grid grid-cols-5 rounded-lg overflow-hidden h-72 group">
-              <div className="col-span-3 bg-panel/20">
+          <div className="grid grid-cols-5 rounded-lg overflow-hidden group">
+              <div className="col-span-full lg:col-span-3 bg-panel/20 h-52 sm:h-96">
                 <div className="w-full h-full object-cover group-hover:scale-105 transition-all duration-[400ms] flex items-center justify-center">
                   Featured Post Image Here
                 </div>
               </div>
-              <div className="col-span-2 p-6 bg-panel/5 flex flex-col justify-center">
+              <div className="col-span-full lg:col-span-2 p-4 lg:p-6 text-center lg:text-start bg-panel/5 flex flex-col justify-center">
                 <MdTypography.P className="text-sm font-bold opacity-70 hover:text-link transition-all uppercase">Category</MdTypography.P>
                 <MdTypography.H2 className="group-hover:text-link transition-all">Featured Post Title</MdTypography.H2>
-                <MdTypography.P className="mt-3 font-semibold opacity-70">Read More</MdTypography.P>
+                <MdTypography.P className="hidden lg:block mt-3 font-semibold opacity-70">Read More</MdTypography.P>
               </div>
           </div>
         </Link>
@@ -41,7 +41,7 @@ const IndexPage = ({data}:PageProps<Queries.IndexPageQuery>) =>{
 function BlogRoll ({posts}:{posts:Queries.IndexPageQuery["allMdx"]["nodes"]}){
   if (posts.length > 0){
     return(
-      <ul className="grid grid-cols-3 gap-5">
+      <ul className="grid grid-cols-2 md:grid-cols-3 gap-5">
         {posts.map((post)=>{
           const postProps = post.frontmatter;
           if(postProps && postProps.slug && postProps.title){
@@ -49,7 +49,7 @@ function BlogRoll ({posts}:{posts:Queries.IndexPageQuery["allMdx"]["nodes"]}){
             return(
               <li key={post.id} className="group">
                 <Link to={postProps.slug}>
-                  <div className="rounded-lg overflow-hidden bg-panel/5 h-44">
+                  <div className="rounded-lg overflow-hidden bg-panel/5 h-32 sm:h-52">
                     {featuredImage &&
                     <GatsbyImage
                       alt={`${postProps.title} featured image`}
@@ -105,4 +105,4 @@ export const query = graphql`
     }
   `
 export default IndexPage;
-export const Head: HeadFC = () => <title>Home Page</title>
+export const Head: HeadFC = () => <title>Storyteller Blog</title>

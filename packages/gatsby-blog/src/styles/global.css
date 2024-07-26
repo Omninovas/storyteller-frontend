@@ -8,4 +8,5 @@
 body {
   font-family: 'Source Sans 3', sans-serif;
   color: #242433;
+  min-height: 100vh;
 }

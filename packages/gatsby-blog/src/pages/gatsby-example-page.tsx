@@ -190,4 +190,4 @@ const ExamplePage: React.FC<PageProps> = () => {
 
 export default ExamplePage
 
-export const Head: HeadFC = () => <title>Home Page</title>
+export const Head: HeadFC = () => <title>Storyteller Blog</title>
