@@ -2,47 +2,66 @@ import React from "react"
 import { graphql, Link } from "gatsby"
 import type { HeadFC, PageProps } from "gatsby"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
-
+import "../styles/global.css";
 import Layout from "../components/layout"
+import * as MdTypography from "../components/MdTypography";
 
 
 const IndexPage = ({data}:PageProps<Queries.IndexPageQuery>) =>{
   console.log(data)
   return(
     <Layout>
-      <h1>Welcome to the Story Teller Blog</h1>
-      <br/>
-      <br/>
-      <h2>Blog Posts (MDX)</h2>
-      {data.allMdx.nodes 
-        ? <BlogRoll posts={data.allMdx.nodes} />
-        : <p>failed loading blog posts</p>
-      }
+      <div className="flex flex-col gap-6">
+        <div>
+          <MdTypography.H1>Learn</MdTypography.H1>
+          <MdTypography.P>Tutorials, tips and tricks on how to create better content.</MdTypography.P>
+        </div>
+        <Link to="/">
+          <div className="grid grid-cols-5 rounded-lg overflow-hidden h-72 group">
+              <div className="col-span-3 bg-panel/20 flex items-center justify-center">Featured Post Image Here</div>
+              <div className="col-span-2 p-6 bg-panel/5 flex flex-col justify-center">
+                <MdTypography.P className="text-sm font-bold opacity-70 hover:text-link transition-all uppercase">Category</MdTypography.P>
+                <MdTypography.H2 className="group-hover:text-link transition-all">Featured Post Title</MdTypography.H2>
+                <MdTypography.P className="mt-3 font-semibold opacity-70">Read More</MdTypography.P>
+              </div>
+          </div>
+        </Link>
+        {data.allMdx.nodes 
+          ? <BlogRoll posts={data.allMdx.nodes} />
+          : <p>failed loading blog posts</p>
+        }
+      </div>
     </Layout>
   )
 }
 function BlogRoll ({posts}:{posts:Queries.IndexPageQuery["allMdx"]["nodes"]}){
   if (posts.length > 0){
     return(
-      <ul>
+      <ul className="grid grid-cols-3 gap-5">
         {posts.map((post)=>{
           const postProps = post.frontmatter;
           if(postProps && postProps.slug && postProps.title){
             const featuredImage = postProps.featuredImage?.childImageSharp?.gatsbyImageData && getImage(postProps.featuredImage.childImageSharp.gatsbyImageData);
             return(
-              <li key={post.id} className="border border-black my-2 p-2">
+              <li key={post.id} className="group">
                 <Link to={postProps.slug}>
-                  <div className="flex justify-between">
-                    <h3>{postProps.title}</h3>
-                    <h4>{postProps.date}</h4>
-                  </div>
-                  {featuredImage &&
+                  <div className="rounded-lg overflow-hidden bg-panel/5 h-44">
+                    {featuredImage &&
                     <GatsbyImage
                       alt={`${postProps.title} featured image`}
                       image={featuredImage}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-all duration-[400ms]"
                     />
-                  }
-                  <p className="italic">by {postProps.author ?? "unknown"}</p>
+                    }
+                  </div>
+                  
+                  <div className="flex flex-col mt-3">
+                    <Link to="/" className="text-sm font-bold opacity-70 hover:text-link transition-all uppercase">Category</Link>
+                    <MdTypography.H4 className="group-hover:text-link transition-all my-0">{postProps.title}</MdTypography.H4>
+                    {/* <h4>{postProps.date}</h4> */}
+                  </div>
+                  
+                  {/* <p className="italic">by {postProps.author ?? "unknown"}</p> */}
                 </Link>
               </li>
             );
