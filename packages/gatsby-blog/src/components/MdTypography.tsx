@@ -20,7 +20,7 @@ HTMLParagraphElement
 );
 
 export const H1 = ({ children, className, ...rest }: HeadingProps) => (
-  <h1 className={twMerge("text-3xl md:text-4xl font-bold", className)} {...rest}>
+  <h1 className={twMerge("text-3xl md:text-5xl font-bold", className)} {...rest}>
     {children}
   </h1>
 );

@@ -19,20 +19,18 @@ export default function PostTemplate({ data, children }:PageProps<Queries.PostTe
 
   return (
     <Layout>
-      <h2>POST TEMPLATE</h2>
-      <Link to="/">Back to Blog</Link>
-      <h1>{post?.frontmatter?.title}</h1>
-      {featuredImage &&
-        <GatsbyImage
-          alt={`${post.frontmatter.title} featured image`}
-          image={featuredImage}
-        />
-      }
-      <br/>
-      <br/>
-      <br/>
-      <h4>POST MD 👇</h4>
-      <div className="mdx-styles">
+      <Link to="/" className="font-semibold hover:underline">Back to Blog</Link>
+      <MdTypography.H1 className="mt-4 mb-6">{post?.frontmatter?.title}</MdTypography.H1>
+      <div className="w-full h-96 rounded-lg overflow-hidden">
+        {featuredImage &&
+          <GatsbyImage
+            alt={`${post.frontmatter.title} featured image`}
+            image={featuredImage}
+            className="w-full h-full object-cover"
+          />
+        }
+      </div>
+      <div className="mdx-styles mt-6">
         <MDXProvider components={{
           // Map HTML element tag to React component
           h1: MdTypography.H1,

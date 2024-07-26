@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <SocialIcons />
         </div>
       </nav>
-      <div className="grow mx-auto max-w-screen-xl px-4 my-4 md:my-6">
+      <div className="grow mx-auto max-w-screen-xl px-4 my-4 md:my-8 w-full">
         {children}
       </div>
       <footer className="bg-panel">

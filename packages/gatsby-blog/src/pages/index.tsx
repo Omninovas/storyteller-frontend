@@ -13,7 +13,7 @@ const IndexPage = ({data}:PageProps<Queries.IndexPageQuery>) =>{
     <Layout>
       <div className="flex flex-col gap-6">
         <div>
-          <MdTypography.H1>Learn</MdTypography.H1>
+          <MdTypography.H1 className="md:mb-2">Learn</MdTypography.H1>
           <MdTypography.P>Tutorials, tips and tricks on how to create better content.</MdTypography.P>
         </div>
         <Link to="/">
