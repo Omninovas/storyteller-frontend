@@ -8,7 +8,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     query {
       logo: file(relativePath: { eq: "Storyteller-Logo.png" }) {
         childImageSharp {
-          gatsbyImageData(width: 200, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
+          gatsbyImageData(height: 36, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
         }
       }
     }
@@ -19,7 +19,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="font-sans min-h-screen flex flex-col">
       <nav className="bg-panel">
-        <div className="mx-auto max-w-screen-xl py-3 px-4 flex">
+        <div className="mx-auto max-w-screen-xl py-3.5 px-4 flex items-center">
           <div className="grow">
             <Link to="/">{logoImage && <GatsbyImage image={logoImage} alt="Logo" />}</Link>
           </div>

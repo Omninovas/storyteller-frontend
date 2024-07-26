@@ -13,8 +13,8 @@ const IndexPage = ({data}:PageProps<Queries.IndexPageQuery>) =>{
     <Layout>
       <div className="flex flex-col gap-6">
         <div>
-          <MdTypography.H1 className="md:mb-2">Learn</MdTypography.H1>
-          <MdTypography.P>Tutorials, tips and tricks on how to create better content.</MdTypography.P>
+          <MdTypography.H1 className="mb-1 md:mb-2">Learn</MdTypography.H1>
+          <MdTypography.P className="opacity-90 text-[18px] leading-6">Tutorials, tips and tricks on how to create better content.</MdTypography.P>
         </div>
         <Link to="/">
           <div className="grid grid-cols-5 rounded-lg overflow-hidden group">
@@ -60,7 +60,9 @@ function BlogRoll ({posts}:{posts:Queries.IndexPageQuery["allMdx"]["nodes"]}){
                   </div>
                   
                   <div className="flex flex-col mt-3">
-                    <Link to="/" className="text-sm font-bold opacity-70 hover:text-link transition-all uppercase">Category</Link>
+                    <div>
+                      <Link to="/" className="text-sm font-bold opacity-70 hover:text-link transition-all uppercase">Category</Link>
+                    </div>
                     <MdTypography.H4 className="group-hover:text-link transition-all my-0">{postProps.title}</MdTypography.H4>
                     {/* <h4>{postProps.date}</h4> */}
                   </div>

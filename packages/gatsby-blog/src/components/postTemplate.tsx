@@ -19,9 +19,9 @@ export default function PostTemplate({ data, children }:PageProps<Queries.PostTe
 
   return (
     <Layout>
-      <Link to="/" className="font-semibold hover:underline">Back to Blog</Link>
+      <Link to="/" className="font-semibold hover:underline opacity-80 text-md">Back to Learn</Link>
       <MdTypography.H1 className="mt-4 mb-6">{post?.frontmatter?.title}</MdTypography.H1>
-      <div className="w-full h-96 rounded-lg overflow-hidden">
+      <div className="w-full h-[500px] rounded-lg overflow-hidden">
         {featuredImage &&
           <GatsbyImage
             alt={`${post.frontmatter.title} featured image`}
