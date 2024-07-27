@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import { ModalContext } from "context";
-import { Modal } from "components/common";
+
+// import { Modal } from "components/common";
+import ModalLayer from "./ModalLayer";
 
 interface Props {
   children?: any;
 }
 
-interface ModalConfig {
+export interface ModalConfig {
   component: React.ElementType;
   props?: any;
 }
@@ -19,22 +21,32 @@ export default function ModalProvider({ children }: Props) {
   return (
     <ModalContext.Provider {...{ value: { close, open, modalState } }}>
       {children}
-      {
-        <Modal
-          {...{
-            large: true,
-            className: "fy-core-modal",
-            content: modalState?.component,
-            contentProps: modalState?.props,
-            handleClose: close,
-            noHeader: true,
-            omitBody: true,
-            show: !!modalState?.component,
-            showButtons: false,
-            mobileFullscreen: true,
-          }}
-        />
-      }
+      <ModalLayer
+        {...{
+          content: modalState?.component,
+          modalState,
+        }}
+      />
     </ModalContext.Provider>
   );
+  // return (
+  //   <ModalContext.Provider {...{ value: { close, open, modalState } }}>
+  //     {children}
+
+  //     <Modal
+  //       {...{
+  //         large: true,
+  //         className: "fy-core-modal",
+  //         content: modalState?.component,
+  //         contentProps: modalState?.props,
+  //         handleClose: close,
+  //         noHeader: true,
+  //         omitBody: true,
+  //         show: !!modalState?.component,
+  //         showButtons: false,
+  //         mobileFullscreen: true,
+  //       }}
+  //     />
+  //   </ModalContext.Provider>
+  // );
 }
