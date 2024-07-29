@@ -5,7 +5,7 @@ import type { PageProps } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
-import Layout from "./layout";
+import { Layout } from "./layout";
 import { Youtube } from "./Youtube";
 import * as MdTypography from "./MdTypography";
 import Button from "./Button";
