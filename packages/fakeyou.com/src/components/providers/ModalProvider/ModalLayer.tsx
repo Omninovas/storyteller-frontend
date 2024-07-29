@@ -1,30 +1,40 @@
 import React from "react";
 import { a, easings, useTransition } from "@react-spring/web";
-import { ModalConfig } from "./ModalProvider";
 import "./ModalLayer.scss";
 
 interface Props {
-  modalState: ModalConfig | null;
   content?: React.ElementType | null;
+  contentProps?: any;
+  handleClose: () => void;
+  killModal: boolean;
+  modalOpen: boolean;
+  onModalCloseEnd: (x: any) => void;
 }
 
-export default function ModalLayer({ content: Content, modalState }: Props) {
-  const tintTransition = useTransition(modalState, {
+export default function ModalLayer({
+  content: Content,
+  contentProps,
+  handleClose,
+  modalOpen,
+  onModalCloseEnd,
+}: Props) {
+  const tintTransition = useTransition(modalOpen, {
     config: {
-      easing: modalState ? easings.easeOutQuad : easings.easeInQuad,
+      easing: modalOpen ? easings.easeOutQuad : easings.easeInQuad,
       duration: 175,
     },
     from: { opacity: 0 },
     enter: { opacity: 1 },
     leave: { opacity: 0 },
+    onRest: onModalCloseEnd,
   });
   // const ModalContent = () => ;
   return tintTransition(
     (tinter, shade) =>
-      modalState && (
+      shade && (
         <a.div {...{ className: "fy-modal-layer", style: { ...tinter } }}>
           <div {...{ className: "fy-modal-body" }}>
-            {Content && <Content {...{}} />}
+            {Content && <Content {...{ ...contentProps, handleClose }} />}
           </div>
         </a.div>
       )
