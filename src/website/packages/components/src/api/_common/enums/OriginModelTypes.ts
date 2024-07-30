@@ -1,0 +1,16 @@
+export enum OriginModelTypes {
+  FaceMirror = "face_mirror",
+  FaceAnimator = "face_animator",
+  VoiceDesigner = "voice_designer",
+  RVCv2 = "rvc_v2",
+  SoVitsSVC = "so_vits_svc",
+  Tacotron2 = "tacotron2",
+  MocapNet = "mocap_net",
+  SD_15 = "stable_diffusion_1_5",
+  GPTSoVits = "gpt_sovits",
+  Studio = "studio",
+  VST = "vst",
+  comfyUI = "comfy_ui",
+  VallEX = "vall_e_x",
+  Renderer = "rerender",
+}
