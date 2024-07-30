@@ -30,7 +30,7 @@ export const BlogRollItem = ({postFrontmatter: pfm}:{postFrontmatter: staiFrontm
                 to={category.slug}
                 className="text-sm font-bold uppercase opacity-70 transition-all hover:text-link"
               >
-                {category.name}
+                {category.displayName}
               </Link>
             </div>
             <H4 className="my-0 text-[16px] transition-all group-hover:text-link md:text-[18px]">

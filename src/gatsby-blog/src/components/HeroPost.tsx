@@ -35,7 +35,7 @@ export const HeroPost = ({postFrontmatter}:{postFrontmatter:staiFrontmatter})=>{
         </div>
         <div className="col-span-full flex flex-col justify-center bg-panel/5 p-4 text-center lg:col-span-2 lg:p-6 lg:text-start">
           <P className="text-md font-bold uppercase opacity-70 transition-all hover:text-link">
-            {category.name}
+            {category.displayName}
           </P>
           <H2 className="text-2xl transition-all group-hover:text-link md:text-3xl">
             {pfm.title}

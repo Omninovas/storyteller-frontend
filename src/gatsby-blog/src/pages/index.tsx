@@ -10,6 +10,7 @@ import { staiFrontmatter } from "../models/frontmatter";
 
 const {P, H1} = MdTypography;
 
+export const Head: HeadFC = () => <title>Storyteller Blog</title>;
 const IndexPage = ({ data }: PageProps<Queries.IndexPageQuery>) => {
   const allPosts = data.allMdx.nodes;
   const heroPost = allPosts.find((post)=>post?.frontmatter?.featured);
@@ -60,4 +61,4 @@ export const query = graphql`
   }
 `;
 export default IndexPage;
-export const Head: HeadFC = () => <title>Storyteller Blog</title>;
+

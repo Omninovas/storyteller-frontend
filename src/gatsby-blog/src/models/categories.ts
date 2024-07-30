@@ -1,19 +1,29 @@
+export enum CATEGORY {
+  NONE = "none",
+  BLOG = "blog",
+  NEWS = "news",
+}
+
 type CategoryType = {
-  name: string,
+  name: CATEGORY,
+  displayName: string,
   slug: string,
 };
 
 export const Category:{[key:string]:CategoryType} = {
   NONE:{
-    name: "none",
+    name: CATEGORY.NONE,
+    displayName: "No Category",
     slug: "/"
   },
   BLOG: {
-    name: "blog",
+    name: CATEGORY.BLOG,
+    displayName: "Blog",
     slug: "/"
   },
   NEWS: {
-    name: "news",
+    name: CATEGORY.NEWS,
+    displayName: "Press Releases",
     slug: "/news"
   }
 }
