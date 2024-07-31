@@ -37,6 +37,7 @@ import WeightCoverImage from "components/common/WeightCoverImage";
 import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
 import SdInferencePanel from "./inference_panels/SdInferencePanel";
 import SdCoverImagePanel from "./cover_image_panels/SdCoverImagePanel";
+import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 // import { CreateFeaturedItem } from "@storyteller/components/src/api/featured_items/CreateFeaturedItem";
 // import { DeleteFeaturedItem } from "@storyteller/components/src/api/featured_items/DeleteFeaturedItem";
 //import { StudioNotAvailable } from "v2/view/_common/StudioNotAvailable";
@@ -72,6 +73,26 @@ export default function WeightPage({
   const [buttonLabel, setButtonLabel] = useState("Copy");
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   // const viewerCanMakeFeatured = canBanUsers() || false;
+
+  let pageTitle;
+
+  switch (weight?.weight_type) {
+    case WeightType.TT2:
+    case WeightType.HIFIGAN_TT2:
+      pageTitle = weight?.title + " AI TTS Model" || "TTS Model Weight";
+      break;
+    case WeightType.RVCv2:
+      pageTitle = weight?.title + " AI RVC Model" || "V2V Model Weight";
+      break;
+    case WeightType.SVC:
+      pageTitle = weight?.title + " AI SVC Model" || "V2V Model Weight";
+      break;
+    default:
+      pageTitle = weight?.title || "Model Weight";
+      break;
+  }
+
+  usePrefixedDocumentTitle(pageTitle);
 
   const bucketConfig = new BucketConfig();
 
