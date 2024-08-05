@@ -246,7 +246,7 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
 
                     {selectedVoice?.weight_type && (
                       <CardBadge
-                        className={`py-1 fy-entity-type-${
+                        className={`d-none d-lg-flex py-1 fy-entity-type-${
                           selectedVoice?.weight_type || ""
                         }`}
                         label={weightType || ""}
