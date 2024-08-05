@@ -53,11 +53,13 @@ export const FeaturedVoice = ({ token, onClick }: FeaturedVoiceProps) => {
             <div className="d-flex flex-column justify-content-center">
               <h6 className="mb-1 fw-semibold d-flex align-items-center gap-2">
                 {weight?.title}
-                <CardBadge
-                  label={weightType}
-                  color={weightTagColor}
-                  small={true}
-                />
+                <span className="d-inline-flex align-items-center">
+                  <CardBadge
+                    label={weightType}
+                    color={weightTagColor}
+                    small={true}
+                  />
+                </span>
               </h6>
               <span className="fs-7 fw-medium" style={{ opacity: 0.6 }}>
                 by {weight?.creator.display_name}

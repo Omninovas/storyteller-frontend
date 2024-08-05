@@ -22,7 +22,7 @@ import {
   faWaveformLines,
   faXmark,
 } from "@fortawesome/pro-solid-svg-icons";
-import "./NewTTS.scss";
+import "./AudioGen.scss";
 import { FeaturedVoice } from "./FeaturedVoice";
 import { SessionTtsInferenceResultList } from "v2/view/_common/SessionTtsInferenceResultsList";
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
@@ -40,12 +40,13 @@ import { isMobile } from "react-device-detect";
 import { useTtsStore } from "hooks";
 import ExploreTts from "./ExploreTts";
 import { AITools } from "components/marketing";
+import { Gravatar } from "@storyteller/components/src/elements/Gravatar";
 
 interface Props {
   sessionSubscriptionsWrapper: any;
 }
 
-export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
+export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
   const { enqueueInferenceJob } = useInferenceJobs();
   const { modalState, open, close } = useModal();
   const [search, searchSet] = useState("");
@@ -110,14 +111,10 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
   };
 
   const featuredVoiceTokens = [
-    "weight_31ewdsvev9bttgb4eg7zy7mj5",
-    "weight_b8rncypy7gw6nb0wthnwe2kk4",
-    "weight_3k28fws0v6r1ke3p0w0vw48gm",
-    "weight_0f762jdzgsy1dhpb86qxy4ssm",
-    "weight_tq6pwerrbr4mvbjmtyhbsqe6t",
-    "weight_2qbzp2nmrbbsxrxq7m53y4zan",
-    "weight_msq6440ch8hj862nz5y255n8j",
-    "weight_6jvgbqkzschw55qdg7exnx7zx",
+    "weight_aaq74t6as5wgqvgqwheesv191",
+    "weight_ycxe10b37a04wn5gen9srm86q",
+    "weight_r0f26jm0g4bsbawhdh3zk7d04",
+    "weight_x0c5a09bmndmyq05asj69k2nn",
   ];
 
   const handleSpeak = async () => {
@@ -155,9 +152,9 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
     <>
       <Container type="panel" className="mt-3 mt-lg-5">
         <Panel padding={true}>
-          <h1 className="fw-bold fs-1 mb-0">Text to Speech</h1>
+          <h1 className="fw-bold fs-1 mb-0">Voice to Voice</h1>
           <p className="mb-4 opacity-75 fw-medium">
-            Make your favorite characters speak!
+            Transform one person's voice into another’s.
           </p>
 
           <div className="d-flex flex-column gap-3">
@@ -256,15 +253,28 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
                   </h2>
                   {selectedVoice ? (
                     <span className="fs-7 d-flex gap-1 flex-column flex-lg-row">
-                      <div className="d-flex gap-1">
-                        by
+                      <div>
                         <Link
-                          className="fw-medium"
+                          className="fw-medium d-flex align-items-center"
                           to={`/profile/${
                             selectedVoice?.creator?.username || ""
                           }`}
                           onClick={e => e.stopPropagation()}
+                          style={{ gap: "6px" }}
                         >
+                          <Gravatar
+                            size={20}
+                            noHeight={true}
+                            email_hash={selectedVoice?.creator?.gravatar_hash}
+                            avatarIndex={
+                              selectedVoice?.creator?.default_avatar
+                                ?.image_index || 0
+                            }
+                            backgroundIndex={
+                              selectedVoice?.creator?.default_avatar
+                                ?.color_index || 0
+                            }
+                          />
                           {" " + selectedVoice?.creator?.display_name || ""}
                         </Link>
                       </div>
