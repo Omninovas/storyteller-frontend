@@ -263,6 +263,11 @@ styles with important tags:
     padding-bottom: 0.4rem !important;
   }
 
+  .text-truncate {
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+  }
+
   .lead {
     color: rgba($white, 0.8);
     font-size: 17px;
