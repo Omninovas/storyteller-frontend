@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import { MediaBrowser } from "components/modals";
-import { CardBadge } from "components/entities";
 import {
   Button,
   Container,
@@ -9,14 +7,10 @@ import {
   Label,
   Panel,
   TextArea,
-  WeightCoverImage,
 } from "components/common";
 import { useDebounce, useInferenceJobs, useModal } from "hooks";
-import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faArrowRight,
-  faChevronRight,
   faDeleteLeft,
   faSearch,
   faWaveformLines,
@@ -33,14 +27,12 @@ import {
   GenerateTtsAudioIsOk,
 } from "@storyteller/components/src/api/tts/GenerateTtsAudio";
 import { v4 as uuidv4 } from "uuid";
-import { WeightType } from "@storyteller/components/src/api/_common/enums";
-import useWeightTypeInfo from "hooks/useWeightTypeInfo";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { isMobile } from "react-device-detect";
 import { useTtsStore } from "hooks";
 import ExploreTts from "./ExploreTts";
 import { AITools } from "components/marketing";
-import { Gravatar } from "@storyteller/components/src/elements/Gravatar";
+import VoicePickerPreview from "./VoicePickerPreview";
 
 interface Props {
   sessionSubscriptionsWrapper: any;
@@ -52,23 +44,11 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
   const [search, searchSet] = useState("");
   const [updated, updatedSet] = useState(false);
   const { selectedVoice, setSelectedVoice, text, setText } = useTtsStore();
-  const bucketConfig = new BucketConfig();
-  const preview = selectedVoice?.cover_image
-    ?.maybe_cover_image_public_bucket_path
-    ? bucketConfig.getCdnUrl(
-        selectedVoice?.cover_image?.maybe_cover_image_public_bucket_path
-      )
-    : "/images/avatars/default-pfp.png";
   const textChange = ({ target }: { target: any }) => {
     setText(target.value);
   };
   const [isGenerating, setIsGenerating] = useState(false);
   usePrefixedDocumentTitle("FakeYou. Deep Fake Text to Speech.");
-
-  const weightTypeInfo = useWeightTypeInfo(
-    selectedVoice?.weight_type || WeightType.NONE
-  );
-  const { label: weightType, color: weightTagColor } = weightTypeInfo;
 
   const searchChange =
     (setUpdate = true) =>
@@ -232,100 +212,10 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
                 </div>
               </div>
 
-              <div className="fy-weight-picker-preview" onClick={openModal}>
-                <WeightCoverImage
-                  {...{
-                    src: preview,
-                    height: isMobile ? 70 : 80,
-                    width: isMobile ? 70 : 80,
-                  }}
-                />
-                <div className="d-flex flex-column justify-content-center flex-grow-1">
-                  <h2 className="mb-1 fw-semibold d-flex gap-2 align-items-center fs-5 fy-weight-picker-preview-text">
-                    <div>{selectedVoice?.title || "No Voice Selected"}</div>
-
-                    {selectedVoice?.weight_type && (
-                      <CardBadge
-                        className={`d-none d-lg-flex py-1 fy-entity-type-${
-                          selectedVoice?.weight_type || ""
-                        }`}
-                        label={weightType || ""}
-                        small={true}
-                        color={weightTagColor || ""}
-                      />
-                    )}
-                  </h2>
-                  {selectedVoice ? (
-                    <span className="fs-7 d-flex gap-1 flex-column flex-lg-row">
-                      <div className="d-flex align-items-center">
-                        <Link
-                          className="fw-medium d-flex align-items-center"
-                          to={`/profile/${
-                            selectedVoice?.creator?.username || ""
-                          }`}
-                          onClick={e => e.stopPropagation()}
-                          style={{ gap: "6px" }}
-                        >
-                          <Gravatar
-                            size={20}
-                            noHeight={true}
-                            email_hash={selectedVoice?.creator?.gravatar_hash}
-                            avatarIndex={
-                              selectedVoice?.creator?.default_avatar
-                                ?.image_index || 0
-                            }
-                            backgroundIndex={
-                              selectedVoice?.creator?.default_avatar
-                                ?.color_index || 0
-                            }
-                          />
-                          {" " + selectedVoice?.creator?.display_name || ""}
-                        </Link>
-                        <CardBadge
-                          className={`ms-2 d-flex d-lg-none fy-entity-type-${
-                            selectedVoice?.weight_type || ""
-                          }`}
-                          label={weightType || ""}
-                          small={true}
-                          color={weightTagColor || ""}
-                        />
-                      </div>
-
-                      {/* <span className="opacity-25">|</span>
-                          <span>English</span> */}
-                      <div className="d-flex gap-1 align-items-center">
-                        <span className="d-none d-lg-block px-1 opacity-50">
-                          |
-                        </span>
-                        <Link
-                          to={`/weight/${selectedVoice.weight_token}`}
-                          className="fw-medium"
-                          onClick={e => e.stopPropagation()}
-                        >
-                          View voice details
-                          <FontAwesomeIcon
-                            icon={faArrowRight}
-                            className="ms-2"
-                          />
-                        </Link>
-                      </div>
-                    </span>
-                  ) : (
-                    <span className="fs-7 opacity-75">
-                      Click here to select a voice
-                    </span>
-                  )}
-                </div>
-                <div className="d-flex gap-2 align-items-center">
-                  <span className="fw-medium opacity-75 pe-1 d-none d-lg-block">
-                    {selectedVoice ? "Change voice" : "Select voice"}
-                  </span>
-                  <FontAwesomeIcon
-                    icon={faChevronRight}
-                    className="fs-5 me-1"
-                  />
-                </div>
-              </div>
+              <VoicePickerPreview
+                selectedVoice={selectedVoice}
+                openModal={openModal}
+              />
             </div>
 
             <div className="row">

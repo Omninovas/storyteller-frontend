@@ -2,21 +2,11 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { MediaBrowser } from "components/modals";
 import { CardBadge } from "components/entities";
-import {
-  Button,
-  Container,
-  Input,
-  Label,
-  Panel,
-  TextArea,
-  WeightCoverImage,
-} from "components/common";
+import { Button, Container, Input, Label, Panel } from "components/common";
 import { useDebounce, useInferenceJobs, useModal } from "hooks";
 import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faArrowRight,
-  faChevronRight,
   faDeleteLeft,
   faSearch,
   faWaveformLines,
@@ -27,20 +17,21 @@ import { FeaturedVoice } from "./FeaturedVoice";
 import { SessionTtsInferenceResultList } from "v2/view/_common/SessionTtsInferenceResultsList";
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 import {
-  GenerateTtsAudio,
-  GenerateTtsAudioRequest,
-  GenerateTtsAudioResponse,
-  GenerateTtsAudioIsOk,
-} from "@storyteller/components/src/api/tts/GenerateTtsAudio";
+  EnqueueVoiceConversion,
+  EnqueueVoiceConversionFrequencyMethod,
+  EnqueueVoiceConversionIsSuccess,
+  EnqueueVoiceConversionRequest,
+  EnqueueVoiceConversionResponse,
+} from "@storyteller/components/src/api/voice_conversion/EnqueueVoiceConversion";
 import { v4 as uuidv4 } from "uuid";
 import { WeightType } from "@storyteller/components/src/api/_common/enums";
 import useWeightTypeInfo from "hooks/useWeightTypeInfo";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { isMobile } from "react-device-detect";
-import { useTtsStore } from "hooks";
+import { useVcStore } from "hooks";
 import ExploreTts from "./ExploreTts";
 import { AITools } from "components/marketing";
-import { Gravatar } from "@storyteller/components/src/elements/Gravatar";
+import VoicePickerPreview from "./VoicePickerPreview";
 
 interface Props {
   sessionSubscriptionsWrapper: any;
@@ -51,7 +42,20 @@ export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
   const { modalState, open, close } = useModal();
   const [search, searchSet] = useState("");
   const [updated, updatedSet] = useState(false);
-  const { selectedVoice, setSelectedVoice, text, setText } = useTtsStore();
+  const {
+    selectedVoice,
+    setSelectedVoice,
+    mediaUploadToken,
+    setMediaUploadToken,
+    semitones,
+    setSemitones,
+    autoConvertF0,
+    setAutoConvertF0,
+  } = useVcStore();
+  const [maybeF0MethodOverride, setMaybeF0MethodOverride] =
+    useState<EnqueueVoiceConversionFrequencyMethod>(
+      EnqueueVoiceConversionFrequencyMethod.Rmvpe
+    );
   const bucketConfig = new BucketConfig();
   const preview = selectedVoice?.cover_image
     ?.maybe_cover_image_public_bucket_path
@@ -59,9 +63,7 @@ export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
         selectedVoice?.cover_image?.maybe_cover_image_public_bucket_path
       )
     : "/images/avatars/default-pfp.png";
-  const textChange = ({ target }: { target: any }) => {
-    setText(target.value);
-  };
+
   const [isGenerating, setIsGenerating] = useState(false);
   usePrefixedDocumentTitle("FakeYou. Deep Fake Text to Speech.");
 
@@ -117,29 +119,41 @@ export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
     "weight_x0c5a09bmndmyq05asj69k2nn",
   ];
 
-  const handleSpeak = async () => {
-    if (!selectedVoice || !text) return;
+  const handleConvert = async () => {
+    if (!selectedVoice || !mediaUploadToken) return;
 
     setIsGenerating(true);
 
-    const request: GenerateTtsAudioRequest = {
+    const request: EnqueueVoiceConversionRequest = {
       uuid_idempotency_token: uuidv4(),
-      tts_model_token: selectedVoice.weight_token,
-      inference_text: text,
+      voice_conversion_model_token: selectedVoice.weight_token,
+      source_media_upload_token: mediaUploadToken,
     };
 
+    if (semitones !== 0) {
+      request.transpose = semitones;
+    }
+
+    if (maybeF0MethodOverride !== undefined) {
+      request.override_f0_method = maybeF0MethodOverride;
+    }
+
+    if (autoConvertF0) {
+      request.auto_predict_f0 = true;
+    }
+
     try {
-      const response: GenerateTtsAudioResponse =
-        await GenerateTtsAudio(request);
-      if (GenerateTtsAudioIsOk(response)) {
-        console.log("TTS queued successfully:", response.inference_job_token);
+      const response: EnqueueVoiceConversionResponse =
+        await EnqueueVoiceConversion(request);
+      if (EnqueueVoiceConversionIsSuccess(response)) {
+        console.log("VC queued successfully:", response.inference_job_token);
         enqueueInferenceJob(
           response.inference_job_token,
           FrontendInferenceJobType.TextToSpeech
         );
         setIsGenerating(false);
       } else {
-        console.error("Error queuing TTS:", response.error);
+        console.error("Error queuing VC:", "failed to enqueue");
         setIsGenerating(false);
       }
     } catch (error) {
@@ -228,128 +242,28 @@ export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
                 </div>
               </div>
 
-              <div className="fy-weight-picker-preview" onClick={openModal}>
-                <WeightCoverImage
-                  {...{
-                    src: preview,
-                    height: isMobile ? 70 : 80,
-                    width: isMobile ? 70 : 80,
-                  }}
-                />
-                <div className="d-flex flex-column justify-content-center flex-grow-1">
-                  <h2 className="mb-1 fw-semibold d-flex gap-2 align-items-center fs-5 fy-weight-picker-preview-text">
-                    <div>{selectedVoice?.title || "No Voice Selected"}</div>
-
-                    {selectedVoice?.weight_type && (
-                      <CardBadge
-                        className={`d-none d-lg-flex py-1 fy-entity-type-${
-                          selectedVoice?.weight_type || ""
-                        }`}
-                        label={weightType || ""}
-                        small={true}
-                        color={weightTagColor || ""}
-                      />
-                    )}
-                  </h2>
-                  {selectedVoice ? (
-                    <span className="fs-7 d-flex gap-1 flex-column flex-lg-row">
-                      <div className="d-flex align-items-center">
-                        <Link
-                          className="fw-medium d-flex align-items-center"
-                          to={`/profile/${
-                            selectedVoice?.creator?.username || ""
-                          }`}
-                          onClick={e => e.stopPropagation()}
-                          style={{ gap: "6px" }}
-                        >
-                          <Gravatar
-                            size={20}
-                            noHeight={true}
-                            email_hash={selectedVoice?.creator?.gravatar_hash}
-                            avatarIndex={
-                              selectedVoice?.creator?.default_avatar
-                                ?.image_index || 0
-                            }
-                            backgroundIndex={
-                              selectedVoice?.creator?.default_avatar
-                                ?.color_index || 0
-                            }
-                          />
-                          {" " + selectedVoice?.creator?.display_name || ""}
-                        </Link>
-                        <CardBadge
-                          className={`ms-2 d-flex d-lg-none fy-entity-type-${
-                            selectedVoice?.weight_type || ""
-                          }`}
-                          label={weightType || ""}
-                          small={true}
-                          color={weightTagColor || ""}
-                        />
-                      </div>
-
-                      {/* <span className="opacity-25">|</span>
-                          <span>English</span> */}
-                      <div className="d-flex gap-1 align-items-center">
-                        <span className="d-none d-lg-block px-1 opacity-50">
-                          |
-                        </span>
-                        <Link
-                          to={`/weight/${selectedVoice.weight_token}`}
-                          className="fw-medium"
-                          onClick={e => e.stopPropagation()}
-                        >
-                          View voice details
-                          <FontAwesomeIcon
-                            icon={faArrowRight}
-                            className="ms-2"
-                          />
-                        </Link>
-                      </div>
-                    </span>
-                  ) : (
-                    <span className="fs-7 opacity-75">
-                      Click here to select a voice
-                    </span>
-                  )}
-                </div>
-                <div className="d-flex gap-2 align-items-center">
-                  <span className="fw-medium opacity-75 pe-1 d-none d-lg-block">
-                    {selectedVoice ? "Change voice" : "Select voice"}
-                  </span>
-                  <FontAwesomeIcon
-                    icon={faChevronRight}
-                    className="fs-5 me-1"
-                  />
-                </div>
-              </div>
+              <VoicePickerPreview
+                selectedVoice={selectedVoice}
+                openModal={openModal}
+              />
             </div>
 
             <div className="row">
               <div className="d-flex flex-column gap-3 col-12 col-lg-6">
-                <TextArea
-                  autoFocus={selectedVoice ? true : false}
-                  label="Enter Text"
-                  onChange={textChange}
-                  value={text}
-                  rows={isMobile ? 5 : 13}
-                  placeholder={`Enter the text you want ${
-                    selectedVoice ? selectedVoice.title : "your character"
-                  } to say...`}
-                  resize={false}
-                />
+                <div>Table</div>
                 <div className="d-flex justify-content-end gap-2">
                   <Button
                     icon={faDeleteLeft}
                     label="Clear"
-                    disabled={!text}
+                    disabled={!mediaUploadToken}
                     variant="secondary"
-                    onClick={() => setText("")}
+                    onClick={() => {}}
                   />
                   <Button
                     icon={faWaveformLines}
-                    label="Speak"
-                    onClick={handleSpeak}
-                    disabled={!selectedVoice || !text}
+                    label="Convert"
+                    onClick={handleConvert}
+                    disabled={!selectedVoice || !mediaUploadToken}
                     isLoading={isGenerating}
                   />
                 </div>
