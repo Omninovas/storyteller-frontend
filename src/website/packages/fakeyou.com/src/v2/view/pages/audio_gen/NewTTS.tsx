@@ -70,6 +70,7 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
     emptyContent: <ExploreTts onResultSelect={handleResultSelect} />,
     showFilters: false,
     showPagination: false,
+    searchFilter: "text_to_speech",
   };
 
   useDebounce({
@@ -101,7 +102,9 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
     "weight_6jvgbqkzschw55qdg7exnx7zx",
   ];
 
-  const handleSpeak = async () => {
+  const handleSpeak = async (ev: React.FormEvent<HTMLFormElement>) => {
+    ev.preventDefault();
+
     if (!selectedVoice || !text) return;
 
     setIsGenerating(true);
@@ -136,70 +139,71 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
     <>
       <Container type="panel" className="mt-3 mt-lg-5">
         <Panel padding={true}>
-          <h1 className="fw-bold fs-1 mb-0">Text to Speech</h1>
-          <p className="mb-4 opacity-75 fw-medium">
-            Make your favorite characters speak!
-          </p>
+          <form onSubmit={handleSpeak}>
+            <h1 className="fw-bold fs-1 mb-0">Text to Speech</h1>
+            <p className="mb-4 opacity-75 fw-medium">
+              Make your favorite characters speak!
+            </p>
 
-          <div className="d-flex flex-column gap-3">
-            <div className="fy-featured-voices-section d-none d-lg-block">
-              <h5 className="fw-bold">Featured Voices</h5>
-              <div className="row g-3">
-                {featuredVoiceTokens.map(token => (
-                  <FeaturedVoice
-                    key={token}
-                    token={token}
-                    onClick={setSelectedVoice}
-                  />
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <Label label="Search for a Voice" />
-              <div className="position-relative">
-                <Input
-                  autoFocus={isMobile ? false : selectedVoice ? false : true}
-                  icon={faSearch}
-                  placeholder={"Search from 3500+ voices"}
-                  onChange={searchChange()}
-                  value={search}
-                />
-                {search && (
-                  <FontAwesomeIcon
-                    icon={faXmark}
-                    className="position-absolute opacity-75 fs-5"
-                    style={{
-                      right: "1rem",
-                      top: "50%",
-                      transform: "translateY(-50%)",
-                      cursor: "pointer",
-                    }}
-                    onClick={() => searchSet("")}
-                  />
-                )}
-              </div>
-            </div>
-
-            <div>
-              <div className="d-flex align-items-center">
-                {!selectedVoice && (
-                  <div className="mb-2">
-                    <div className="focus-point" />
-                  </div>
-                )}
-
-                <div className="d-flex gap-2 align-items-center w-100">
-                  <div className="flex-grow-1">
-                    <Label
-                      label={`${
-                        selectedVoice ? "Selected Voice" : "Select a Voice"
-                      }`}
+            <div className="d-flex flex-column gap-3">
+              <div className="fy-featured-voices-section d-none d-lg-block">
+                <h5 className="fw-bold">Featured Voices</h5>
+                <div className="row g-3">
+                  {featuredVoiceTokens.map(token => (
+                    <FeaturedVoice
+                      key={token}
+                      token={token}
+                      onClick={setSelectedVoice}
                     />
-                  </div>
+                  ))}
+                </div>
+              </div>
 
-                  {/* Commented out notify voice improvement for now */}
-                  {/* <div className="d-flex gap-2">
+              <div>
+                <Label label="Search for a Voice" />
+                <div className="position-relative">
+                  <Input
+                    autoFocus={isMobile ? false : selectedVoice ? false : true}
+                    icon={faSearch}
+                    placeholder={"Search from 3500+ voices"}
+                    onChange={searchChange()}
+                    value={search}
+                  />
+                  {search && (
+                    <FontAwesomeIcon
+                      icon={faXmark}
+                      className="position-absolute opacity-75 fs-5"
+                      style={{
+                        right: "1rem",
+                        top: "50%",
+                        transform: "translateY(-50%)",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => searchSet("")}
+                    />
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <div className="d-flex align-items-center">
+                  {!selectedVoice && (
+                    <div className="mb-2">
+                      <div className="focus-point" />
+                    </div>
+                  )}
+
+                  <div className="d-flex gap-2 align-items-center w-100">
+                    <div className="flex-grow-1">
+                      <Label
+                        label={`${
+                          selectedVoice ? "Selected Voice" : "Select a Voice"
+                        }`}
+                      />
+                    </div>
+
+                    {/* Commented out notify voice improvement for now */}
+                    {/* <div className="d-flex gap-2">
                     {selectedVoice && (
                       <Button
                         icon={faBell}
@@ -209,57 +213,60 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
                       />
                     )}
                   </div> */}
+                  </div>
                 </div>
-              </div>
 
-              <VoicePickerPreview
-                selectedVoice={selectedVoice}
-                openModal={openModal}
-              />
-            </div>
-
-            <div className="row">
-              <div className="d-flex flex-column gap-3 col-12 col-lg-6">
-                <TextArea
-                  autoFocus={selectedVoice ? true : false}
-                  label="Enter Text"
-                  onChange={textChange}
-                  value={text}
-                  rows={isMobile ? 5 : 13}
-                  placeholder={`Enter the text you want ${
-                    selectedVoice ? selectedVoice.title : "your character"
-                  } to say...`}
-                  resize={false}
+                <VoicePickerPreview
+                  selectedVoice={selectedVoice}
+                  openModal={openModal}
                 />
-                <div className="d-flex justify-content-end gap-2">
-                  <Button
-                    icon={faDeleteLeft}
-                    label="Clear"
-                    disabled={!text}
-                    variant="secondary"
-                    onClick={() => setText("")}
-                  />
-                  <Button
-                    icon={faWaveformLines}
-                    label="Speak"
-                    onClick={handleSpeak}
-                    disabled={!selectedVoice || !text}
-                    isLoading={isGenerating}
-                  />
-                </div>
               </div>
-              <div className="col-12 col-lg-6">
-                <div className="d-flex flex-column">
-                  <Label label="Output" />
-                  <div className="d-flex flex-column session-tts-section">
-                    <SessionTtsInferenceResultList
-                      sessionSubscriptionsWrapper={sessionSubscriptionsWrapper}
+
+              <div className="row">
+                <div className="d-flex flex-column gap-3 col-12 col-lg-6">
+                  <TextArea
+                    autoFocus={selectedVoice ? true : false}
+                    label="Enter Text"
+                    onChange={textChange}
+                    value={text}
+                    rows={isMobile ? 5 : 13}
+                    placeholder={`Enter the text you want ${
+                      selectedVoice ? selectedVoice.title : "your character"
+                    } to say...`}
+                    resize={false}
+                  />
+                  <div className="d-flex justify-content-end gap-2">
+                    <Button
+                      icon={faDeleteLeft}
+                      label="Clear"
+                      disabled={!text}
+                      variant="secondary"
+                      onClick={() => setText("")}
                     />
+                    <Button
+                      icon={faWaveformLines}
+                      label="Speak"
+                      type="submit"
+                      disabled={!selectedVoice || !text}
+                      isLoading={isGenerating}
+                    />
+                  </div>
+                </div>
+                <div className="col-12 col-lg-6">
+                  <div className="d-flex flex-column">
+                    <Label label="Output" />
+                    <div className="d-flex flex-column session-tts-section">
+                      <SessionTtsInferenceResultList
+                        sessionSubscriptionsWrapper={
+                          sessionSubscriptionsWrapper
+                        }
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          </form>
         </Panel>
       </Container>
 
