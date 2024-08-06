@@ -1410,6 +1410,14 @@ styles with important tags:
         background-color: lighten($panel, 6%);
         cursor: pointer;
       }
+
+      &.empty-zone {
+        height: 323px;
+
+        @media (max-width: 768px) {
+          height: 100px;
+        }
+      }
     }
 
     .upload-zone-drag {
@@ -1826,7 +1834,7 @@ textarea {
     }
 
     .session-vc-section {
-      height: 518px;
+      height: 511px;
     }
 
     .session-tts-section::-webkit-scrollbar {

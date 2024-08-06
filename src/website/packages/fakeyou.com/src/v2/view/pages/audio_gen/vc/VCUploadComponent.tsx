@@ -111,7 +111,9 @@ function VCUploadComponent(props: Props) {
         maxSize={50}
         children={
           <div
-            className="panel panel-inner upload-zone d-flex align-items-center justify-content-center p-5"
+            className={`panel panel-inner upload-zone d-flex align-items-center justify-content-center p-4 ${
+              !file ? "empty-zone" : ""
+            }`}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
           >
