@@ -69,7 +69,9 @@ export default function TopNav({
   );
   const isOnWelcomePage = window.location.pathname === "/welcome";
   const isOnTtsPage = window.location.pathname.includes("/tts");
-  const isOnVcPage = window.location.pathname.includes("/voice-conversion");
+  const isOnVcPage =
+    window.location.pathname.includes("/voice-conversion") ||
+    window.location.pathname.includes("/dev-vc");
 
   const { open } = useModal();
   const openModal = () =>
@@ -485,7 +487,8 @@ export default function TopNav({
                     !isOnLoginPage &&
                     !isOnSignUpPage &&
                     !isOnStudioPage &&
-                    !isOnTtsPage) ||
+                    !isOnTtsPage &&
+                    !isOnVcPage) ||
                   (loggedIn &&
                     !isOnLoginPage &&
                     !isOnSignUpPage &&

@@ -66,7 +66,7 @@ export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
   const [formIsCleared, setFormIsCleared] = useState(false);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [isRecordingAudio, setIsRecordingAudio] = useState(false);
-  usePrefixedDocumentTitle("Voice to Voice Conversion");
+  usePrefixedDocumentTitle("AI Voice Conversion");
 
   const searchChange =
     (setUpdate = true) =>
@@ -114,10 +114,10 @@ export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
     "weight_ycxe10b37a04wn5gen9srm86q",
     "weight_r0f26jm0g4bsbawhdh3zk7d04",
     "weight_x0c5a09bmndmyq05asj69k2nn",
-    "",
-    "",
-    "",
-    "",
+    "weight_cspd7e4wpjnrv1ygsa19b0gff",
+    "weight_a232w8k710gr4vgsptxy8bj3b",
+    "weight_zmrhs5j5d8qm4kantkmc6w945",
+    "weight_z7j14hz7dcvsg9n26dq9ft9eg",
   ];
 
   const handlePitchMethodChange = (value: any) => {
