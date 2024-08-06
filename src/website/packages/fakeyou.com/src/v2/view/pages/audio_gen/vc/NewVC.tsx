@@ -2,53 +2,71 @@ import React, { useState } from "react";
 import { MediaBrowser } from "components/modals";
 import {
   Button,
+  Checkbox,
   Container,
   Input,
   Label,
   Panel,
-  TextArea,
 } from "components/common";
 import { useDebounce, useInferenceJobs, useModal } from "hooks";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faDeleteLeft,
   faSearch,
   faWaveformLines,
   faXmark,
 } from "@fortawesome/pro-solid-svg-icons";
-import "./AudioGen.scss";
-import { FeaturedVoice } from "./FeaturedVoice";
-import { SessionTtsInferenceResultList } from "v2/view/_common/SessionTtsInferenceResultsList";
+import "../AudioGen.scss";
+import { FeaturedVoice } from "../FeaturedVoice";
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 import {
-  GenerateTtsAudio,
-  GenerateTtsAudioRequest,
-  GenerateTtsAudioResponse,
-  GenerateTtsAudioIsOk,
-} from "@storyteller/components/src/api/tts/GenerateTtsAudio";
+  EnqueueVoiceConversion,
+  EnqueueVoiceConversionIsSuccess,
+  EnqueueVoiceConversionRequest,
+  EnqueueVoiceConversionResponse,
+} from "@storyteller/components/src/api/voice_conversion/EnqueueVoiceConversion";
 import { v4 as uuidv4 } from "uuid";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { isMobile } from "react-device-detect";
-import { useTtsStore } from "hooks";
-import ExploreTts from "./ExploreTts";
+import { useVcStore } from "hooks";
+import ExploreTts from "../ExploreTts";
 import { AITools } from "components/marketing";
-import VoicePickerPreview from "./VoicePickerPreview";
+import VoicePickerPreview from "../VoicePickerPreview";
+import VCRecordComponent from "./VCRecordComponent";
+import VCUploadComponent from "./VCUploadComponent";
+import VCPitchShiftComponent from "./VCPitchShiftComponent";
+import VCPitchEstimateMethodComponent from "./VCPitchEstimateMethodComponent";
+import { SessionVoiceConversionResultsList } from "v2/view/_common/SessionVoiceConversionResultsList";
 
 interface Props {
   sessionSubscriptionsWrapper: any;
 }
 
-export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
+export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
   const { enqueueInferenceJob } = useInferenceJobs();
   const { modalState, open, close } = useModal();
   const [search, searchSet] = useState("");
   const [updated, updatedSet] = useState(false);
-  const { selectedVoice, setSelectedVoice, text, setText } = useTtsStore();
-  const textChange = ({ target }: { target: any }) => {
-    setText(target.value);
-  };
+  const {
+    selectedVoice,
+    setSelectedVoice,
+    mediaUploadToken,
+    setMediaUploadToken,
+    semitones,
+    setSemitones,
+    autoConvertF0,
+    setAutoConvertF0,
+    maybeF0MethodOverride,
+    setMaybeF0MethodOverride,
+    hasUploadedFile,
+    setHasUploadedFile,
+    hasRecordedFile,
+    setHasRecordedFile,
+  } = useVcStore();
   const [isGenerating, setIsGenerating] = useState(false);
-  usePrefixedDocumentTitle("FakeYou. Deep Fake Text to Speech.");
+  const [formIsCleared, setFormIsCleared] = useState(false);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [isRecordingAudio, setIsRecordingAudio] = useState(false);
+  usePrefixedDocumentTitle("Voice to Voice Conversion");
 
   const searchChange =
     (setUpdate = true) =>
@@ -70,7 +88,7 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
     emptyContent: <ExploreTts onResultSelect={handleResultSelect} />,
     showFilters: false,
     showPagination: false,
-    searchFilter: "text_to_speech",
+    searchFilter: "voice_conversion",
   };
 
   useDebounce({
@@ -92,41 +110,66 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
   };
 
   const featuredVoiceTokens = [
-    "weight_31ewdsvev9bttgb4eg7zy7mj5",
-    "weight_b8rncypy7gw6nb0wthnwe2kk4",
-    "weight_3k28fws0v6r1ke3p0w0vw48gm",
-    "weight_0f762jdzgsy1dhpb86qxy4ssm",
-    "weight_tq6pwerrbr4mvbjmtyhbsqe6t",
-    "weight_2qbzp2nmrbbsxrxq7m53y4zan",
-    "weight_msq6440ch8hj862nz5y255n8j",
-    "weight_6jvgbqkzschw55qdg7exnx7zx",
+    "weight_aaq74t6as5wgqvgqwheesv191",
+    "weight_ycxe10b37a04wn5gen9srm86q",
+    "weight_r0f26jm0g4bsbawhdh3zk7d04",
+    "weight_x0c5a09bmndmyq05asj69k2nn",
+    "",
+    "",
+    "",
+    "",
   ];
 
-  const handleSpeak = async (ev: React.FormEvent<HTMLFormElement>) => {
+  const handlePitchMethodChange = (value: any) => {
+    setMaybeF0MethodOverride(value);
+  };
+
+  const handlePitchChange = (value: any) => {
+    setSemitones(value);
+  };
+
+  const handleAutoF0Change = (ev: React.FormEvent<HTMLInputElement>) => {
+    const value = (ev.target as HTMLInputElement).checked;
+    setAutoConvertF0(value);
+  };
+
+  const handleConvert = async (ev: React.FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
 
-    if (!selectedVoice || !text) return;
+    if (!selectedVoice || !mediaUploadToken) return;
 
     setIsGenerating(true);
 
-    const request: GenerateTtsAudioRequest = {
+    const request: EnqueueVoiceConversionRequest = {
       uuid_idempotency_token: uuidv4(),
-      tts_model_token: selectedVoice.weight_token,
-      inference_text: text,
+      voice_conversion_model_token: selectedVoice.weight_token,
+      source_media_upload_token: mediaUploadToken,
     };
 
+    if (semitones !== 0) {
+      request.transpose = semitones;
+    }
+
+    if (maybeF0MethodOverride !== undefined) {
+      request.override_f0_method = maybeF0MethodOverride;
+    }
+
+    if (autoConvertF0) {
+      request.auto_predict_f0 = true;
+    }
+
     try {
-      const response: GenerateTtsAudioResponse =
-        await GenerateTtsAudio(request);
-      if (GenerateTtsAudioIsOk(response)) {
-        console.log("TTS queued successfully:", response.inference_job_token);
+      const response: EnqueueVoiceConversionResponse =
+        await EnqueueVoiceConversion(request);
+      if (EnqueueVoiceConversionIsSuccess(response)) {
+        console.log("VC queued successfully:", response.inference_job_token);
         enqueueInferenceJob(
           response.inference_job_token,
           FrontendInferenceJobType.TextToSpeech
         );
         setIsGenerating(false);
       } else {
-        console.error("Error queuing TTS:", response.error);
+        console.error("Error queuing VC:", "failed to enqueue");
         setIsGenerating(false);
       }
     } catch (error) {
@@ -139,10 +182,10 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
     <>
       <Container type="panel" className="mt-3 mt-lg-5">
         <Panel padding={true}>
-          <form onSubmit={handleSpeak}>
-            <h1 className="fw-bold fs-1 mb-0">Text to Speech</h1>
+          <form onSubmit={handleConvert}>
+            <h1 className="fw-bold fs-1 mb-0">Voice to Voice</h1>
             <p className="mb-4 opacity-75 fw-medium">
-              Make your favorite characters speak!
+              Transform one person's voice into another’s.
             </p>
 
             <div className="d-flex flex-column gap-3">
@@ -224,30 +267,75 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
 
               <div className="row">
                 <div className="d-flex flex-column gap-3 col-12 col-lg-6">
-                  <TextArea
-                    autoFocus={selectedVoice ? true : false}
-                    label="Enter Text"
-                    onChange={textChange}
-                    value={text}
-                    rows={isMobile ? 5 : 13}
-                    placeholder={`Enter the text you want ${
-                      selectedVoice ? selectedVoice.title : "your character"
-                    } to say...`}
-                    resize={false}
-                  />
-                  <div className="d-flex justify-content-end gap-2">
-                    <Button
-                      icon={faDeleteLeft}
-                      label="Clear"
-                      disabled={!text}
-                      variant="secondary"
-                      onClick={() => setText("")}
-                    />
+                  <div>
+                    <Label label="Audio Input" />
+                    <div className="d-flex flex-column gap-3">
+                      {!hasUploadedFile && (
+                        <div>
+                          <VCRecordComponent
+                            setMediaUploadToken={setMediaUploadToken}
+                            formIsCleared={formIsCleared}
+                            setFormIsCleared={setFormIsCleared}
+                            setHasRecordedFile={setHasRecordedFile}
+                            hasRecordedFile={hasRecordedFile}
+                            setIsRecordingAudio={setIsRecordingAudio}
+                          />
+                        </div>
+                      )}
+
+                      {!hasUploadedFile && !hasRecordedFile && (
+                        <div className="d-flex gap-3 align-items-center">
+                          <hr className="w-100" />
+                          <span className="opacity-75 fw-medium">OR</span>
+                          <hr className="w-100" />
+                        </div>
+                      )}
+                      {!hasRecordedFile && (
+                        <div>
+                          <div className="upload-component">
+                            <VCUploadComponent
+                              setMediaUploadToken={setMediaUploadToken}
+                              formIsCleared={formIsCleared}
+                              setFormIsCleared={setFormIsCleared}
+                              setHasUploadedFile={setHasUploadedFile}
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {(hasUploadedFile || hasRecordedFile) && (
+                    <div>
+                      <Label label="Pitch Control" />
+                      <div className="d-flex flex-column gap-3">
+                        <VCPitchEstimateMethodComponent
+                          pitchMethod={maybeF0MethodOverride}
+                          onMethodChange={handlePitchMethodChange}
+                        />
+                        <VCPitchShiftComponent
+                          min={-36}
+                          max={36}
+                          step={1}
+                          value={semitones}
+                          onPitchChange={handlePitchChange}
+                        />
+                        <Checkbox
+                          label="Auto F0 (off for singing, on for speech)"
+                          className="mb-0 fs-7"
+                          onChange={handleAutoF0Change}
+                          checked={autoConvertF0}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="d-flex justify-content-end">
                     <Button
                       icon={faWaveformLines}
-                      label="Speak"
+                      label="Convert"
                       type="submit"
-                      disabled={!selectedVoice || !text}
+                      disabled={!selectedVoice || !mediaUploadToken}
                       isLoading={isGenerating}
                     />
                   </div>
@@ -255,8 +343,8 @@ export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
                 <div className="col-12 col-lg-6">
                   <div className="d-flex flex-column">
                     <Label label="Output" />
-                    <div className="d-flex flex-column session-tts-section">
-                      <SessionTtsInferenceResultList
+                    <div className="d-flex flex-column session-vc-section">
+                      <SessionVoiceConversionResultsList
                         sessionSubscriptionsWrapper={
                           sessionSubscriptionsWrapper
                         }

@@ -15,6 +15,10 @@ interface VcStoreState {
   ) => void;
   mediaUploadToken: string | undefined;
   setMediaUploadToken: (token: string | undefined) => void;
+  hasUploadedFile: boolean;
+  setHasUploadedFile: (value: boolean) => void;
+  hasRecordedFile: boolean;
+  setHasRecordedFile: (value: boolean) => void;
 }
 
 const useVcStore = create<VcStoreState>(set => ({
@@ -28,6 +32,10 @@ const useVcStore = create<VcStoreState>(set => ({
   setMaybeF0MethodOverride: method => set({ maybeF0MethodOverride: method }),
   mediaUploadToken: undefined,
   setMediaUploadToken: token => set({ mediaUploadToken: token }),
+  hasUploadedFile: false,
+  setHasUploadedFile: value => set({ hasUploadedFile: value }),
+  hasRecordedFile: false,
+  setHasRecordedFile: value => set({ hasRecordedFile: value }),
 }));
 
 export default useVcStore;

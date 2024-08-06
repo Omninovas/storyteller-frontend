@@ -1,6 +1,13 @@
 import React, { useState } from "react";
 import { MediaBrowser } from "components/modals";
-import { Button, Container, Input, Label, Panel } from "components/common";
+import {
+  Button,
+  Container,
+  Input,
+  Label,
+  Panel,
+  TextArea,
+} from "components/common";
 import { useDebounce, useInferenceJobs, useModal } from "hooks";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -9,47 +16,37 @@ import {
   faWaveformLines,
   faXmark,
 } from "@fortawesome/pro-solid-svg-icons";
-import "./AudioGen.scss";
-import { FeaturedVoice } from "./FeaturedVoice";
+import "../AudioGen.scss";
+import { FeaturedVoice } from "../FeaturedVoice";
 import { SessionTtsInferenceResultList } from "v2/view/_common/SessionTtsInferenceResultsList";
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 import {
-  EnqueueVoiceConversion,
-  EnqueueVoiceConversionIsSuccess,
-  EnqueueVoiceConversionRequest,
-  EnqueueVoiceConversionResponse,
-} from "@storyteller/components/src/api/voice_conversion/EnqueueVoiceConversion";
+  GenerateTtsAudio,
+  GenerateTtsAudioRequest,
+  GenerateTtsAudioResponse,
+  GenerateTtsAudioIsOk,
+} from "@storyteller/components/src/api/tts/GenerateTtsAudio";
 import { v4 as uuidv4 } from "uuid";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { isMobile } from "react-device-detect";
-import { useVcStore } from "hooks";
-import ExploreTts from "./ExploreTts";
+import { useTtsStore } from "hooks";
+import ExploreTts from "../ExploreTts";
 import { AITools } from "components/marketing";
-import VoicePickerPreview from "./VoicePickerPreview";
-import UploadComponent from "../vc/vc_model_list/components/UploadComponent";
-import PitchEstimateMethodComponent from "../vc/vc_model_list/components/PitchEstimateMethodComponent";
+import VoicePickerPreview from "../VoicePickerPreview";
 
 interface Props {
   sessionSubscriptionsWrapper: any;
 }
 
-export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
+export default function NewTTS({ sessionSubscriptionsWrapper }: Props) {
   const { enqueueInferenceJob } = useInferenceJobs();
   const { modalState, open, close } = useModal();
   const [search, searchSet] = useState("");
   const [updated, updatedSet] = useState(false);
-  const {
-    selectedVoice,
-    setSelectedVoice,
-    mediaUploadToken,
-    setMediaUploadToken,
-    semitones,
-    setSemitones,
-    autoConvertF0,
-    setAutoConvertF0,
-    maybeF0MethodOverride,
-    setMaybeF0MethodOverride,
-  } = useVcStore();
+  const { selectedVoice, setSelectedVoice, text, setText } = useTtsStore();
+  const textChange = ({ target }: { target: any }) => {
+    setText(target.value);
+  };
   const [isGenerating, setIsGenerating] = useState(false);
   usePrefixedDocumentTitle("FakeYou. Deep Fake Text to Speech.");
 
@@ -73,7 +70,7 @@ export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
     emptyContent: <ExploreTts onResultSelect={handleResultSelect} />,
     showFilters: false,
     showPagination: false,
-    searchFilter: "voice_conversion",
+    searchFilter: "text_to_speech",
   };
 
   useDebounce({
@@ -95,61 +92,41 @@ export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
   };
 
   const featuredVoiceTokens = [
-    "weight_aaq74t6as5wgqvgqwheesv191",
-    "weight_ycxe10b37a04wn5gen9srm86q",
-    "weight_r0f26jm0g4bsbawhdh3zk7d04",
-    "weight_x0c5a09bmndmyq05asj69k2nn",
-    "",
-    "",
-    "",
-    "",
+    "weight_31ewdsvev9bttgb4eg7zy7mj5",
+    "weight_b8rncypy7gw6nb0wthnwe2kk4",
+    "weight_3k28fws0v6r1ke3p0w0vw48gm",
+    "weight_0f762jdzgsy1dhpb86qxy4ssm",
+    "weight_tq6pwerrbr4mvbjmtyhbsqe6t",
+    "weight_2qbzp2nmrbbsxrxq7m53y4zan",
+    "weight_msq6440ch8hj862nz5y255n8j",
+    "weight_6jvgbqkzschw55qdg7exnx7zx",
   ];
 
-  const handlePitchMethodChange = (value: any) => {
-    setMaybeF0MethodOverride(value);
-  };
-
-  const handlePitchChange = (value: any) => {
-    setSemitones(value);
-  };
-
-  const handleConvert = async (ev: React.FormEvent<HTMLFormElement>) => {
+  const handleSpeak = async (ev: React.FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
 
-    if (!selectedVoice || !mediaUploadToken) return;
+    if (!selectedVoice || !text) return;
 
     setIsGenerating(true);
 
-    const request: EnqueueVoiceConversionRequest = {
+    const request: GenerateTtsAudioRequest = {
       uuid_idempotency_token: uuidv4(),
-      voice_conversion_model_token: selectedVoice.weight_token,
-      source_media_upload_token: mediaUploadToken,
+      tts_model_token: selectedVoice.weight_token,
+      inference_text: text,
     };
 
-    if (semitones !== 0) {
-      request.transpose = semitones;
-    }
-
-    if (maybeF0MethodOverride !== undefined) {
-      request.override_f0_method = maybeF0MethodOverride;
-    }
-
-    if (autoConvertF0) {
-      request.auto_predict_f0 = true;
-    }
-
     try {
-      const response: EnqueueVoiceConversionResponse =
-        await EnqueueVoiceConversion(request);
-      if (EnqueueVoiceConversionIsSuccess(response)) {
-        console.log("VC queued successfully:", response.inference_job_token);
+      const response: GenerateTtsAudioResponse =
+        await GenerateTtsAudio(request);
+      if (GenerateTtsAudioIsOk(response)) {
+        console.log("TTS queued successfully:", response.inference_job_token);
         enqueueInferenceJob(
           response.inference_job_token,
           FrontendInferenceJobType.TextToSpeech
         );
         setIsGenerating(false);
       } else {
-        console.error("Error queuing VC:", "failed to enqueue");
+        console.error("Error queuing TTS:", response.error);
         setIsGenerating(false);
       }
     } catch (error) {
@@ -162,10 +139,10 @@ export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
     <>
       <Container type="panel" className="mt-3 mt-lg-5">
         <Panel padding={true}>
-          <form onSubmit={handleConvert}>
-            <h1 className="fw-bold fs-1 mb-0">Voice to Voice</h1>
+          <form onSubmit={handleSpeak}>
+            <h1 className="fw-bold fs-1 mb-0">Text to Speech</h1>
             <p className="mb-4 opacity-75 fw-medium">
-              Transform one person's voice into another’s.
+              Make your favorite characters speak!
             </p>
 
             <div className="d-flex flex-column gap-3">
@@ -247,19 +224,30 @@ export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
 
               <div className="row">
                 <div className="d-flex flex-column gap-3 col-12 col-lg-6">
+                  <TextArea
+                    autoFocus={selectedVoice ? true : false}
+                    label="Enter Text"
+                    onChange={textChange}
+                    value={text}
+                    rows={isMobile ? 5 : 13}
+                    placeholder={`Enter the text you want ${
+                      selectedVoice ? selectedVoice.title : "your character"
+                    } to say...`}
+                    resize={false}
+                  />
                   <div className="d-flex justify-content-end gap-2">
                     <Button
                       icon={faDeleteLeft}
                       label="Clear"
-                      disabled={!mediaUploadToken}
+                      disabled={!text}
                       variant="secondary"
-                      onClick={() => {}}
+                      onClick={() => setText("")}
                     />
                     <Button
                       icon={faWaveformLines}
-                      label="Convert"
+                      label="Speak"
                       type="submit"
-                      disabled={!selectedVoice || !mediaUploadToken}
+                      disabled={!selectedVoice || !text}
                       isLoading={isGenerating}
                     />
                   </div>
