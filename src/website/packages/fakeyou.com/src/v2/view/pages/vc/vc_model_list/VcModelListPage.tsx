@@ -34,8 +34,6 @@ import { useInferenceJobs, useLocalize } from "hooks";
 import PageHeaderWithImage from "components/layout/PageHeaderWithImage";
 import { Container, Panel } from "components/common";
 import { faWaveformLines } from "@fortawesome/pro-solid-svg-icons";
-import MentionsSection from "components/common/MentionsSection";
-import StorytellerStudioCTA from "components/common/StorytellerStudioCTA";
 import { AITools } from "components/marketing";
 
 interface Props {
