@@ -1,10 +1,7 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import { MediaBrowser } from "components/modals";
-import { CardBadge } from "components/entities";
 import { Button, Container, Input, Label, Panel } from "components/common";
 import { useDebounce, useInferenceJobs, useModal } from "hooks";
-import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faDeleteLeft,
@@ -18,14 +15,11 @@ import { SessionTtsInferenceResultList } from "v2/view/_common/SessionTtsInferen
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 import {
   EnqueueVoiceConversion,
-  EnqueueVoiceConversionFrequencyMethod,
   EnqueueVoiceConversionIsSuccess,
   EnqueueVoiceConversionRequest,
   EnqueueVoiceConversionResponse,
 } from "@storyteller/components/src/api/voice_conversion/EnqueueVoiceConversion";
 import { v4 as uuidv4 } from "uuid";
-import { WeightType } from "@storyteller/components/src/api/_common/enums";
-import useWeightTypeInfo from "hooks/useWeightTypeInfo";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { isMobile } from "react-device-detect";
 import { useVcStore } from "hooks";
@@ -51,26 +45,11 @@ export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
     setSemitones,
     autoConvertF0,
     setAutoConvertF0,
+    maybeF0MethodOverride,
+    setMaybeF0MethodOverride,
   } = useVcStore();
-  const [maybeF0MethodOverride, setMaybeF0MethodOverride] =
-    useState<EnqueueVoiceConversionFrequencyMethod>(
-      EnqueueVoiceConversionFrequencyMethod.Rmvpe
-    );
-  const bucketConfig = new BucketConfig();
-  const preview = selectedVoice?.cover_image
-    ?.maybe_cover_image_public_bucket_path
-    ? bucketConfig.getCdnUrl(
-        selectedVoice?.cover_image?.maybe_cover_image_public_bucket_path
-      )
-    : "/images/avatars/default-pfp.png";
-
   const [isGenerating, setIsGenerating] = useState(false);
   usePrefixedDocumentTitle("FakeYou. Deep Fake Text to Speech.");
-
-  const weightTypeInfo = useWeightTypeInfo(
-    selectedVoice?.weight_type || WeightType.NONE
-  );
-  const { label: weightType, color: weightTagColor } = weightTypeInfo;
 
   const searchChange =
     (setUpdate = true) =>
@@ -92,6 +71,7 @@ export default function NewVC({ sessionSubscriptionsWrapper }: Props) {
     emptyContent: <ExploreTts onResultSelect={handleResultSelect} />,
     showFilters: false,
     showPagination: false,
+    searchFilter: "voice_conversion",
   };
 
   useDebounce({

@@ -49,19 +49,21 @@ const VoicePickerPreview: React.FC<VoicePickerPreviewProps> = ({
         <h2 className="mb-1 fw-semibold d-flex gap-2 align-items-center fs-5 fy-weight-picker-preview-text">
           <div>{selectedVoice?.title || "No Voice Selected"}</div>
           {selectedVoice?.weight_type && (
-            <CardBadge
-              className={`d-none d-lg-flex py-1 fy-entity-type-${
-                selectedVoice?.weight_type || ""
-              }`}
-              label={weightType || ""}
-              small={true}
-              color={weightTagColor || ""}
-            />
+            <>
+              <CardBadge
+                className={`d-none d-lg-flex py-1 fy-entity-type-${
+                  selectedVoice?.weight_type || ""
+                }`}
+                label={weightType || ""}
+                small={true}
+                color={weightTagColor || ""}
+              />
+              <span className="d-none d-lg-flex align-items-center gap-1 fs-7 opacity-75">
+                <FontAwesomeIcon icon={faThumbsUp} />
+                {selectedVoice?.stats?.positive_rating_count}
+              </span>
+            </>
           )}
-          <span className="d-flex align-items-center gap-1 fs-7 opacity-75">
-            <FontAwesomeIcon icon={faThumbsUp} />
-            {selectedVoice?.stats?.positive_rating_count}
-          </span>
         </h2>
         {selectedVoice ? (
           <span className="fs-7 d-flex gap-1 flex-column flex-lg-row">
@@ -93,6 +95,10 @@ const VoicePickerPreview: React.FC<VoicePickerPreviewProps> = ({
                 small={true}
                 color={weightTagColor || ""}
               />
+              <span className="ms-2 d-flex d-lg-none align-items-center gap-1 fs-7 opacity-75">
+                <FontAwesomeIcon icon={faThumbsUp} />
+                {selectedVoice?.stats?.positive_rating_count}
+              </span>
             </div>
             <div className="d-flex gap-1 align-items-center">
               <span className="d-none d-lg-block px-1 opacity-50">|</span>
