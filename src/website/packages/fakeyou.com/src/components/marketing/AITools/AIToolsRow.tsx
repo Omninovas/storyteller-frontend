@@ -43,6 +43,14 @@ export function AIToolsItem({
     }
   };
 
+  const handleTouchStart = () => {
+    if (videoRef.current && !isPlaying) {
+      setShowPoster(false);
+      videoRef.current.play();
+      setIsPlaying(true);
+    }
+  };
+
   const handleVideoEnded = () => {
     if (videoRef.current) {
       videoRef.current.pause();
@@ -117,6 +125,7 @@ export function AIToolsItem({
           <div
             className="w-100 mt-3 px-3 px-xl-4 overflow-hidden"
             onMouseEnter={handleMouseEnter}
+            onTouchStart={handleTouchStart}
           >
             <div
               className="w-100 h-100 position-relative overflow-hidden"
@@ -127,7 +136,9 @@ export function AIToolsItem({
             >
               {videoPosterSrc && (
                 <div
-                  className={`${showPoster ? "opacity-100" : "opacity-0"}`}
+                  className={`h-100 w-100 ${
+                    showPoster ? "opacity-100" : "opacity-0"
+                  }`}
                   style={{
                     position: "absolute",
                     top: 0,
