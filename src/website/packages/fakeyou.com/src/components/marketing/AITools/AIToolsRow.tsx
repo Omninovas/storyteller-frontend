@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
@@ -18,6 +18,7 @@ interface AIToolsItemProps {
   imgAlt: string;
   badgeContent?: BadgeContent;
   videoSrc?: string;
+  videoPosterSrc?: string;
 }
 
 export function AIToolsItem({
@@ -28,7 +29,48 @@ export function AIToolsItem({
   imgAlt,
   badgeContent,
   videoSrc,
+  videoPosterSrc,
 }: AIToolsItemProps) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [showPoster, setShowPoster] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const handleMouseEnter = () => {
+    if (videoRef.current && !isPlaying) {
+      setShowPoster(false);
+      videoRef.current.play();
+      setIsPlaying(true);
+    }
+  };
+
+  const handleVideoEnded = () => {
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+      setIsPlaying(false);
+    }
+  };
+
+  const handleTimeUpdate = () => {
+    if (videoRef.current) {
+      const timeRemaining =
+        videoRef.current.duration - videoRef.current.currentTime;
+      if (timeRemaining <= 0.25) {
+        setShowPoster(true);
+      }
+    }
+  };
+
+  useEffect(() => {
+    const videoElement = videoRef.current;
+    if (videoElement) {
+      videoElement.addEventListener("timeupdate", handleTimeUpdate);
+      return () => {
+        videoElement.removeEventListener("timeupdate", handleTimeUpdate);
+      };
+    }
+  }, []);
+
   return (
     <div className="col-12 col-md-6 col-lg-4">
       <Link
@@ -64,20 +106,48 @@ export function AIToolsItem({
         </div>
         {imgSrc && <img className="img-fluid" src={imgSrc} alt={imgAlt} />}
         {videoSrc && (
-          <div className="w-100 mt-3 px-3 px-xl-4 overflow-hidden">
-            <video
-              autoPlay={true}
-              muted={true}
-              loop={true}
-              playsInline={true}
-              className="w-100 h-100 object-fit-cover"
+          <div
+            className="w-100 mt-3 px-3 px-xl-4 overflow-hidden"
+            onMouseEnter={handleMouseEnter}
+          >
+            <div
+              className="w-100 h-100 position-relative overflow-hidden"
               style={{
                 borderTopLeftRadius: "0.5rem",
                 borderTopRightRadius: "0.5rem",
               }}
             >
-              <source src={videoSrc} type="video/mp4" />
-            </video>
+              <div
+                className={`${showPoster ? "opacity-100" : "opacity-0"}`}
+                style={{
+                  position: "absolute",
+                  top: -20,
+                  left: 0,
+                  opacity: 0,
+                  transition: "opacity 0.25s ease-in-out",
+                }}
+              >
+                <img
+                  src={videoPosterSrc}
+                  className="h-100 w-100 object-fit-cover"
+                  alt={imgAlt}
+                  style={{}}
+                />
+              </div>
+              <video
+                ref={videoRef}
+                muted={true}
+                playsInline={true}
+                className="w-100 h-100 object-fit-cover"
+                style={{
+                  borderTopLeftRadius: "0.5rem",
+                  borderTopRightRadius: "0.5rem",
+                }}
+                onEnded={handleVideoEnded}
+              >
+                <source src={videoSrc} type="video/mp4" />
+              </video>
+            </div>
           </div>
         )}
       </Link>

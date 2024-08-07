@@ -41,6 +41,7 @@ export default function AITools() {
       title: t("productVideoStyleTransferTitle"),
       text: t("productVideoStyleTransferText"),
       videoSrc: "/videos/ai-tools/vst-video.mp4",
+      videoPosterSrc: "/images/ai-tools/vst_video_poster.jpg",
       imgAlt: "Video Style Transfer",
       badgeContent: {
         type: "new",
