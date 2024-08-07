@@ -46,8 +46,13 @@ export function AIToolsItem({
   const handleVideoEnded = () => {
     if (videoRef.current) {
       videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-      setIsPlaying(false);
+      setShowPoster(true);
+      setTimeout(() => {
+        if (videoRef.current) {
+          videoRef.current.currentTime = 0;
+        }
+        setIsPlaying(false);
+      }, 200);
     }
   };
 
@@ -55,7 +60,7 @@ export function AIToolsItem({
     if (videoRef.current) {
       const timeRemaining =
         videoRef.current.duration - videoRef.current.currentTime;
-      if (timeRemaining <= 0.25) {
+      if (timeRemaining <= 0.2) {
         setShowPoster(true);
       }
     }
@@ -101,7 +106,10 @@ export function AIToolsItem({
             )}
           </div>
           <Link to={to} className="btn btn-square mt-1">
-            <FontAwesomeIcon icon={faLongArrowRight} className="btn-icon" />
+            <FontAwesomeIcon
+              icon={faLongArrowRight}
+              className="btn-icon fs-5"
+            />
           </Link>
         </div>
         {imgSrc && <img className="img-fluid" src={imgSrc} alt={imgAlt} />}
@@ -117,23 +125,25 @@ export function AIToolsItem({
                 borderTopRightRadius: "0.5rem",
               }}
             >
-              <div
-                className={`${showPoster ? "opacity-100" : "opacity-0"}`}
-                style={{
-                  position: "absolute",
-                  top: -20,
-                  left: 0,
-                  opacity: 0,
-                  transition: "opacity 0.25s ease-in-out",
-                }}
-              >
-                <img
-                  src={videoPosterSrc}
-                  className="h-100 w-100 object-fit-cover"
-                  alt={imgAlt}
-                  style={{}}
-                />
-              </div>
+              {videoPosterSrc && (
+                <div
+                  className={`${showPoster ? "opacity-100" : "opacity-0"}`}
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    opacity: 0,
+                    transition: "opacity 0.2s ease-in-out",
+                  }}
+                >
+                  <img
+                    src={videoPosterSrc}
+                    className="h-100 w-100 object-fit-cover"
+                    alt={imgAlt}
+                  />
+                </div>
+              )}
+
               <video
                 ref={videoRef}
                 muted={true}
