@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
-import { faArrowRight } from "@fortawesome/pro-solid-svg-icons";
+import { faLongArrowRight } from "@fortawesome/pro-solid-svg-icons";
 
 interface BadgeContent {
   type: string;
@@ -14,9 +14,10 @@ interface AIToolsItemProps {
   to: string;
   title: string;
   text?: string;
-  imgSrc: string;
+  imgSrc?: string;
   imgAlt: string;
   badgeContent?: BadgeContent;
+  videoSrc?: string;
 }
 
 export function AIToolsItem({
@@ -26,6 +27,7 @@ export function AIToolsItem({
   imgSrc,
   imgAlt,
   badgeContent,
+  videoSrc,
 }: AIToolsItemProps) {
   return (
     <div className="col-12 col-md-6 col-lg-4">
@@ -33,7 +35,7 @@ export function AIToolsItem({
         to={to}
         className="panel panel-select d-flex flex-column align-items-center"
       >
-        <div className="d-flex px-4 pt-4 align-items-start w-100">
+        <div className="d-flex px-3 pt-3 px-xl-4 pt-xl-4 align-items-start w-100">
           <div className="flex-grow-1">
             {badgeContent && (
               <div className="mb-1">
@@ -57,10 +59,27 @@ export function AIToolsItem({
             )}
           </div>
           <Link to={to} className="btn btn-square mt-1">
-            <FontAwesomeIcon icon={faArrowRight} />
+            <FontAwesomeIcon icon={faLongArrowRight} className="btn-icon" />
           </Link>
         </div>
-        <img className="img-fluid" src={imgSrc} alt={imgAlt} />
+        {imgSrc && <img className="img-fluid" src={imgSrc} alt={imgAlt} />}
+        {videoSrc && (
+          <div className="w-100 mt-3 px-3 px-xl-4 overflow-hidden">
+            <video
+              autoPlay={true}
+              muted={true}
+              loop={true}
+              playsInline={true}
+              className="w-100 h-100 object-fit-cover"
+              style={{
+                borderTopLeftRadius: "0.5rem",
+                borderTopRightRadius: "0.5rem",
+              }}
+            >
+              <source src={videoSrc} type="video/mp4" />
+            </video>
+          </div>
+        )}
       </Link>
     </div>
   );

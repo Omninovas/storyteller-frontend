@@ -40,7 +40,7 @@ export default function AITools() {
       to: "/style-video",
       title: t("productVideoStyleTransferTitle"),
       text: t("productVideoStyleTransferText"),
-      imgSrc: "/images/landing/select-vst.webp",
+      videoSrc: "/videos/ai-tools/vst-video.mp4",
       imgAlt: "Video Style Transfer",
       badgeContent: {
         type: "new",
