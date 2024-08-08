@@ -59,11 +59,6 @@ export default function MediaBrowser({
   showPagination = true,
   searchFilter,
 }: MediaBrowserInternal) {
-  console.log(
-    "🐢",
-    inputMode
-    // getMediaTypesByCategory(inputMode)
-  );
   // const ratings = useRatings();
   const [showMasonryGrid, setShowMasonryGrid] = useState(true);
   const [filterType, filterTypeSet] = useState(accept ? accept[0] : "all");

@@ -23,6 +23,7 @@ interface Props {
 }
 
 const Cards = ({ props, type }: MediaCardsProps) => {
+  console.log("🟣", props);
   switch (type) {
     case "audio":
       return <CardWrapper {...{ ...props, card: AudioCard, padding: true }} />;

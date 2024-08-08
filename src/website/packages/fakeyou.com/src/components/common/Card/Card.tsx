@@ -28,7 +28,9 @@ export default function Card({
   borderWidth,
   hoverPrimaryColor,
   aspectRatio = "auto",
+  ...rest
 }: CardProps) {
+  console.log("😎", rest);
   return (
     <>
       <div

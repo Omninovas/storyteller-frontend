@@ -24,6 +24,7 @@ const n = () => {};
 
 export default function useMediaUploader({ autoUpload, onSuccess = n }: Props) {
   const [status, statusSet] = useState(FetchStatus.ready);
+  const [uploadProgress, uploadProgressSet] = useState(0);
   const [mediaClass, mediaClassSet] = useState<MediaFileClass>(
     MediaFileClass.Unknown
   );
@@ -42,6 +43,7 @@ export default function useMediaUploader({ autoUpload, onSuccess = n }: Props) {
   });
 
   const createUpload = (inputFile: File, todo = n) => {
+    uploadProgressSet(0);
     statusSet(FetchStatus.in_progress);
     const fileExtension = extension(inputFile.name || "");
     const isAudio = isSelectedType(MediaFilters.audio, fileExtension);
@@ -63,7 +65,12 @@ export default function useMediaUploader({ autoUpload, onSuccess = n }: Props) {
       if (isAudio) return UploadAudioMedia(mediaConfig);
       if (isEngineAsset) return UploadEngineAsset(engineConfig);
       if (isImage) return UploadImageMedia(mediaConfig);
-      else return UploadVideoMedia(mediaConfig);
+      else
+        return UploadVideoMedia(mediaConfig, uploadEvent =>
+          uploadProgressSet(
+            Math.round((uploadEvent.loaded * 100) / (uploadEvent?.total || 0))
+          )
+        );
     };
 
     if (inputFile) {
@@ -72,6 +79,8 @@ export default function useMediaUploader({ autoUpload, onSuccess = n }: Props) {
           statusSet(FetchStatus.success);
           onSuccess(res);
           todo();
+        } else {
+          statusSet(FetchStatus.error);
         }
       });
     }
@@ -90,6 +99,7 @@ export default function useMediaUploader({ autoUpload, onSuccess = n }: Props) {
   return {
     busy: status === FetchStatus.in_progress,
     clear,
+    error: status === FetchStatus.error,
     engineSubtype,
     engineSubtypeChange,
     mediaClass,
@@ -103,6 +113,12 @@ export default function useMediaUploader({ autoUpload, onSuccess = n }: Props) {
     ),
     isImage: isSelectedType(MediaFilters.image, extension(file?.name || "")),
     isVideo: isSelectedType(MediaFilters.video, extension(file?.name || "")),
+    reset: () => {
+      clear();
+      statusSet(FetchStatus.ready);
+    },
+    status,
     upload,
+    uploadProgress,
   };
 }
