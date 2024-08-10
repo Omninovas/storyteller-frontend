@@ -132,6 +132,7 @@ import { CreatorTypeformPage } from "./pages/landing/storyteller/PostlaunchLandi
 import SignUpSuccessPage from "./pages/beta_key/SignUpSuccessPage";
 import { StudioMobileCheckPage } from "./pages/landing/storyteller/PostlaunchLanding/StudioMobileCheckPage";
 import { UploadNewTtsModelPage } from "./pages/upload/UploadNewTtsModelPage";
+import LivePortrait from "./pages/live_portrait/LivePortrait";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -751,6 +752,11 @@ class PageContainer extends React.Component<
                         this.props.sessionSubscriptionsWrapper
                       }
                     />
+                  </Route>
+
+                  {/* NEW LIVE PORTRAIT PAGE */}
+                  <Route exact path="/dev-lp">
+                    <LivePortrait />
                   </Route>
 
                   {/* Route for initial voice creation */}
