@@ -1,15 +1,27 @@
 import React, { useState } from "react";
-import { Button, Container, Label, Panel } from "components/common";
+import { Badge, Button, Container, Label, Panel } from "components/common";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEquals, faPlus } from "@fortawesome/pro-solid-svg-icons";
+import {
+  faEquals,
+  faPhotoFilm,
+  faPlus,
+} from "@fortawesome/pro-solid-svg-icons";
 import "./LivePortrait.scss";
 import ThumbnailMediaPicker from "./ThumbnailMediaPicker";
+import { MediaFileCropArea } from "@storyteller/components/src/api/workflows/EnqueueFaceMirror";
 
 interface LivePortraitProps {}
 
 export default function LivePortrait(props: LivePortraitProps) {
   const [selectedSourceIndex, setSelectedSourceIndex] = useState(0);
   const [selectedMotionIndex, setSelectedMotionIndex] = useState(0);
+
+  const [cropArea, cropAreaSet] = useState<MediaFileCropArea>({
+    height: 0,
+    width: 0,
+    x: 0,
+    y: 0,
+  });
 
   const videoSet = [
     {
@@ -70,7 +82,7 @@ export default function LivePortrait(props: LivePortraitProps) {
 
   return (
     <Container type="panel">
-      <Panel padding={true} className="lp-section mt-5">
+      <Panel padding={true} className="mt-5">
         <h1 className="fw-bold fs-1 mb-0">Live Portrait</h1>
         <p className="mb-4 opacity-75 fw-medium">
           Use AI to transfer facial expressions, audio, and vocals from one face
@@ -86,14 +98,18 @@ export default function LivePortrait(props: LivePortraitProps) {
               description="This image or video is what the final video will look like."
               badgeLabel="Source Media"
             />
-            <Button label="Upload your own" variant="secondary" />
+            <Button
+              icon={faPhotoFilm}
+              label="Upload your own"
+              variant="secondary"
+            />
           </div>
 
           <div className="col-12 col-lg-1 d-flex align-items-center justify-content-center">
             <FontAwesomeIcon
               icon={faPlus}
               className="display-4 opacity-75 d-none d-lg-block"
-              style={{ marginBottom: "9rem" }}
+              style={{ marginBottom: "14rem" }}
             />
           </div>
 
@@ -105,15 +121,20 @@ export default function LivePortrait(props: LivePortraitProps) {
               title="Select Motion Reference"
               description="This is what the face video will move like (contains audio)."
               badgeLabel="Motion Reference"
+              cropper={true}
             />
-            <Button label="Upload your own" variant="secondary" />
+            <Button
+              icon={faPhotoFilm}
+              label="Upload your own"
+              variant="secondary"
+            />
           </div>
 
           <div className="col-12 col-lg-1 d-flex align-items-center justify-content-center">
             <FontAwesomeIcon
               icon={faEquals}
               className="display-4 opacity-75 d-none d-lg-block"
-              style={{ marginBottom: "9rem" }}
+              style={{ marginBottom: "14rem" }}
             />
           </div>
 
@@ -137,6 +158,11 @@ export default function LivePortrait(props: LivePortraitProps) {
                 />
                 Your browser does not support the video tag.
               </video>
+              <div className="lp-tag">
+                <div>
+                  <Badge label="Output Video" color="gray" />
+                </div>
+              </div>
             </div>
             <Button label="Animate" />
             <div className="mt-2">
