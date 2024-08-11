@@ -16,49 +16,18 @@ export default function LivePortrait(props: LivePortraitProps) {
   const [selectedSourceIndex, setSelectedSourceIndex] = useState(0);
   const [selectedMotionIndex, setSelectedMotionIndex] = useState(0);
 
-  const [cropArea, cropAreaSet] = useState<MediaFileCropArea>({
+  const [cropArea, setCropArea] = useState<MediaFileCropArea>({
     height: 0,
     width: 0,
     x: 0,
     y: 0,
   });
 
-  const videoSet = [
-    {
-      src: "/videos/landing/vst/1-original.mp4",
-      thumbnail: "/videos/landing/vst/1-original.jpg",
-    },
-    {
-      src: "/videos/landing/vst/2-original.mp4",
-      thumbnail: "/videos/landing/vst/2-original.jpg",
-    },
-    {
-      src: "/videos/landing/vst/1-original.mp4",
-      thumbnail: "/videos/landing/vst/1-original.jpg",
-    },
-    {
-      src: "/videos/landing/vst/2-original.mp4",
-      thumbnail: "/videos/landing/vst/2-original.jpg",
-    },
-  ];
+  const sourceTokens = ["m_hv1n7nqbq5dmfmzcn1eyy1qw4mskvs"];
 
-  const videoSet2 = [
-    {
-      src: "/videos/landing/vst/1-original.mp4",
-      thumbnail: "/videos/landing/vst/1-original.jpg",
-    },
-    {
-      src: "/videos/landing/vst/2-original.mp4",
-      thumbnail: "/videos/landing/vst/2-original.jpg",
-    },
-    {
-      src: "/videos/landing/vst/1-original.mp4",
-      thumbnail: "/videos/landing/vst/1-original.jpg",
-    },
-    {
-      src: "/videos/landing/vst/2-original.mp4",
-      thumbnail: "/videos/landing/vst/2-original.jpg",
-    },
+  const motionTokens = [
+    "m_hv1n7nqbq5dmfmzcn1eyy1qw4mskvs",
+    "m_x2t1kvyzw677b6kr5me2g4vcra4308",
   ];
 
   const precomputedVideos = [
@@ -91,7 +60,7 @@ export default function LivePortrait(props: LivePortraitProps) {
         <div className="row gx-0">
           <div className="col-12 col-lg-3 d-flex gap-3 flex-column justify-content-center">
             <ThumbnailMediaPicker
-              videoSet={videoSet}
+              mediaTokens={sourceTokens}
               selectedIndex={selectedSourceIndex}
               handleThumbnailClick={handleSourceSelect}
               title="Select Source"
@@ -115,13 +84,15 @@ export default function LivePortrait(props: LivePortraitProps) {
 
           <div className="col-12 col-lg-3 d-flex gap-3 flex-column justify-content-center">
             <ThumbnailMediaPicker
-              videoSet={videoSet2}
+              mediaTokens={motionTokens}
               selectedIndex={selectedMotionIndex}
               handleThumbnailClick={handleMotionSelect}
               title="Select Motion Reference"
               description="This is what the face video will move like (contains audio)."
               badgeLabel="Motion Reference"
               cropper={true}
+              cropArea={cropArea}
+              setCropArea={setCropArea}
             />
             <Button
               icon={faPhotoFilm}

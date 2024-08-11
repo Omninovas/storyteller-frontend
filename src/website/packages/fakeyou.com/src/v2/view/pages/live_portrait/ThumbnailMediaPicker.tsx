@@ -1,42 +1,91 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Badge, Button } from "components/common";
 import FaceCropper from "./FaceCropper";
+import ThumbnailItem from "./ThumbnailItem";
+import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
+import LoadingSpinner from "components/common/LoadingSpinner";
+import {
+  GetMedia,
+  MediaFile,
+} from "@storyteller/components/src/api/media_files/GetMedia";
 
 interface ThumbnailMediaPickerProps {
-  videoSet: { src: string; thumbnail: string }[];
+  mediaTokens: string[];
   selectedIndex: number;
   handleThumbnailClick: (index: number) => void;
   title?: string;
   description?: string;
   badgeLabel?: string;
   cropper?: true;
+  cropArea?: { x: number; y: number; height: number; width: number };
+  setCropArea?: (cropArea: {
+    x: number;
+    y: number;
+    height: number;
+    width: number;
+  }) => void;
+}
+
+interface MediaData {
+  [key: string]: MediaFile | undefined;
 }
 
 const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = ({
-  videoSet,
   selectedIndex,
   handleThumbnailClick,
   badgeLabel = "Media",
   title = "Select Source",
   description = "This image or video is what the final video will look like.",
   cropper = false,
+  cropArea,
+  setCropArea,
+  mediaTokens,
 }) => {
-  const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [isCropping, setIsCropping] = useState(false);
+  const [mediaData, setMediaData] = useState<{ [key: string]: any }>({});
 
   useEffect(() => {
-    setCrop({ x: 0, y: 0 });
-    setZoom(1);
-  }, [selectedIndex]);
+    const fetchMediaData = async () => {
+      const mediaDataPromises = mediaTokens.map(async token => {
+        const response = await GetMedia(token, {});
+        return { token, media: response.media_file };
+      });
+
+      const mediaDataArray = await Promise.all(mediaDataPromises);
+      const mediaDataObject = mediaDataArray.reduce((acc, { token, media }) => {
+        acc[token] = media;
+        return acc;
+      }, {} as MediaData);
+
+      setMediaData(mediaDataObject);
+    };
+
+    fetchMediaData();
+  }, [mediaTokens]);
+
+  const videoLink = mediaData[mediaTokens[selectedIndex]]?.public_bucket_path
+    ? new BucketConfig().getGcsUrl(
+        mediaData[mediaTokens[selectedIndex]]?.public_bucket_path
+      )
+    : null;
+
+  useEffect(() => {
+    if (setCropArea) {
+      setCropArea({ x: 0, y: 0, height: 0, width: 0 });
+      setZoom(1);
+    }
+  }, [selectedIndex, setCropArea]);
 
   const onCropChange = useCallback(
     crop => {
-      if (isCropping) {
-        setCrop(crop);
+      if (setCropArea) {
+        if (isCropping) {
+          setCropArea(crop);
+        }
       }
     },
-    [isCropping]
+    [isCropping, setCropArea]
   );
 
   const onZoomChange = useCallback(
@@ -64,32 +113,46 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = ({
             </div>
           )}
         </div>
-        {cropper ? (
-          <FaceCropper
-            videoSrc={videoSet[selectedIndex].src}
-            crop={crop}
-            zoom={zoom}
-            onCropChange={onCropChange}
-            onZoomChange={onZoomChange}
-            showGrid={isCropping ? true : false}
-            zoomWithScroll={isCropping ? true : false}
-            isCropping={isCropping}
-          />
+        {cropper && cropArea ? (
+          <div className="ratio ratio-1x1">
+            {videoLink ? (
+              <FaceCropper
+                videoSrc={videoLink}
+                crop={cropArea}
+                zoom={zoom}
+                onCropChange={onCropChange}
+                onZoomChange={onZoomChange}
+                showGrid={isCropping ? true : false}
+                zoomWithScroll={isCropping ? true : false}
+                isCropping={isCropping}
+                mediaProps={{
+                  autoPlay: true,
+                  loop: false,
+                  onEnded: () => {},
+                }}
+              />
+            ) : (
+              <LoadingSpinner padding={false} />
+            )}
+          </div>
         ) : (
           <div className="ratio ratio-1x1">
-            <video
-              key={selectedIndex}
-              autoPlay
-              loop
-              muted
-              playsInline
-              controls={false}
-              preload="auto"
-              className="w-100 h-100 object-fit-contain"
-            >
-              <source src={videoSet[selectedIndex].src} type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
+            {videoLink ? (
+              <video
+                key={selectedIndex}
+                autoPlay={true}
+                muted
+                playsInline
+                controls={false}
+                preload="auto"
+                className="w-100 h-100 object-fit-contain"
+              >
+                <source src={videoLink} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            ) : (
+              <LoadingSpinner padding={false} />
+            )}
           </div>
         )}
       </div>
@@ -99,22 +162,14 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = ({
       </div>
 
       <div className="row g-2">
-        {videoSet.map((video, index) => (
-          <div className="col-3" key={index}>
-            <div
-              className={`lp-thumbnail ratio ratio-1x1 ${
-                index === selectedIndex ? "active" : ""
-              }`}
-              onClick={() => handleThumbnailClick(index)}
-            >
-              <img
-                src={video.thumbnail}
-                alt="Video Thumbnail"
-                className="w-100 h-100 object-fit-cover"
-                draggable="false"
-              />
-            </div>
-          </div>
+        {mediaTokens.map((token, index) => (
+          <ThumbnailItem
+            key={index}
+            thumbnail={mediaTokens[selectedIndex]}
+            index={index}
+            selectedIndex={selectedIndex}
+            handleThumbnailClick={handleThumbnailClick}
+          />
         ))}
       </div>
     </div>
