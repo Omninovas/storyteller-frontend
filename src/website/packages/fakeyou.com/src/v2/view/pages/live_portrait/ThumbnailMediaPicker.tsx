@@ -165,7 +165,7 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = ({
         {mediaTokens.map((token, index) => (
           <ThumbnailItem
             key={index}
-            thumbnail={mediaTokens[selectedIndex]}
+            thumbnail={videoLink + "-thumb.jpg"}
             index={index}
             selectedIndex={selectedIndex}
             handleThumbnailClick={handleThumbnailClick}
