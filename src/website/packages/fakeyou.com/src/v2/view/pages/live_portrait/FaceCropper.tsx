@@ -54,6 +54,7 @@ const FaceCropper: React.FC<FaceCropperProps> = ({
             isCropping ? "" : "cursor-default"
           }`.trim(),
         }}
+        zoomSpeed={0.25}
         {...props}
       />
     </div>
