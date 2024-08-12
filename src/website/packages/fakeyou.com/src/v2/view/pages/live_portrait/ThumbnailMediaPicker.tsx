@@ -8,7 +8,8 @@ import {
   GetMedia,
   MediaFile,
 } from "@storyteller/components/src/api/media_files/GetMedia";
-import { faPhotoFilm } from "@fortawesome/pro-solid-svg-icons";
+import { faUpload } from "@fortawesome/pro-solid-svg-icons";
+import { isMobile } from "react-device-detect";
 
 interface ThumbnailMediaPickerProps {
   mediaTokens: string[];
@@ -18,6 +19,7 @@ interface ThumbnailMediaPickerProps {
   description?: string;
   badgeLabel?: string;
   cropper?: true;
+  showCropButton?: boolean;
   cropArea?: { x: number; y: number; height: number; width: number };
   setCropArea?: (cropArea: {
     x: number;
@@ -42,6 +44,7 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
     cropArea,
     setCropArea,
     mediaTokens,
+    showCropButton = true,
   }) => {
     const [zoom, setZoom] = useState(1);
     const [isCropping, setIsCropping] = useState(false);
@@ -110,11 +113,18 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
         <div className="lp-media order-4 order-lg-1">
           <div className="lp-tag">
             <div>
-              {!isCropping && (
+              {!isCropping ? (
                 <Badge label={badgeLabel} color="ultramarine" overlay={true} />
+              ) : (
+                <Badge
+                  label={`${isMobile ? "Pinch" : "Scroll"} and drag to crop`}
+                  color="gray"
+                  overlay={true}
+                  className="opacity-75"
+                />
               )}
             </div>
-            {cropper && (
+            {cropper && showCropButton && (
               <div>
                 <Button
                   label={isCropping ? "Done" : "Crop Face"}
@@ -127,7 +137,7 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
           </div>
 
           {cropper && cropArea ? (
-            <div className="ratio ratio-1x1">
+            <>
               {mediaLink ? (
                 <FaceCropper
                   videoSrc={mediaLink}
@@ -147,9 +157,9 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
               ) : (
                 <LoadingSpinner padding={false} />
               )}
-            </div>
+            </>
           ) : (
-            <div className="ratio ratio-1x1">
+            <div className="w-100 h-100 object-fit-contain d-flex align-items-center justify-content-center">
               {mediaLink ? (
                 selectedMedia?.media_type === "image" ? (
                   <img
@@ -166,7 +176,7 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
                     playsInline
                     controls={false}
                     preload="auto"
-                    className="w-100 h-100 object-fit-contain"
+                    draggable="false"
                   >
                     <source src={mediaLink} type="video/mp4" />
                     Your browser does not support the video tag.
@@ -180,7 +190,7 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
         </div>
 
         <div className="order-1 order-lg-2">
-          <h2 className="fs-6 mb-1 fw-semibold">{title}</h2>
+          <h2 className="fs-5 mb-1 fw-semibold">{title}</h2>
           <p className="fw-medium fs-7 opacity-75">{description}</p>
         </div>
 
@@ -202,10 +212,21 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
               />
             );
           })}
+
+          {/* <div className="col-3">
+            <div className="lp-thumbnail lp-add-media ratio ratio-1x1">
+              <div className="d-flex gap-1 flex-column align-items-center justify-content-center">
+                <FontAwesomeIcon icon={faCirclePlus} className="fs-4 mt-1" />
+                <span className="fw-medium mb-0 user-select-none fs-7">
+                  Upload
+                </span>
+              </div>
+            </div>
+          </div> */}
         </div>
 
         <Button
-          icon={faPhotoFilm}
+          icon={faUpload}
           label="Upload your own"
           variant="secondary"
           className="order-3 order-lg-4"

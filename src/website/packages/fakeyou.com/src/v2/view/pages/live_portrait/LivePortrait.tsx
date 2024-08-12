@@ -6,12 +6,12 @@ import {
   Container,
   Label,
   Panel,
-  Select,
 } from "components/common";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowDownToLine,
   faEquals,
+  faImageUser,
   faPlus,
 } from "@fortawesome/pro-solid-svg-icons";
 import "./LivePortrait.scss";
@@ -27,7 +27,6 @@ import { v4 as uuidv4 } from "uuid";
 import { useInferenceJobs } from "hooks";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
-import { Link } from "react-router-dom";
 
 interface LivePortraitProps {
   sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
@@ -39,8 +38,8 @@ export default function LivePortrait({
   const { enqueue } = useInferenceJobs();
   const [selectedSourceIndex, setSelectedSourceIndex] = useState(0);
   const [selectedMotionIndex, setSelectedMotionIndex] = useState(0);
-  const [removeWatermark, removeWatermarkSet] = useState(false);
-  const [visibility, visibilitySet] = useState<"private" | "public">("public");
+  const [removeWatermark, setRemoveWatermark] = useState(false);
+  const [visibility, setVisibility] = useState<"private" | "public">("public");
   const [cropArea, setCropArea] = useState<MediaFileCropArea>({
     height: 0,
     width: 0,
@@ -64,11 +63,6 @@ export default function LivePortrait({
     {
       src: "/videos/live-portrait/1_2.mp4",
     },
-  ];
-
-  const visibilityOptions = [
-    { label: "Private", value: "private" },
-    { label: "Public", value: "public" },
   ];
 
   const handleSourceSelect = (index: number) => {
@@ -113,16 +107,26 @@ export default function LivePortrait({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedSourceIndex, selectedMotionIndex]);
 
+  const isUserContent =
+    selectedSourceIndex >= sourceTokens.length ||
+    selectedMotionIndex >= motionTokens.length;
+
   return (
-    <Container type="panel">
-      <Panel padding={true} className="mt-5">
-        <h1 className="fw-bold fs-1 mb-0">Live Portrait</h1>
-        <p className="mb-4 opacity-75 fw-medium">
+    <Container type="panel" className="mt-3 mt-lg-5">
+      <Panel padding={true}>
+        <h1 className="fw-bold fs-1 mb-0">
+          <FontAwesomeIcon icon={faImageUser} className="me-3 fs-2" />
+          Live Portrait
+        </h1>
+        <p className="opacity-75 fw-medium mb-3 mb-lg-0">
           Use AI to transfer facial expressions, audio, and vocals from one face
           video to an image or video.
         </p>
         <div className="row gx-0 gy-4 ">
-          <div className="col-12 col-lg-3 d-flex gap-3 flex-column justify-content-center">
+          <div
+            className="col-12 col-lg-3 d-flex gap-3 flex-column"
+            style={{ paddingTop: "4.2%" }}
+          >
             <ThumbnailMediaPicker
               mediaTokens={sourceTokens}
               selectedIndex={selectedSourceIndex}
@@ -133,15 +137,20 @@ export default function LivePortrait({
             />
           </div>
 
-          <div className="col-12 col-lg-1 d-flex align-items-center justify-content-center">
+          <div
+            className="d-none col-12 col-lg-1 d-lg-flex justify-content-center"
+            style={{ paddingTop: "15%" }}
+          >
             <FontAwesomeIcon
               icon={faPlus}
               className="display-4 opacity-75 d-none d-lg-block"
-              style={{ marginBottom: "14rem" }}
             />
           </div>
 
-          <div className="col-12 col-lg-3 d-flex gap-3 flex-column justify-content-center">
+          <div
+            className="col-12 col-lg-3 d-flex gap-3 flex-column"
+            style={{ paddingTop: "4.2%" }}
+          >
             <ThumbnailMediaPicker
               mediaTokens={motionTokens}
               selectedIndex={selectedMotionIndex}
@@ -155,22 +164,24 @@ export default function LivePortrait({
             />
           </div>
 
-          <div className="col-12 col-lg-1 d-flex align-items-center justify-content-center">
+          <div
+            className="d-none col-12 col-lg-1 d-lg-flex justify-content-center"
+            style={{ paddingTop: "15%" }}
+          >
             <FontAwesomeIcon
               icon={faEquals}
               className="display-4 opacity-75 d-none d-lg-block"
-              style={{ marginBottom: "14rem" }}
             />
           </div>
 
           <div className="col-12 col-lg-4 d-flex gap-3 justify-content-center flex-column-reverse flex-lg-column">
-            <div className="ratio ratio-1x1 lp-media">
+            <div className="lp-media">
               <video
-                autoPlay
                 loop
+                autoPlay
                 muted
                 playsInline
-                controls={false}
+                controls={true}
                 preload="auto"
                 key={videoSrc}
               >
@@ -191,36 +202,40 @@ export default function LivePortrait({
             <div className="d-flex flex-column gap-2">
               <div className="d-flex gap-3">
                 <Checkbox
-                  {...{
-                    disabled: !hasPremium,
-                    label: "Remove",
-                    onChange: ({ target }: any) => {
-                      removeWatermarkSet(target.value);
-                    },
+                  label={"Make Public"}
+                  onChange={() => {
+                    setVisibility(prevVisibility =>
+                      prevVisibility === "public" ? "private" : "public"
+                    );
                   }}
+                  checked={visibility === "public"}
                 />
-                <div {...{ className: "fy-ai-face-mirror-premium-label" }}>
-                  Watermark
-                  {!hasPremium ? (
-                    <Link {...{ to: "pricing" }}> subscribe to remove</Link>
-                  ) : null}
-                </div>
 
-                <Checkbox
-                  {...{
-                    disabled: !hasPremium,
-                    label: "Remove",
-                    onChange: ({ target }: any) => {
-                      removeWatermarkSet(target.value);
-                    },
-                  }}
-                />
+                <div className="d-flex">
+                  <Checkbox
+                    disabled={!hasPremium}
+                    label={"Remove Watermark"}
+                    onChange={() => {
+                      setRemoveWatermark(
+                        prevRemoveWatermark => !prevRemoveWatermark
+                      );
+                    }}
+                    checked={removeWatermark}
+                  />
+                  {/* <div {...{ className: "fy-ai-face-mirror-premium-label" }}>
+                    Watermark
+                    {!hasPremium ? (
+                      <Link {...{ to: "pricing" }}> subscribe to remove</Link>
+                    ) : null}
+                  </div> */}
+                </div>
               </div>
               <div className="d-flex gap-2">
                 <Button
-                  label="Animate"
+                  label="Generate Live Portrait"
                   onClick={enqueueClick}
                   className="flex-grow-1"
+                  disabled={!isUserContent}
                 />
                 <Tippy theme="fakeyou" content="Download video">
                   <div>
@@ -236,6 +251,8 @@ export default function LivePortrait({
 
             <div className="mt-2">
               <Label label="Output" />
+              <div className="panel panel-inner rounded p-3">Jobs</div>
+              <div className="panel panel-inner rounded p-3">Jobs</div>
               <div className="panel panel-inner rounded p-3">Jobs</div>
             </div>
           </div>

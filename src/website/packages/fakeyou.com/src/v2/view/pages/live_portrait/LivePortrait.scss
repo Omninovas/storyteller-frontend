@@ -6,8 +6,13 @@
   border-radius: 0.5rem;
   border: lighten($panel, 15%) solid 2px;
   background-color: darken($panel, 4%);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  img {
+  img,
+  video {
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -30,6 +35,10 @@
   &.active {
     opacity: 1;
     border: 2px solid $primary;
+  }
+
+  &.lp-add-media {
+    background-color: lighten($panel, 6%);
   }
 }
 
