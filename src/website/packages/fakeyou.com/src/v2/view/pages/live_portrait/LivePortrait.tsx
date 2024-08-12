@@ -36,6 +36,7 @@ export default function LivePortrait({
   sessionSubscriptionsWrapper,
 }: LivePortraitProps) {
   const { enqueue } = useInferenceJobs();
+  const [isEnqueuing, setIsEnqueuing] = useState(false);
   const [selectedSourceIndex, setSelectedSourceIndex] = useState(0);
   const [selectedMotionIndex, setSelectedMotionIndex] = useState(0);
   const [removeWatermark, setRemoveWatermark] = useState(false);
@@ -76,7 +77,7 @@ export default function LivePortrait({
   };
 
   const enqueueClick = () => {
-    console.log("Enqueueing job");
+    setIsEnqueuing(true);
     EnqueueFaceMirror("", {
       creator_set_visibility: visibility,
       face_driver_media_file_token: motionTokens[selectedMotionIndex],
@@ -89,11 +90,12 @@ export default function LivePortrait({
         enqueue(
           res.inference_job_token,
           FrontendInferenceJobType.VideoStyleTransfer,
-          true
+          false
         );
       } else {
-        console.log("Failed to enqueue job", res);
+        console.error("Failed to enqueue job", res);
       }
+      setIsEnqueuing(false);
     });
   };
 
@@ -189,10 +191,15 @@ export default function LivePortrait({
                 Your browser does not support the video tag.
               </video>
               <div className="lp-tag">
-                <div>
+                <div className="d-flex justify-content-between w-100">
                   <Badge
                     label="Output Video"
                     color="ultramarine"
+                    overlay={true}
+                  />
+                  <Badge
+                    label="Pre-generated Example"
+                    color="gray"
                     overlay={true}
                   />
                 </div>
@@ -235,7 +242,8 @@ export default function LivePortrait({
                   label="Generate Live Portrait"
                   onClick={enqueueClick}
                   className="flex-grow-1"
-                  disabled={!isUserContent}
+                  // disabled={!isUserContent}
+                  isLoading={isEnqueuing}
                 />
                 <Tippy theme="fakeyou" content="Download video">
                   <div>

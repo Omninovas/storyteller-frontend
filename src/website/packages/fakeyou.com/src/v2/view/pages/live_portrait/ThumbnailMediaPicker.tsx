@@ -120,7 +120,6 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
                   label={`${isMobile ? "Pinch" : "Scroll"} and drag to crop`}
                   color="gray"
                   overlay={true}
-                  className="opacity-75"
                 />
               )}
             </div>
