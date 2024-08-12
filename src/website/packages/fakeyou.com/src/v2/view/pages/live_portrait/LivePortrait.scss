@@ -5,7 +5,13 @@
   overflow: hidden;
   border-radius: 0.5rem;
   border: lighten($panel, 15%) solid 2px;
-  background-color: lighten($panel, 6%);
+  background-color: darken($panel, 4%);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 }
 
 .lp-thumbnail {
@@ -18,6 +24,7 @@
 
   &:hover {
     border-color: lighten($panel, 30%);
+    opacity: 0.75;
   }
 
   &.active {

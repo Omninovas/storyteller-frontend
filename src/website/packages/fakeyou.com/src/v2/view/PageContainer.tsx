@@ -756,7 +756,11 @@ class PageContainer extends React.Component<
 
                   {/* NEW LIVE PORTRAIT PAGE */}
                   <Route exact path="/dev-lp">
-                    <LivePortrait />
+                    <LivePortrait
+                      sessionSubscriptionsWrapper={
+                        this.props.sessionSubscriptionsWrapper
+                      }
+                    />
                   </Route>
 
                   {/* Route for initial voice creation */}

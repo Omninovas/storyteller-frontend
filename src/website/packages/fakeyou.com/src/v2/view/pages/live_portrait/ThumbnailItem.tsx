@@ -5,14 +5,16 @@ interface ThumbnailItemProps {
   index: number;
   selectedIndex: number;
   handleThumbnailClick: (index: number) => void;
-  thumbnail: string;
+  poster?: string;
+  mediaType?: string;
 }
 
 const ThumbnailItem: React.FC<ThumbnailItemProps> = ({
   index,
   selectedIndex,
   handleThumbnailClick,
-  thumbnail,
+  poster,
+  mediaType,
 }) => {
   return (
     <div className="col-3" key={index}>
@@ -22,13 +24,33 @@ const ThumbnailItem: React.FC<ThumbnailItemProps> = ({
         }`}
         onClick={() => handleThumbnailClick(index)}
       >
-        {thumbnail ? (
+        {/* {thumbnail ? (
           <img
             src={thumbnail}
             alt="Video Thumbnail"
             className="w-100 h-100 object-fit-cover"
             draggable="false"
           />
+        ) : (
+          <LoadingSpinner padding={false} />
+        )} */}
+        {poster ? (
+          mediaType === "image" ? (
+            <img
+              src={poster}
+              alt="Media Thumbnail"
+              className="w-100 h-100 object-fit-cover"
+              draggable="false"
+            />
+          ) : (
+            <video
+              src={poster}
+              muted
+              playsInline
+              className="w-100 h-100 object-fit-cover"
+              draggable="false"
+            />
+          )
         ) : (
           <LoadingSpinner padding={false} />
         )}

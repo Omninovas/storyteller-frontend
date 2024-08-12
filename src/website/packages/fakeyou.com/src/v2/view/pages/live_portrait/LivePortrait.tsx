@@ -1,42 +1,74 @@
-import React, { useState } from "react";
-import { Badge, Button, Container, Label, Panel } from "components/common";
+import React, { useEffect, useState } from "react";
+import {
+  Badge,
+  Button,
+  Checkbox,
+  Container,
+  Label,
+  Panel,
+  Select,
+} from "components/common";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faArrowDownToLine,
   faEquals,
-  faPhotoFilm,
   faPlus,
 } from "@fortawesome/pro-solid-svg-icons";
 import "./LivePortrait.scss";
 import ThumbnailMediaPicker from "./ThumbnailMediaPicker";
-import { MediaFileCropArea } from "@storyteller/components/src/api/workflows/EnqueueFaceMirror";
+import {
+  EnqueueFaceMirror,
+  EnqueueFaceMirrorResponse,
+  MediaFileCropArea,
+} from "@storyteller/components/src/api/workflows/EnqueueFaceMirror";
+import Tippy from "@tippyjs/react";
+import "tippy.js/dist/tippy.css";
+import { v4 as uuidv4 } from "uuid";
+import { useInferenceJobs } from "hooks";
+import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
+import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
+import { Link } from "react-router-dom";
 
-interface LivePortraitProps {}
+interface LivePortraitProps {
+  sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
+}
 
-export default function LivePortrait(props: LivePortraitProps) {
+export default function LivePortrait({
+  sessionSubscriptionsWrapper,
+}: LivePortraitProps) {
+  const { enqueue } = useInferenceJobs();
   const [selectedSourceIndex, setSelectedSourceIndex] = useState(0);
   const [selectedMotionIndex, setSelectedMotionIndex] = useState(0);
-
+  const [removeWatermark, removeWatermarkSet] = useState(false);
+  const [visibility, visibilitySet] = useState<"private" | "public">("public");
   const [cropArea, setCropArea] = useState<MediaFileCropArea>({
     height: 0,
     width: 0,
     x: 0,
     y: 0,
   });
+  const hasPremium = sessionSubscriptionsWrapper.hasPaidFeatures();
+  const [videoSrc, setVideoSrc] = useState("");
 
-  const sourceTokens = ["m_hv1n7nqbq5dmfmzcn1eyy1qw4mskvs"];
+  const sourceTokens = ["m_f68s71xwm1r8y2rv4q0xb4dmc4nx9f"];
 
   const motionTokens = [
-    "m_hv1n7nqbq5dmfmzcn1eyy1qw4mskvs",
     "m_x2t1kvyzw677b6kr5me2g4vcra4308",
+    "m_hv1n7nqbq5dmfmzcn1eyy1qw4mskvs",
   ];
 
   const precomputedVideos = [
     {
-      src: "",
+      src: "/videos/live-portrait/1_1.mp4",
     },
     {
-      src: "",
+      src: "/videos/live-portrait/1_2.mp4",
     },
+  ];
+
+  const visibilityOptions = [
+    { label: "Private", value: "private" },
+    { label: "Public", value: "public" },
   ];
 
   const handleSourceSelect = (index: number) => {
@@ -49,6 +81,38 @@ export default function LivePortrait(props: LivePortraitProps) {
     setSelectedMotionIndex(index);
   };
 
+  const enqueueClick = () => {
+    console.log("Enqueueing job");
+    EnqueueFaceMirror("", {
+      creator_set_visibility: visibility,
+      face_driver_media_file_token: motionTokens[selectedMotionIndex],
+      maybe_crop: cropArea,
+      remove_watermark: removeWatermark,
+      source_media_file_token: sourceTokens[selectedSourceIndex],
+      uuid_idempotency_token: uuidv4(),
+    }).then((res: EnqueueFaceMirrorResponse) => {
+      if (res.success && res.inference_job_token) {
+        enqueue(
+          res.inference_job_token,
+          FrontendInferenceJobType.VideoStyleTransfer,
+          true
+        );
+      } else {
+        console.log("Failed to enqueue job", res);
+      }
+    });
+  };
+
+  const getPrecomputedVideoSrc = () => {
+    const index = selectedSourceIndex * 4 + selectedMotionIndex;
+    return precomputedVideos[index].src;
+  };
+
+  useEffect(() => {
+    setVideoSrc(getPrecomputedVideoSrc());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedSourceIndex, selectedMotionIndex]);
+
   return (
     <Container type="panel">
       <Panel padding={true} className="mt-5">
@@ -57,7 +121,7 @@ export default function LivePortrait(props: LivePortraitProps) {
           Use AI to transfer facial expressions, audio, and vocals from one face
           video to an image or video.
         </p>
-        <div className="row gx-0">
+        <div className="row gx-0 gy-4 ">
           <div className="col-12 col-lg-3 d-flex gap-3 flex-column justify-content-center">
             <ThumbnailMediaPicker
               mediaTokens={sourceTokens}
@@ -66,11 +130,6 @@ export default function LivePortrait(props: LivePortraitProps) {
               title="Select Source"
               description="This image or video is what the final video will look like."
               badgeLabel="Source Media"
-            />
-            <Button
-              icon={faPhotoFilm}
-              label="Upload your own"
-              variant="secondary"
             />
           </div>
 
@@ -94,11 +153,6 @@ export default function LivePortrait(props: LivePortraitProps) {
               cropArea={cropArea}
               setCropArea={setCropArea}
             />
-            <Button
-              icon={faPhotoFilm}
-              label="Upload your own"
-              variant="secondary"
-            />
           </div>
 
           <div className="col-12 col-lg-1 d-flex align-items-center justify-content-center">
@@ -118,24 +172,68 @@ export default function LivePortrait(props: LivePortraitProps) {
                 playsInline
                 controls={false}
                 preload="auto"
+                key={videoSrc}
               >
-                <source
-                  src={
-                    precomputedVideos[
-                      selectedSourceIndex * 4 + selectedMotionIndex
-                    ]?.src
-                  }
-                  type="video/mp4"
-                />
+                <source src={getPrecomputedVideoSrc()} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
               <div className="lp-tag">
                 <div>
-                  <Badge label="Output Video" color="gray" />
+                  <Badge
+                    label="Output Video"
+                    color="ultramarine"
+                    overlay={true}
+                  />
                 </div>
               </div>
             </div>
-            <Button label="Animate" />
+
+            <div className="d-flex flex-column gap-2">
+              <div className="d-flex gap-3">
+                <Checkbox
+                  {...{
+                    disabled: !hasPremium,
+                    label: "Remove",
+                    onChange: ({ target }: any) => {
+                      removeWatermarkSet(target.value);
+                    },
+                  }}
+                />
+                <div {...{ className: "fy-ai-face-mirror-premium-label" }}>
+                  Watermark
+                  {!hasPremium ? (
+                    <Link {...{ to: "pricing" }}> subscribe to remove</Link>
+                  ) : null}
+                </div>
+
+                <Checkbox
+                  {...{
+                    disabled: !hasPremium,
+                    label: "Remove",
+                    onChange: ({ target }: any) => {
+                      removeWatermarkSet(target.value);
+                    },
+                  }}
+                />
+              </div>
+              <div className="d-flex gap-2">
+                <Button
+                  label="Animate"
+                  onClick={enqueueClick}
+                  className="flex-grow-1"
+                />
+                <Tippy theme="fakeyou" content="Download video">
+                  <div>
+                    <Button
+                      square={true}
+                      icon={faArrowDownToLine}
+                      variant="action"
+                    />
+                  </div>
+                </Tippy>
+              </div>
+            </div>
+
             <div className="mt-2">
               <Label label="Output" />
               <div className="panel panel-inner rounded p-3">Jobs</div>
