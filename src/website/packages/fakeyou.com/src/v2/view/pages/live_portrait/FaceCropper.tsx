@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import Cropper from "react-easy-crop";
 
 interface FaceCropperProps {
@@ -24,21 +24,8 @@ const FaceCropper: React.FC<FaceCropperProps> = ({
   isCropping,
   ...props
 }) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.src = videoSrc;
-    }
-  }, [videoSrc]);
-
   return (
     <div>
-      <video
-        ref={videoRef}
-        controls
-        style={{ width: "100%", height: "100%" }}
-      />
       <Cropper
         video={videoSrc}
         crop={crop}
@@ -47,8 +34,8 @@ const FaceCropper: React.FC<FaceCropperProps> = ({
         aspect={1}
         onCropChange={onCropChange}
         onZoomChange={onZoomChange}
-        objectFit="cover"
         showGrid={showGrid}
+        objectFit="cover"
         classes={{
           cropAreaClassName: `border-0 ${
             isCropping ? "" : "cursor-default"

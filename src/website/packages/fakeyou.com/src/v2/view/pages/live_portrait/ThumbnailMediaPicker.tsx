@@ -128,7 +128,6 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = ({
                 mediaProps={{
                   autoPlay: true,
                   loop: false,
-                  onEnded: () => {},
                 }}
               />
             ) : (
