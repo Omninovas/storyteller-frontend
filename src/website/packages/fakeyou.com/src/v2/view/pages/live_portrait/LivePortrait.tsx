@@ -13,6 +13,7 @@ import {
   faEquals,
   faImageUser,
   faPlus,
+  faSparkles,
 } from "@fortawesome/pro-solid-svg-icons";
 import "./LivePortrait.scss";
 import ThumbnailMediaPicker from "./ThumbnailMediaPicker";
@@ -191,17 +192,19 @@ export default function LivePortrait({
                 Your browser does not support the video tag.
               </video>
               <div className="lp-tag">
-                <div className="d-flex justify-content-between w-100">
+                <div className="d-flex gap-2 w-100">
                   <Badge
                     label="Output Video"
                     color="ultramarine"
                     overlay={true}
                   />
-                  <Badge
-                    label="Pre-generated Example"
-                    color="gray"
-                    overlay={true}
-                  />
+                  {!isUserContent && (
+                    <Badge
+                      label="Pre-generated Example"
+                      color="gray"
+                      overlay={true}
+                    />
+                  )}
                 </div>
               </div>
             </div>
@@ -239,6 +242,7 @@ export default function LivePortrait({
               </div>
               <div className="d-flex gap-2">
                 <Button
+                  icon={faSparkles}
                   label="Generate Live Portrait"
                   onClick={enqueueClick}
                   className="flex-grow-1"
