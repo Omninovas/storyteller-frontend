@@ -28,6 +28,8 @@ interface ThumbnailMediaPickerProps {
     width: number;
   }) => void;
   stepNumber?: number;
+  onUploadClick?: () => void;
+  onSelectedMediaChange?: (media: any) => void;
 }
 
 interface MediaData {
@@ -47,13 +49,17 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
     mediaTokens,
     showCropButton = true,
     stepNumber,
+    onUploadClick,
+    onSelectedMediaChange,
   }) => {
     const [zoom, setZoom] = useState(1);
     const [isCropping, setIsCropping] = useState(false);
     const [mediaData, setMediaData] = useState<{ [key: string]: any }>({});
+    const [isLoadingMedia, setIsLoadingUserMedia] = useState(false);
 
     useEffect(() => {
       const fetchMediaData = async () => {
+        setIsLoadingUserMedia(true);
         const mediaDataPromises = mediaTokens.map(async token => {
           const response = await GetMedia(token, {});
           return { token, media: response.media_file };
@@ -69,6 +75,7 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
         );
 
         setMediaData(mediaDataObject);
+        setIsLoadingUserMedia(false);
       };
 
       fetchMediaData();
@@ -78,6 +85,12 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
     const mediaLink = selectedMedia?.public_bucket_path
       ? new BucketConfig().getGcsUrl(selectedMedia.public_bucket_path)
       : null;
+
+    useEffect(() => {
+      if (onSelectedMediaChange) {
+        onSelectedMediaChange(selectedMedia);
+      }
+    }, [selectedMedia, onSelectedMediaChange]);
 
     useEffect(() => {
       if (setCropArea) {
@@ -107,7 +120,7 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
     );
 
     const onCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
-      console.log(croppedArea, croppedAreaPixels, "HELLO");
+      console.log(croppedArea, croppedAreaPixels);
     }, []);
 
     return (
@@ -163,30 +176,36 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
             </>
           ) : (
             <div className="w-100 h-100 object-fit-contain d-flex align-items-center justify-content-center">
-              {mediaLink ? (
-                selectedMedia?.media_type === "image" ? (
-                  <img
-                    key={selectedIndex}
-                    src={mediaLink}
-                    alt="Selected media"
-                  />
-                ) : (
-                  <video
-                    key={selectedIndex}
-                    autoPlay={true}
-                    muted
-                    loop={true}
-                    playsInline
-                    controls={false}
-                    preload="auto"
-                    draggable="false"
-                  >
-                    <source src={mediaLink} type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                )
+              {isLoadingMedia ? (
+                <LoadingSpinner />
               ) : (
-                <LoadingSpinner padding={false} />
+                <>
+                  {mediaLink ? (
+                    selectedMedia?.media_type === "image" ? (
+                      <img
+                        key={selectedIndex}
+                        src={mediaLink}
+                        alt="Selected media"
+                      />
+                    ) : (
+                      <video
+                        key={selectedIndex}
+                        autoPlay={true}
+                        muted
+                        loop={true}
+                        playsInline
+                        controls={false}
+                        preload="auto"
+                        draggable="false"
+                      >
+                        <source src={mediaLink} type="video/mp4" />
+                        Your browser does not support the video tag.
+                      </video>
+                    )
+                  ) : (
+                    <LoadingSpinner padding={false} />
+                  )}
+                </>
               )}
             </div>
           )}
@@ -234,9 +253,10 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
 
         <Button
           icon={faUpload}
-          label="Upload your own"
+          label="Upload your media"
           variant="secondary"
           className="order-3 order-lg-4"
+          onClick={onUploadClick}
         />
       </div>
     );

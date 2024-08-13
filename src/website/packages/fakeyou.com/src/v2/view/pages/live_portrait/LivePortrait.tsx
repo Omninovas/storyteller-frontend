@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Badge,
   Button,
@@ -10,6 +10,7 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowDown,
+  faArrowDownLong,
   faArrowDownToLine,
   faEquals,
   faImageUser,
@@ -26,19 +27,32 @@ import {
 import Tippy from "@tippyjs/react";
 import "tippy.js/dist/tippy.css";
 import { v4 as uuidv4 } from "uuid";
-import { useInferenceJobs } from "hooks";
+import { useInferenceJobs, useModal } from "hooks";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
 import { AITools } from "components/marketing";
+import { EntityInput } from "components/entities";
+import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
+import { JobState } from "@storyteller/components/src/jobs/JobStates";
+import LoadingSpinner from "components/common/LoadingSpinner";
+import SessionLpInferenceResultsList from "./SessionLpInferenceResultsList";
+import { GetMedia } from "@storyteller/components/src/api/media_files/GetMedia";
 
 interface LivePortraitProps {
   sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
 }
 
+interface GeneratedVideo {
+  sourceIndex: number;
+  motionIndex: number;
+  videoSrc: string;
+}
+
 export default function LivePortrait({
   sessionSubscriptionsWrapper,
 }: LivePortraitProps) {
-  const { enqueue } = useInferenceJobs();
+  const { enqueueInferenceJob, inferenceJobsByCategory } = useInferenceJobs();
+  const { open, close } = useModal();
   const [isEnqueuing, setIsEnqueuing] = useState(false);
   const [selectedSourceIndex, setSelectedSourceIndex] = useState(0);
   const [selectedMotionIndex, setSelectedMotionIndex] = useState(0);
@@ -52,13 +66,22 @@ export default function LivePortrait({
   });
   const hasPremium = sessionSubscriptionsWrapper.hasPaidFeatures();
   const [videoSrc, setVideoSrc] = useState("");
-
-  const sourceTokens = ["m_f68s71xwm1r8y2rv4q0xb4dmc4nx9f"];
-
-  const motionTokens = [
+  const [sourceTokens, setSourceTokens] = useState<string[]>([
+    "m_f68s71xwm1r8y2rv4q0xb4dmc4nx9f",
+  ]);
+  const [motionTokens, setMotionTokens] = useState<string[]>([
     "m_x2t1kvyzw677b6kr5me2g4vcra4308",
     "m_hv1n7nqbq5dmfmzcn1eyy1qw4mskvs",
-  ];
+  ]);
+  const numberOfInitialSourceTokensRef = useRef(sourceTokens.length);
+  const numberOfInitialSourceTokens = numberOfInitialSourceTokensRef.current;
+  const numberOfInitialMotionTokensRef = useRef(motionTokens.length);
+  const numberOfInitialMotionTokens = numberOfInitialMotionTokensRef.current;
+  const [userSourceToken, setUserSourceToken] = useState<string>("");
+  const [userMotionToken, setUserMotionToken] = useState<string>("");
+  const [isUserUploaded, setIsUserUploaded] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generatedVideos, setGeneratedVideos] = useState<GeneratedVideo[]>([]);
 
   const precomputedVideos = [
     {
@@ -71,6 +94,7 @@ export default function LivePortrait({
 
   const handleSourceSelect = (index: number) => {
     console.log("Thumbnail clicked:", index);
+    setIsUserUploaded(index >= numberOfInitialSourceTokens);
     setSelectedSourceIndex(index);
   };
 
@@ -81,6 +105,7 @@ export default function LivePortrait({
 
   const enqueueClick = () => {
     setIsEnqueuing(true);
+    setIsGenerating(true);
     EnqueueFaceMirror("", {
       creator_set_visibility: visibility,
       face_driver_media_file_token: motionTokens[selectedMotionIndex],
@@ -90,31 +115,282 @@ export default function LivePortrait({
       uuid_idempotency_token: uuidv4(),
     }).then((res: EnqueueFaceMirrorResponse) => {
       if (res.success && res.inference_job_token) {
-        enqueue(
+        enqueueInferenceJob(
           res.inference_job_token,
-          FrontendInferenceJobType.VideoStyleTransfer,
+          FrontendInferenceJobType.TextToSpeech,
           false
         );
+
+        console.log("Job enqueued:", res.inference_job_token);
       } else {
         console.error("Failed to enqueue job", res);
+        setIsGenerating(false);
       }
       setIsEnqueuing(false);
     });
   };
 
+  const renderVideoOrPlaceholder = () => {
+    if (videoSrc) {
+      return (
+        <video
+          loop
+          autoPlay
+          muted
+          playsInline
+          controls={true}
+          preload="auto"
+          key={videoSrc}
+        >
+          <source src={videoSrc} type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      );
+    } else if (isGenerating) {
+      return (
+        <div className="w-100 h-100 position-relative">
+          <div
+            className="position-absolute"
+            style={{
+              textAlign: "center",
+              width: "100%",
+              top: "50%",
+              transform: "translateY(-50%)",
+            }}
+          >
+            <h4 className="fw-medium">
+              <div className="d-flex flex-column align-items-center gap-3 justify-content-center">
+                <LoadingSpinner padding={false} />
+                Generating video...
+              </div>
+            </h4>
+          </div>
+          <img
+            src={selectedSourceMediaLink || ""}
+            alt="Preview Image"
+            style={{ opacity: 0.15 }}
+            draggable={false}
+          />
+        </div>
+      );
+    } else {
+      return (
+        <div className="w-100 h-100 position-relative">
+          <div
+            className="position-absolute"
+            style={{
+              textAlign: "center",
+              width: "100%",
+              top: "50%",
+              transform: "translateY(-50%)",
+            }}
+          >
+            <h4 className="fw-medium">
+              Click{" "}
+              <b>
+                <FontAwesomeIcon icon={faSparkles} className="me-2 fs-6" />
+                Animate
+              </b>{" "}
+              to start generating
+            </h4>
+          </div>
+          <img
+            src={selectedSourceMediaLink || ""}
+            alt="Preview Image"
+            style={{ opacity: 0.15 }}
+            draggable={false}
+          />
+        </div>
+      );
+    }
+  };
+
   const getPrecomputedVideoSrc = () => {
     const index = selectedSourceIndex * 4 + selectedMotionIndex;
-    return precomputedVideos[index].src;
+    if (index >= 0 && index < precomputedVideos.length) {
+      return precomputedVideos[index].src;
+    }
+    return "";
   };
 
   useEffect(() => {
-    setVideoSrc(getPrecomputedVideoSrc());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedSourceIndex, selectedMotionIndex]);
+    if (isUserUploaded) {
+      setVideoSrc("");
+    } else {
+      const newSrc = getPrecomputedVideoSrc();
+      setVideoSrc(newSrc);
+    }
+  }, [selectedSourceIndex, selectedMotionIndex, isUserUploaded]);
+
+  useEffect(() => {
+    if (userSourceToken) {
+      setSourceTokens(prevTokens => {
+        const tokenIndex = prevTokens.indexOf(userSourceToken);
+        if (tokenIndex !== -1) {
+          setSelectedSourceIndex(tokenIndex);
+          setIsUserUploaded(tokenIndex >= numberOfInitialSourceTokens);
+          return prevTokens;
+        } else {
+          const updatedTokens = [...prevTokens, userSourceToken];
+          setSelectedSourceIndex(updatedTokens.length - 1);
+          setIsUserUploaded(true);
+          return updatedTokens;
+        }
+      });
+      setUserSourceToken("");
+    }
+  }, [userSourceToken, numberOfInitialSourceTokens]);
+
+  useEffect(() => {
+    if (userMotionToken) {
+      setMotionTokens(prevTokens => {
+        const tokenIndex = prevTokens.indexOf(userMotionToken);
+        if (tokenIndex !== -1) {
+          setSelectedMotionIndex(tokenIndex);
+          setIsUserUploaded(tokenIndex >= numberOfInitialMotionTokens);
+          return prevTokens;
+        } else {
+          const updatedTokens = [...prevTokens, userMotionToken];
+          setSelectedMotionIndex(updatedTokens.length - 1);
+          setIsUserUploaded(true);
+          return updatedTokens;
+        }
+      });
+      setUserMotionToken("");
+    }
+  }, [userMotionToken, numberOfInitialMotionTokens]);
 
   const isUserContent =
-    selectedSourceIndex >= sourceTokens.length ||
-    selectedMotionIndex >= motionTokens.length;
+    selectedSourceIndex >= numberOfInitialSourceTokens ||
+    selectedMotionIndex >= numberOfInitialMotionTokens;
+
+  const sourceInputProps = {
+    accept: ["image", "video"],
+    className: "w-100",
+    label: "Upload Source Media (Image or Video)",
+    onChange: ({ target }: { target: any }) => {
+      setUserSourceToken(target.value);
+      close();
+    },
+    type: "media",
+  };
+
+  const motionInputProps = {
+    accept: ["image", "video"],
+    className: "w-100",
+    label: "Upload Source Media (Image or Video)",
+    onChange: ({ target }: { target: any }) => {
+      setUserMotionToken(target.value);
+      close();
+    },
+    type: "media",
+  };
+
+  const handleOpenUploadSourceModal = () => {
+    open({
+      component: EntityInput,
+      props: sourceInputProps,
+      width: "small",
+    });
+  };
+
+  const handleOpenUploadMotionModal = () => {
+    open({
+      component: EntityInput,
+      props: motionInputProps,
+      width: "small",
+    });
+  };
+
+  const [selectedSourceMedia, setSelectedSourceMedia] = useState<{
+    [key: string]: any;
+  }>({});
+
+  const handleSelectedMediaChange = (media: any) => {
+    setSelectedSourceMedia(media);
+  };
+
+  const selectedSourceMediaLink = selectedSourceMedia?.public_bucket_path
+    ? new BucketConfig().getGcsUrl(selectedSourceMedia.public_bucket_path)
+    : null;
+
+  const handleJobTokens = async (
+    maybeResultToken: string,
+    jobToken: string
+  ) => {
+    console.log("Maybe Result Token:", maybeResultToken);
+    console.log("Job Token:", jobToken);
+
+    // Fetch the media using the maybeResultToken
+    const response = await GetMedia(maybeResultToken, {});
+
+    if (
+      response &&
+      response.media_file &&
+      response.media_file.public_bucket_path
+    ) {
+      const mediaLink = new BucketConfig().getGcsUrl(
+        response.media_file.public_bucket_path
+      );
+
+      // Update the state with the new combination
+      setGeneratedVideos(prevGeneratedVideos => [
+        ...prevGeneratedVideos,
+        {
+          sourceIndex: selectedSourceIndex,
+          motionIndex: selectedMotionIndex,
+          videoSrc: mediaLink,
+        },
+      ]);
+
+      if (
+        selectedSourceIndex === selectedSourceIndex &&
+        selectedMotionIndex === selectedMotionIndex
+      ) {
+        setVideoSrc(mediaLink);
+        setIsGenerating(false);
+      }
+
+      console.log("Media Link:", mediaLink);
+    } else {
+      console.error(
+        "Failed to retrieve media or media has no public bucket path",
+        response
+      );
+      setIsGenerating(false);
+    }
+  };
+
+  const getVideoForCombination = (sourceIndex: number, motionIndex: number) => {
+    const video = generatedVideos.find(
+      video =>
+        video.sourceIndex === sourceIndex && video.motionIndex === motionIndex
+    );
+    return video ? video.videoSrc : null;
+  };
+
+  useEffect(() => {
+    const existingVideoSrc = getVideoForCombination(
+      selectedSourceIndex,
+      selectedMotionIndex
+    );
+
+    if (existingVideoSrc) {
+      setVideoSrc(existingVideoSrc);
+      setIsGenerating(false);
+    } else if (!isUserUploaded) {
+      const newSrc = getPrecomputedVideoSrc();
+      setVideoSrc(newSrc);
+      setIsGenerating(false);
+    } else {
+      setVideoSrc("");
+    }
+  }, [
+    selectedSourceIndex,
+    selectedMotionIndex,
+    isUserUploaded,
+    generatedVideos,
+  ]);
 
   return (
     <>
@@ -141,6 +417,8 @@ export default function LivePortrait({
                 description="This image or video is what the final video will look like."
                 badgeLabel="Source Media"
                 stepNumber={1}
+                onUploadClick={handleOpenUploadSourceModal}
+                onSelectedMediaChange={handleSelectedMediaChange}
               />
             </div>
 
@@ -163,6 +441,7 @@ export default function LivePortrait({
                 cropArea={cropArea}
                 setCropArea={setCropArea}
                 stepNumber={2}
+                onUploadClick={handleOpenUploadMotionModal}
               />
             </div>
 
@@ -175,18 +454,8 @@ export default function LivePortrait({
 
             <div className="col-12 col-lg-4 d-flex gap-3 justify-content-center flex-column">
               <div className="lp-media order-2 order-lg-1">
-                <video
-                  loop
-                  autoPlay
-                  muted
-                  playsInline
-                  controls={true}
-                  preload="auto"
-                  key={videoSrc}
-                >
-                  <source src={getPrecomputedVideoSrc()} type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
+                {renderVideoOrPlaceholder()}
+
                 <div className="lp-tag">
                   <div className="d-flex gap-2 w-100">
                     <Badge
@@ -239,11 +508,16 @@ export default function LivePortrait({
                 <div className="d-flex gap-2">
                   <Button
                     icon={faSparkles}
-                    label="Generate Live Portrait"
+                    label={
+                      isUserContent
+                        ? "Animate"
+                        : "Upload your media to generate"
+                    }
                     onClick={enqueueClick}
                     className="flex-grow-1"
                     // disabled={!isUserContent}
                     isLoading={isEnqueuing}
+                    disabled={!isUserContent}
                   />
                   <Tippy theme="fakeyou" content="Download video">
                     <div>
@@ -264,10 +538,13 @@ export default function LivePortrait({
               </div>
 
               <div className="mt-2 order-3">
-                <Label label="Output" />
-                <div className="panel panel-inner rounded p-3">Jobs</div>
-                <div className="panel panel-inner rounded p-3">Jobs</div>
-                <div className="panel panel-inner rounded p-3">Jobs</div>
+                <Label label="Latest Outputs" />
+                <div>
+                  <SessionLpInferenceResultsList
+                    sessionSubscriptionsWrapper={sessionSubscriptionsWrapper}
+                    onJobTokens={handleJobTokens}
+                  />
+                </div>
               </div>
             </div>
           </div>
