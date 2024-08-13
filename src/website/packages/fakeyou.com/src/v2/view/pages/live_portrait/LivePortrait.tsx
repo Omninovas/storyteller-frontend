@@ -138,6 +138,7 @@ export default function LivePortrait({
               title="Select Source"
               description="This image or video is what the final video will look like."
               badgeLabel="Source Media"
+              stepNumber={1}
             />
           </div>
 
@@ -159,6 +160,7 @@ export default function LivePortrait({
               cropper={true}
               cropArea={cropArea}
               setCropArea={setCropArea}
+              stepNumber={2}
             />
           </div>
 

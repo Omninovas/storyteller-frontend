@@ -44,12 +44,13 @@ const ThumbnailItem: React.FC<ThumbnailItemProps> = ({
             />
           ) : (
             <video
-              src={poster}
               muted
               playsInline
               className="w-100 h-100 object-fit-cover"
               draggable="false"
-            />
+            >
+              <source src={poster} type="video/mp4" />
+            </video>
           )
         ) : (
           <LoadingSpinner padding={false} />

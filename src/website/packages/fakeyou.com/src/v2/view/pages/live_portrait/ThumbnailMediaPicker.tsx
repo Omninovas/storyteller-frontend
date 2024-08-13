@@ -27,6 +27,7 @@ interface ThumbnailMediaPickerProps {
     height: number;
     width: number;
   }) => void;
+  stepNumber?: number;
 }
 
 interface MediaData {
@@ -45,6 +46,7 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
     setCropArea,
     mediaTokens,
     showCropButton = true,
+    stepNumber,
   }) => {
     const [zoom, setZoom] = useState(1);
     const [isCropping, setIsCropping] = useState(false);
@@ -151,6 +153,8 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
                   mediaProps={{
                     autoPlay: true,
                     loop: true,
+                    controls: false,
+                    playsInline: true,
                   }}
                 />
               ) : (
@@ -189,7 +193,11 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
         </div>
 
         <div className="order-1 order-lg-2">
-          <h2 className="fs-5 mb-1 fw-semibold">{title}</h2>
+          <div className="d-flex gap-2 align-items-center mb-1">
+            {stepNumber && <div className="lp-step">{stepNumber}</div>}
+            <h2 className="fs-5 mb-0 fw-semibold">{title}</h2>
+          </div>
+
           <p className="fw-medium fs-7 opacity-75">{description}</p>
         </div>
 
