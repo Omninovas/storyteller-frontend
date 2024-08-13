@@ -9,6 +9,7 @@ import {
 } from "components/common";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faArrowDown,
   faArrowDownToLine,
   faEquals,
   faImageUser,
@@ -140,14 +141,8 @@ export default function LivePortrait({
             />
           </div>
 
-          <div
-            className="d-none col-12 col-lg-1 d-lg-flex justify-content-center"
-            style={{ paddingTop: "15%" }}
-          >
-            <FontAwesomeIcon
-              icon={faPlus}
-              className="display-4 opacity-75 d-none d-lg-block"
-            />
+          <div className="col-12 col-lg-1 d-flex justify-content-center lp-section-between">
+            <FontAwesomeIcon icon={faPlus} className="display-4 opacity-75" />
           </div>
 
           <div
@@ -167,18 +162,15 @@ export default function LivePortrait({
             />
           </div>
 
-          <div
-            className="d-none col-12 col-lg-1 d-lg-flex justify-content-center"
-            style={{ paddingTop: "15%" }}
-          >
+          <div className="d-none col-12 col-lg-1 d-lg-flex justify-content-center lp-section-between">
             <FontAwesomeIcon
               icon={faEquals}
               className="display-4 opacity-75 d-none d-lg-block"
             />
           </div>
 
-          <div className="col-12 col-lg-4 d-flex gap-3 justify-content-center flex-column-reverse flex-lg-column">
-            <div className="lp-media">
+          <div className="col-12 col-lg-4 d-flex gap-3 justify-content-center flex-column">
+            <div className="lp-media order-2 order-lg-1">
               <video
                 loop
                 autoPlay
@@ -209,7 +201,7 @@ export default function LivePortrait({
               </div>
             </div>
 
-            <div className="d-flex flex-column gap-2">
+            <div className="d-flex flex-column gap-2 order-1 order-lg-2">
               <div className="d-flex gap-3">
                 <Checkbox
                   label={"Make Public"}
@@ -259,9 +251,15 @@ export default function LivePortrait({
                   </div>
                 </Tippy>
               </div>
+              <div className="col-12 col-lg-1 d-flex d-lg-none justify-content-center lp-section-between my-3">
+                <FontAwesomeIcon
+                  icon={faArrowDown}
+                  className="display-4 opacity-75"
+                />
+              </div>
             </div>
 
-            <div className="mt-2">
+            <div className="mt-2 order-3">
               <Label label="Output" />
               <div className="panel panel-inner rounded p-3">Jobs</div>
               <div className="panel panel-inner rounded p-3">Jobs</div>

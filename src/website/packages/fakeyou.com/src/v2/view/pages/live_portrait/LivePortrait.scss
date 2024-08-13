@@ -19,6 +19,14 @@
   }
 }
 
+.lp-section-between {
+  padding-top: 15%;
+
+  @media (max-width: 992px) {
+    padding-top: 0;
+  }
+}
+
 .lp-thumbnail {
   cursor: pointer;
   opacity: 0.6;
