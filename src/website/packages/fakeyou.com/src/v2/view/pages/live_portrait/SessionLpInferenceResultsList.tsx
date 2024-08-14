@@ -21,13 +21,18 @@ export default function SessionLpInferenceResultsList({
     return inferenceJobsByCategory.get(0) || [];
   }, [inferenceJobsByCategory]);
 
+  const lastProcessedJobToken = useRef<string | null>(null);
+
   useEffect(() => {
     if (!hasInitialized.current) {
-      // Skip onJobTokens calls on initial load
       hasInitialized.current = true;
     } else {
       livePortraitJobs.forEach((job: InferenceJob) => {
-        if (job.maybeResultToken) {
+        if (
+          job.maybeResultToken &&
+          job.jobToken !== lastProcessedJobToken.current
+        ) {
+          lastProcessedJobToken.current = job.jobToken;
           onJobTokens(job.maybeResultToken, job.jobToken);
         }
       });

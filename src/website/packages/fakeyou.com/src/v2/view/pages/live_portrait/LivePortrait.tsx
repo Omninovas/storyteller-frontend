@@ -1,4 +1,10 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   Badge,
   Button,
@@ -10,7 +16,6 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowDown,
-  faArrowDownLong,
   faArrowDownToLine,
   faEquals,
   faImageUser,
@@ -33,10 +38,10 @@ import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session
 import { AITools } from "components/marketing";
 import { EntityInput } from "components/entities";
 import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
-import { JobState } from "@storyteller/components/src/jobs/JobStates";
 import LoadingSpinner from "components/common/LoadingSpinner";
 import SessionLpInferenceResultsList from "./SessionLpInferenceResultsList";
 import { GetMedia } from "@storyteller/components/src/api/media_files/GetMedia";
+import { useLocation } from "react-router-dom";
 
 interface LivePortraitProps {
   sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
@@ -51,7 +56,7 @@ interface GeneratedVideo {
 export default function LivePortrait({
   sessionSubscriptionsWrapper,
 }: LivePortraitProps) {
-  const { enqueueInferenceJob, inferenceJobsByCategory } = useInferenceJobs();
+  const { enqueueInferenceJob } = useInferenceJobs();
   const { open, close } = useModal();
   const [isEnqueuing, setIsEnqueuing] = useState(false);
   const [selectedSourceIndex, setSelectedSourceIndex] = useState(0);
@@ -66,6 +71,7 @@ export default function LivePortrait({
   });
   const hasPremium = sessionSubscriptionsWrapper.hasPaidFeatures();
   const [videoSrc, setVideoSrc] = useState("");
+  const [generatedVideoSrc, setGeneratedVideoSrc] = useState("");
   const [sourceTokens, setSourceTokens] = useState<string[]>([
     "m_f68s71xwm1r8y2rv4q0xb4dmc4nx9f",
   ]);
@@ -83,14 +89,19 @@ export default function LivePortrait({
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedVideos, setGeneratedVideos] = useState<GeneratedVideo[]>([]);
 
-  const precomputedVideos = [
-    {
-      src: "/videos/live-portrait/1_1.mp4",
-    },
-    {
-      src: "/videos/live-portrait/1_2.mp4",
-    },
-  ];
+  const location = useLocation();
+
+  const precomputedVideos = useMemo(
+    () => [
+      {
+        src: "/videos/live-portrait/1_1.mp4",
+      },
+      {
+        src: "/videos/live-portrait/1_2.mp4",
+      },
+    ],
+    []
+  );
 
   const handleSourceSelect = (index: number) => {
     console.log("Thumbnail clicked:", index);
@@ -131,7 +142,22 @@ export default function LivePortrait({
   };
 
   const renderVideoOrPlaceholder = () => {
-    if (videoSrc) {
+    if (generatedVideoSrc) {
+      return (
+        <video
+          loop
+          autoPlay
+          muted
+          playsInline
+          controls={true}
+          preload="auto"
+          key={generatedVideoSrc}
+        >
+          <source src={generatedVideoSrc} type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      );
+    } else if (videoSrc) {
       return (
         <video
           loop
@@ -167,7 +193,7 @@ export default function LivePortrait({
           </div>
           <img
             src={selectedSourceMediaLink || ""}
-            alt="Preview Image"
+            alt="Preview"
             style={{ opacity: 0.15 }}
             draggable={false}
           />
@@ -196,7 +222,7 @@ export default function LivePortrait({
           </div>
           <img
             src={selectedSourceMediaLink || ""}
-            alt="Preview Image"
+            alt="Preview"
             style={{ opacity: 0.15 }}
             draggable={false}
           />
@@ -205,13 +231,13 @@ export default function LivePortrait({
     }
   };
 
-  const getPrecomputedVideoSrc = () => {
+  const getPrecomputedVideoSrc = useCallback(() => {
     const index = selectedSourceIndex * 4 + selectedMotionIndex;
     if (index >= 0 && index < precomputedVideos.length) {
       return precomputedVideos[index].src;
     }
     return "";
-  };
+  }, [selectedSourceIndex, selectedMotionIndex, precomputedVideos]);
 
   useEffect(() => {
     if (isUserUploaded) {
@@ -220,7 +246,12 @@ export default function LivePortrait({
       const newSrc = getPrecomputedVideoSrc();
       setVideoSrc(newSrc);
     }
-  }, [selectedSourceIndex, selectedMotionIndex, isUserUploaded]);
+  }, [
+    selectedSourceIndex,
+    selectedMotionIndex,
+    isUserUploaded,
+    getPrecomputedVideoSrc,
+  ]);
 
   useEffect(() => {
     if (userSourceToken) {
@@ -321,7 +352,6 @@ export default function LivePortrait({
     console.log("Maybe Result Token:", maybeResultToken);
     console.log("Job Token:", jobToken);
 
-    // Fetch the media using the maybeResultToken
     const response = await GetMedia(maybeResultToken, {});
 
     if (
@@ -333,25 +363,31 @@ export default function LivePortrait({
         response.media_file.public_bucket_path
       );
 
-      // Update the state with the new combination
-      setGeneratedVideos(prevGeneratedVideos => [
-        ...prevGeneratedVideos,
-        {
+      const isSourceValid = selectedSourceIndex < sourceTokens.length;
+      const isMotionValid = selectedMotionIndex < motionTokens.length;
+
+      if (isSourceValid && isMotionValid) {
+        const generatedVideo = {
           sourceIndex: selectedSourceIndex,
           motionIndex: selectedMotionIndex,
           videoSrc: mediaLink,
-        },
-      ]);
+        };
 
-      if (
-        selectedSourceIndex === selectedSourceIndex &&
-        selectedMotionIndex === selectedMotionIndex
-      ) {
-        setVideoSrc(mediaLink);
-        setIsGenerating(false);
+        // Update the state with the new combination
+        setGeneratedVideos(prevGeneratedVideos => [
+          ...prevGeneratedVideos,
+          generatedVideo,
+        ]);
+
+        // Only set generatedVideoSrc if it matches the current selected indices
+        if (
+          selectedSourceIndex === generatedVideo.sourceIndex &&
+          selectedMotionIndex === generatedVideo.motionIndex
+        ) {
+          setGeneratedVideoSrc(mediaLink);
+          setIsGenerating(false);
+        }
       }
-
-      console.log("Media Link:", mediaLink);
     } else {
       console.error(
         "Failed to retrieve media or media has no public bucket path",
@@ -361,40 +397,91 @@ export default function LivePortrait({
     }
   };
 
-  const getVideoForCombination = (sourceIndex: number, motionIndex: number) => {
-    const video = generatedVideos.find(
-      video =>
-        video.sourceIndex === sourceIndex && video.motionIndex === motionIndex
-    );
-    return video ? video.videoSrc : null;
-  };
-
   useEffect(() => {
+    const getVideoForCombination = (
+      sourceIndex: number,
+      motionIndex: number
+    ) => {
+      const video = generatedVideos.find(
+        video =>
+          video.sourceIndex === sourceIndex && video.motionIndex === motionIndex
+      );
+      return video ? video.videoSrc : null;
+    };
+
     const existingVideoSrc = getVideoForCombination(
       selectedSourceIndex,
       selectedMotionIndex
     );
 
     if (existingVideoSrc) {
-      setVideoSrc(existingVideoSrc);
+      // Show the generated video that matches the current selection
+      setGeneratedVideoSrc(existingVideoSrc);
       setIsGenerating(false);
     } else if (!isUserUploaded) {
+      // Show the precomputed video if no user-uploaded content is present
       const newSrc = getPrecomputedVideoSrc();
       setVideoSrc(newSrc);
+      setGeneratedVideoSrc("");
       setIsGenerating(false);
     } else {
+      // Clear the videoSrc and generatedVideoSrc if no match is found
       setVideoSrc("");
+      setGeneratedVideoSrc("");
     }
   }, [
     selectedSourceIndex,
     selectedMotionIndex,
     isUserUploaded,
     generatedVideos,
+    getPrecomputedVideoSrc,
+  ]);
+
+  useEffect(() => {
+    const queryParams = new URLSearchParams(location.search);
+    const sourceToken = queryParams.get("source");
+    const motionToken = queryParams.get("motion");
+
+    if (sourceToken) {
+      setSourceTokens(prevTokens => {
+        const tokenIndex = prevTokens.indexOf(sourceToken);
+        if (tokenIndex !== -1) {
+          setSelectedSourceIndex(tokenIndex);
+          setIsUserUploaded(tokenIndex >= numberOfInitialSourceTokens);
+          return prevTokens;
+        } else {
+          const updatedTokens = [...prevTokens, sourceToken];
+          setSelectedSourceIndex(updatedTokens.length - 1);
+          setIsUserUploaded(true);
+          return updatedTokens;
+        }
+      });
+    }
+
+    if (motionToken) {
+      setMotionTokens(prevTokens => {
+        const tokenIndex = prevTokens.indexOf(motionToken);
+        if (tokenIndex !== -1) {
+          setSelectedMotionIndex(tokenIndex);
+          setIsUserUploaded(tokenIndex >= numberOfInitialMotionTokens);
+          return prevTokens;
+        } else {
+          const updatedTokens = [...prevTokens, motionToken];
+          setSelectedMotionIndex(updatedTokens.length - 1);
+          setIsUserUploaded(true);
+          return updatedTokens;
+        }
+      });
+    }
+  }, [
+    location.search,
+    numberOfInitialSourceTokens,
+    numberOfInitialMotionTokens,
   ]);
 
   return (
     <>
-      <Container type="panel" className="mt-3 mt-lg-5">
+      <Container type="panel" className="mt-3">
         <Panel padding={true}>
           <h1 className="fw-bold fs-1 mb-0">
             <FontAwesomeIcon icon={faImageUser} className="me-3 fs-2" />
@@ -404,140 +491,144 @@ export default function LivePortrait({
             Use AI to transfer facial expressions, audio, and vocals from one
             face video to an image or video.
           </p>
-          <div className="row gx-0 gy-4 ">
-            <div
-              className="col-12 col-lg-3 d-flex gap-3 flex-column"
-              style={{ paddingTop: "4.2%" }}
-            >
-              <ThumbnailMediaPicker
-                mediaTokens={sourceTokens}
-                selectedIndex={selectedSourceIndex}
-                handleThumbnailClick={handleSourceSelect}
-                title="Select Source"
-                description="This image or video is what the final video will look like."
-                badgeLabel="Source Media"
-                stepNumber={1}
-                onUploadClick={handleOpenUploadSourceModal}
-                onSelectedMediaChange={handleSelectedMediaChange}
-              />
-            </div>
-
-            <div className="col-12 col-lg-1 d-flex justify-content-center lp-section-between">
-              <FontAwesomeIcon icon={faPlus} className="display-4 opacity-75" />
-            </div>
-
-            <div
-              className="col-12 col-lg-3 d-flex gap-3 flex-column"
-              style={{ paddingTop: "4.2%" }}
-            >
-              <ThumbnailMediaPicker
-                mediaTokens={motionTokens}
-                selectedIndex={selectedMotionIndex}
-                handleThumbnailClick={handleMotionSelect}
-                title="Select Motion Reference"
-                description="This is what the face video will move like (contains audio)."
-                badgeLabel="Motion Reference"
-                cropper={true}
-                cropArea={cropArea}
-                setCropArea={setCropArea}
-                stepNumber={2}
-                onUploadClick={handleOpenUploadMotionModal}
-              />
-            </div>
-
-            <div className="d-none col-12 col-lg-1 d-lg-flex justify-content-center lp-section-between">
-              <FontAwesomeIcon
-                icon={faEquals}
-                className="display-4 opacity-75 d-none d-lg-block"
-              />
-            </div>
-
-            <div className="col-12 col-lg-4 d-flex gap-3 justify-content-center flex-column">
-              <div className="lp-media order-2 order-lg-1">
-                {renderVideoOrPlaceholder()}
-
-                <div className="lp-tag">
-                  <div className="d-flex gap-2 w-100">
-                    <Badge
-                      label="Output Video"
-                      color="ultramarine"
-                      overlay={true}
-                    />
-                    {!isUserContent && (
-                      <Badge
-                        label="Pre-generated Example"
-                        color="gray"
-                        overlay={true}
-                      />
-                    )}
-                  </div>
-                </div>
+          <div>
+            <div className="row gx-0 gy-4">
+              <div
+                className="col-12 col-lg-3 d-flex gap-3 flex-column"
+                style={{ paddingTop: "4.2%" }}
+              >
+                <ThumbnailMediaPicker
+                  mediaTokens={sourceTokens}
+                  selectedIndex={selectedSourceIndex}
+                  handleThumbnailClick={handleSourceSelect}
+                  title="Select Source"
+                  description="This image or video is what the final video will look like."
+                  badgeLabel="Source Media"
+                  stepNumber={1}
+                  onUploadClick={handleOpenUploadSourceModal}
+                  onSelectedMediaChange={handleSelectedMediaChange}
+                />
               </div>
 
-              <div className="d-flex flex-column gap-2 order-1 order-lg-2">
-                <div className="d-flex gap-3">
-                  <Checkbox
-                    label={"Make Public"}
-                    onChange={() => {
-                      setVisibility(prevVisibility =>
-                        prevVisibility === "public" ? "private" : "public"
-                      );
-                    }}
-                    checked={visibility === "public"}
-                  />
+              <div className="col-12 col-lg-1 d-flex justify-content-center lp-section-between">
+                <FontAwesomeIcon
+                  icon={faPlus}
+                  className="display-3 opacity-75"
+                />
+              </div>
 
-                  <div className="d-flex">
+              <div
+                className="col-12 col-lg-3 d-flex gap-3 flex-column"
+                style={{ paddingTop: "4.2%" }}
+              >
+                <ThumbnailMediaPicker
+                  mediaTokens={motionTokens}
+                  selectedIndex={selectedMotionIndex}
+                  handleThumbnailClick={handleMotionSelect}
+                  title="Select Motion Reference"
+                  description="This is what the face video will move like (contains audio)."
+                  badgeLabel="Motion Reference"
+                  cropper={true}
+                  cropArea={cropArea}
+                  setCropArea={setCropArea}
+                  stepNumber={2}
+                  onUploadClick={handleOpenUploadMotionModal}
+                />
+              </div>
+
+              <div className="d-none col-12 col-lg-1 d-lg-flex justify-content-center lp-section-between">
+                <FontAwesomeIcon
+                  icon={faEquals}
+                  className="display-3 opacity-75 d-none d-lg-block"
+                />
+              </div>
+
+              <div className="col-12 col-lg-4 d-flex gap-3 flex-column">
+                <div className="lp-media order-2 order-lg-1">
+                  {renderVideoOrPlaceholder()}
+
+                  <div className="lp-tag">
+                    <div className="d-flex gap-2 w-100">
+                      <Badge
+                        label="Output Video"
+                        color="ultramarine"
+                        overlay={true}
+                      />
+                      {!isUserContent && (
+                        <Badge
+                          label="Pre-generated Example"
+                          color="gray"
+                          overlay={true}
+                        />
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="d-flex flex-column gap-4 order-1 order-lg-2">
+                  <div className="d-flex gap-2">
+                    <Button
+                      icon={faSparkles}
+                      label={
+                        isUserContent
+                          ? "Animate"
+                          : "Upload your media to generate"
+                      }
+                      onClick={enqueueClick}
+                      className="flex-grow-1"
+                      // disabled={!isUserContent}
+                      isLoading={isEnqueuing || isGenerating}
+                      disabled={!isUserContent}
+                    />
+                    <Tippy theme="fakeyou" content="Download video">
+                      <div>
+                        <Button
+                          square={true}
+                          icon={faArrowDownToLine}
+                          variant="action"
+                        />
+                      </div>
+                    </Tippy>
+                  </div>
+                  <div className="d-flex gap-3">
                     <Checkbox
-                      disabled={!hasPremium}
-                      label={"Remove Watermark"}
+                      label={"Make Public"}
                       onChange={() => {
-                        setRemoveWatermark(
-                          prevRemoveWatermark => !prevRemoveWatermark
+                        setVisibility(prevVisibility =>
+                          prevVisibility === "public" ? "private" : "public"
                         );
                       }}
-                      checked={removeWatermark}
+                      checked={visibility === "public"}
                     />
-                    {/* <div {...{ className: "fy-ai-face-mirror-premium-label" }}>
+
+                    <div className="d-flex">
+                      <Checkbox
+                        disabled={!hasPremium}
+                        label={"Remove Watermark"}
+                        onChange={() => {
+                          setRemoveWatermark(
+                            prevRemoveWatermark => !prevRemoveWatermark
+                          );
+                        }}
+                        checked={removeWatermark}
+                      />
+                      {/* <div {...{ className: "fy-ai-face-mirror-premium-label" }}>
                     Watermark
                     {!hasPremium ? (
                       <Link {...{ to: "pricing" }}> subscribe to remove</Link>
                     ) : null}
                   </div> */}
+                    </div>
+                  </div>
+                  <div className="col-12 col-lg-1 d-flex d-lg-none justify-content-center lp-section-between my-3">
+                    <FontAwesomeIcon
+                      icon={faArrowDown}
+                      className="display-4 opacity-75"
+                    />
                   </div>
                 </div>
-                <div className="d-flex gap-2">
-                  <Button
-                    icon={faSparkles}
-                    label={
-                      isUserContent
-                        ? "Animate"
-                        : "Upload your media to generate"
-                    }
-                    onClick={enqueueClick}
-                    className="flex-grow-1"
-                    // disabled={!isUserContent}
-                    isLoading={isEnqueuing}
-                    disabled={!isUserContent}
-                  />
-                  <Tippy theme="fakeyou" content="Download video">
-                    <div>
-                      <Button
-                        square={true}
-                        icon={faArrowDownToLine}
-                        variant="action"
-                      />
-                    </div>
-                  </Tippy>
-                </div>
-                <div className="col-12 col-lg-1 d-flex d-lg-none justify-content-center lp-section-between my-3">
-                  <FontAwesomeIcon
-                    icon={faArrowDown}
-                    className="display-4 opacity-75"
-                  />
-                </div>
               </div>
-
-              <div className="mt-2 order-3">
+              <div className="mt-5 order-3">
                 <Label label="Latest Outputs" />
                 <div>
                   <SessionLpInferenceResultsList

@@ -8,7 +8,12 @@ import {
   GetMedia,
   MediaFile,
 } from "@storyteller/components/src/api/media_files/GetMedia";
-import { faUpload } from "@fortawesome/pro-solid-svg-icons";
+import {
+  faUpload,
+  faChevronLeft,
+  faChevronRight,
+} from "@fortawesome/pro-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { isMobile } from "react-device-detect";
 
 interface ThumbnailMediaPickerProps {
@@ -56,6 +61,8 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
     const [isCropping, setIsCropping] = useState(false);
     const [mediaData, setMediaData] = useState<{ [key: string]: any }>({});
     const [isLoadingMedia, setIsLoadingUserMedia] = useState(false);
+    const [currentPage, setCurrentPage] = useState(0);
+    const itemsPerPage = 8;
 
     useEffect(() => {
       const fetchMediaData = async () => {
@@ -79,6 +86,11 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
       };
 
       fetchMediaData();
+    }, [mediaTokens]);
+
+    useEffect(() => {
+      // Automatically change to the last page when mediaTokens change
+      setCurrentPage(Math.ceil(mediaTokens.length / itemsPerPage) - 1);
     }, [mediaTokens]);
 
     const selectedMedia = mediaData[mediaTokens[selectedIndex]];
@@ -122,6 +134,21 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
     const onCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
       console.log(croppedArea, croppedAreaPixels);
     }, []);
+
+    const handleNextPage = () => {
+      setCurrentPage(prevPage =>
+        Math.min(prevPage + 1, Math.ceil(mediaTokens.length / itemsPerPage) - 1)
+      );
+    };
+
+    const handlePreviousPage = () => {
+      setCurrentPage(prevPage => Math.max(prevPage - 1, 0));
+    };
+
+    const paginatedMediaTokens = mediaTokens.slice(
+      currentPage * itemsPerPage,
+      (currentPage + 1) * itemsPerPage
+    );
 
     return (
       <div className="d-flex gap-3 flex-column">
@@ -220,8 +247,8 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
           <p className="fw-medium fs-7 opacity-75">{description}</p>
         </div>
 
-        <div className="row g-2 order-2 order-lg-3">
-          {mediaTokens.map((token, index) => {
+        <div className="row g-2 order-2 order-lg-3 position-relative">
+          {paginatedMediaTokens.map((token, index) => {
             const media = mediaData[token];
             const mediaLink = media?.public_bucket_path
               ? new BucketConfig().getGcsUrl(media.public_bucket_path)
@@ -230,7 +257,7 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
             return (
               <ThumbnailItem
                 key={index}
-                index={index}
+                index={index + currentPage * itemsPerPage}
                 selectedIndex={selectedIndex}
                 handleThumbnailClick={handleThumbnailClick}
                 poster={mediaLink || ""}
@@ -239,16 +266,20 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
             );
           })}
 
-          {/* <div className="col-3">
-            <div className="lp-thumbnail lp-add-media ratio ratio-1x1">
-              <div className="d-flex gap-1 flex-column align-items-center justify-content-center">
-                <FontAwesomeIcon icon={faCirclePlus} className="fs-4 mt-1" />
-                <span className="fw-medium mb-0 user-select-none fs-7">
-                  Upload
-                </span>
-              </div>
+          {mediaTokens.length > itemsPerPage && (
+            <div className="thumbnail-pagination">
+              <FontAwesomeIcon
+                icon={faChevronLeft}
+                onClick={handlePreviousPage}
+                className="thumbnail-pagination-icon left-arrow"
+              />
+              <FontAwesomeIcon
+                icon={faChevronRight}
+                onClick={handleNextPage}
+                className="thumbnail-pagination-icon right-arrow"
+              />
             </div>
-          </div> */}
+          )}
         </div>
 
         <Button
