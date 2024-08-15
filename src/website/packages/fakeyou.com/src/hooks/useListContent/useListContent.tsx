@@ -76,7 +76,7 @@ export default function useListContent({
 
   useEffect(() => {
     const queries = {
-      ...page ? { page_index: page } : {},
+      ...(page ? { page_index: page } : {}),
       ...addQueries, // eventually we should provide a way to type this ... or not. It works
       ...(sort ? { sort_ascending: true } : {}),
     };
@@ -85,16 +85,26 @@ export default function useListContent({
       if (status === FetchStatus.ready) {
         let search = new URLSearchParams(queries).toString();
 
-        if (urlUpdate) { history.replace({ pathname, search }); }
+        if (urlUpdate) {
+          history.replace({ pathname, search });
+        }
         statusSet(FetchStatus.in_progress);
 
         fetcher(urlParam, request, queries).then((res: any) => {
           if (debug)
-            console.log(`🪲 useListContent success debug at: ${debug}`, res, resultsKey);
+            console.log(
+              `🪲 useListContent success debug at: ${debug}`,
+              res,
+              resultsKey
+            );
           statusSet(FetchStatus.success);
           onSuccess(res);
-          if (res[resultsKey]) { listSet(res[resultsKey]); }
-          if (res.pagination) { pageCountSet(res.pagination.total_page_count); }
+          if (res[resultsKey]) {
+            listSet(res[resultsKey]);
+          }
+          if (res.pagination) {
+            pageCountSet(res.pagination.total_page_count);
+          }
         });
       }
     }
@@ -112,7 +122,7 @@ export default function useListContent({
     resultsKey,
     status,
     urlParam,
-    urlUpdate
+    urlUpdate,
   ]);
 
   return {
