@@ -35,6 +35,7 @@ interface ThumbnailMediaPickerProps {
   stepNumber?: number;
   onUploadClick?: () => void;
   onSelectedMediaChange?: (media: any) => void;
+  uploadFocusPoint?: boolean;
 }
 
 interface MediaData {
@@ -56,6 +57,7 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
     stepNumber,
     onUploadClick,
     onSelectedMediaChange,
+    uploadFocusPoint,
   }) => {
     const [zoom, setZoom] = useState(1);
     const [isCropping, setIsCropping] = useState(false);
@@ -288,6 +290,7 @@ const ThumbnailMediaPicker: React.FC<ThumbnailMediaPickerProps> = React.memo(
           variant="secondary"
           className="order-3 order-lg-4"
           onClick={onUploadClick}
+          focusPoint={uploadFocusPoint}
         />
       </div>
     );

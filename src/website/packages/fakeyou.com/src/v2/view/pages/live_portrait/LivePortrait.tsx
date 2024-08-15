@@ -73,7 +73,7 @@ export default function LivePortrait({
   const [videoSrc, setVideoSrc] = useState("");
   const [generatedVideoSrc, setGeneratedVideoSrc] = useState("");
   const [sourceTokens, setSourceTokens] = useState<string[]>([
-    "m_f68s71xwm1r8y2rv4q0xb4dmc4nx9f",
+    "m_2xrse9799wvy8hkv8tbxqxct8089t7",
   ]);
   const [motionTokens, setMotionTokens] = useState<string[]>([
     "m_z278r5b1r2279xqkxszxjkqhc1dg2g",
@@ -479,6 +479,34 @@ export default function LivePortrait({
     numberOfInitialMotionTokens,
   ]);
 
+  const uploadFocusPointSource = useMemo(() => {
+    const queryParams = new URLSearchParams(location.search);
+    const sourceToken = queryParams.get("source");
+    const motionToken = queryParams.get("motion");
+
+    if (motionToken && !sourceToken) {
+      return true;
+    } else if (!motionToken && sourceToken) {
+      return false;
+    } else {
+      return false;
+    }
+  }, [location.search]);
+
+  const uploadFocusPointMotion = useMemo(() => {
+    const queryParams = new URLSearchParams(location.search);
+    const sourceToken = queryParams.get("source");
+    const motionToken = queryParams.get("motion");
+
+    if (sourceToken && !motionToken) {
+      return true;
+    } else if (!sourceToken && motionToken) {
+      return false;
+    } else {
+      return false;
+    }
+  }, [location.search]);
+
   return (
     <>
       <Container type="panel" className="mt-3">
@@ -507,6 +535,7 @@ export default function LivePortrait({
                   stepNumber={1}
                   onUploadClick={handleOpenUploadSourceModal}
                   onSelectedMediaChange={handleSelectedMediaChange}
+                  uploadFocusPoint={uploadFocusPointSource}
                 />
               </div>
 
@@ -533,18 +562,23 @@ export default function LivePortrait({
                   setCropArea={setCropArea}
                   stepNumber={2}
                   onUploadClick={handleOpenUploadMotionModal}
+                  uploadFocusPoint={uploadFocusPointMotion}
                 />
               </div>
 
-              <div className="d-none col-12 col-lg-1 d-lg-flex justify-content-center lp-section-between">
+              <div className="col-12 col-lg-1 d-flex justify-content-center lp-section-between">
                 <FontAwesomeIcon
                   icon={faEquals}
                   className="display-3 opacity-75 d-none d-lg-block"
                 />
+                <FontAwesomeIcon
+                  icon={faArrowDown}
+                  className="display-3 opacity-75 d-block d-lg-none"
+                />
               </div>
 
               <div className="col-12 col-lg-4 d-flex gap-3 flex-column">
-                <div className="lp-media order-2 order-lg-1">
+                <div className="lp-media">
                   {renderVideoOrPlaceholder()}
 
                   <div className="lp-tag">
@@ -565,7 +599,7 @@ export default function LivePortrait({
                   </div>
                 </div>
 
-                <div className="d-flex flex-column gap-4 order-1 order-lg-2">
+                <div className="d-flex flex-column gap-4">
                   <div className="d-flex gap-2">
                     <Button
                       icon={faSparkles}
@@ -619,12 +653,6 @@ export default function LivePortrait({
                     ) : null}
                   </div> */}
                     </div>
-                  </div>
-                  <div className="col-12 col-lg-1 d-flex d-lg-none justify-content-center lp-section-between my-3">
-                    <FontAwesomeIcon
-                      icon={faArrowDown}
-                      className="display-4 opacity-75"
-                    />
                   </div>
                 </div>
               </div>
