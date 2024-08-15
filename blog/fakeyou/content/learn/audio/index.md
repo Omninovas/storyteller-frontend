@@ -7,21 +7,13 @@ authors = ["Heart Ribbon"]
 
 [taxonomies]
 categories = ["tutorial"]
-<<<<<<< HEAD
-=======
 
 [extra]
-cover_image = "learn\audio\uploadaudio.png"
->>>>>>> zola_heart_premerge
+cover_image = "learn/audio-guide/uploadaudio.png"
 +++
 
 # Audio and Audio Generation Guide
 In the Audio tab, you have two choices: Upload audio and Generate audio. Let's explore what each option does.
-<<<<<<< HEAD
-
-## Generate Audio
-Generate AI speech here. You can select from a variety of AI voices. Enter text to generate audio or upload your own audio to convert it to a different voice. Conversion is recommended for the best results.
-=======
 ![audio tab](<audio tab.png>)
 
 ## Generate Audio
@@ -31,6 +23,5 @@ Generate AI speech here. You can select from a variety of AI voices. Enter text 
 ### Upload Audio / Voice Conversion
 Here you can upload your own audio and select from a variety of voices to convert your selected audio into. No need to enter text.
 ![upload audio](uploadaudio.png)
->>>>>>> zola_heart_premerge
 
 

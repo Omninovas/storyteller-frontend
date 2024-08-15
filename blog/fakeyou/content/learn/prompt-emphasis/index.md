@@ -7,12 +7,9 @@ authors = ["Heart Ribbon"]
 
 [taxonomies]
 categories = ["tutorial"]
-<<<<<<< HEAD
-=======
 
 [extra]
-cover_image = "/learn/prompt-emphasis/emphasiscover.png"
->>>>>>> zola_heart_premerge
+cover_image = "/learn/prompt-emphasis-guide/emphasiscover.png"
 +++
 
 # Prompt Emphasis

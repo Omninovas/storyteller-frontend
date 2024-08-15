@@ -9,7 +9,7 @@ authors = ["Heart Ribbon"]
 categories = ["tutorial"]
 
 [extra]
-cover_image = "/learn/saving-and-loading-scenes/scenescover.png"
+cover_image = "/learn/saving-loading-scenes-guide/scenescover.png"
 +++
 
 # Saving and Loading Scenes

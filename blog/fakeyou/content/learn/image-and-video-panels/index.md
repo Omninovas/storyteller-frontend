@@ -9,7 +9,7 @@ authors = ["Heart Ribbon"]
 categories = ["tutorial"]
 
 [extra]
-cover_image = "/learn/image-and-video-panels/panelscover.png"
+cover_image = "/learn/image-and-video-panels-guide/panelscover.png"
 +++
 
 # Image and Video Panels

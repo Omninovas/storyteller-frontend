@@ -9,7 +9,7 @@ authors = ["Heart Ribbon"]
 categories = ["tutorial"]
 
 [extra]
-cover_image = "/learn/characters-and-animations/charcover.png"
+cover_image = "/learn/character-and-animation-guide/charcover.png"
 +++
 
 # Characters & Animations

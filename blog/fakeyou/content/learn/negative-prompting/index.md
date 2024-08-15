@@ -9,7 +9,7 @@ authors = ["Heart Ribbon"]
 categories = ["tutorial"]
 
 [extra]
-cover_image = "/learn/negative-prompting/negativecover.png"
+cover_image = "/learn/negative-prompting-guide/negativecover.png"
 +++
 
 # Negative Prompting Guide
