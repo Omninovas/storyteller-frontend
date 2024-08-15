@@ -7,6 +7,12 @@ authors = ["Heart Ribbon"]
 
 [taxonomies]
 categories = ["tutorial"]
+<<<<<<< HEAD
+=======
+
+[extra]
+cover_image = "/learn/ai-stylize/aistylize.png"
+>>>>>>> zola_heart_premerge
 +++
 
 # AI Stylize
