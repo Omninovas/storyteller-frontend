@@ -76,8 +76,8 @@ export default function LivePortrait({
     "m_f68s71xwm1r8y2rv4q0xb4dmc4nx9f",
   ]);
   const [motionTokens, setMotionTokens] = useState<string[]>([
-    "m_x2t1kvyzw677b6kr5me2g4vcra4308",
-    "m_hv1n7nqbq5dmfmzcn1eyy1qw4mskvs",
+    "m_z278r5b1r2279xqkxszxjkqhc1dg2g",
+    "m_dv9pcmmwdpgyevyxsyxcahkhd2c839",
   ]);
   const numberOfInitialSourceTokensRef = useRef(sourceTokens.length);
   const numberOfInitialSourceTokens = numberOfInitialSourceTokensRef.current;
@@ -592,13 +592,13 @@ export default function LivePortrait({
                   </div>
                   <div className="d-flex gap-3">
                     <Checkbox
-                      label={"Make Public"}
+                      label={"Make Private"}
                       onChange={() => {
                         setVisibility(prevVisibility =>
-                          prevVisibility === "public" ? "private" : "public"
+                          prevVisibility === "private" ? "public" : "private"
                         );
                       }}
-                      checked={visibility === "public"}
+                      checked={visibility === "private"}
                     />
 
                     <div className="d-flex">
@@ -628,7 +628,7 @@ export default function LivePortrait({
                   </div>
                 </div>
               </div>
-              <div className="mt-5 order-3">
+              <div className="mt-5 pt-5 order-3">
                 <Label label="Latest Outputs" />
                 <div>
                   <SessionLpInferenceResultsList

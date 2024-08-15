@@ -1,5 +1,5 @@
 import LoadingSpinner from "components/common/LoadingSpinner";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 interface ThumbnailItemProps {
   index: number;
@@ -16,22 +16,25 @@ const ThumbnailItem: React.FC<ThumbnailItemProps> = ({
   poster,
   mediaType,
 }) => {
+  const [isThumbReady, setIsThumbReady] = useState(false);
+
+  useEffect(() => {
+    const checkImage = () => {
+      const img = new Image();
+      img.src = poster + "-thumb.jpg";
+      img.onload = () => setIsThumbReady(true);
+      img.onerror = () => setTimeout(checkImage, 1000); // Retry after 1 second if the image is not available
+    };
+
+    checkImage();
+  }, [poster]);
+
   return (
     <div className="col-3" key={index}>
       <div
         className={`lp-thumbnail ${index === selectedIndex ? "active" : ""}`}
         onClick={() => handleThumbnailClick(index)}
       >
-        {/* {thumbnail ? (
-          <img
-            src={thumbnail}
-            alt="Video Thumbnail"
-            className="w-100 h-100 object-fit-cover"
-            draggable="false"
-          />
-        ) : (
-          <LoadingSpinner padding={false} />
-        )} */}
         {poster ? (
           mediaType === "image" ? (
             <img
@@ -41,14 +44,18 @@ const ThumbnailItem: React.FC<ThumbnailItemProps> = ({
               draggable="false"
             />
           ) : (
-            <video
-              muted
-              playsInline
-              className="w-100 h-100 object-fit-cover"
-              draggable="false"
-            >
-              <source src={poster} type="video/mp4" />
-            </video>
+            <>
+              {isThumbReady ? (
+                <img
+                  src={poster + "-thumb.jpg"}
+                  alt="Media Thumbnail"
+                  className="w-100 h-100 object-fit-cover"
+                  draggable="false"
+                />
+              ) : (
+                <LoadingSpinner padding={false} />
+              )}
+            </>
           )
         ) : (
           <LoadingSpinner padding={false} />
