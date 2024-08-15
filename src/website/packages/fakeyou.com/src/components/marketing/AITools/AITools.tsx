@@ -40,7 +40,7 @@ export default function AITools() {
       },
     },
     {
-      to: "/ai-face-mirror",
+      to: "/ai-live-portrait",
       title: t("productLivePortraitTitle"),
       text: t("productLivePortraitText"),
       videoSrc: "/videos/ai-tools/lp_video.mp4",
@@ -91,8 +91,11 @@ export default function AITools() {
   if (
     currentPath.includes("/style-video") ||
     currentPath.includes("/ai-face-mirror") ||
+    currentPath.includes("/ai-live-portrait") ||
     currentPath.includes("/voice-conversion") ||
-    currentPath.includes("/tts")
+    currentPath.includes("/tts") ||
+    currentPath.includes("/live-portrait") ||
+    currentPath.includes("/dev-lp")
   ) {
     items.push({
       externalLink: "https://discord.gg/fakeyou",
@@ -123,7 +126,12 @@ export default function AITools() {
     items = [items[1], items[2], items[6]];
   }
 
-  if (currentPath.includes("/ai-face-mirror")) {
+  if (
+    currentPath.includes("/ai-live-portrait") ||
+    currentPath.includes("/ai-face-mirror") ||
+    currentPath.includes("/live-portrait") ||
+    currentPath.includes("/dev-lp")
+  ) {
     items = [items[0], items[2], items[6]];
   }
 
