@@ -24,8 +24,8 @@ function build_website {
   popd
 }
 
-function build_zola {
-  zola --root zola build 
+function build_blog {
+  zola --root blog/storyteller build 
 }
 
 echo "Current working directory:"
@@ -34,18 +34,18 @@ pwd
 echo "Labelling build with short SHA..."
 replace_commit_ref
 
-echo "Building zola blog..."
-build_zola
+echo "Building blog..."
+build_blog
 
 echo "Building website..."
 build_website
 
 echo "Create final output directory..."
-mkdir -p storyteller.ai/zola
+mkdir -p storyteller.ai/blog
 mkdir -p storyteller.ai/website
 
-echo "Copying zola blog artifacts..."
-cp -r zola/public/* storyteller.ai/zola/
+echo "Copying blog artifacts..."
+cp -r blog/storyteller/public/* storyteller.ai/blog/
 
 echo "Copying website artifacts..."
 # NB: storyteller is part of the "fakeyou.com" build
@@ -53,6 +53,8 @@ mv src/website/packages/fakeyou.com/build/* storyteller.ai/website/
 
 echo "Copying redirects configuration to Netlify build dir..."
 cp src/netlify_configs/storyteller.ai/_redirects storyteller.ai/
+cp src/netlify_configs/storyteller.ai/netlify.toml storyteller.ai/
+cp src/netlify_configs/storyteller.ai/netlify.toml ./
 
 echo "List files in build directory"
 find storyteller.ai/

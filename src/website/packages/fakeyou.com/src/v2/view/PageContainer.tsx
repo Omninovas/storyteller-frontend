@@ -132,6 +132,7 @@ import { CreatorTypeformPage } from "./pages/landing/storyteller/PostlaunchLandi
 import SignUpSuccessPage from "./pages/beta_key/SignUpSuccessPage";
 import { StudioMobileCheckPage } from "./pages/landing/storyteller/PostlaunchLanding/StudioMobileCheckPage";
 import { UploadNewTtsModelPage } from "./pages/upload/UploadNewTtsModelPage";
+import LivePortrait from "./pages/live_portrait/LivePortrait";
 
 interface Props {
   sessionWrapper: SessionWrapper;
@@ -753,6 +754,15 @@ class PageContainer extends React.Component<
                     />
                   </Route>
 
+                  {/* NEW LIVE PORTRAIT PAGE */}
+                  <Route exact path="/dev-lp">
+                    <LivePortrait
+                      sessionSubscriptionsWrapper={
+                        this.props.sessionSubscriptionsWrapper
+                      }
+                    />
+                  </Route>
+
                   {/* Route for initial voice creation */}
                   <Route exact path="/voice-designer/create">
                     <VoiceDesignerFormPage
@@ -1000,7 +1010,7 @@ class PageContainer extends React.Component<
                     <WaitlistNextStepsPage />
                   </Route>
 
-                  <Route path="/ai-face-mirror">
+                  <Route path="/ai-live-portrait">
                     <AIFaceMirror
                       {...{
                         sessionSubscriptionsWrapper:
