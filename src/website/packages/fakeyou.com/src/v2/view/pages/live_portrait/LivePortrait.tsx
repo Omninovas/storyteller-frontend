@@ -33,7 +33,10 @@ import Tippy from "@tippyjs/react";
 import "tippy.js/dist/tippy.css";
 import { v4 as uuidv4 } from "uuid";
 import { useInferenceJobs, useModal } from "hooks";
-import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
+import {
+  FrontendInferenceJobType,
+  InferenceJob,
+} from "@storyteller/components/src/jobs/InferenceJob";
 import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
 import { AITools } from "components/marketing";
 import { EntityInput } from "components/entities";
@@ -110,6 +113,38 @@ export default function LivePortrait({
     ],
     []
   );
+
+  const handleJobClick = (job: InferenceJob) => {
+    const livePortraitDetails = job.maybeLivePortraitDetails;
+    if (livePortraitDetails) {
+      const sourceIndex = sourceTokens.indexOf(
+        livePortraitDetails.source_media_file_token
+      );
+      const motionIndex = motionTokens.indexOf(
+        livePortraitDetails.face_driver_media_file_token
+      );
+
+      if (sourceIndex !== -1) {
+        setSelectedSourceIndex(sourceIndex);
+      } else {
+        setSourceTokens(prevTokens => [
+          ...prevTokens,
+          livePortraitDetails.source_media_file_token,
+        ]);
+        setSelectedSourceIndex(sourceTokens.length);
+      }
+
+      if (motionIndex !== -1) {
+        setSelectedMotionIndex(motionIndex);
+      } else {
+        setMotionTokens(prevTokens => [
+          ...prevTokens,
+          livePortraitDetails.face_driver_media_file_token,
+        ]);
+        setSelectedMotionIndex(motionTokens.length);
+      }
+    }
+  };
 
   const handleSourceSelect = (index: number) => {
     setIsUserUploaded(index >= numberOfInitialSourceTokens);
@@ -622,7 +657,7 @@ export default function LivePortrait({
             <FontAwesomeIcon icon={faImageUser} className="me-3 fs-2" />
             Live Portrait
           </h1>
-          <p className="opacity-75 fw-medium mb-3 mb-lg-0">
+          <p className="opacity-75 fw-medium" style={{ marginBottom: "3rem" }}>
             Use AI to transfer facial expressions, audio, and vocals from one
             face video to an image or video.
           </p>
@@ -630,7 +665,7 @@ export default function LivePortrait({
             <div className="row gx-0 gy-4">
               <div
                 className="col-12 col-lg-3 d-flex gap-3 flex-column"
-                style={{ paddingTop: "4.2%" }}
+                // style={{ paddingTop: "4.2%" }}
               >
                 <ThumbnailMediaPicker
                   mediaTokens={sourceTokens}
@@ -655,7 +690,7 @@ export default function LivePortrait({
 
               <div
                 className="col-12 col-lg-3 d-flex gap-3 flex-column"
-                style={{ paddingTop: "4.2%" }}
+                // style={{ paddingTop: "4.2%" }}
               >
                 <ThumbnailMediaPicker
                   mediaTokens={motionTokens}
@@ -766,7 +801,7 @@ export default function LivePortrait({
                   </div>
                 </div>
               </div>
-              <div className="mt-5 pt-5 order-3">
+              <div className="mt-5 pt-3 order-3">
                 <Label label="Latest Outputs" />
                 <div>
                   <SessionLpInferenceResultsList
@@ -786,6 +821,7 @@ export default function LivePortrait({
                           : [...prevTokens, newToken]
                       )
                     }
+                    onJobClick={handleJobClick}
                   />
                 </div>
               </div>
