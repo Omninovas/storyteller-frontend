@@ -1,6 +1,8 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Webcam from "react-webcam";
 import { a, useSpring } from "@react-spring/web";
+import { useInterval } from "hooks";
+import CapturePreview from "./CapturePreview";
 // import { MediaRecorder, IMediaRecorder } from "extendable-media-recorder";
 import "./CameraCapture.scss";
 
@@ -11,45 +13,58 @@ import { ModalUtilities } from "components/common";
 // }
 
 export default function CameraCapture({ handleClose }: ModalUtilities) {
+  // const interval = 1000;
   const webcamRef = useRef<Webcam>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const [capturing, capturingSet] = useState(false);
-  const [recordedChunks, setRecordedChunks] = useState([]);
+  const [recordedChunks, recordedChunksSet] = useState([]);
+  const [counter, counterSet] = useState(0);
+
+  const hours = Math.floor(counter / 3600);
+  const minutes = Math.floor((counter - hours * 3600) / 60);
+  const seconds = counter - hours * 3600 - minutes * 60;
+
+  const timeString =
+    hours.toString().padStart(2, "0") +
+    ":" +
+    minutes.toString().padStart(2, "0") +
+    ":" +
+    seconds.toString().padStart(2, "0");
+
+  useInterval({
+    eventProps: { capturing, counter },
+    interval: 1000,
+    locked: !capturing,
+    onTick: () => {
+      if (capturing) {
+        counterSet(currentCounter => currentCounter + 1);
+      }
+    },
+  });
+
+  useEffect(() => {
+    if (!capturing && recordedChunks.length) {
+    }
+  }, [capturing, recordedChunks]);
 
   const handleDataAvailable = useCallback(
     ({ data }) => {
       if (data.size > 0) {
-        setRecordedChunks(prev => prev.concat(data));
+        recordedChunksSet(prev => prev.concat(data));
       }
     },
-    [setRecordedChunks]
+    [recordedChunksSet]
   );
-
-  const handleDownload = React.useCallback(() => {
-    if (recordedChunks.length) {
-      const blob = new Blob(recordedChunks, {
-        type: "video/webm",
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      document.body.appendChild(a);
-      // a.style = "display: none";
-      a.href = url;
-      a.download = "react-webcam-stream-capture.webm";
-      a.click();
-      window.URL.revokeObjectURL(url);
-      setRecordedChunks([]);
-    }
-  }, [recordedChunks]);
 
   const mainToggleClick = () => {
     if (!capturing) {
       capturingSet(true);
+      // startTimeSet(Date.now());
 
       if (webcamRef.current && webcamRef.current.stream) {
         console.log("🧢", webcamRef.current.stream);
         mediaRecorderRef.current = new MediaRecorder(webcamRef.current.stream, {
-          mimeType: "video/webm",
+          mimeType: "video/mp4",
         });
 
         mediaRecorderRef.current.addEventListener(
@@ -79,61 +94,63 @@ export default function CameraCapture({ handleClose }: ModalUtilities) {
         className: "fy-camera-capture-modal",
       }}
     >
-      <Webcam
-        audio
-        {...{
-          audioConstraints: {
-            sampleSize: 16,
-            channelCount: 2,
-          },
-          className: "fy-camera-capture-display",
-          ref: webcamRef,
-          videoConstraints: {
-            width: 512,
-            height: 512,
-            facingMode: "user",
-          },
-        }}
-      />
-      <div {...{ className: "fy-camera-capture-controls" }}>
-        <button
+      {!capturing && recordedChunks.length ? (
+        <CapturePreview
           {...{
-            className: "fy-camera-capture-record-toggle",
-            onClick: mainToggleClick,
+            blob: new Blob(recordedChunks, {
+              type: "video/webm",
+            }),
           }}
-        >
-          <svg>
-            <circle
-              {...{
-                cx: 16,
-                cy: 16,
-                r: 15,
-              }}
-            />
-            <a.rect
-              {...{
-                x: mainToggleStyle.xy,
-                y: mainToggleStyle.xy,
-                height: mainToggleStyle.size,
-                width: mainToggleStyle.size,
-                rx: mainToggleStyle.rx,
-              }}
-            />
-          </svg>
-          Record
-        </button>
-        {recordedChunks.length > 0 && (
-          <button onClick={handleDownload}>Download</button>
-        )}
-      </div>
-      {/*      {capturing ? (
-        <button onClick={handleStopCaptureClick}>Stop Capture</button>
+        />
       ) : (
-        <button onClick={handleStartCaptureClick}>Start Capture</button>
+        <>
+          <Webcam
+            audio
+            {...{
+              muted: true,
+              // audioConstraints: {
+              //   sampleSize: 16,
+              //   channelCount: 2,
+              // },
+              className: "fy-camera-capture-display",
+              ref: webcamRef,
+              videoConstraints: {
+                width: 512,
+                height: 512,
+                facingMode: "user",
+              },
+            }}
+          />
+          <div {...{ className: "fy-camera-capture-controls" }}>
+            <button
+              {...{
+                className: "fy-camera-capture-record-toggle",
+                onClick: mainToggleClick,
+              }}
+            >
+              <svg>
+                <circle
+                  {...{
+                    cx: 16,
+                    cy: 16,
+                    r: 15,
+                  }}
+                />
+                <a.rect
+                  {...{
+                    x: mainToggleStyle.xy,
+                    y: mainToggleStyle.xy,
+                    height: mainToggleStyle.size,
+                    width: mainToggleStyle.size,
+                    rx: mainToggleStyle.rx,
+                  }}
+                />
+              </svg>
+              {capturing ? timeString : "Record"}
+            </button>
+          </div>
+        </>
       )}
-      {recordedChunks.length > 0 && (
-        <button onClick={handleDownload}>Download</button>
-      )}*/}
     </div>
   );
 }

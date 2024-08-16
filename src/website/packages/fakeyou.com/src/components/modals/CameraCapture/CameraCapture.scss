@@ -8,6 +8,7 @@
 	position: relative;
 
 	.fy-camera-capture-display {
+		// background: red;
 		height: 100%;
 		margin: auto;
 	}
@@ -54,6 +55,24 @@
 			rect {
 				fill: $primary;
 			}
+		}
+	}
+
+	.fy-camera-capture-preview {
+		width: 100%;
+		position: absolute;
+	}
+
+	.fy-camera-capture-float-button {
+		position: absolute;
+		top: 1rem;
+
+		&:first-of-type {
+			left: 1rem;
+		}
+
+		&:last-of-type {
+			right: 1rem;
 		}
 	}
 }
