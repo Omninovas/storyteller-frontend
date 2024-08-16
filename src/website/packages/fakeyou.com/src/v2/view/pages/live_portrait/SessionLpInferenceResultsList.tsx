@@ -4,15 +4,25 @@ import { useInferenceJobs } from "hooks";
 import { Panel } from "components/common";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faClipboardList } from "@fortawesome/pro-solid-svg-icons";
+import { LivePortraitDetails } from "@storyteller/components/src/api/model_inference/GetModelInferenceJobStatus";
 
 interface SessionLpInferenceResultsListProps {
   sessionSubscriptionsWrapper: any;
-  onJobTokens: (maybeResultToken: string, jobToken: string) => void;
+  onJobTokens: (
+    maybeResultToken: string,
+    jobToken: string,
+    createdAt: Date,
+    maybeLivePortraitDetails?: LivePortraitDetails
+  ) => void;
+  addSourceToken: (token: string) => void;
+  addMotionToken: (token: string) => void;
 }
 
 export default function SessionLpInferenceResultsList({
   sessionSubscriptionsWrapper,
   onJobTokens,
+  addMotionToken,
+  addSourceToken,
 }: SessionLpInferenceResultsListProps) {
   const { inferenceJobsByCategory } = useInferenceJobs();
   const hasInitialized = useRef(false);
@@ -32,12 +42,31 @@ export default function SessionLpInferenceResultsList({
           job.maybeResultToken &&
           job.jobToken !== lastProcessedJobToken.current
         ) {
-          lastProcessedJobToken.current = job.jobToken;
-          onJobTokens(job.maybeResultToken, job.jobToken);
+          const livePortraitDetails = job.maybeLivePortraitDetails;
+
+          if (livePortraitDetails) {
+            const { source_media_file_token, face_driver_media_file_token } =
+              livePortraitDetails;
+
+            // Attempt to add the source token if not present
+            addSourceToken(source_media_file_token);
+
+            // Attempt to add the motion token if not present
+            addMotionToken(face_driver_media_file_token);
+
+            // Process the job after ensuring tokens are managed
+            lastProcessedJobToken.current = job.jobToken;
+            onJobTokens(
+              job.maybeResultToken,
+              job.jobToken,
+              job.createdAt,
+              livePortraitDetails
+            );
+          }
         }
       });
     }
-  }, [livePortraitJobs, onJobTokens]);
+  }, [livePortraitJobs, onJobTokens, addSourceToken, addMotionToken]);
 
   const jobContent = (
     <div>
@@ -48,7 +77,11 @@ export default function SessionLpInferenceResultsList({
               key={key}
               onClick={() => {
                 if (job.maybeResultToken) {
-                  onJobTokens(job.maybeResultToken, job.jobToken);
+                  onJobTokens(
+                    job.maybeResultToken,
+                    job.jobToken,
+                    job.createdAt
+                  );
                 }
               }}
             >
