@@ -272,7 +272,7 @@ export default function StyleVideo() {
               large={true}
               content={StyleSelectionList}
               title="Select Style(s)"
-              subtitle="You may pick up to three styles to generate at once."
+              subtitle="You may choose up to three styles to generate multiple videos at once."
               contentProps={{
                 styleOptions: STYLE_OPTIONS,
                 selectedStyles: selectedStyleValues,
@@ -280,7 +280,7 @@ export default function StyleVideo() {
               }}
               showButtons={false}
               footerContent={
-                <div className="d-flex w-100 justify-content-between align-items-center">
+                <div className="d-flex w-100 justify-content-between align-items-center gap-2">
                   <div className="fw-medium opacity-75">
                     Selected: {selectedStyleLabels.join(", ") || "None"}
                   </div>
