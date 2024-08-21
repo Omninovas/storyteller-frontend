@@ -23,6 +23,7 @@ import { Button } from "components/common";
 import {
   faArrowDownToLine,
   faArrowRight,
+  faStars,
 } from "@fortawesome/pro-solid-svg-icons";
 import LoadingSpinner from "components/common/LoadingSpinner";
 
@@ -37,7 +38,8 @@ const DEFAULT_QUEUE_REFRESH_INTERVAL_MILLIS = 15000;
 function SessionTtsInferenceResultList(props: Props) {
   const { inferenceJobsByCategory } = useInferenceJobs();
   const { t } = useLocalize("SessionTtsInferenceResultList");
-  const { loggedIn } = useSession();
+  const { t: t2 } = useLocalize("NewTTS");
+  const { loggedIn, loggedInOrModal } = useSession();
 
   const [pendingTtsJobs, setPendingTtsJobs] =
     useState<GetPendingTtsJobCountSuccessResponse>({
@@ -231,8 +233,8 @@ function SessionTtsInferenceResultList(props: Props) {
     <div className="panel panel-inner text-center p-5 rounded-5 h-100">
       <div className="d-flex flex-column opacity-75 h-100 justify-content-center">
         <FontAwesomeIcon icon={faHeadphonesSimple} className="fs-3 mb-3" />
-        <h5 className="fw-semibold">{t("resultsBlankText")}</h5>
-        <p>{t("resultsBlankSubText")}</p>
+        <h5 className="fw-semibold">{t2("sessionResults.emptyTitle")}</h5>
+        <p>{t2("sessionResults.emptySubtitle")}</p>
       </div>
     </div>
   );
@@ -252,8 +254,8 @@ function SessionTtsInferenceResultList(props: Props) {
       upgradeNotice = (
         <div className="d-flex flex-column gap-3 sticky-top zi-2">
           <div className="alert alert-primary alert-cta mb-0">
-            <FontAwesomeIcon icon={faClock} className="me-2" />
-            {t("resultsUpgradeNotice")}{" "}
+            <FontAwesomeIcon icon={faStars} className="me-2" />
+            {t2("sessionResults.alertNoPlan")}{" "}
             <Link
               to={WebUrl.pricingPageWithReferer("nowait")}
               onClick={() => {
@@ -261,7 +263,7 @@ function SessionTtsInferenceResultList(props: Props) {
               }}
               className="alert-link fw-semibold"
             >
-              {t("resultsUpgradeLinkText")}
+              {t2("sessionResults.alertNoPlanLink")}
             </Link>
           </div>
         </div>
@@ -269,18 +271,20 @@ function SessionTtsInferenceResultList(props: Props) {
     } else {
       upgradeNotice = (
         <div className="d-flex flex-column gap-3 sticky-top zi-2">
-          <div className="alert alert-warning alert-cta mb-0">
+          <div className="alert alert-warning alert-cta mb-0 d-flex align-items-center">
             <FontAwesomeIcon icon={faClock} className="me-2" />
-            {t("resultsUpgradeNotice")}{" "}
-            <Link
-              to={WebUrl.pricingPageWithReferer("nowait")}
-              onClick={() => {
-                Analytics.ttsTooSlowUpgradePremium();
-              }}
-              className="alert-link fw-semibold"
-            >
-              {t("resultsUpgradeLinkText")}
-            </Link>
+            {t2("sessionResults.alertNonUser")}{" "}
+            <Button
+              onClick={() =>
+                !loggedInOrModal({
+                  loginMessage: t2("modal.title.login"),
+                  signupMessage: t2("modal.title.signUp"),
+                })
+              }
+              variant="link"
+              className="alert-link fw-semibold ms-1"
+              label={t2("sessionResults.alertNonUserLink")}
+            />
           </div>
         </div>
       );
