@@ -52,7 +52,6 @@ export default function StyleVideo() {
       component: StyleSelectionList,
       props: {
         styleOptions: STYLE_OPTIONS,
-        selectedStyles: selectedStyleValues,
         onStyleClick: handleStyleClick,
       },
     });
