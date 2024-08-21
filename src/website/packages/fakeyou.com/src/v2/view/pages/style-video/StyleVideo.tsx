@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { v4 as uuidv4 } from "uuid";
-import { useInferenceJobs, useSession } from "hooks";
+import { useInferenceJobs, useModal, useSession } from "hooks";
 import {
   Button,
   Container,
@@ -13,7 +13,6 @@ import {
   DropdownOptions,
   SessionFetchingSpinner,
   LoginBlock,
-  Modal,
 } from "components/common";
 import { EntityInput } from "components/entities";
 import {
@@ -44,31 +43,19 @@ export default function StyleVideo() {
   const [enableLipsync, setEnableLipsync] = useState(false);
   const [strength, setStrength] = useState(1.0);
   const { enqueue } = useInferenceJobs();
-  const {
-    setSelectedStyles,
-    setCurrentImages,
-    selectedStyleValues,
-    selectedStyleLabels,
-  } = useStyleStore();
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { setSelectedStyles, setCurrentImages, selectedStyleValues } =
+    useStyleStore();
+  const { open } = useModal();
 
-  const openModal = () => {
-    setIsModalOpen(true);
-  };
-
-  const closeModal = () => {
-    if (selectedStyleValues.length === 0) {
-      // If no styles are selected, select the first one by default
-      const firstStyle = STYLE_OPTIONS[0];
-      setSelectedStyles(
-        [firstStyle.value],
-        [firstStyle.label],
-        [firstStyle.image || ""]
-      );
-      setCurrentImages([firstStyle.image || ""]);
-    }
-    setIsModalOpen(false);
-  };
+  const openStyleSelection = () =>
+    open({
+      component: StyleSelectionList,
+      props: {
+        styleOptions: STYLE_OPTIONS,
+        selectedStyles: selectedStyleValues,
+        onStyleClick: handleStyleClick,
+      },
+    });
 
   usePrefixedDocumentTitle("Style Video");
 
@@ -266,7 +253,7 @@ export default function StyleVideo() {
               </div>
             </Panel>
 
-            <Modal
+            {/* <Modal
               show={isModalOpen}
               handleClose={closeModal}
               large={true}
@@ -292,7 +279,7 @@ export default function StyleVideo() {
                   <Button label="Done" onClick={closeModal} />
                 </div>
               }
-            />
+            /> */}
           </div>
           <div className="col-12 col-lg-4 col-xl-3">
             <Panel
@@ -304,7 +291,10 @@ export default function StyleVideo() {
                   Style a Video
                 </h2>
                 <div>
-                  <StyleSelectionButton onClick={openModal} className="mb-3" />
+                  <StyleSelectionButton
+                    onClick={openStyleSelection}
+                    className="mb-3"
+                  />
                   <div>
                     <TextArea
                       {...{
