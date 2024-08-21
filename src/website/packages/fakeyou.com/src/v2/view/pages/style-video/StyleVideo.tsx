@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { v4 as uuidv4 } from "uuid";
 import { useInferenceJobs, useModal, useSession } from "hooks";
@@ -45,7 +45,7 @@ export default function StyleVideo() {
   const { enqueue } = useInferenceJobs();
   const { setSelectedStyles, setCurrentImages, selectedStyleValues } =
     useStyleStore();
-  const { open } = useModal();
+  const { open, modalOpen } = useModal();
 
   const openStyleSelection = () =>
     open({
@@ -133,6 +133,20 @@ export default function StyleVideo() {
     setSelectedStyles(updatedStyles, updatedLabels, updatedImages);
     setCurrentImages(updatedImages);
   };
+
+  useEffect(() => {
+    if (!modalOpen) {
+      if (selectedStyleValues.length === 0) {
+        const firstStyle = STYLE_OPTIONS[0];
+        setSelectedStyles(
+          [firstStyle.value],
+          [firstStyle.label],
+          [firstStyle.image || ""]
+        );
+        setCurrentImages([firstStyle.image || ""]);
+      }
+    }
+  }, [modalOpen, selectedStyleValues, setSelectedStyles, setCurrentImages]);
 
   const vstInfo = (
     <div className="d-flex gap-3 justify-content-center">
@@ -251,34 +265,6 @@ export default function StyleVideo() {
                 />
               </div>
             </Panel>
-
-            {/* <Modal
-              show={isModalOpen}
-              handleClose={closeModal}
-              large={true}
-              content={StyleSelectionList}
-              title="Select Style(s)"
-              titleAfter={
-                <div className="opacity-75">
-                  — ({selectedStyleValues.length}/3)
-                </div>
-              }
-              subtitle="You may choose up to three styles to generate multiple videos at once."
-              contentProps={{
-                styleOptions: STYLE_OPTIONS,
-                selectedStyles: selectedStyleValues,
-                onStyleClick: handleStyleClick,
-              }}
-              showButtons={false}
-              footerContent={
-                <div className="d-flex w-100 justify-content-between align-items-center gap-2">
-                  <div className="fw-medium opacity-75">
-                    Selected: {selectedStyleLabels.join(", ") || "None"}
-                  </div>
-                  <Button label="Done" onClick={closeModal} />
-                </div>
-              }
-            /> */}
           </div>
           <div className="col-12 col-lg-4 col-xl-3">
             <Panel

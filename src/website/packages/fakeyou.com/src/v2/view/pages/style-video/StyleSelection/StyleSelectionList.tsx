@@ -1,6 +1,8 @@
 import React from "react";
 import { StyleOption } from "common/StyleOptions";
 import useStyleStore from "hooks/useStyleStore";
+import ModalHeader from "components/modals/ModalHeader";
+import { Button } from "components/common";
 
 interface StyleSelectionListProps {
   styleOptions: StyleOption[];
@@ -15,7 +17,7 @@ const StyleSelectionList = ({
   onStyleClick,
   handleClose,
 }: StyleSelectionListProps) => {
-  const { selectedStyleValues } = useStyleStore();
+  const { selectedStyleValues, selectedStyleLabels } = useStyleStore();
 
   const handleStyleSelection = (style: StyleOption) => {
     let updatedStyles = [...selectedStyleValues];
@@ -43,8 +45,21 @@ const StyleSelectionList = ({
 
   return (
     <div>
-      <h4 className="">Three</h4>
-      <div className="row g-2 style-options-list">
+      <ModalHeader
+        title="Select Style(s)"
+        titleClassName="fw-bold fs-4"
+        handleClose={handleClose}
+        titleAfter={
+          <div className="opacity-75 fs-4 fw-bold">
+            — ({selectedStyleValues.length}/3)
+          </div>
+        }
+      />
+      <p className="mb-3">
+        You may choose up to three styles to generate multiple videos at once.
+      </p>
+
+      <div className="row g-2 style-options-list overflow-auto">
         {styleOptions.map(option => (
           <div
             key={option.value}
@@ -83,6 +98,13 @@ const StyleSelectionList = ({
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="d-flex w-100 justify-content-between align-items-center gap-2 mt-3">
+        <div className="fw-medium opacity-75">
+          Selected: {selectedStyleLabels.join(", ") || "None"}
+        </div>
+        <Button label="Done" onClick={handleClose} />
       </div>
     </div>
   );
