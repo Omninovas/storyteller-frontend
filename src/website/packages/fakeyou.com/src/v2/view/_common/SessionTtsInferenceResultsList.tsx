@@ -18,7 +18,7 @@ import {
   FrontendInferenceJobType,
   InferenceJob,
 } from "@storyteller/components/src/jobs/InferenceJob";
-import { useInferenceJobs, useLocalize } from "hooks";
+import { useInferenceJobs, useLocalize, useSession } from "hooks";
 import { Button } from "components/common";
 import {
   faArrowDownToLine,
@@ -37,6 +37,7 @@ const DEFAULT_QUEUE_REFRESH_INTERVAL_MILLIS = 15000;
 function SessionTtsInferenceResultList(props: Props) {
   const { inferenceJobsByCategory } = useInferenceJobs();
   const { t } = useLocalize("SessionTtsInferenceResultList");
+  const { loggedIn } = useSession();
 
   const [pendingTtsJobs, setPendingTtsJobs] =
     useState<GetPendingTtsJobCountSuccessResponse>({
@@ -247,23 +248,43 @@ function SessionTtsInferenceResultList(props: Props) {
     results.length !== 0 &&
     !props.sessionSubscriptionsWrapper.hasPaidFeatures()
   ) {
-    upgradeNotice = (
-      <div className="d-flex flex-column gap-3 sticky-top zi-2">
-        <div className="alert alert-warning alert-cta mb-0">
-          <FontAwesomeIcon icon={faClock} className="me-2" />
-          {t("resultsUpgradeNotice")}{" "}
-          <Link
-            to={WebUrl.pricingPageWithReferer("nowait")}
-            onClick={() => {
-              Analytics.ttsTooSlowUpgradePremium();
-            }}
-            className="alert-link fw-semibold"
-          >
-            {t("resultsUpgradeLinkText")}
-          </Link>
+    if (loggedIn) {
+      upgradeNotice = (
+        <div className="d-flex flex-column gap-3 sticky-top zi-2">
+          <div className="alert alert-primary alert-cta mb-0">
+            <FontAwesomeIcon icon={faClock} className="me-2" />
+            {t("resultsUpgradeNotice")}{" "}
+            <Link
+              to={WebUrl.pricingPageWithReferer("nowait")}
+              onClick={() => {
+                Analytics.ttsTooSlowUpgradePremium();
+              }}
+              className="alert-link fw-semibold"
+            >
+              {t("resultsUpgradeLinkText")}
+            </Link>
+          </div>
         </div>
-      </div>
-    );
+      );
+    } else {
+      upgradeNotice = (
+        <div className="d-flex flex-column gap-3 sticky-top zi-2">
+          <div className="alert alert-warning alert-cta mb-0">
+            <FontAwesomeIcon icon={faClock} className="me-2" />
+            {t("resultsUpgradeNotice")}{" "}
+            <Link
+              to={WebUrl.pricingPageWithReferer("nowait")}
+              onClick={() => {
+                Analytics.ttsTooSlowUpgradePremium();
+              }}
+              className="alert-link fw-semibold"
+            >
+              {t("resultsUpgradeLinkText")}
+            </Link>
+          </div>
+        </div>
+      );
+    }
   }
 
   return (
