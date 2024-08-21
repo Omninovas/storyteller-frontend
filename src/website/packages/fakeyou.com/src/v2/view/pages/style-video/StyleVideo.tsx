@@ -12,7 +12,6 @@ import {
   Label,
   DropdownOptions,
   SessionFetchingSpinner,
-  Modal,
 } from "components/common";
 import { EntityInput } from "components/entities";
 import {
