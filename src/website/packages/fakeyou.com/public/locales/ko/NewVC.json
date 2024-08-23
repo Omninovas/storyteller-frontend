@@ -1,0 +1,33 @@
+{
+  "button": {
+    "convert": "전환하다",
+    "recordClear": "삭제",
+    "recordUpload": "오디오 업로드",
+    "recordUploaded": "업로드됨",
+    "rerecord": "음성을 다시 녹음하세요.",
+    "startRecord": "자신의 목소리를 녹음하세요",
+    "stopRecord": "녹음 중지"
+  },
+  "divider": {
+    "or": "또는"
+  },
+  "input": {
+    "searchPlaceholder": "8500개 이상의 음성에서 검색"
+  },
+  "label": {
+    "audioInput": "오디오 입력",
+    "autoF0": "자동 F0(노래할 때는 꺼짐, 연설할 때는 켜짐)",
+    "output": "산출",
+    "pitchControl": "피치 제어",
+    "search": "음성 검색",
+    "select": "음색 선택",
+    "selected": "선택한 음색"
+  },
+  "subtitle": {
+    "vc": "한 사람의 목소리를 다른 사람의 목소리로 바꿔보세요."
+  },
+  "title": {
+    "featuredVoices": "주요 목소리",
+    "vc": "음성 대 음성"
+  }
+}

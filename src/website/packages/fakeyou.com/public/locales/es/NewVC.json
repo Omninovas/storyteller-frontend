@@ -1,0 +1,33 @@
+{
+  "button": {
+    "convert": "Convertir",
+    "recordClear": "Borrar",
+    "recordUpload": "Subir Audio",
+    "recordUploaded": "subido",
+    "rerecord": "Vuelve a grabar tu voz",
+    "startRecord": "Graba tu propia voz",
+    "stopRecord": "dejar de grabar"
+  },
+  "divider": {
+    "or": "O"
+  },
+  "input": {
+    "searchPlaceholder": "Busque entre más de 8500 voces"
+  },
+  "label": {
+    "audioInput": "Entrada de audio",
+    "autoF0": "Auto F0 (desactivado para cantar, activado para hablar)",
+    "output": "Producción",
+    "pitchControl": "Control de tono",
+    "search": "Buscar una voz",
+    "select": "Seleccione una voz",
+    "selected": "Voz seleccionada"
+  },
+  "subtitle": {
+    "vc": "Transforma la voz de una persona en la de otra."
+  },
+  "title": {
+    "featuredVoices": "Voces destacadas",
+    "vc": "Voz a Voz"
+  }
+}

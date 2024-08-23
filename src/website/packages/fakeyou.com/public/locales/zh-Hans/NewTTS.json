@@ -1,6 +1,6 @@
 {
   "button": {
-    "clear": "清除",
+    "clear": "清除文本",
     "labelChangeVoice": "改变声音",
     "labelClickToSelect": "单击此处选择声音",
     "labelNoVoice": "未选择语音",

@@ -1,6 +1,6 @@
 {
   "button": {
-    "clear": "분명한",
+    "clear": "텍스트 지우기",
     "labelChangeVoice": "음성 변경",
     "labelClickToSelect": "음성을 선택하려면 여기를 클릭하세요.",
     "labelNoVoice": "선택한 음성 없음",

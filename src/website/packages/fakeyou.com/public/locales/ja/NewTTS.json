@@ -1,6 +1,6 @@
 {
   "button": {
-    "clear": "クリア",
+    "clear": "テキストをクリア",
     "labelChangeVoice": "声を変える",
     "labelClickToSelect": "ここをクリックして音声を選択してください",
     "labelNoVoice": "音声が選択されていません",

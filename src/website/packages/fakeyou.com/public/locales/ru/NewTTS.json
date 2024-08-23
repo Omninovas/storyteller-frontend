@@ -1,6 +1,6 @@
 {
   "button": {
-    "clear": "Прозрачный",
+    "clear": "Очистить текст",
     "labelChangeVoice": "Изменить голос",
     "labelClickToSelect": "Нажмите здесь, чтобы выбрать голос",
     "labelNoVoice": "Голос не выбран",
