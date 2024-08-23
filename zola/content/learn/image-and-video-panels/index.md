@@ -1,6 +1,6 @@
 +++
 title = "Image and Video Panels"
-slug = "image-and-video-panels-guide"
+slug = "image-and-video-panels"
 date = "2024-08-08"
 template= "blog_template/page.html" 
 authors = ["Heart Ribbon"]

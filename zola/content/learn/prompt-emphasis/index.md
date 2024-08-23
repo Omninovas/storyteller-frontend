@@ -1,6 +1,6 @@
 +++
 title = "Prompt Emphasis Guide"
-slug = "prompt-emphasis-guide"
+slug = "prompt-emphasis"
 date = "2024-08-08"
 template= "blog_template/page.html" 
 authors = ["Heart Ribbon"]
