@@ -9,7 +9,7 @@ authors = ["Heart Ribbon"]
 categories = ["tutorial"]
 
 [extra]
-cover_image = "/learn/ai-stylize/aistylize.png"
+cover_image = "ai-stylize-guide/aistylize.png"
 +++
 
 # AI Stylize

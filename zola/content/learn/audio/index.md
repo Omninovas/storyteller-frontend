@@ -9,7 +9,7 @@ authors = ["Heart Ribbon"]
 categories = ["tutorial"]
 
 [extra]
-cover_image = "learn\audio\uploadaudio.png"
+cover_image = "audio-guide/uploadaudio.png"
 +++
 
 # Audio and Audio Generation Guide
