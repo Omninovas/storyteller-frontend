@@ -23,6 +23,15 @@
     "select": "Pilih Suara",
     "selected": "Suara yang Dipilih"
   },
+  "sessionResults": {
+    "alertNoPlan": "Pengguna premium mendapatkan audio yang lebih panjang dan manfaat lainnya.",
+    "alertNoPlanLink": "Tingkatkan sekarang",
+    "alertNonUser": "Dapatkan prioritas antrian saat Anda membuat akun!",
+    "alertNonUserLink": "Daftar sekarang",
+    "emptySubtitle": "Belum ada hasil",
+    "emptyTitle": "Audio yang dihasilkan akan muncul di sini.",
+    "moreDetails": "Lebih detailnya"
+  },
   "subtitle": {
     "vc": "Ubah suara seseorang menjadi suara orang lain."
   },

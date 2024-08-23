@@ -38,7 +38,8 @@
     "alertNonUser": "Erhalten Sie Warteschlangenpriorität, wenn Sie ein Konto erstellen!",
     "alertNonUserLink": "Melden Sie sich jetzt an",
     "emptySubtitle": "Noch keine Ergebnisse",
-    "emptyTitle": "Generiertes Audio wird hier angezeigt."
+    "emptyTitle": "Generiertes Audio wird hier angezeigt.",
+    "moreDetails": "Weitere Details"
   },
   "subtitle": {
     "tts": "Bringen Sie Ihre Lieblingscharaktere zum Sprechen!"

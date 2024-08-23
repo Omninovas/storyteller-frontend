@@ -38,7 +38,8 @@
     "alertNonUser": "Hesap oluşturduğunuzda sıra önceliğini alın!",
     "alertNonUserLink": "Şimdi kaydolun",
     "emptySubtitle": "Henüz sonuç yok",
-    "emptyTitle": "Oluşturulan ses burada görünecektir."
+    "emptyTitle": "Oluşturulan ses burada görünecektir.",
+    "moreDetails": "Daha fazla ayrıntı"
   },
   "subtitle": {
     "tts": "En sevdiğiniz karakterleri konuşturun!"

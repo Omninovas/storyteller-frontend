@@ -23,6 +23,15 @@
     "select": "ボイスを選択する",
     "selected": "選択したボイス"
   },
+  "sessionResults": {
+    "alertNoPlan": "プレミアム ユーザーは、より長い音声やその他の特典を利用できます。",
+    "alertNoPlanLink": "今すぐアップグレードしてください",
+    "alertNonUser": "アカウント作成時にキューの優先順位を取得してください!",
+    "alertNonUserLink": "今すぐサインアップ",
+    "emptySubtitle": "まだ結果はありません",
+    "emptyTitle": "生成された音声がここに表示されます。",
+    "moreDetails": "さらに詳しく"
+  },
   "subtitle": {
     "vc": "ある人の声を別の人の声に変換します。"
   },

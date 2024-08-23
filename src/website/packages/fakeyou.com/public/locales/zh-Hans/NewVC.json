@@ -23,6 +23,15 @@
     "select": "选择音色",
     "selected": "选定的声音"
   },
+  "sessionResults": {
+    "alertNoPlan": "高级用户可以获得更长的音频和其他好处。",
+    "alertNoPlanLink": "立即升级",
+    "alertNonUser": "创建帐户时获得队列优先权！",
+    "alertNonUserLink": "立即注册",
+    "emptySubtitle": "还没有结果",
+    "emptyTitle": "生成的音频将出现在此处。",
+    "moreDetails": "更多详情"
+  },
   "subtitle": {
     "vc": "将一个人的声音转换为另一个人的声音。"
   },

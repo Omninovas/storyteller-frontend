@@ -38,7 +38,8 @@
     "alertNonUser": "Nhận ưu tiên hàng đợi khi bạn tạo tài khoản!",
     "alertNonUserLink": "Đăng ký ngay bây giờ",
     "emptySubtitle": "Chưa có kết quả",
-    "emptyTitle": "Âm thanh được tạo sẽ xuất hiện ở đây."
+    "emptyTitle": "Âm thanh được tạo sẽ xuất hiện ở đây.",
+    "moreDetails": "Thêm chi tiết"
   },
   "subtitle": {
     "tts": "Làm cho nhân vật yêu thích của bạn nói!"

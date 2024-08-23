@@ -23,6 +23,15 @@
     "select": "Wählen Sie eine Stimme aus",
     "selected": "Ausgewählte Stimme"
   },
+  "sessionResults": {
+    "alertNoPlan": "Premium-Benutzer profitieren von längerem Audio und anderen Vorteilen.",
+    "alertNoPlanLink": "Jetzt upgraden",
+    "alertNonUser": "Erhalten Sie Warteschlangenpriorität, wenn Sie ein Konto erstellen!",
+    "alertNonUserLink": "Melden Sie sich jetzt an",
+    "emptySubtitle": "Noch keine Ergebnisse",
+    "emptyTitle": "Generiertes Audio wird hier angezeigt.",
+    "moreDetails": "Weitere Details"
+  },
   "subtitle": {
     "vc": "Verwandeln Sie die Stimme einer Person in die einer anderen."
   },

@@ -23,6 +23,15 @@
     "select": "Select a Voice",
     "selected": "Selected Voice"
   },
+  "sessionResults": {
+    "alertNoPlan": "Premium users get longer audio and other benefits.",
+    "alertNoPlanLink": "Upgrade now",
+    "alertNonUser": "Get queue priority when you create an account!",
+    "alertNonUserLink": "Sign up now",
+    "emptySubtitle": "No results yet",
+    "emptyTitle": "Generated audio will appear here.",
+    "moreDetails": "More details"
+  },
   "subtitle": {
     "vc": "Transform one person's voice into another’s."
   },

@@ -23,6 +23,15 @@
     "select": "Bir Ses Seçin",
     "selected": "Seçilen Ses"
   },
+  "sessionResults": {
+    "alertNoPlan": "Premium kullanıcılar daha uzun ses ve diğer avantajlardan yararlanır.",
+    "alertNoPlanLink": "Şimdi yükseltin",
+    "alertNonUser": "Hesap oluşturduğunuzda sıra önceliğini alın!",
+    "alertNonUserLink": "Şimdi kaydolun",
+    "emptySubtitle": "Henüz sonuç yok",
+    "emptyTitle": "Oluşturulan ses burada görünecektir.",
+    "moreDetails": "Daha fazla ayrıntı"
+  },
   "subtitle": {
     "vc": "Bir kişinin sesini bir başkasının sesine dönüştürün."
   },

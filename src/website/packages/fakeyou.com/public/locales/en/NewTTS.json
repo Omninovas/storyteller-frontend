@@ -38,7 +38,8 @@
     "alertNonUser": "Get queue priority when you create an account!",
     "alertNonUserLink": "Sign up now",
     "emptySubtitle": "No results yet",
-    "emptyTitle": "Generated audio will appear here."
+    "emptyTitle": "Generated audio will appear here.",
+    "moreDetails": "More details"
   },
   "subtitle": {
     "tts": "Make your favorite characters speak!"

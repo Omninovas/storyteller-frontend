@@ -38,7 +38,8 @@
     "alertNonUser": "创建帐户时获得队列优先权！",
     "alertNonUserLink": "立即注册",
     "emptySubtitle": "还没有结果",
-    "emptyTitle": "生成的音频将出现在此处。"
+    "emptyTitle": "生成的音频将出现在此处。",
+    "moreDetails": "更多详情"
   },
   "subtitle": {
     "tts": "让你最喜欢的角色说话！"

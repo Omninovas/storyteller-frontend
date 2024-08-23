@@ -38,7 +38,8 @@
     "alertNonUser": "Ottieni la priorità in coda quando crei un account!",
     "alertNonUserLink": "Iscriviti ora",
     "emptySubtitle": "Nessun risultato ancora",
-    "emptyTitle": "L'audio generato verrà visualizzato qui."
+    "emptyTitle": "L'audio generato verrà visualizzato qui.",
+    "moreDetails": "Maggiori dettagli"
   },
   "subtitle": {
     "tts": "Fai parlare i tuoi personaggi preferiti!"

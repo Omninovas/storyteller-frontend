@@ -38,7 +38,8 @@
     "alertNonUser": "Dapatkan prioritas antrian saat Anda membuat akun!",
     "alertNonUserLink": "Daftar sekarang",
     "emptySubtitle": "Belum ada hasil",
-    "emptyTitle": "Audio yang dihasilkan akan muncul di sini."
+    "emptyTitle": "Audio yang dihasilkan akan muncul di sini.",
+    "moreDetails": "Lebih detailnya"
   },
   "subtitle": {
     "tts": "Buat karakter favorit Anda berbicara!"

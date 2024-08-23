@@ -23,6 +23,15 @@
     "select": "Sélectionnez une voix",
     "selected": "Voix sélectionnée"
   },
+  "sessionResults": {
+    "alertNoPlan": "Les utilisateurs Premium bénéficient d’un son plus long et d’autres avantages.",
+    "alertNoPlanLink": "Mettre à niveau maintenant",
+    "alertNonUser": "Obtenez la priorité dans la file d'attente lorsque vous créez un compte !",
+    "alertNonUserLink": "Inscrivez-vous maintenant",
+    "emptySubtitle": "Aucun résultat pour l'instant",
+    "emptyTitle": "L'audio généré apparaîtra ici.",
+    "moreDetails": "Plus de détails"
+  },
   "subtitle": {
     "vc": "Transformez la voix d’une personne en celle d’une autre."
   },

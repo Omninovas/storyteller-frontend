@@ -23,6 +23,15 @@
     "select": "Selecione uma voz",
     "selected": "Voz Selecionada"
   },
+  "sessionResults": {
+    "alertNoPlan": "Os usuários premium obtêm áudio mais longo e outros benefícios.",
+    "alertNoPlanLink": "Atualize agora",
+    "alertNonUser": "Obtenha prioridade na fila ao criar uma conta!",
+    "alertNonUserLink": "Inscreva-se agora",
+    "emptySubtitle": "Ainda não há resultados",
+    "emptyTitle": "O áudio gerado aparecerá aqui.",
+    "moreDetails": "Mais detalhes"
+  },
   "subtitle": {
     "vc": "Transforme a voz de uma pessoa na de outra."
   },
