@@ -29,6 +29,7 @@ import {
 import LoadingSpinner from "components/common/LoadingSpinner";
 import { GetWeight } from "@storyteller/components/src/api/weights/GetWeight";
 import Tippy from "@tippyjs/react";
+import { isMobile } from "react-device-detect";
 
 interface Props {
   sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
@@ -258,7 +259,7 @@ function SessionTtsInferenceResultList(props: Props) {
                         variant="link"
                         label="More details"
                         className="fs-7"
-                        icon={faArrowRight}
+                        icon={isMobile ? undefined : faArrowRight}
                         to={ttsPermalink}
                       />
                     </div>
