@@ -1008,10 +1008,10 @@ export default function LivePortrait({
                     </div>
 
                     {!hasPremium && (
-                      <div>
+                      <div className="d-flex">
                         <Button
                           variant="link"
-                          label="Upgrade to Premium to use above features"
+                          label="Upgrade to Premium to use features above"
                           icon={faStars}
                           to="/pricing"
                         />
