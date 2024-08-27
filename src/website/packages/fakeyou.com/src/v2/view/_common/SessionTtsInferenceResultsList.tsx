@@ -100,7 +100,7 @@ function SessionTtsInferenceResultList(props: Props) {
   }, [inferenceJobsByCategory]);
 
   const handleLipSyncClick = () => {
-    history.push("/beta/lipsync");
+    history.push("/beta/lip-sync");
   };
 
   let results: Array<JSX.Element> = [];
