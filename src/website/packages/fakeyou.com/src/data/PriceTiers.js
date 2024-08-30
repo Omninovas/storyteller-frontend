@@ -27,21 +27,21 @@ const FAKEYOU_PRICES = {
     //     "Up to 2 mins realtime",
     //   ],
     // },
-    w2l: {
-      title: "Wav2Lip",
-      features: ["Up to 12 seconds video"],
-    },
+    // w2l: {
+    //   title: "Wav2Lip",
+    //   features: ["Up to 12 seconds video"],
+    // },
     lipsync: {
       title: "Lipsync",
       features: ["Access to Lipsync video generation"],
     },
     live_portrait: {
       title: "Live Portrait",
-      features: ["Access to Live Portrait!"],
+      features: ["Access to Live Portrait"],
     },
     style_transfer: {
       title: "Video Style Transfer",
-      features: ["Access to Style Transfer!", "3 second video generation"],
+      features: ["Access to Style Transfer", "3 second video generation"],
     },
   },
 
@@ -77,21 +77,21 @@ const FAKEYOU_PRICES = {
     //     "Up to 7 mins realtime",
     //   ],
     // },
-    w2l: {
-      title: "Wav2Lip",
-      features: ["Up to 1 minute video"],
-    },
+    // w2l: {
+    //   title: "Wav2Lip",
+    //   features: ["Up to 1 minute video"],
+    // },
     lipsync: {
       title: "Lipsync",
       features: ["Access to Lipsync video generation"],
     },
     live_portrait: {
       title: "Live Portrait",
-      features: ["Access to Live Portrait!"],
+      features: ["Access to Live Portrait"],
     },
     style_transfer: {
       title: "Video Style Transfer",
-      features: ["Access to Style Transfer!", "3 second video generation"],
+      features: ["Access to Style Transfer", "3 second video generation"],
     },
   },
 
@@ -139,10 +139,10 @@ const FAKEYOU_PRICES = {
     //     "Up to 15 mins realtime",
     //   ],
     // },
-    w2l: {
-      title: "Wav2Lip",
-      features: ["Up to 2 minutes video"],
-    },
+    // w2l: {
+    //   title: "Wav2Lip",
+    //   features: ["Up to 2 minutes video"],
+    // },
     lipsync: {
       title: "Lipsync",
       features: ["Access to Lipsync video generation"],
@@ -150,7 +150,7 @@ const FAKEYOU_PRICES = {
     live_portrait: {
       title: "Live Portrait",
       features: [
-        "Access to Live Portrait!",
+        "Access to Live Portrait",
         "Private videos",
         "Watermark removal",
       ],
@@ -158,7 +158,7 @@ const FAKEYOU_PRICES = {
     style_transfer: {
       title: "Video Style Transfer",
       features: [
-        "Access to Style Transfer!",
+        "Access to Style Transfer",
         "7 second video generation",
         "Private videos",
         "Watermark removal",
@@ -226,10 +226,10 @@ const FAKEYOU_PRICES = {
     //     "Unlimited realtime",
     //   ],
     // },
-    w2l: {
-      title: "Wav2Lip",
-      features: ["Up to 2 minutes video"],
-    },
+    // w2l: {
+    //   title: "Wav2Lip",
+    //   features: ["Up to 2 minutes video"],
+    // },
     lipsync: {
       title: "Lipsync",
       features: ["Access to Lipsync video generation"],
@@ -237,7 +237,7 @@ const FAKEYOU_PRICES = {
     live_portrait: {
       title: "Live Portrait",
       features: [
-        "Access to Live Portrait!",
+        "Access to Live Portrait",
         "Private videos",
         "Watermark removal",
       ],
@@ -245,7 +245,7 @@ const FAKEYOU_PRICES = {
     style_transfer: {
       title: "Video Style Transfer",
       features: [
-        "Access to Style Transfer!",
+        "Access to Style Transfer",
         "7 second video generation",
         "Private videos",
         "Watermark removal",
