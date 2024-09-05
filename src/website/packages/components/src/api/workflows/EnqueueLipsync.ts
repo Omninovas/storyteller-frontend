@@ -8,8 +8,8 @@ export interface MediaFileCropArea {
 }
 export interface EnqueueLipsyncRequest {
   creator_set_visibility: "public" | "private";
-  audio_media_file_token: "string";
-  image_or_video_media_file_token: "string";
+  audio_media_file_token: string;
+  image_or_video_media_file_token: string;
   maybe_crop?: MediaFileCropArea;
   remove_watermark: boolean;
   uuid_idempotency_token: string;

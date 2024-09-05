@@ -19,7 +19,7 @@ export default function TextArea({
   ...rest
 }: TextAreaProps) {
   return (
-    <div className="fy-textarea flex-grow-1">
+    <div className="fy-textarea flex-grow-1 position-relative">
       {label && (
         <label className={`sub-title ${required ? "required" : ""}`.trim()}>
           {label}

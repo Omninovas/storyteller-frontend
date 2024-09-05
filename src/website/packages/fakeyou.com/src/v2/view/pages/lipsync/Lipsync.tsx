@@ -6,7 +6,6 @@ import {
   Container,
   Label,
   Panel,
-  TextArea,
 } from "components/common";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -15,16 +14,18 @@ import {
   faEquals,
   faLips,
   faLock,
+  faMicrophone,
   faPlus,
   faSparkles,
   faWaveformLines,
 } from "@fortawesome/pro-solid-svg-icons";
 import "../live_portrait/LivePortrait.scss";
+import "./Lipsync.scss";
 import {
-  EnqueueFaceMirror,
-  EnqueueFaceMirrorResponse,
+  EnqueueLipsync,
+  EnqueueLipsyncResponse,
   MediaFileCropArea,
-} from "@storyteller/components/src/api/workflows/EnqueueFaceMirror";
+} from "@storyteller/components/src/api/workflows/EnqueueLipsync";
 import Tippy from "@tippyjs/react";
 import "tippy.js/dist/tippy.css";
 import { v4 as uuidv4 } from "uuid";
@@ -41,13 +42,15 @@ import { GetMedia } from "@storyteller/components/src/api/media_files/GetMedia";
 import { useLocation } from "react-router-dom";
 import { LivePortraitDetails } from "@storyteller/components/src/api/model_inference/GetModelInferenceJobStatus";
 import { useDocumentTitle } from "@storyteller/components/src/hooks/UseDocumentTitle";
-
 import { useHistory } from "react-router-dom";
 import { JobState } from "@storyteller/components/src/jobs/JobStates";
 import PremiumLock from "components/PremiumLock";
 import OutputThumbnailImage from "../live_portrait/OutputThumbnailImage";
 import SessionLsInferenceResultsList from "./SessionLsInferenceResultsList";
 import ThumbnailMediaPicker from "../live_portrait/ThumbnailMediaPicker";
+import { GenerateTts } from "./GenerateTts";
+import { GetWeight } from "@storyteller/components/src/api/weights/GetWeight";
+import { LipsyncTokenMap } from "./LipsyncTokens";
 
 interface LivePortraitProps {
   sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
@@ -89,13 +92,14 @@ export default function LivePortrait({
   const [selectedMotionIndex, setSelectedMotionIndex] = useState(0);
   const [removeWatermark, setRemoveWatermark] = useState(false);
   const [visibility, setVisibility] = useState<"private" | "public">("public");
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [cropArea, setCropArea] = useState<MediaFileCropArea>({
     height: 0,
     width: 0,
     x: 0,
     y: 0,
   });
-  const [textBuffer, setTextBuffer] = useState("");
+  const [voiceModelTitle, setVoiceModelTitle] = useState<string | null>(null);
   const [generatedVideoSrc, setGeneratedVideoSrc] = useState("");
   const [sourceTokens, setSourceTokens] = useState<string[]>([
     ...PRECOMPUTED_SOURCE_TOKENS,
@@ -118,13 +122,13 @@ export default function LivePortrait({
   const [currentCombinationKey, setCurrentCombinationKey] = useState("");
   const getCombinationKey = (sourceIndex: number, motionIndex: number) =>
     `s${sourceIndex}_m${motionIndex}`;
-
+  const [voiceToken, setVoiceToken] = useState<string | null>(null);
+  const [audioToken, setAudioToken] = useState<string | null>(null);
   const location = useLocation();
   const history = useHistory();
 
-  const handleChangeText = (ev: React.FormEvent<HTMLTextAreaElement>) => {
-    const textValue = (ev.target as HTMLTextAreaElement).value;
-    setTextBuffer(textValue);
+  const handleAudioResultToken = (token: string | null) => {
+    setAudioToken(token);
   };
 
   const handleJobClick = (job: InferenceJob) => {
@@ -236,18 +240,18 @@ export default function LivePortrait({
     );
     setCurrentCombinationKey(combinationKey);
 
-    EnqueueFaceMirror("", {
+    EnqueueLipsync("", {
       creator_set_visibility: visibility,
-      face_driver_media_file_token: audioTokens[selectedMotionIndex],
+      audio_media_file_token: "",
       maybe_crop: cropArea,
       remove_watermark: removeWatermark,
-      source_media_file_token: sourceTokens[selectedSourceIndex],
+      image_or_video_media_file_token: "",
       uuid_idempotency_token: uuidv4(),
-    }).then((res: EnqueueFaceMirrorResponse) => {
+    }).then((res: EnqueueLipsyncResponse) => {
       if (res.success && res.inference_job_token) {
         enqueueInferenceJob(
           res.inference_job_token,
-          FrontendInferenceJobType.LivePortrait,
+          FrontendInferenceJobType.Lipsync,
           false
         );
       } else {
@@ -289,7 +293,6 @@ export default function LivePortrait({
       selectedMotionIndex
     );
 
-    // Show generated or precomputed video if available
     if (latestVideoSrc && !isCurrentlyGenerating) {
       return (
         <video
@@ -335,7 +338,6 @@ export default function LivePortrait({
         </div>
       );
     } else {
-      // Show "Click to Animate" if no video is available
       return (
         <div className="w-100 h-100 position-relative">
           <div
@@ -347,14 +349,27 @@ export default function LivePortrait({
               transform: "translateY(-50%)",
             }}
           >
-            <h4 className="fw-medium">
-              Click{" "}
-              <b>
-                <FontAwesomeIcon icon={faSparkles} className="me-2 fs-6" />
-                Animate
-              </b>{" "}
-              to start generating
-            </h4>
+            {audioToken ? (
+              <h4 className="fw-medium">
+                Click{" "}
+                <b>
+                  <FontAwesomeIcon icon={faSparkles} className="me-2 fs-6" />
+                  Animate
+                </b>{" "}
+                to start generating
+              </h4>
+            ) : (
+              <h4 className="fw-medium">
+                <b>
+                  <FontAwesomeIcon
+                    icon={faWaveformLines}
+                    className="me-2 fs-6"
+                  />
+                  Generate Audio
+                </b>{" "}
+                then click animate
+              </h4>
+            )}
           </div>
           <OutputThumbnailImage
             src={selectedSourceMediaLink || ""}
@@ -684,6 +699,48 @@ export default function LivePortrait({
     }
   };
 
+  useEffect(() => {
+    const queryParams = new URLSearchParams(location.search);
+    setVoiceToken(queryParams.get("voice"));
+
+    if (voiceToken) {
+      const precomputedSourceToken = LipsyncTokenMap[voiceToken];
+
+      if (precomputedSourceToken) {
+        // Set the precomputed source token as the media
+        setSourceTokens(prevTokens => {
+          const tokenIndex = prevTokens.indexOf(precomputedSourceToken);
+          if (tokenIndex !== -1) {
+            setSelectedSourceIndex(tokenIndex);
+            setIsUserUploaded(tokenIndex >= numberOfInitialSourceTokens);
+            return prevTokens;
+          } else {
+            const updatedTokens = [...prevTokens, precomputedSourceToken];
+            setSelectedSourceIndex(updatedTokens.length - 1);
+            setIsUserUploaded(true);
+            return updatedTokens;
+          }
+        });
+      }
+
+      GetWeight(voiceToken, {})
+        .then(response => {
+          if (response && response.success) {
+            const title = response.title || null;
+            setVoiceModelTitle(title);
+          } else {
+            console.error(
+              "Failed to retrieve media or media has no title",
+              response
+            );
+          }
+        })
+        .catch(error => {
+          console.error("Error fetching media:", error);
+        });
+    }
+  }, [location.search, numberOfInitialSourceTokens, voiceToken]);
+
   const signupCTA = (
     <>
       {!sessionFetched ? null : (
@@ -719,17 +776,29 @@ export default function LivePortrait({
     <>
       <Container type="panel" className="mt-3 mt-lg-5">
         <Panel padding={true}>
-          <h1 className="fw-bold fs-1 mb-0">
+          <h1 className="fw-bold fs-1">
             <FontAwesomeIcon icon={faLips} className="me-3 fs-2" />
             Lip Sync
           </h1>
-          <p
-            className="opacity-75 fw-medium"
-            style={{ marginBottom: "2.5rem" }}
-          >
-            Use AI to transfer facial expressions, audio, and vocals from one
-            face video to an image or video.
-          </p>
+
+          <h2 className="fs-5 opacity-75 fw-semibold pb-2">
+            Make your characters really speak with lip sync and text to speech
+          </h2>
+
+          {voiceModelTitle ? (
+            <Panel
+              style={{ marginBottom: "2.5rem" }}
+              className="panel-inner p-3 rounded"
+            >
+              <div className="d-flex align-items-center gap-2">
+                <FontAwesomeIcon icon={faMicrophone} className="me-1" />
+                <h3 className="fs-6 fw-semibold mb-0">
+                  {voiceModelTitle ? `Current Voice: ${voiceModelTitle}` : null}
+                </h3>
+              </div>
+            </Panel>
+          ) : null}
+          {/* <hr style={{ marginBottom: "2.5rem" }} /> */}
 
           {!loggedIn && (
             <div style={{ marginBottom: "2.5rem" }}>{signupCTA}</div>
@@ -737,12 +806,12 @@ export default function LivePortrait({
 
           <div>
             <div className="row gx-0 gy-4">
-              <div className="col-12 col-lg-3 d-flex gap-3 flex-column align-items-center pt-5">
+              <div className="col-12 col-lg-3 d-flex gap-3 flex-column align-items-center pt-lg-5">
                 <ThumbnailMediaPicker
                   mediaTokens={sourceTokens}
                   selectedIndex={selectedSourceIndex}
-                  title="Target Image/Video"
-                  description="Selected: Voice"
+                  title="Source Image/Video"
+                  description="This is what your final video will look like."
                   badgeLabel="Source Media"
                   stepNumber={1}
                   onSelectedMediaChange={handleSelectedMediaChange}
@@ -752,54 +821,21 @@ export default function LivePortrait({
                 />
               </div>
 
-              <div
-                className="col-12 col-lg-1 d-flex justify-content-center lp-section-between"
-                style={{ marginTop: "110px" }}
-              >
+              <div className="col-12 col-lg-1 d-flex justify-content-center ls-section-between">
                 <FontAwesomeIcon
                   icon={faPlus}
                   className="display-3 opacity-75"
                 />
               </div>
 
-              <div className="col-12 col-lg-3 d-flex gap-3 flex-column pt-5">
-                <div>
-                  <div className="d-flex gap-2 align-items-center mb-1">
-                    <div className="lp-step">2</div>
-                    <h2 className="fs-5 mb-0 fw-semibold">Generate Audio</h2>
-                  </div>
-
-                  <p className="fw-medium fs-7 opacity-75">
-                    Create the speech you want to lip sync to
-                  </p>
-                </div>
-
-                <div className="ratio ratio-1x1">
-                  <div className="d-flex flex-column h-100">
-                    <TextArea
-                      placeholder={
-                        "Type what you want your character to say..."
-                      }
-                      value={textBuffer}
-                      onChange={handleChangeText}
-                      rows={4}
-                      resize={false}
-                      className="h-100"
-                      autoFocus={true}
-                    />
-                    <Button
-                      label="Generate Audio"
-                      variant="action"
-                      icon={faWaveformLines}
-                    />
-                  </div>
-                </div>
+              <div className="col-12 col-lg-3 d-flex gap-3 flex-column pt-lg-5">
+                <GenerateTts
+                  weightToken={voiceToken}
+                  onResultToken={handleAudioResultToken}
+                />
               </div>
 
-              <div
-                className="col-12 col-lg-1 d-flex justify-content-center lp-section-between"
-                style={{ marginTop: "110px" }}
-              >
+              <div className="col-12 col-lg-1 d-flex justify-content-center ls-section-between">
                 <FontAwesomeIcon
                   icon={faEquals}
                   className="display-3 opacity-75 d-none d-lg-block"
@@ -855,7 +891,7 @@ export default function LivePortrait({
                       className="flex-grow-1"
                       // disabled={!isUserContent}
                       isLoading={isEnqueuing || isGenerating}
-                      disabled={!isUserContent && loggedIn}
+                      disabled={(!isUserContent && loggedIn) || !audioToken}
                     />
                     <Tippy theme="fakeyou" content="Download video">
                       <div>
@@ -870,7 +906,7 @@ export default function LivePortrait({
                     </Tippy>
                   </div>
 
-                  <div className="d-flex flex-column gap-2">
+                  <div className="d-flex flex-column gap-2 mb-4">
                     <PremiumLock
                       sessionSubscriptionsWrapper={sessionSubscriptionsWrapper}
                       lockPosition="top"
