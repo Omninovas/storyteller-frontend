@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import {
+  faHistory,
   faPause,
   faPlay,
   faSquareQuote,
@@ -18,22 +19,26 @@ import {
   FrontendInferenceJobType,
   InferenceJob,
 } from "@storyteller/components/src/jobs/InferenceJob";
-import { Button, Panel, TextArea } from "components/common";
+import { Button, Label, Panel, TextArea } from "components/common";
 import { useInferenceJobs } from "hooks";
 import LipsyncAudioPlayer from "./LipsyncAudioPlayer";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { GetMedia } from "@storyteller/components/src/api/media_files/GetMedia";
+import { SessionTtsInferenceResultList } from "v2/view/_common/SessionTtsInferenceResultsList";
+import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
 
 interface GenerateTtsProps {
   weightToken?: string | null;
   onResultToken?: (token: string | null) => void;
   onAudioDelete?: () => void;
+  sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
 }
 
 export const GenerateTts = ({
   weightToken,
   onResultToken,
   onAudioDelete,
+  sessionSubscriptionsWrapper,
 }: GenerateTtsProps) => {
   const [textBuffer, setTextBuffer] = useState("");
   const [maybeTtsError, setMaybeTtsError] = useState<
@@ -294,29 +299,43 @@ export const GenerateTts = ({
                 placeholder={"Type what you want your character to say..."}
                 value={textBuffer}
                 onChange={handleChangeText}
-                rows={4}
+                rows={6}
                 resize={false}
-                className="h-100"
                 autoFocus={true}
                 disabled={isAudioLoading}
+                className="h-100"
               />
               {maybeError}
-              <Button
-                label={
-                  isAudioLoading
-                    ? `Generating Audio... ${
-                        progress !== 0 ? progress + "%" : ""
-                      }`
-                    : "Generate audio"
-                }
-                variant="action"
-                icon={faWaveformLines}
-                onClick={handleEnqueueTts}
-                disabled={textBuffer.length === 0}
-                isLoading={isAudioLoading}
-              />
             </>
           )}
+        </div>
+      </div>
+      <Button
+        label={
+          isAudioLoading
+            ? `Generating Audio... ${progress !== 0 ? progress + "%" : ""}`
+            : "Generate audio"
+        }
+        variant="action"
+        icon={faWaveformLines}
+        onClick={handleEnqueueTts}
+        disabled={textBuffer.length === 0}
+        isLoading={isAudioLoading}
+      />
+      <div className="mt-3">
+        <Label
+          label={
+            <div className="d-flex gap-2 align-items-center fw-semibold">
+              <FontAwesomeIcon icon={faHistory} />
+              Previous TTS Results
+            </div>
+          }
+        />
+        <div style={{ height: "280px", overflow: "auto" }}>
+          <SessionTtsInferenceResultList
+            sessionSubscriptionsWrapper={sessionSubscriptionsWrapper}
+            mode="lipsync"
+          />
         </div>
       </div>
     </>

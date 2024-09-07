@@ -46,6 +46,7 @@ import ThumbnailMediaPicker from "../live_portrait/ThumbnailMediaPicker";
 import { GenerateTts } from "./GenerateTts";
 import { GetWeight } from "@storyteller/components/src/api/weights/GetWeight";
 import { LipsyncTokenMap } from "./LipsyncTokens";
+import { faDiscord } from "@fortawesome/free-brands-svg-icons";
 
 interface LipsyncProps {
   sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
@@ -391,7 +392,7 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
 
           {voiceModelTitle ? (
             <Panel
-              style={{ marginBottom: "2.5rem" }}
+              style={{ marginBottom: "3rem" }}
               className="panel-inner p-3 rounded"
             >
               <div className="d-flex align-items-center gap-2">
@@ -404,25 +405,33 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
           ) : null}
           {/* <hr style={{ marginBottom: "2.5rem" }} /> */}
 
-          {!loggedIn && (
-            <div style={{ marginBottom: "2.5rem" }}>{signupCTA}</div>
-          )}
+          {!loggedIn && <div style={{ marginBottom: "3rem" }}>{signupCTA}</div>}
 
           <div>
             <div className="row gx-0 gy-4">
-              <div className="col-12 col-lg-3 d-flex gap-3 flex-column align-items-center pt-lg-5">
-                <ThumbnailMediaPicker
-                  videoRef={sourceVideoRef}
-                  mediaTokens={sourceTokens}
-                  selectedIndex={selectedSourceIndex}
-                  title="Source Image/Video"
-                  description="This is what your final video will look like."
-                  badgeLabel="Source Media"
-                  stepNumber={1}
-                  onSelectedMediaChange={handleSelectedMediaChange}
-                  showUploadButton={false}
-                  showThumbnails={false}
-                  stepAlwaysOnTop={true}
+              <div className="col-12 col-lg-3 d-flex gap-3 flex-column align-items-center">
+                <div className="w-100">
+                  <ThumbnailMediaPicker
+                    videoRef={sourceVideoRef}
+                    mediaTokens={sourceTokens}
+                    selectedIndex={selectedSourceIndex}
+                    title="Source Image/Video"
+                    description="This is what your final video will look like."
+                    badgeLabel="Source Media"
+                    stepNumber={1}
+                    onSelectedMediaChange={handleSelectedMediaChange}
+                    showUploadButton={false}
+                    showThumbnails={false}
+                    stepAlwaysOnTop={true}
+                  />
+                </div>
+                <Button
+                  className="w-100"
+                  icon={faDiscord}
+                  label="Suggest more images on Discord"
+                  variant="secondary"
+                  href="https://discord.gg/fakeyou"
+                  target="_blank"
                 />
               </div>
 
@@ -433,11 +442,12 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
                 />
               </div>
 
-              <div className="col-12 col-lg-3 d-flex gap-3 flex-column pt-lg-5">
+              <div className="col-12 col-lg-3 d-flex gap-3 flex-column">
                 <GenerateTts
                   weightToken={voiceToken}
                   onResultToken={handleAudioResultToken}
                   onAudioDelete={handleAudioDelete}
+                  sessionSubscriptionsWrapper={sessionSubscriptionsWrapper}
                 />
               </div>
 
@@ -453,6 +463,19 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
               </div>
 
               <div className="col-12 col-lg-4 d-flex gap-3 flex-column">
+                <div>
+                  <div className="d-flex gap-2 align-items-center mb-1">
+                    <div className="lp-step">3</div>
+                    <h2 className="fs-5 mb-0 fw-semibold">
+                      Final Video Output
+                    </h2>
+                  </div>
+
+                  <p className="fw-medium fs-7 opacity-75">
+                    What do you want your character to say?
+                  </p>
+                </div>
+
                 <div className="lp-media">
                   {renderVideoOrPlaceholder()}
 

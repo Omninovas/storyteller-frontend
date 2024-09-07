@@ -34,6 +34,7 @@ import { LipsyncTokenMap } from "../pages/lipsync/LipsyncTokens";
 
 interface Props {
   sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
+  mode?: "tts" | "lipsync";
 }
 
 // TODO: This is duplicated in SessionTtsInferenceResultsList !
@@ -233,60 +234,71 @@ function SessionTtsInferenceResultList(props: Props) {
                       // </Tippy>
                       <LoadingSpinner />
                     )}
+
                     <div className="d-flex flex-column justify-content-center flex-grow-1">
                       <h6 className="mb-0 fw-semibold">
                         {job.maybeModelTitle}
                       </h6>
                     </div>
 
-                    <div>
-                      <Button
-                        iconFlip={true}
-                        variant="link"
-                        label="More details"
-                        className="fs-7"
-                        icon={isMobile ? undefined : faArrowRight}
-                        to={ttsPermalink}
-                      />
-                    </div>
+                    {props.mode === "lipsync" ? null : (
+                      <div>
+                        <Button
+                          iconFlip={true}
+                          variant="link"
+                          label="More details"
+                          className="fs-7"
+                          icon={isMobile ? undefined : faArrowRight}
+                          to={ttsPermalink}
+                        />
+                      </div>
+                    )}
                   </div>
 
                   <p className="fs-7 pt-1">{job.maybeRawInferenceText}</p>
                 </div>
+                {props.mode === "lipsync" ? null : (
+                  <>
+                    <div className="d-flex gap-3 align-items-center">
+                      {wavesurfers}
+                      <Button
+                        variant="action"
+                        small={true}
+                        square={true}
+                        icon={faArrowDownToLine}
+                        fontLarge={true}
+                        to={ttsPermalink}
+                        onClick={() => {
+                          Analytics.ttsClickResultLink();
+                        }}
+                      />
+                    </div>
 
-                <div className="d-flex gap-3 align-items-center">
-                  {wavesurfers}
-                  <Button
-                    variant="action"
-                    small={true}
-                    square={true}
-                    icon={faArrowDownToLine}
-                    fontLarge={true}
-                    to={ttsPermalink}
-                    onClick={() => {
-                      Analytics.ttsClickResultLink();
-                    }}
-                  />
-                </div>
-
-                {job.maybeModelToken && LipsyncTokenMap[job.maybeModelToken] ? (
-                  <div className="d-flex mt-2">
-                    <Button
-                      variant="rainbow"
-                      label="Lip sync with this audio!"
-                      className="fs-7"
-                      icon={faLips}
-                      to={`/ai-lip-sync?voice=${job.maybeModelToken}&audio=${job.maybeResultToken}`}
-                      small={true}
-                    />
-                  </div>
-                ) : null}
+                    {job.maybeModelToken &&
+                    LipsyncTokenMap[job.maybeModelToken] ? (
+                      <div className="d-flex mt-2">
+                        <Button
+                          variant="rainbow"
+                          label="Lip sync with this audio!"
+                          className="fs-7"
+                          icon={faLips}
+                          to={`/ai-lip-sync?voice=${job.maybeModelToken}&audio=${job.maybeResultToken}`}
+                          small={true}
+                        />
+                      </div>
+                    ) : null}
+                  </>
+                )}
               </div>
             </div>
           </div>
         );
       }
     });
+
+  if (props.mode === "lipsync") {
+    results = results.slice(0, 3);
+  }
 
   let noResultsSection = (
     <div className="panel panel-inner text-center p-5 rounded-5 h-100">
