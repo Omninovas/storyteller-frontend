@@ -14,7 +14,6 @@ import {
   faEquals,
   faLips,
   faLock,
-  faMicrophone,
   faPlus,
   faSparkles,
   faWaveformLines,
@@ -44,7 +43,6 @@ import OutputThumbnailImage from "../live_portrait/OutputThumbnailImage";
 import SessionLsInferenceResultsList from "./SessionLsInferenceResultsList";
 import ThumbnailMediaPicker from "../live_portrait/ThumbnailMediaPicker";
 import { GenerateTts } from "./GenerateTts";
-import { GetWeight } from "@storyteller/components/src/api/weights/GetWeight";
 import { LipsyncTokenMap } from "./LipsyncTokens";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons";
 
@@ -75,7 +73,6 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
     x: 0,
     y: 0,
   });
-  const [voiceModelTitle, setVoiceModelTitle] = useState<string | null>(null);
   const [generatedVideoSrc, setGeneratedVideoSrc] = useState("");
   const [sourceTokens, setSourceTokens] = useState<string[]>([
     ...PRECOMPUTED_SOURCE_TOKENS,
@@ -124,8 +121,6 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
       setIsEnqueuing(false);
     });
   };
-
-  console.log(jobPercentage);
 
   const renderVideoOrPlaceholder = () => {
     if (generatedVideoSrc && !isGenerating && audioToken) {
@@ -231,7 +226,6 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
     : null;
 
   const handleJobProgress = (progressPercentage: number | null) => {
-    console.log("Job Progress:", progressPercentage);
     setJobPercentage(progressPercentage);
   };
 
@@ -309,12 +303,13 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
     setVoiceToken(queryParams.get("voice"));
+  }, [location.search]);
 
+  useEffect(() => {
     if (voiceToken) {
       const precomputedSourceToken = LipsyncTokenMap[voiceToken];
 
       if (precomputedSourceToken) {
-        // Set the precomputed source token as the media
         setSourceTokens(prevTokens => {
           const tokenIndex = prevTokens.indexOf(precomputedSourceToken);
           if (tokenIndex !== -1) {
@@ -327,24 +322,8 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
           }
         });
       }
-
-      GetWeight(voiceToken, {})
-        .then(response => {
-          if (response && response.success) {
-            const title = response.title || null;
-            setVoiceModelTitle(title);
-          } else {
-            console.error(
-              "Failed to retrieve media or media has no title",
-              response
-            );
-          }
-        })
-        .catch(error => {
-          console.error("Error fetching media:", error);
-        });
     }
-  }, [location.search, numberOfInitialSourceTokens, voiceToken]);
+  }, [voiceToken, numberOfInitialSourceTokens]);
 
   const signupCTA = (
     <>
@@ -386,11 +365,14 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
             Lip Sync
           </h1>
 
-          <h2 className="fs-5 opacity-75 fw-semibold pb-2">
+          <h2
+            className="fs-5 opacity-75 fw-semibold pb-2"
+            style={{ marginBottom: "3rem" }}
+          >
             Make your characters really speak with lip sync and text to speech
           </h2>
 
-          {voiceModelTitle ? (
+          {/* {voiceModelTitle ? (
             <Panel
               style={{ marginBottom: "3rem" }}
               className="panel-inner p-3 rounded"
@@ -402,7 +384,7 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
                 </h3>
               </div>
             </Panel>
-          ) : null}
+          ) : null} */}
           {/* <hr style={{ marginBottom: "2.5rem" }} /> */}
 
           {!loggedIn && <div style={{ marginBottom: "3rem" }}>{signupCTA}</div>}
@@ -426,7 +408,7 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
                   />
                 </div>
                 <Button
-                  className="w-100"
+                  className="w-100 d-none d-lg-flex"
                   icon={faDiscord}
                   label="Suggest more images on Discord"
                   variant="secondary"
@@ -472,7 +454,7 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
                   </div>
 
                   <p className="fw-medium fs-7 opacity-75">
-                    What do you want your character to say?
+                    Your completed lip-synced video.
                   </p>
                 </div>
 
