@@ -500,7 +500,7 @@ export const GenerateTts = ({
         />
       )}
 
-      <div className="mt-3 d-none d-lg-block">
+      <div className="mt-3 d-none d-lg-block mb-2">
         <Label
           label={
             <div className="d-flex gap-2 align-items-center fw-semibold">
