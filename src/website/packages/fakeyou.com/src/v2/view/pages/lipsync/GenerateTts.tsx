@@ -295,7 +295,7 @@ export const GenerateTts = ({
     modelToken: string | undefined,
     resultToken: string | undefined | null
   ) => {
-    if (modelToken && resultToken) {
+    if (modelToken && resultToken && isAudioLoading === false) {
       handleClearAudio();
       setLoadingSelectedAudioResult(true);
       const newUrl = `/ai-lip-sync?voice=${modelToken}&audio=${resultToken}`;
