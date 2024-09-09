@@ -274,6 +274,8 @@ export const GenerateTts = ({
               setVoiceCoverImage(
                 new BucketConfig().getCdnUrl(cover_image, 36, 100)
               );
+            } else {
+              setVoiceCoverImage("");
             }
           } else {
             console.error(
