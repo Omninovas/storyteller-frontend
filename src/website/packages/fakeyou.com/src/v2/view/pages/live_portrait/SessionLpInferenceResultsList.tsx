@@ -12,7 +12,7 @@ import moment from "moment";
 import { Link } from "react-router-dom";
 import LoadingSpinner from "components/common/LoadingSpinner";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowTurnUp } from "@fortawesome/pro-solid-svg-icons";
+import { faArrowTurnUp, faLips } from "@fortawesome/pro-solid-svg-icons";
 import { Button } from "components/common";
 import { useHistory } from "react-router-dom";
 
@@ -252,6 +252,7 @@ export default function SessionLpInferenceResultsList({
                     </div>
                     {job.maybeResultToken && (
                       <Button
+                        icon={faLips}
                         label="Use with Lip Sync"
                         small={true}
                         onClick={e => {
