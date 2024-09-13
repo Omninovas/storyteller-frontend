@@ -12,6 +12,7 @@ import {
   faArrowDown,
   faArrowDownToLine,
   faEquals,
+  faHistory,
   faLips,
   faLock,
   faPlus,
@@ -629,7 +630,14 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
                   </div>
 
                   <div>
-                    <Label label="Latest Outputs" />
+                    <Label
+                      label={
+                        <div className="d-flex gap-2 align-items-center fw-semibold">
+                          <FontAwesomeIcon icon={faHistory} />
+                          {t("label.previousLipsyncResults")}
+                        </div>
+                      }
+                    />
                     <div>
                       <SessionLsInferenceResultsList
                         sessionSubscriptionsWrapper={

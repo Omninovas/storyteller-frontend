@@ -129,15 +129,13 @@ export default function SessionLpInferenceResultsList({
   const jobContent = (
     <div
       style={{
-        minHeight: "80px",
-        maxHeight: "210px",
         overflowY: "auto",
         overflowX: "hidden",
       }}
     >
       {lipsyncJobs.length > 0 ? (
         <div className="row g-3">
-          {lipsyncJobs.slice(0, 10).map((job: InferenceJob, key: number) => (
+          {lipsyncJobs.slice(0, 4).map((job: InferenceJob, key: number) => (
             <div
               key={key}
               onClick={() => {
@@ -210,7 +208,7 @@ export default function SessionLpInferenceResultsList({
       ) : (
         <div
           className="lp-jobs-list no-hover d-flex align-items-center justify-content-center"
-          style={{ minHeight: "80px", maxHeight: "210px" }}
+          style={{ minHeight: "73px" }}
         >
           <span className="fw-medium opacity-75">
             Your latest lip sync generations will appear here.
