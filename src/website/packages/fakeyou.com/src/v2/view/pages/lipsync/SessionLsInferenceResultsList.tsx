@@ -129,13 +129,14 @@ export default function SessionLpInferenceResultsList({
   const jobContent = (
     <div
       style={{
+        maxHeight: "260px",
         overflowY: "auto",
         overflowX: "hidden",
       }}
     >
       {lipsyncJobs.length > 0 ? (
         <div className="row g-3">
-          {lipsyncJobs.slice(0, 4).map((job: InferenceJob, key: number) => (
+          {lipsyncJobs.slice(0, 6).map((job: InferenceJob, key: number) => (
             <div
               key={key}
               onClick={() => {

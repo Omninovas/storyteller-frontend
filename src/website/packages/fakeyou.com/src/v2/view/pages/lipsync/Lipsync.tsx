@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Badge,
   Button,
@@ -99,11 +99,17 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
   const location = useLocation();
   const history = useHistory();
   const sourceVideoRef = useRef<HTMLVideoElement | null>(null);
+  const [loadingSelectedAudioResult, setLoadingSelectedAudioResult] =
+    useState(false);
+  const [currentAudioUrl, setCurrentAudioUrl] = useState<string | null>(null);
   const { t, language } = useLocalize("NewLipsync");
 
-  const handleAudioResultToken = (token: string | null) => {
-    setAudioToken(token);
-  };
+  const handleAudioResultToken = useCallback(
+    (token: string | null) => {
+      setAudioToken(token);
+    },
+    [setAudioToken]
+  );
 
   const enqueueClick = () => {
     // Clear the generated video when reanimating
@@ -317,14 +323,21 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
   //   }
   // };
 
-  const handleAudioDelete = () => {
+  const handleAudioDelete = useCallback(() => {
     setAudioToken(null);
     setGeneratedVideoSrc("");
     setJobProcessedTokens([]);
     setJobPercentage(null);
     setLastEnqueuedJobToken(null);
     setIsGenerating(false);
-  };
+  }, [
+    setAudioToken,
+    setGeneratedVideoSrc,
+    setJobProcessedTokens,
+    setJobPercentage,
+    setLastEnqueuedJobToken,
+    setIsGenerating,
+  ]);
 
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
@@ -429,6 +442,11 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
       return;
     }
 
+    if (currentAudioUrl) {
+      setLoadingSelectedAudioResult(true);
+      setCurrentAudioUrl(null);
+    }
+
     const { audio_source_token, image_or_video_source_token } = lipsyncDetails;
 
     const queryParams = new URLSearchParams(location.search);
@@ -452,6 +470,7 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
 
         setGeneratedVideoSrc(mainURL);
         setIsGenerating(false);
+        setIsEnqueuing(false);
         setJobPercentage(null);
       } else {
         console.error(
@@ -466,6 +485,8 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
     } else {
       setIsGenerating(true);
     }
+
+    setLoadingSelectedAudioResult(false);
   };
 
   return (
@@ -544,6 +565,10 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
                   onResultToken={handleAudioResultToken}
                   onAudioDelete={handleAudioDelete}
                   sessionSubscriptionsWrapper={sessionSubscriptionsWrapper}
+                  loadingSelectedAudioResult={loadingSelectedAudioResult}
+                  setLoadingSelectedAudioResult={setLoadingSelectedAudioResult}
+                  currentAudioUrl={currentAudioUrl}
+                  setCurrentAudioUrl={setCurrentAudioUrl}
                 />
               </div>
 
