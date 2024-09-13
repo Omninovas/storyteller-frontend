@@ -128,10 +128,10 @@ export default function SessionLpInferenceResultsList({
   };
 
   const jobContent = (
-    <div>
+    <div style={{ height: "180px", overflowY: "auto", overflowX: "hidden" }}>
       {lipsyncJobs.length > 0 ? (
         <div className="row g-3">
-          {lipsyncJobs.slice(0, 4).map((job: InferenceJob, key: number) => (
+          {lipsyncJobs.slice(0, 10).map((job: InferenceJob, key: number) => (
             <div
               key={key}
               onClick={() => {
@@ -141,16 +141,16 @@ export default function SessionLpInferenceResultsList({
               <div className="lp-jobs-list">
                 <div
                   className="ratio ratio-1x1 overflow-hidden rounded"
-                  style={{ width: "70px" }}
+                  style={{ width: "44px" }}
                 >
                   <img
                     src={
-                      job.maybeLivePortraitDetails?.source_media_file_token
+                      job.maybeLipsyncDetails?.image_or_video_media_file_token
                         ? (() => {
                             const mediaPath =
                               mediaSrc[
-                                job.maybeLivePortraitDetails
-                                  .source_media_file_token
+                                job.maybeLipsyncDetails
+                                  .image_or_video_media_file_token
                               ] || "";
                             const isVideo = mediaPath.endsWith(".mp4");
                             const finalPath = isVideo
@@ -174,10 +174,11 @@ export default function SessionLpInferenceResultsList({
                       {jobStateTextMap[job.jobState as JobState]}
                     </span>
                   </div>
-                  <span className="fw-normal opacity-75 fs-7">
-                    {moment(job.createdAt).fromNow()}
-                  </span>
-                  <div className="d-flex">
+                  <div className="d-flex align-items-center gap-2">
+                    <span className="fw-normal opacity-75 fs-7">
+                      {moment(job.createdAt).fromNow()}
+                    </span>
+                    <span className="opacity-50">•</span>
                     {job.maybeResultToken ? (
                       <Link
                         className="fs-7 d-flex align-items-center gap-1 mt-1"

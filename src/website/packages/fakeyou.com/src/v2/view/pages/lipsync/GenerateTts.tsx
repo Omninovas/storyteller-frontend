@@ -530,7 +530,7 @@ export const GenerateTts = ({
         />
       )}
 
-      <div className="mt-3 d-none d-lg-block mb-2">
+      <div className="mt-3 d-none d-lg-flex flex-column mb-2 h-100">
         <Label
           label={
             <div className="d-flex gap-2 align-items-center fw-semibold">
@@ -539,7 +539,7 @@ export const GenerateTts = ({
             </div>
           }
         />
-        <div style={{ height: "360px", overflow: "auto" }}>
+        <div style={{ height: "100%", overflow: "auto" }}>
           <SessionTtsInferenceResultList
             sessionSubscriptionsWrapper={sessionSubscriptionsWrapper}
             mode="lipsync"
