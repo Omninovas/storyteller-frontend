@@ -109,7 +109,7 @@ export default function SessionLpInferenceResultsList({
     };
 
     lipsyncJobs.forEach((job: InferenceJob) => {
-      const token = job.maybeLivePortraitDetails?.source_media_file_token;
+      const token = job.maybeLipsyncDetails?.image_or_video_source_token;
       if (token && !mediaSrc[token]) {
         fetchMedia(token);
       }
@@ -145,18 +145,18 @@ export default function SessionLpInferenceResultsList({
                 >
                   <img
                     src={
-                      job.maybeLipsyncDetails?.image_or_video_media_file_token
+                      job.maybeLipsyncDetails?.image_or_video_source_token
                         ? (() => {
                             const mediaPath =
                               mediaSrc[
                                 job.maybeLipsyncDetails
-                                  .image_or_video_media_file_token
+                                  .image_or_video_source_token
                               ] || "";
                             const isVideo = mediaPath.endsWith(".mp4");
                             const finalPath = isVideo
                               ? `${mediaPath}-thumb.jpg`
                               : mediaPath;
-                            return new BucketConfig().getGcsUrl(finalPath);
+                            return finalPath;
                           })()
                         : ""
                     }

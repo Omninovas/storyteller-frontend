@@ -53,8 +53,8 @@ export type LivePortraitDetails = {
 };
 
 export type LipsyncDetails = {
-  audio_media_file_token: string;
-  image_or_video_media_file_token: string;
+  audio_source_token: string;
+  image_or_video_source_token: string;
 };
 
 export interface GetModelInferenceJobStatusErrorResponse {
