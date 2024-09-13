@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  AppStatusProvider,
   InferenceJobsProvider,
   ModalProvider,
   NotificationProvider,
@@ -30,17 +31,19 @@ export default function CoreServicesProvider({
   };
 
   return (
-    <SessionProvider {...sessionProps}>
-      <InferenceJobsProvider>
-        <NotificationProvider>
-          <ServerStatusChecker />
-          <ModalProvider>
-            <SignUpQuestionnaireProvider>
-              {children}
-            </SignUpQuestionnaireProvider>
-          </ModalProvider>
-        </NotificationProvider>
-      </InferenceJobsProvider>
-    </SessionProvider>
+    <AppStatusProvider>
+      <SessionProvider {...sessionProps}>
+        <InferenceJobsProvider>
+          <NotificationProvider>
+            <ServerStatusChecker />
+            <ModalProvider>
+              <SignUpQuestionnaireProvider>
+                {children}
+              </SignUpQuestionnaireProvider>
+            </ModalProvider>
+          </NotificationProvider>
+        </InferenceJobsProvider>
+      </SessionProvider>
+    </AppStatusProvider>
   );
 }
