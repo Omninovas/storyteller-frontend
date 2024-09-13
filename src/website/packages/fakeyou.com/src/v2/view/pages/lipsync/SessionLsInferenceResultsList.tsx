@@ -100,7 +100,8 @@ export default function SessionLpInferenceResultsList({
     const fetchMedia = async (token: string) => {
       try {
         const response = await GetMedia(token, {});
-        const publicBucketPath = response.media_file?.public_bucket_path || "";
+        const publicBucketPath =
+          response.media_file?.media_links?.cdn_url || "";
         setMediaSrc(prev => ({ ...prev, [token]: publicBucketPath }));
       } catch (error) {
         console.error("Error fetching media:", error);
@@ -136,7 +137,6 @@ export default function SessionLpInferenceResultsList({
               onClick={() => {
                 onJobClick && onJobClick(job);
               }}
-              className="col-12 col-lg-3"
             >
               <div className="lp-jobs-list">
                 <div
@@ -203,7 +203,7 @@ export default function SessionLpInferenceResultsList({
       ) : (
         <div
           className="lp-jobs-list no-hover d-flex align-items-center justify-content-center"
-          style={{ height: "94px" }}
+          style={{ height: "180px" }}
         >
           <span className="fw-medium opacity-75">
             Your latest lip sync generations will appear here.

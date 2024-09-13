@@ -54,8 +54,9 @@ interface LipsyncProps {
   sessionSubscriptionsWrapper: SessionSubscriptionsWrapper;
 }
 
+// Initial source if no source or matching voice that has a source is provided
 const PRECOMPUTED_SOURCE_TOKENS: string[] = [
-  "m_2xrse9799wvy8hkv8tbxqxct8089t7", // Mona Lisa
+  "m_7ap2qssd4y5ew51dkx4awnng2key32", // Wednesday Addams
 ];
 
 export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
@@ -577,6 +578,19 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
                     </Tippy>
                   </div>
 
+                  <div>
+                    <Label label="Latest Outputs" />
+                    <div>
+                      <SessionLsInferenceResultsList
+                        sessionSubscriptionsWrapper={
+                          sessionSubscriptionsWrapper
+                        }
+                        onJobTokens={handleJobTokens}
+                        onJobProgress={handleJobProgress}
+                      />
+                    </div>
+                  </div>
+
                   <div className="d-flex flex-column gap-2 mb-4">
                     <PremiumLock
                       sessionSubscriptionsWrapper={sessionSubscriptionsWrapper}
@@ -624,19 +638,6 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
                   </div>
                 </div>
               </div>
-
-              {loggedIn && (
-                <div className="mt-5 pt-3 order-3 d-none">
-                  <Label label="Latest Outputs" />
-                  <div>
-                    <SessionLsInferenceResultsList
-                      sessionSubscriptionsWrapper={sessionSubscriptionsWrapper}
-                      onJobTokens={handleJobTokens}
-                      onJobProgress={handleJobProgress}
-                    />
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </Panel>

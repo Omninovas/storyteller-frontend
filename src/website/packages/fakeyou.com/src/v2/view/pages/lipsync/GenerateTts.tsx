@@ -539,7 +539,7 @@ export const GenerateTts = ({
             </div>
           }
         />
-        <div style={{ height: "280px", overflow: "auto" }}>
+        <div style={{ height: "360px", overflow: "auto" }}>
           <SessionTtsInferenceResultList
             sessionSubscriptionsWrapper={sessionSubscriptionsWrapper}
             mode="lipsync"
