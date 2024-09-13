@@ -5,7 +5,6 @@ import {
 } from "@storyteller/components/src/jobs/InferenceJob";
 import { useInferenceJobs } from "hooks";
 import { GetMedia } from "@storyteller/components/src/api/media_files/GetMedia";
-import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
 import { JobState } from "@storyteller/components/src/jobs/JobStates";
 import moment from "moment";
 import { Link } from "react-router-dom";
@@ -128,7 +127,14 @@ export default function SessionLpInferenceResultsList({
   };
 
   const jobContent = (
-    <div style={{ height: "180px", overflowY: "auto", overflowX: "hidden" }}>
+    <div
+      style={{
+        minHeight: "80px",
+        maxHeight: "210px",
+        overflowY: "auto",
+        overflowX: "hidden",
+      }}
+    >
       {lipsyncJobs.length > 0 ? (
         <div className="row g-3">
           {lipsyncJobs.slice(0, 10).map((job: InferenceJob, key: number) => (
@@ -204,7 +210,7 @@ export default function SessionLpInferenceResultsList({
       ) : (
         <div
           className="lp-jobs-list no-hover d-flex align-items-center justify-content-center"
-          style={{ height: "180px" }}
+          style={{ minHeight: "80px", maxHeight: "210px" }}
         >
           <span className="fw-medium opacity-75">
             Your latest lip sync generations will appear here.

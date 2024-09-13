@@ -29,7 +29,10 @@ import Tippy from "@tippyjs/react";
 import "tippy.js/dist/tippy.css";
 import { v4 as uuidv4 } from "uuid";
 import { useInferenceJobs, useLocalize, useSession } from "hooks";
-import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
+import {
+  FrontendInferenceJobType,
+  InferenceJob,
+} from "@storyteller/components/src/jobs/InferenceJob";
 import { SessionSubscriptionsWrapper } from "@storyteller/components/src/session/SessionSubscriptionsWrapper";
 import { AITools } from "components/marketing";
 import LoadingSpinner from "components/common/LoadingSpinner";
@@ -135,9 +138,9 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
     if (generatedVideoSrc && !isGenerating && audioToken) {
       return (
         <video
-          loop
+          // loop
           autoPlay
-          muted
+          // muted
           playsInline
           controls={true}
           preload="auto"
@@ -412,8 +415,55 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
 
       const queryParams = new URLSearchParams(location.search);
       queryParams.delete("source");
-      history.replace({ search: queryParams.toString() });
+      history.push({ search: queryParams.toString() });
       setSelectedSourceIndex(0);
+    }
+  };
+
+  const handleJobClick = async (job: InferenceJob) => {
+    const lipsyncDetails = job.maybeLipsyncDetails;
+    const jobResult = job.maybeResultToken;
+
+    if (!lipsyncDetails) {
+      return;
+    }
+
+    const { audio_source_token, image_or_video_source_token } = lipsyncDetails;
+
+    const queryParams = new URLSearchParams(location.search);
+    if (audio_source_token) {
+      queryParams.set("audio", audio_source_token);
+    }
+    if (image_or_video_source_token) {
+      queryParams.set("source", image_or_video_source_token);
+    }
+    history.push({ search: queryParams.toString() });
+
+    if (jobResult) {
+      const response = await GetMedia(jobResult, {});
+
+      if (
+        response &&
+        response.media_file &&
+        response.media_file.public_bucket_path
+      ) {
+        const { mainURL } = MediaLinks(response.media_file.media_links);
+
+        setGeneratedVideoSrc(mainURL);
+        setIsGenerating(false);
+        setJobPercentage(null);
+      } else {
+        console.error(
+          "Failed to retrieve media or media has no public bucket path",
+          response
+        );
+        setIsGenerating(false);
+        setGeneratedVideoSrc("");
+        setIsEnqueuing(false);
+        setJobPercentage(null);
+      }
+    } else {
+      setIsGenerating(true);
     }
   };
 
@@ -587,6 +637,7 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
                         }
                         onJobTokens={handleJobTokens}
                         onJobProgress={handleJobProgress}
+                        onJobClick={handleJobClick}
                       />
                     </div>
                   </div>

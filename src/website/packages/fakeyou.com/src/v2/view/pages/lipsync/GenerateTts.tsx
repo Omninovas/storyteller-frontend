@@ -169,9 +169,9 @@ export const GenerateTts = ({
     setJobToken(null);
     setCurrentAudioUrl(null);
 
-    const url = new URL(window.location.href);
-    url.searchParams.delete("audio");
-    window.history.replaceState({}, "", url.toString());
+    const queryParams = new URLSearchParams(location.search);
+    queryParams.delete("audio");
+    history.push({ search: queryParams.toString() });
 
     if (onResultToken) {
       onResultToken(null);
