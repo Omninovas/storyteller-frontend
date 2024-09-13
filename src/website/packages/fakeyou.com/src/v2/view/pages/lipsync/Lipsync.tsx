@@ -634,7 +634,7 @@ export default function Lipsync({ sessionSubscriptionsWrapper }: LipsyncProps) {
                       label={
                         <div className="d-flex gap-2 align-items-center fw-semibold">
                           <FontAwesomeIcon icon={faHistory} />
-                          {t("label.previousLipsyncResults")}
+                          {t("label.latestLipsyncOutputs")}
                         </div>
                       }
                     />
