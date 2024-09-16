@@ -19,9 +19,9 @@ export interface ActionButtonProps {
   toggle: (entityToken: string, entityType: string) => any;
   toolTipOff?: string;
   toolTipOn?: string;
-  visible?: boolean;
   color?: "default" | "action";
-  tooltipPlacement?: "top" | "bottom";
+  toolTipPlacement?: "top" | "bottom";
+  toolTipDisable?: boolean;
   style?: CSSProperties;
 }
 
@@ -38,8 +38,8 @@ export default function ActionButton({
   toggle,
   toolTipOff,
   toolTipOn,
-  tooltipPlacement = "bottom",
-  visible,
+  toolTipPlacement = "bottom",
+  toolTipDisable = true,
   color = "default",
   style,
 }: ActionButtonProps) {
@@ -57,10 +57,10 @@ export default function ActionButton({
         delay: [500, 0],
         hideOnClick: false,
         offset: [0, 12],
-        placement: tooltipPlacement,
+        placement: toolTipPlacement,
         theme: "fakeyou",
         trigger: "mouseenter",
-        visible,
+        disabled: toolTipDisable,
       }}
     >
       <button

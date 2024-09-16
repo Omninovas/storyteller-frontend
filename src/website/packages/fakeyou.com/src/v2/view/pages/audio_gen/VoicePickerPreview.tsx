@@ -61,12 +61,13 @@ const VoicePickerPreview: React.FC<VoicePickerPreviewProps> = ({
       entityToken: weight?.weight_token || "",
       entityType: "model_weight",
     }),
-    toolTipOff: "Like this",
-    toolTipOn: "Unlike this",
+    toolTipOff: "Like this voice",
+    toolTipOn: "Unlike this voice",
     iconOn: faThumbsUp,
     iconOff: faThumbsUpOutline,
     color: "action",
-    tooltipPlacement: "top",
+    toolTipPlacement: "top",
+    toolTipDisable: isMobile,
     style: { minHeight: "1.75rem", fontSize: "14px" },
   };
 
@@ -82,7 +83,7 @@ const VoicePickerPreview: React.FC<VoicePickerPreviewProps> = ({
         }}
       />
       <div className="d-flex flex-column justify-content-center flex-grow-1">
-        <h2 className="mb-1 fw-semibold d-flex gap-2 align-items-center fs-5 fy-weight-picker-preview-text">
+        <h2 className="mb-1 fw-semibold d-flex gap-2 align-items-center fs-5 fy-weight-picker-preview-text flex-wrap">
           <div>{selectedVoice?.title || t("button.labelNoVoice")}</div>
           {selectedVoice?.weight_type && (
             <>
@@ -155,10 +156,12 @@ const VoicePickerPreview: React.FC<VoicePickerPreviewProps> = ({
                 small={true}
                 color={weightTagColor || ""}
               />
-              <span className="ms-2 d-flex d-lg-none align-items-center gap-1 fs-7 opacity-75">
-                <FontAwesomeIcon icon={faThumbsUp} />
-                {selectedVoice?.stats?.positive_rating_count}
-              </span>
+              {!loggedIn && (
+                <span className="ms-2 d-flex d-lg-none align-items-center gap-1 fs-7 opacity-75">
+                  <FontAwesomeIcon icon={faThumbsUp} />
+                  {selectedVoice?.stats?.positive_rating_count}
+                </span>
+              )}
             </div>
             <div className="d-flex gap-1 align-items-center">
               <span className="d-none d-lg-block px-1 opacity-50">|</span>
