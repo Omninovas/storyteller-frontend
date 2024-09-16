@@ -1,4 +1,4 @@
-import React from "react";
+import React, { CSSProperties } from "react";
 import Tippy from "@tippyjs/react";
 import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon as Icon } from "@fortawesome/react-fontawesome";
@@ -20,6 +20,9 @@ export interface ActionButtonProps {
   toolTipOff?: string;
   toolTipOn?: string;
   visible?: boolean;
+  color?: "default" | "action";
+  tooltipPlacement?: "top" | "bottom";
+  style?: CSSProperties;
 }
 
 export default function ActionButton({
@@ -35,7 +38,10 @@ export default function ActionButton({
   toggle,
   toolTipOff,
   toolTipOn,
-  visible
+  tooltipPlacement = "bottom",
+  visible,
+  color = "default",
+  style,
 }: ActionButtonProps) {
   const { events, status } = useAnimationStatus();
   const onClick = () => {
@@ -51,7 +57,7 @@ export default function ActionButton({
         delay: [500, 0],
         hideOnClick: false,
         offset: [0, 12],
-        placement: "bottom",
+        placement: tooltipPlacement,
         theme: "fakeyou",
         trigger: "mouseenter",
         visible,
@@ -59,10 +65,14 @@ export default function ActionButton({
     >
       <button
         {...{
-          className: `fy-action-button ${actionType}-action-button ${isToggled ? "action-button-toggled" : ""
-            }`,
+          className: `fy-action-button ${
+            color === "action" ? "color-action" : ""
+          } ${actionType}-action-button ${
+            isToggled ? "action-button-toggled" : ""
+          }`.trim(),
           disabled: busy,
           onClick,
+          style,
         }}
       >
         <Icon
