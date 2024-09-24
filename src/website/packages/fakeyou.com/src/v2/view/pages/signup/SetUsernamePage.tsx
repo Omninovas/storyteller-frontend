@@ -15,7 +15,7 @@ function SetUsernamePage() {
       <div className="w-100" style={{ maxWidth: "768px" }}>
         <Panel clear={true}>
           <div className="mb-4 d-flex flex-column w-100">
-            <h2 className="fw-bold mb-1">Set your username</h2>
+            <h1 className="fw-bold mb-1">Set your username</h1>
             <p>Choose a username for your account.</p>
           </div>
         </Panel>
