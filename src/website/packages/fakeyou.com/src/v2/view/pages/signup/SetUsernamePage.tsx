@@ -10,31 +10,36 @@ function SetUsernamePage() {
   return (
     <Container
       type="panel"
-      className="mt-3 mt-lg-5 d-flex align-items-center justify-content-center"
+      className="mt-4 mt-lg-5 d-flex flex-column align-items-center"
     >
-      <Panel padding={true} style={{ maxWidth: "768px" }}>
-        <div className="mb-4">
-          <h2 className="fw-bold mb-1">Set your username</h2>
-          <p>Choose a username for your account.</p>
-        </div>
+      <div className="w-100" style={{ maxWidth: "768px" }}>
+        <Panel clear={true}>
+          <div className="mb-4 d-flex flex-column w-100">
+            <h2 className="fw-bold mb-1">Set your username</h2>
+            <p>Choose a username for your account.</p>
+          </div>
+        </Panel>
 
-        <Input
-          label="Username"
-          placeholder="Username"
-          icon={faUser}
-          autoFocus={true}
-        />
-
-        <div className="d-flex justify-content-end">
-          <Button
-            onClick={handleConfirm}
-            label="Confirm"
-            icon={faArrowRight}
-            iconFlip={true}
-            className="mt-4"
+        <Panel padding={true} className="w-100">
+          <Input
+            label="Username"
+            placeholder="Username"
+            icon={faUser}
+            autoFocus={true}
+            defaultValue="Random"
           />
-        </div>
-      </Panel>
+
+          <div className="d-flex justify-content-end">
+            <Button
+              onClick={handleConfirm}
+              label="Confirm"
+              icon={faArrowRight}
+              iconFlip={true}
+              className="mt-4"
+            />
+          </div>
+        </Panel>
+      </div>
     </Container>
   );
 }
