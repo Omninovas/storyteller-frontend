@@ -6,11 +6,7 @@ import { useModal } from "hooks";
 import { EditUsername } from "@storyteller/components/src/api/user/EditUsername";
 import { AppStateContext } from "components/providers/AppStateProvider";
 
-interface SetUsernameModalProps {
-  onClose?: () => void;
-}
-
-export default function SetUsernameModal({ onClose }: SetUsernameModalProps) {
+export default function SetUsernameModal() {
   const {
     appState: { maybe_user_info },
   } = useContext(AppStateContext);
@@ -34,10 +30,10 @@ export default function SetUsernameModal({ onClose }: SetUsernameModalProps) {
 
   return (
     <>
-      <ModalHeader title="Set a Username" handleClose={onClose} />
+      <ModalHeader title="Choose your Username" handleClose={close} />
       <div>
         <div className="mb-4 d-flex flex-column w-100">
-          <p>Choose a username for your account.</p>
+          <p>Set a username for your account.</p>
         </div>
       </div>
 
