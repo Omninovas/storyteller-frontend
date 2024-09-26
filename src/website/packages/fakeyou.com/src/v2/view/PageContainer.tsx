@@ -19,12 +19,10 @@ import { TtsModelViewPage } from "./pages/tts/tts_model_view/TtsModelViewPage";
 import { TtsResultDeletePage } from "./pages/tts/tts_result_delete/TtsResultDeletePage";
 import { TtsResultViewPage } from "./pages/tts/tts_result_view/TtsResultViewPage";
 import { ContributeIndexPage } from "./pages/contribute/ContributeIndexPage";
-
 import { UploadTtsModelPage } from "./pages/upload/UploadTtsModelPage";
 import UploadSdWeightPage from "./pages/upload/UploadSdWeightPage";
 import UploadLoraWeightPage from "./pages/upload/UploadLoraWeightPage";
 import UploadWorkflowPage from "./pages/upload/UploadWorkflowPage";
-
 import { W2lResultViewPage } from "./pages/w2l/w2l_result_view/W2lResultViewPage";
 import { W2lTemplateListPage } from "./pages/w2l/w2l_template_list/W2lTemplateListPage";
 import { TtsResultEditPage } from "./pages/tts/tts_result_edit/TtsResultEditPage";
@@ -78,7 +76,6 @@ import { ModerationJobControlPage } from "./pages/moderation/job_control/Moderat
 import WeightPage from "./pages/weight/WeightPage";
 import ExplorePage from "./pages/explore/ExplorePage";
 import SearchPage from "./pages/search/SearchPage";
-import { SearchProvider } from "context/SearchContext";
 import WeightEditPage from "./pages/weight/WeightEditPage";
 import FbxToGltfPage from "./pages/fbx_to_gltf/FbxToGltfPage";
 import ScrollToTop from "./_common/ScrollToTop";
@@ -119,7 +116,7 @@ import Lipsync from "./pages/lipsync/Lipsync";
 
 export default function PageContainer() {
   return (
-    <SearchProvider>
+    <>
       <ScrollToTop />
       <div id="wrapper" className="no-padding">
         <TopNav />
@@ -588,6 +585,6 @@ export default function PageContainer() {
           </Route>
         </Switch>
       </div>
-    </SearchProvider>
+    </>
   );
 }
