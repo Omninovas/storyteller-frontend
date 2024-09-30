@@ -10,7 +10,7 @@ import FaceAnimator from "./pages/face_animator";
 import VideoMocap from "./pages/video_mocap";
 import { ProfileEditFc } from "./pages/profile/profile_edit/ProfileEditFc";
 import { SignupPage } from "./pages/signup/SignupPage";
-import { Outlet, Route, Routes, createBrowserRouter, createRoutesFromElements } from "react-router-dom";
+import { Outlet, Route, createBrowserRouter, createRoutesFromElements } from "react-router-dom";
 import { TermsPage } from "./pages/about/terms_page/TermsPage";
 import { TtsModelDeletePage } from "./pages/tts/tts_model_delete/TtsModelDeletePage";
 import { TtsModelEditPage } from "./pages/tts/tts_model_edit/TtsModelEditPage";

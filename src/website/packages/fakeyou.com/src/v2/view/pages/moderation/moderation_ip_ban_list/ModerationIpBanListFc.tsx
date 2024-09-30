@@ -26,7 +26,6 @@ interface IpBanListItem {
 }
 
 function ModerationIpBanListFc() {
-  const navigate = useNavigate();
   const location = useLocation();
   const { sessionWrapper } = useSession();
 

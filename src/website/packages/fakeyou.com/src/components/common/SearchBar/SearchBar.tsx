@@ -92,7 +92,6 @@ export default function SearchBar({
     }
   }, [
     searchTerm,
-    location,
     navigate,
     isOnSearchPage,
     debouncedDoSearch,
