@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, redirect, useLocation, useNavigate } from "react-router-dom";
+import { Link, redirect, useLocation } from "react-router-dom";
 import { ApiConfig } from "@storyteller/components";
 import { formatDistance } from "date-fns";
 import { BackLink } from "../../../_common/BackLink";

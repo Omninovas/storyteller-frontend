@@ -108,7 +108,7 @@ export default function SearchBar({
       navigate(`/search/weights?query=${encodeURIComponent(searchTerm)}`);
       previousSearchTerm.current = searchTerm;
     }
-  }, [searchTerm, location, navigate]);
+  }, [searchTerm, navigate]);
 
   const handleKeyPress = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {
