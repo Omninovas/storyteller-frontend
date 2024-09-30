@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { ApiConfig } from "@storyteller/components";
 import { WebUrl } from "../../../../../common/WebUrl";
-import { useParams, Link, useHistory } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   GetW2lResult,
   GetW2lResultIsOk,
@@ -12,7 +12,7 @@ import { useSession } from "hooks";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 
 function W2lResultDeletePage() {
-  const history = useHistory();
+  const navigate = useNavigate();
   PosthogClient.recordPageview();
   const { sessionWrapper } = useSession();
 
@@ -60,9 +60,9 @@ function W2lResultDeletePage() {
       .then(res => {
         if (res.success) {
           if (sessionWrapper.canDeleteOtherUsersW2lResults()) {
-            history.push(templateResultLink); // Mods can perform further actions
+            navigate(templateResultLink); // Mods can perform further actions
           } else {
-            history.push("/");
+            navigate("/");
           }
         }
       })

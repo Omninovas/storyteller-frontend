@@ -23,7 +23,7 @@ import { Analytics } from "common/Analytics";
 import LoadingIcon from "components/common/FileActions/LoadingIcon";
 import PitchEstimateMethodComponent from "./vc_model_list/components/PitchEstimateMethodComponent";
 import PitchShiftComponent from "./vc_model_list/components/PitchShiftComponent";
-import RecordComponent from "./vc_model_list/components/RecordComponent";
+import { Component as RecordComponent } from "./vc_model_list/components/RecordComponent";
 import { v4 as uuidv4 } from "uuid";
 import { useInferenceJobs } from "hooks";
 
@@ -39,7 +39,7 @@ interface VcGenerateAudioPanelProps {
   ) => void;
 }
 
-export default function VcGenerateAudioPanel(props: VcGenerateAudioPanelProps) {
+export function Component(props: VcGenerateAudioPanelProps) {
   const [convertLoading, setConvertLoading] = useState(false);
   const [canConvert, setCanConvert] = useState(false);
 

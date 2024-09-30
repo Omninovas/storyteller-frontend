@@ -12,6 +12,7 @@ interface InferenceJobsContextType {
 	clearJobs?: () => void;
 	clearJobsStatus?: FetchStatus;
 	enqueue?: any;
+	enqueueInferenceJob?: any;
 	queueStats: GetQueuesResponse;
 	someJobsAreDone?: boolean;
 }

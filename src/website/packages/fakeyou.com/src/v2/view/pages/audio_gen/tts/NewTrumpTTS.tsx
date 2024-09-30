@@ -25,7 +25,7 @@ import PageHeaderWithImage from "components/layout/PageHeaderWithImage";
 import TrumpSelect, { TrumpOption } from "./TrumpSelect";
 import { FeaturedVideos } from "components/marketing/AITools/FeaturedVideos";
 
-export default function NewTTS() {
+export function Component() {
   const { enqueueInferenceJob } = useInferenceJobs();
   const { loggedIn, loggedInOrModal, sessionSubscriptions } = useSession();
   const [trumpOption, trumpOptionSet] = useState<TrumpOption>({

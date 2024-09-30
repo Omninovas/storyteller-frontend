@@ -16,7 +16,7 @@ interface VdInferencePanelProps {
   voiceToken: string;
 }
 
-export default function VdInferencePanel({
+export function Component({
   voiceToken,
 }: VdInferencePanelProps) {
   const [textBuffer, setTextBuffer] = useState("");

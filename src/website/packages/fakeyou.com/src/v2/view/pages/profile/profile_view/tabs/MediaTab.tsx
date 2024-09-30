@@ -17,7 +17,7 @@ import { mediaClassOptions } from "components/entities/EntityTypes";
 import { useBookmarks, useListContent, useLocalize, useRatings } from "hooks";
 import prepFilter from "resources/prepFilter";
 
-export default function MediaTab({ username }: { username: string }) {
+export function Component({ username }: { username: string }) {
   const { pathname: source, search } = useLocation();
   const urlQueries = new URLSearchParams(search);
   const bookmarks = useBookmarks();

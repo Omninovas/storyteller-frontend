@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import {
   faEye,
   faLanguage,
@@ -14,19 +14,23 @@ import { UploadSamples } from "./components/steps/UploadSamples";
 import { VoiceDetails } from "./components/steps/VoiceDetails";
 import PageHeader from "components/layout/PageHeader";
 import Container from "components/common/Container";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
 import { useFile } from "hooks";
 import useVoiceRequests from "./useVoiceRequests";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import { useInferenceJobs, useSession } from "hooks";
 
-interface RouteParams {
+// interface RouteParams {
+//   dataset_token?: string;
+// }
+
+type RouteParams = {
   dataset_token?: string;
-}
+};
 
 function VoiceDesignerFormPage() {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { datasets, inputCtrl, languages, visibilityOptions, voices } =
     useVoiceRequests({});
   const [language, languageSet] = useState("en");
@@ -68,10 +72,11 @@ function VoiceDesignerFormPage() {
 
   const { dataset_token } = useParams<RouteParams>();
   const existingVoice = !!dataset_token;
+  const location = useLocation();
 
   usePrefixedDocumentTitle(existingVoice ? "Edit Dataset" : "Create New Voice");
 
-  const initialStep = history.location.pathname.includes("/upload") ? 1 : 0;
+  const initialStep = location.pathname.includes("/upload") ? 1 : 0;
   const [currentStep, setCurrentStep] = useState(initialStep);
   const steps = existingVoice
     ? ["Edit Details", "Edit Samples"]
@@ -101,7 +106,7 @@ function VoiceDesignerFormPage() {
   const handleBack = () => {
     if (currentStep === 1 && dataset_token) {
       // Set the route to /edit
-      history.push(`/voice-designer/dataset/${dataset_token}/edit`);
+      navigate(`/voice-designer/dataset/${dataset_token}/edit`);
       setCurrentStep(0);
     } else if (currentStep > 0) {
       setCurrentStep(currentStep - 1);
@@ -121,7 +126,7 @@ function VoiceDesignerFormPage() {
           })
           .then((res: any) => {
             if (res && res.success && res.token) {
-              history.push(`/voice-designer/dataset/${res.token}/upload`);
+              navigate(`/voice-designer/dataset/${res.token}/upload`);
             }
           });
       } else if (dataset_token) {
@@ -134,7 +139,7 @@ function VoiceDesignerFormPage() {
           })
           .then((res: any) => {
             if (res && res.success && res.token) {
-              history.push(`/voice-designer/dataset/${dataset_token}/upload`);
+              navigate(`/voice-designer/dataset/${dataset_token}/upload`);
             }
           });
       }
@@ -157,7 +162,7 @@ function VoiceDesignerFormPage() {
             FrontendInferenceJobType.VoiceDesignerCreateVoice
           );
 
-          history.push("/voice-designer");
+          navigate("/voice-designer");
         } else {
           // @ts-ignore
           window.dataLayer.push({
@@ -181,7 +186,7 @@ function VoiceDesignerFormPage() {
   }, [dataset_token, datasets, fetched]);
 
   if (sessionFetched && !user) {
-    history.push("/voice-designer");
+    navigate("/voice-designer");
   }
 
   return (

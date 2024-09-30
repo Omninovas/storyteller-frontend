@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ApiConfig } from "@storyteller/components";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Gravatar } from "@storyteller/components/src/elements/Gravatar";
 import { useParams } from "react-router-dom";
 import { VisibleIconFc } from "../../../_icons/VisibleIcon";
@@ -61,7 +61,7 @@ function ProfileEditFc() {
 
   const userProfilePage = `/profile/${username}`;
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const { sessionWrapper } = useSession();
 
@@ -198,7 +198,7 @@ function ProfileEditFc() {
       .then(res => res.json())
       .then(res => {
         if (res.success) {
-          history.push(userProfilePage);
+          navigate(userProfilePage);
         }
       })
       .catch(e => {});
@@ -213,7 +213,7 @@ function ProfileEditFc() {
 
   if (!!userData && !sessionWrapper.canEditUserProfile(username)) {
     // Loading and we don't have access.
-    history.push(userProfilePage);
+    navigate(userProfilePage);
   }
 
   let viewLinkUrl = `/profile/${userData?.username}`;

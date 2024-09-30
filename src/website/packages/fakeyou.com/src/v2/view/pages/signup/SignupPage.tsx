@@ -8,7 +8,7 @@ import {
 } from "@storyteller/components/src/api/user/CreateAccount";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUser, faEnvelope, faKey } from "@fortawesome/free-solid-svg-icons";
-import { Link, useHistory, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Analytics } from "../../../../common/Analytics";
 import queryString from "query-string";
 import { WebUrl } from "../../../../common/WebUrl";
@@ -16,7 +16,7 @@ import { BeginStripeCheckoutFlow } from "../../../../common/BeginStripeCheckoutF
 import { usePrefixedDocumentTitle } from "../../../../common/UsePrefixedDocumentTitle";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import Panel from "components/common/Panel";
-import ScrollingSceneCarousel from "../landing/storyteller/PostlaunchLanding/ScrollingSceneCarousel";
+import { Component as ScrollingSceneCarousel } from "../landing/storyteller/PostlaunchLanding/ScrollingSceneCarousel";
 import { AppStateContext } from "components/providers/AppStateProvider";
 import {
   GetWebsite,
@@ -26,7 +26,7 @@ import { GoogleCreateAccount } from "@storyteller/components/src/api/sso/GoogleC
 import GoogleSSO from "components/common/GoogleSSO";
 import { GOOGLE_AUTH_SIGN_IN_SCRIPT, InjectScript } from "common/InjectScript";
 import { Button } from "components/common";
-import SetUsernameModal from "./SetUsernameModal";
+import { Component as SetUsernameModal } from "./SetUsernameModal";
 import { useModal } from "hooks";
 
 enum FieldTriState {
@@ -36,7 +36,7 @@ enum FieldTriState {
 }
 
 function SignupPage() {
-  let history = useHistory();
+  let navigate = useNavigate();
   const domain = GetWebsite();
   const { open } = useModal();
   let location = useLocation();
@@ -132,7 +132,7 @@ function SignupPage() {
         openModal();
       }
 
-      history.push(redirectUrl);
+      navigate(redirectUrl);
     } else {
       console.error("Google account creation failed");
     }
@@ -333,7 +333,7 @@ function SignupPage() {
         sessionStorage.setItem("redirected", "true");
       }
     }
-    history.push(redirectUrl);
+    navigate(redirectUrl);
 
     return true;
   };

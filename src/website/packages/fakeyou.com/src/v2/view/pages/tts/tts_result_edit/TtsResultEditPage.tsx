@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { ApiConfig } from "@storyteller/components";
-import { useParams, Link, useHistory } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { WebUrl } from "../../../../../common/WebUrl";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
@@ -52,10 +52,10 @@ interface TtsInferenceResultModeratorFields {
 }
 
 function TtsResultEditPage() {
-  let { token }: { token: string } = useParams();
+  let { token } = useParams<{ token: string }>();
   PosthogClient.recordPageview();
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [ttsInferenceResult, setTtsInferenceResult] = useState<
     TtsInferenceResult | undefined
@@ -96,7 +96,7 @@ function TtsResultEditPage() {
     setVisibility((ev.target as HTMLSelectElement).value);
   };
 
-  const resultLink = WebUrl.ttsResultPage(token);
+  const resultLink = WebUrl.ttsResultPage(token!);
 
   const handleFormSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
@@ -129,7 +129,7 @@ function TtsResultEditPage() {
           return; // Endpoint error?
         }
 
-        history.push(resultLink);
+        navigate(resultLink);
       })
       .catch(e => {});
 

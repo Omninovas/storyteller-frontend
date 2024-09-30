@@ -2,8 +2,8 @@ import "./AppNew.scss";
 import "scss/custom-bootstrap.scss";
 
 import React, { useEffect, useState } from "react";
-import { BrowserRouter } from "react-router-dom";
-import PageContainer from "./v2/view/PageContainer";
+import { BrowserRouter, RouterProvider } from "react-router-dom";
+import PageContainer, { router } from "./v2/view/PageContainer";
 // import { TtsInferenceJob } from "@storyteller/components/src/jobs/TtsInferenceJobs";
 // import { W2lInferenceJob } from "@storyteller/components/src/jobs/W2lInferenceJobs";
 import { FAKEYOU_MERGED_TRANSLATIONS } from "./_i18n/FakeYouTranslations";
@@ -66,34 +66,30 @@ i18n2.use(HttpBackend).init({
 // }
 
 export function App() {
-  const [loaded, loadedSet] = useState(false);
+  // const [loaded, loadedSet] = useState(false);
 
-  if (!loaded) {
-    // Check to see if there is a cookie for darkMode;
-    if (!window.localStorage.getItem("darkMode")) {
-      // if not, set one to false to ensure we are defualting to dark mode.
-      window.localStorage.setItem("darkMode", "false");
-    }
+  // if (!loaded) {
+  //   // Check to see if there is a cookie for darkMode;
+  //   if (!window.localStorage.getItem("darkMode")) {
+  //     // if not, set one to false to ensure we are defualting to dark mode.
+  //     window.localStorage.setItem("darkMode", "false");
+  //   }
 
-    // Check to see if there is a cookie for lowSpec;
-    if (!window.localStorage.getItem("lowSpec")) {
-      // if not, set one to true to ensure we are defualting to low spec mode.
-      window.localStorage.setItem("lowSpec", "true");
-    }
-  }
-  useEffect(() => {
-    loadedSet(true);
-  }, []);
+  //   // Check to see if there is a cookie for lowSpec;
+  //   if (!window.localStorage.getItem("lowSpec")) {
+  //     // if not, set one to true to ensure we are defualting to low spec mode.
+  //     window.localStorage.setItem("lowSpec", "true");
+  //   }
+  // }
+  // useEffect(() => {
+  //   loadedSet(true);
+  // }, []);
 
   return (
     <div id="main" className="bg-gradient">
       <div id="viewable">
-        <BrowserRouter>
-          <CoreServicesProvider>
-            <PageContainer />
-            <FooterNav />
-          </CoreServicesProvider>
-        </BrowserRouter>
+        {/* <BrowserRouter> */}
+        <RouterProvider router={router}/>
       </div>
     </div>
   );

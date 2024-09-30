@@ -9,7 +9,7 @@ import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 import { Button, Container, Panel, SocialButton } from "components/common";
 import React, { useEffect, useState } from "react";
 
-export default function WaitlistSuccessPage() {
+export function Component() {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
   const sharePath = "/";

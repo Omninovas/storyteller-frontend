@@ -25,10 +25,10 @@ import { GetVoice } from "@storyteller/components/src/api/voice_designer/voices/
 import Skeleton from "components/common/Skeleton";
 import useVoiceRequests from "./useVoiceRequests";
 import { v4 as uuidv4 } from "uuid";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useInferenceJobs, useSession } from "hooks";
 
-export default function VoiceDesignerUseVoicePage() {
+export function Component() {
   const { sessionWrapper } = useSession();
   const { voice_token } = useParams<{ voice_token: string }>();
   const [textBuffer, setTextBuffer] = useState("");
@@ -45,7 +45,7 @@ export default function VoiceDesignerUseVoicePage() {
   });
   const { inference } = useVoiceRequests({});
   const [isEnqueuing, setIsEnqueuing] = useState(false);
-  const history = useHistory();
+  const navigate = useNavigate();
   const { enqueueInferenceJob } = useInferenceJobs();
 
   const getVoiceDetails = useCallback(async voice_token => {
@@ -110,7 +110,7 @@ export default function VoiceDesignerUseVoicePage() {
       .enqueue("", {
         uuid_idempotency_token: uuidv4(),
         text: textBuffer,
-        voice_token: voice_token,
+        voice_token: voice_token!,
       })
       .then((res: any) => {
         if (res && res.success) {
@@ -175,7 +175,7 @@ export default function VoiceDesignerUseVoicePage() {
   }
 
   if (!sessionWrapper.isLoggedIn()) {
-    history.push("/voice-designer");
+    navigate("/voice-designer");
   }
 
   return (
@@ -282,7 +282,7 @@ export default function VoiceDesignerUseVoicePage() {
           <FontAwesomeIcon icon={faMessages} className="me-3" />
           Comments
         </h4>
-        <CommentComponent entityType="user" entityToken={voice_token} />
+        <CommentComponent entityType="user" entityToken={voice_token!} />
       </Panel>
     </Container>
   );

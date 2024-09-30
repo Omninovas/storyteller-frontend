@@ -4,7 +4,7 @@ import { Spinner } from "components/common";
 import { springs } from "resources";
 import { FaceAnimatorSlide } from "../FaceAnimatorTypes";
 
-export default function FaceAnimatorWorking({ audioProps, imageProps, index, style, t }: FaceAnimatorSlide) {
+export function Component({ audioProps, imageProps, index, style, t }: FaceAnimatorSlide) {
   const workStatus = [
     "",
     t("status.uploadingAudio"),

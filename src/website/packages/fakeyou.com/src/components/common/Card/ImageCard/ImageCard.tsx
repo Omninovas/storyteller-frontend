@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Card from "../Card";
 import { CardFooter } from "components/entities";
 import useTimeAgo from "hooks/useTimeAgo";
@@ -38,7 +38,7 @@ export default function ImageCard({
   onResultSelect,
   onResultBookmarkSelect,
 }: ImageCardProps) {
-  const history = useHistory();
+  const navigate = useNavigate();
   // const { setToken, setWeightTitle } = useToken();
   const linkUrl = getCardUrl(data, source, type);
 
@@ -174,7 +174,7 @@ export default function ImageCard({
                   label="Use"
                   className="fs-7"
                   onClick={() => {
-                    history.push(linkUrl);
+                    navigate(linkUrl);
                   }}
                 />
               )}

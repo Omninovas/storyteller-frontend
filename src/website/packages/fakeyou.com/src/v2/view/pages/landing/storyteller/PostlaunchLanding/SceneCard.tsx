@@ -9,7 +9,7 @@ interface SceneCardProps {
   allowHover?: boolean;
 }
 
-export default function SceneCard({
+export function Component({
   image,
   alt,
   title,

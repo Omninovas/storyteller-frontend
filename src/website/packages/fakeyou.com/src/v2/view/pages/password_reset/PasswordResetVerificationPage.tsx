@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { usePrefixedDocumentTitle } from "../../../../common/UsePrefixedDocumentTitle";
 import Container from "components/common/Container";
 import PageHeader from "components/layout/PageHeader";
@@ -22,7 +22,7 @@ const ERR_BACKEND =
   "There was an issue resetting your password. Perhaps your code expired?";
 
 function PasswordResetVerificationPage() {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { sessionWrapper, queryAppState } = useContext(AppStateContext);
 
   usePrefixedDocumentTitle("Password Reset Verification");
@@ -54,7 +54,7 @@ function PasswordResetVerificationPage() {
   );
 
   if (sessionWrapper.isLoggedIn()) {
-    history.push("/");
+    navigate("/");
   }
 
   const handleChangeResetToken = (ev: React.FormEvent<HTMLInputElement>) => {
@@ -131,7 +131,7 @@ function PasswordResetVerificationPage() {
     if (RedeemResetPasswordIsSuccess(response)) {
       setBackendError(undefined);
       queryAppState();
-      history.push("/");
+      navigate("/");
     } else {
       setBackendError(ERR_BACKEND);
     }

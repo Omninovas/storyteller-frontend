@@ -12,7 +12,7 @@ import {
 } from "@storyteller/components/src/api/user/GetUserByUsername";
 import { useSession } from "hooks";
 
-export default function CreateBetaKeyPage() {
+export function Component() {
   const [username, setUsername] = useState("");
   const [numberOfKeys, setNumberOfKeys] = useState(1);
   const [note, setNote] = useState("");

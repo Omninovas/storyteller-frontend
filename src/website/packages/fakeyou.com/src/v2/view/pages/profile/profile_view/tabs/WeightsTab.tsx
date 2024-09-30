@@ -22,7 +22,7 @@ import prepFilter from "resources/prepFilter";
 //   created_at: string;
 // }
 
-export default function WeightsTab({ username }: { username: string }) {
+export function Component({ username }: { username: string }) {
   const { pathname: source, search } = useLocation();
   // const { maybe_scoped_weight_type, ...yadda } = useParams<{ maybe_scoped_weight_type: string }>();
   const urlQueries = new URLSearchParams(search);

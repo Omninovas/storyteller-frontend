@@ -15,7 +15,7 @@ interface DashboardProps {
   experimental?: boolean;
 }
 
-export default function Dashboard({ experimental }: DashboardProps) {
+export function Component({ experimental }: DashboardProps) {
   const { sessionWrapper } = useSession();
   const { t } = useLocalize("LandingPage");
   const isLoggedIn = sessionWrapper.isLoggedIn();

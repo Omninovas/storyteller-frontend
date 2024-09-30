@@ -11,7 +11,7 @@ import { MediaFile } from "@storyteller/components/src/api/media_files/GetMedia"
 import { useBookmarks, useListContent, useRatings } from "hooks";
 import prepFilter from "resources/prepFilter";
 
-export default function VideosTab({ username }: { username: string }) {
+export function Component({ username }: { username: string }) {
   const { pathname: source, search } = useLocation();
   const urlQueries = new URLSearchParams(search);
   const bookmarks = useBookmarks();

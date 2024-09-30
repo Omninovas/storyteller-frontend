@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useHistory, useParams, useLocation } from "react-router-dom";
+import { Link, useNavigate, useParams, useLocation } from "react-router-dom";
 import { Weight } from "@storyteller/components/src/api/weights/GetWeight";
 import Container from "components/common/Container";
 import Panel from "components/common/Panel";
@@ -26,9 +26,9 @@ import { CommentComponent } from "v2/view/_common/comments/CommentComponent";
 import { WeightType } from "@storyteller/components/src/api/_common/enums/WeightType";
 import { WeightCategory } from "@storyteller/components/src/api/_common/enums/WeightCategory";
 import Badge from "components/common/Badge";
-import VdInferencePanel from "./inference_panels/VdInferencePanel";
-import VcInferencePanel from "./inference_panels/VcInferencePanel";
-import TtsInferencePanel from "./inference_panels/TtsInferencePanel";
+import { Component as VdInferencePanel } from "./inference_panels/VdInferencePanel";
+import { Component as VcInferencePanel } from "./inference_panels/VcInferencePanel";
+import { Component as TtsInferencePanel } from "./inference_panels/TtsInferencePanel";
 import Modal from "components/common/Modal";
 import SocialButton from "components/common/SocialButton";
 import Input from "components/common/Input";
@@ -38,7 +38,7 @@ import moment from "moment";
 import WeightCoverImage from "components/common/WeightCoverImage";
 import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
 import SdInferencePanel from "./inference_panels/SdInferencePanel";
-import SdCoverImagePanel from "./cover_image_panels/SdCoverImagePanel";
+import { Component as SdCoverImagePanel } from "./cover_image_panels/SdCoverImagePanel";
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 import { ActionButton, ActionButtonProps } from "components/common";
 import { DeleteFeaturedItem } from "@storyteller/components/src/api/featured_items/DeleteFeaturedItem";
@@ -48,7 +48,7 @@ import { AITools } from "components/marketing";
 import Stat from "components/common/Stat/Stat";
 import { FeaturedVideos } from "components/marketing/AITools/FeaturedVideos";
 
-export default function WeightPage() {
+export function Component() {
   const { canEditTtsModel, canBanUsers, user } = useSession();
   const { search } = useLocation();
   const { weight_token, maybe_url_slug } = useParams<{
@@ -57,13 +57,13 @@ export default function WeightPage() {
   }>();
 
   const source = search ? new URLSearchParams(search).get("source") : "";
-  const history = useHistory();
+  const navigate = useNavigate();
   const bookmarks = useBookmarks();
   const ratings = useRatings();
   const [isFeatured, isFeaturedSet] = useState(false);
   const fetchedWeight = useWeightFetch({
     onRemove: () => {
-      history.push(source || "");
+      navigate(source || "");
     },
     onSuccess: (res: any) => {
       bookmarks.gather({ res, key: "weight_token" }); // expand rather than replace for lazy loading
@@ -79,7 +79,7 @@ export default function WeightPage() {
         window.history.replaceState({}, "", canonicalUrl);
       }
     },
-    token: weight_token,
+    token: weight_token!,
   });
   const { data: weight, fetchError, isLoading, title, remove } = fetchedWeight;
   const timeUpdated = moment(weight?.updated_at || "").fromNow();

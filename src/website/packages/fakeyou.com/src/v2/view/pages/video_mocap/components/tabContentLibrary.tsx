@@ -6,7 +6,7 @@ import { Button } from "components/common";
 import VideoFakeyou from "components/common/VideoFakeyou";
 
 
-export default function TabContentLibrary({
+export function Component({
   t,
   pageState,
   dispatchPageState,

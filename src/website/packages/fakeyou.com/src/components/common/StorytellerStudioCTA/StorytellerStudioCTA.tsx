@@ -3,7 +3,7 @@ import Button from "../Button";
 import { faArrowRight, faCube } from "@fortawesome/pro-solid-svg-icons";
 // import useModal from "hooks/useModal";
 // import EmailSignUp from "v2/view/pages/landing/storyteller/PostlaunchLanding/EmailSignUp";
-import ScrollingSceneCarousel from "v2/view/pages/landing/storyteller/PostlaunchLanding/ScrollingSceneCarousel";
+import {Component as ScrollingSceneCarousel} from "v2/view/pages/landing/storyteller/PostlaunchLanding/ScrollingSceneCarousel";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Panel from "../Panel";
 import { get } from "local-storage";

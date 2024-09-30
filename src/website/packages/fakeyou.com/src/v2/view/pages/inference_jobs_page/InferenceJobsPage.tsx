@@ -4,7 +4,7 @@ import { InferenceJobsModal } from "components/modals";
 import PageHeader from "components/layout/PageHeader";
 import { useLocalize } from "hooks";
 
-export default function InferenceJobsPage() {
+export function Component() {
   const { t } = useLocalize("InferenceJobs");
 
   return (

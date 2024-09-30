@@ -44,7 +44,7 @@ import ExploreVoices from "../ExploreVoices";
 import { featuredTtsVoiceTokens } from "./FeaturedTTSVoiceTokens";
 import { FeaturedVideos } from "components/marketing/AITools/FeaturedVideos";
 
-export default function NewTTS() {
+export function Component() {
   const { enqueueInferenceJob } = useInferenceJobs();
   const { modalState, open, close } = useModal();
   const { loggedIn, loggedInOrModal } = useSession();

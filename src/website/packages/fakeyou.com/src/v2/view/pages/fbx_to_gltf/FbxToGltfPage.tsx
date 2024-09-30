@@ -8,10 +8,10 @@ import {
 import { Button, Container, Panel } from "components/common";
 // import FileInput from "components/common/FileInput";
 import PageHeader from "components/layout/PageHeader";
-// import { useHistory, useParams } from "react-router-dom";
+// import { useNavigate, useParams } from "react-router-dom";
 // import { v4 as uuidv4 } from "uuid";
 // import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
-import FbxToGltfJobList from "./components/FbxToGltfJobList";
+import { Component as FbxToGltfJobList } from "./components/FbxToGltfJobList";
 import // EnqueueFbxToGltf,
 // EnqueueFbxToGltfIsSuccess,
 // EnqueueFbxToGltfIsError,
@@ -22,7 +22,7 @@ import { EntityInput } from "components/entities";
 
 // interface FbxToGltfPageProps {}
 
-export default function FbxToGltfPage() {
+export function Component() {
   const [mediaToken, mediaTokenSet] = useState();
   const onChange = onChanger({ mediaTokenSet });
 

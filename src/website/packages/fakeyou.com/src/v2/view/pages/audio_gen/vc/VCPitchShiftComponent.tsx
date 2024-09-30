@@ -10,7 +10,7 @@ interface PitchShiftProps {
   onPitchChange: (value: number) => void;
 }
 
-export default function VCPitchShiftComponent({
+export function Component({
   min,
   max,
   step,

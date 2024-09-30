@@ -12,7 +12,7 @@ interface Props {
   [x:string]: any;
 }
 
-export default function DynamicButton({ children, className, disabled, index = 0, key, slides = [], ...rest }: Props) {
+export function Component({ children, className, disabled, index = 0, key, slides = [], ...rest }: Props) {
   const [hover, hoverProps = {}] = useHover({});
   const style = useSpring({
     backgroundColor: hover ? baseColors.primary : baseColors.another,

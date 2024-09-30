@@ -23,7 +23,7 @@ import {
 import { Button } from "components/common";
 import SearchBar from "components/common/SearchBar";
 import React, { useEffect, useState } from "react";
-import { Link, NavLink, useHistory, useLocation } from "react-router-dom";
+import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { Logout } from "@storyteller/components/src/api/session/Logout";
 import { useLocalize, useModal, useSession } from "hooks";
 import { InferenceJobsModal } from "components/modals";
@@ -42,7 +42,7 @@ import {
 export default function TopNav() {
   const { queryAppState, sessionWrapper, user } = useSession();
   const domain = GetWebsite();
-  let history = useHistory();
+  let navigate = useNavigate();
   const [isMobileSearchBarVisible, setIsMobileSearchBarVisible] =
     useState(false);
   const location = useLocation();
@@ -143,7 +143,7 @@ export default function TopNav() {
   const logoutHandler = async () => {
     await Logout();
     queryAppState();
-    history.push("/");
+    navigate("/");
   };
 
   let profileDropdown = <></>;
@@ -294,7 +294,7 @@ export default function TopNav() {
         small
         variant="secondary"
         onClick={() => {
-          history.push("/login");
+          navigate("/login");
           handleNavLinkClick();
         }}
       />
@@ -307,7 +307,7 @@ export default function TopNav() {
         label="Sign Up"
         small
         onClick={() => {
-          history.push("/signup");
+          navigate("/signup");
           handleNavLinkClick();
         }}
       />
@@ -332,7 +332,7 @@ export default function TopNav() {
           small
           variant="secondary"
           onClick={() => {
-            history.push(url);
+            navigate(url);
             handleNavLinkClick();
           }}
         />
@@ -368,7 +368,7 @@ export default function TopNav() {
         small
         variant="secondary"
         onClick={() => {
-          history.push(url);
+          navigate(url);
           handleNavLinkClick();
         }}
         className="d-block d-lg-none"
@@ -419,14 +419,14 @@ export default function TopNav() {
                   small
                   variant="secondary"
                   onClick={() => {
-                    history.push("/login");
+                    navigate("/login");
                   }}
                 />
                 <Button
                   label="Sign Up"
                   small
                   onClick={() => {
-                    history.push("/signup");
+                    navigate("/signup");
                   }}
                 />
               </>
@@ -560,14 +560,14 @@ export default function TopNav() {
                       small
                       variant="secondary"
                       onClick={() => {
-                        history.push("/login");
+                        navigate("/login");
                       }}
                     />
                     <Button
                       label="Sign Up"
                       small
                       onClick={() => {
-                        history.push("/signup");
+                        navigate("/signup");
                       }}
                     />
                   </>
@@ -614,9 +614,10 @@ export default function TopNav() {
           <ul className="sidebar-nav overflow-auto">
             <li>
               <NavLink
-                exact={true}
+                // exact={true}
                 to="/tools"
-                activeClassName="active-link"
+                className={({isActive}) => isActive ? "active-link" : ""}
+                // activeClassName="active-link"
                 onClick={handleNavLinkClick}
               >
                 <FontAwesomeIcon
@@ -629,7 +630,8 @@ export default function TopNav() {
             <li>
               <NavLink
                 to="/pricing"
-                activeClassName="active-link"
+                className={({isActive}) => isActive ? "active-link" : ""}
+                // activeClassName="active-link"
                 onClick={handleNavLinkClick}
               >
                 <FontAwesomeIcon
@@ -642,7 +644,8 @@ export default function TopNav() {
             <li>
               <NavLink
                 to="/explore"
-                activeClassName="active-link"
+                // activeClassName="active-link"
+                className={({isActive}) => isActive ? "active-link" : ""}
                 onClick={handleNavLinkClick}
               >
                 <FontAwesomeIcon
@@ -655,7 +658,8 @@ export default function TopNav() {
             <li>
               <NavLink
                 to="/inference-jobs-list"
-                activeClassName="active-link"
+                // activeClassName="active-link"
+                className={({isActive}) => isActive ? "active-link" : ""}
                 onClick={handleNavLinkClick}
               >
                 <FontAwesomeIcon
@@ -671,9 +675,10 @@ export default function TopNav() {
             <li>
               <NavLink
                 to="/style-video"
-                activeClassName="active-link"
+                // activeClassName="active-link"
                 onClick={handleNavLinkClick}
-                className="d-flex align-items-center"
+                // className="d-flex align-items-center"
+                className={({isActive}) => isActive ? "d-flex align-items-center active-link" : "d-flex align-items-center"}
               >
                 <FontAwesomeIcon
                   icon={faFilms}
@@ -687,9 +692,10 @@ export default function TopNav() {
             <li>
               <NavLink
                 to="/ai-live-portrait"
-                activeClassName="active-link"
+                // activeClassName="active-link"
                 onClick={handleNavLinkClick}
-                className="d-flex align-items-center"
+                // className="d-flex align-items-center"
+                className={({isActive}) => isActive ? "d-flex align-items-center active-link" : "d-flex align-items-center"}
               >
                 <FontAwesomeIcon
                   icon={faImageUser}
@@ -703,8 +709,9 @@ export default function TopNav() {
             <li>
               <NavLink
                 to="/face-animator"
-                activeClassName="active-link"
+                // activeClassName="active-link"
                 onClick={handleNavLinkClick}
+                className={({isActive}) => isActive ? "active-link" : ""}
               >
                 <FontAwesomeIcon
                   icon={faFaceViewfinder}
@@ -719,7 +726,8 @@ export default function TopNav() {
             <li>
               <NavLink
                 to="/tts"
-                activeClassName="active-link"
+                // activeClassName="active-link"
+                className={({isActive}) => isActive ? "active-link" : ""}
                 onClick={handleNavLinkClick}
               >
                 <FontAwesomeIcon
@@ -732,7 +740,8 @@ export default function TopNav() {
             <li>
               <NavLink
                 to="/voice-conversion"
-                activeClassName="active-link"
+                // activeClassName="active-link"
+                className={({isActive}) => isActive ? "active-link" : ""}
                 onClick={handleNavLinkClick}
               >
                 <FontAwesomeIcon
@@ -745,7 +754,8 @@ export default function TopNav() {
             <li>
               <NavLink
                 to="/voice-designer"
-                activeClassName="active-link"
+                // activeClassName="active-link"
+                className={({isActive}) => isActive ? "active-link" : ""}
                 onClick={handleNavLinkClick}
               >
                 <FontAwesomeIcon
@@ -764,7 +774,8 @@ export default function TopNav() {
             <li>
               <NavLink
                 to="/contribute"
-                activeClassName="active-link"
+                // activeClassName="active-link"
+                className={({isActive}) => isActive ? "active-link" : ""}
                 onClick={handleNavLinkClick}
               >
                 <FontAwesomeIcon
@@ -784,7 +795,8 @@ export default function TopNav() {
               </a>
               <NavLink
                 to="/leaderboard"
-                activeClassName="active-link"
+                // activeClassName="active-link"
+                className={({isActive}) => isActive ? "active-link" : ""}
                 onClick={handleNavLinkClick}
               >
                 <FontAwesomeIcon
@@ -795,7 +807,8 @@ export default function TopNav() {
               </NavLink>
               <NavLink
                 to="/guide"
-                activeClassName="active-link"
+                // activeClassName="active-link"
+                className={({isActive}) => isActive ? "active-link" : ""}
                 onClick={handleNavLinkClick}
               >
                 <FontAwesomeIcon

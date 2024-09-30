@@ -2,7 +2,7 @@ import React from "react";
 import { animated, useSpring } from "@react-spring/web";
 import { Panel, Spinner } from "components/common";
 import { springs } from "resources";
-import DynamicButton from "./DynamicButton";
+import { Component as DynamicButton } from "./DynamicButton";
 
 const ProgressLi = ({
   children,
@@ -36,7 +36,7 @@ const ProgressLi = ({
   );
 };
 
-export default function FaceAnimatorTitle({ ...rest }) {
+export function Component({ ...rest }) {
   const {
     audioProps,
     audioReady,

@@ -14,7 +14,7 @@ import LoadingSpinner from "components/common/LoadingSpinner";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowTurnUp, faLips } from "@fortawesome/pro-solid-svg-icons";
 import { Button } from "components/common";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 interface SessionLpInferenceResultsListProps {
   onJobTokens: (
@@ -30,7 +30,7 @@ interface SessionLpInferenceResultsListProps {
   onJobStateChange: (jobToken: string, jobState: JobState) => void;
 }
 
-export default function SessionLpInferenceResultsList({
+export function Component({
   onJobTokens,
   addMotionToken,
   addSourceToken,
@@ -38,7 +38,7 @@ export default function SessionLpInferenceResultsList({
   onJobProgress,
   onJobStateChange,
 }: SessionLpInferenceResultsListProps) {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { t } = useLocalize("LivePortrait");
   const { inferenceJobsByCategory } = useInferenceJobs();
   const hasInitialized = useRef(false);
@@ -160,7 +160,7 @@ export default function SessionLpInferenceResultsList({
     e.preventDefault();
     e.stopPropagation();
     if (resultToken) {
-      history.push(`/ai-lip-sync?source=${resultToken}`);
+      navigate(`/ai-lip-sync?source=${resultToken}`);
     } else {
       console.error("No result token available for this job.");
     }

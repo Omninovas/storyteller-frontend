@@ -45,7 +45,7 @@ import {
   MediaFileType,
   WeightCategory,
 } from "@storyteller/components/src/api/_common/enums";
-import SdBatchMediaPanel from "./components/SdBatchMediaPanel/SdBatchMediaPanel";
+import { Component as SdBatchMediaPanel } from "./components/SdBatchMediaPanel/SdBatchMediaPanel";
 import { GetMediaBatchImages } from "@storyteller/components/src/api/media_files/GetMediaBatchImages";
 import { CreateFeaturedItem } from "@storyteller/components/src/api/featured_items/CreateFeaturedItem";
 import { DeleteFeaturedItem } from "@storyteller/components/src/api/featured_items/DeleteFeaturedItem";
@@ -59,7 +59,7 @@ import { useSession } from "hooks";
 import { LipsyncTokenMap } from "../lipsync/LipsyncTokens";
 import { FeaturedVideos } from "components/marketing/AITools/FeaturedVideos";
 
-export default function MediaPage({
+export function Component({
   animationType,
   animationTypeChange,
   bookmarkButtonProps,

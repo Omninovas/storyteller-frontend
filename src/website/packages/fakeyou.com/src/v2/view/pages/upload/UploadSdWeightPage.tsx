@@ -17,7 +17,7 @@ import {
 } from "components/common";
 import { useSdUpload, useSession } from "hooks";
 
-export default function UploadSdWeightPage() {
+export function Component() {
   usePrefixedDocumentTitle("Edit Voice");
   const { sessionWrapper } = useSession();
   const visibilityOptions = [

@@ -6,7 +6,7 @@ import { useModal } from "hooks";
 import { EditUsername } from "@storyteller/components/src/api/user/EditUsername";
 import { AppStateContext } from "components/providers/AppStateProvider";
 
-export default function SetUsernameModal() {
+export function Component() {
   const {
     appState: { maybe_user_info },
     queryAppState,

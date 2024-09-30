@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { ApiConfig } from "@storyteller/components";
-import { useParams, useHistory } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { WebUrl } from "../../../../../common/WebUrl";
 import { VisibleIconFc } from "../../../_icons/VisibleIcon";
 import { HiddenIconFc } from "../../../_icons/HiddenIcon";
@@ -16,9 +16,9 @@ import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClie
 const DEFAULT_VISIBILITY = "public";
 
 function W2lTemplateEditPage() {
-  let { templateToken }: { templateToken: string } = useParams();
+  let { templateToken } = useParams<{ templateToken: string }>();
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   PosthogClient.recordPageview();
 
@@ -64,7 +64,7 @@ function W2lTemplateEditPage() {
     setVisibility((ev.target as HTMLSelectElement).value);
   };
 
-  const templateLink = WebUrl.w2lTemplatePage(templateToken);
+  const templateLink = WebUrl.w2lTemplatePage(templateToken!);
 
   const handleFormSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
@@ -102,7 +102,7 @@ function W2lTemplateEditPage() {
           return; // Endpoint error?
         }
 
-        history.push(templateLink);
+        navigate(templateLink);
       })
       .catch(e => {});
 

@@ -8,7 +8,7 @@ interface MediaVideoComponentProps {
   mediaFile?: MediaFile;
 }
 
-export default function MediaVideoComponent({
+export function Component({
   mediaFile,
 }: MediaVideoComponentProps) {
   const { mainURL } = MediaLinks(mediaFile?.media_links);

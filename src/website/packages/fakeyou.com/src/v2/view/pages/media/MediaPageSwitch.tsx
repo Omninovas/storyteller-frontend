@@ -20,8 +20,8 @@ import {
 } from "@storyteller/components/src/api/media_files/EditEngineCategory";
 import { FetchStatus } from "@storyteller/components/src/api/_common/SharedFetchTypes";
 import { ActionButtonProps, Container, Modal } from "components/common";
-import MediaPage from "./MediaPage";
-import VideoMediaPage from "./VideoMediaPage";
+import { Component as MediaPage } from "./MediaPage";
+import { Component as VideoMediaPage } from "./VideoMediaPage";
 
 import { faStarShooting, faThumbsUp } from "@fortawesome/pro-solid-svg-icons";
 import { faStarShooting as faStarShootingOutline } from "@fortawesome/pro-regular-svg-icons";
@@ -56,7 +56,7 @@ export interface MediaSubViewProps {
   urlToken: string;
 }
 
-export default function MediaPageSwitch() {
+export function Component() {
   const { token: urlToken } = useParams<{ token: string }>();
   const { canAccessStudio, canBanUsers, canEditMediaFile, user } = useSession();
   const bookmarks = useBookmarks();
@@ -111,7 +111,7 @@ export default function MediaPageSwitch() {
 
   const bookmarkButtonProps: ActionButtonProps = {
     ...bookmarks.makeProps({
-      entityToken: urlToken,
+      entityToken: urlToken!,
       entityType: "media_file",
     }),
     toolTipOff: "Add to bookmarks",
@@ -120,7 +120,7 @@ export default function MediaPageSwitch() {
 
   const ratingButtonProps: ActionButtonProps = {
     ...ratings.makeProps({
-      entityToken: urlToken,
+      entityToken: urlToken!,
       entityType: "media_file",
     }),
     toolTipOff: "Like this",
@@ -198,7 +198,7 @@ export default function MediaPageSwitch() {
     status,
     title,
     titleSet,
-    urlToken,
+    urlToken : "",
   };
 
   const MediaSwitch = () => {

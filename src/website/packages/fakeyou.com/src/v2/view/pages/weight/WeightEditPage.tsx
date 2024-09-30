@@ -25,11 +25,11 @@ import "./WeightEditPage.scss";
 import { LanguageLabels } from "@storyteller/components/src/api/Languages";
 import { WeightCategory } from "@storyteller/components/src/api/_common/enums";
 
-export default function WeightEditPage() {
+export function Component() {
   const { user, canEditTtsModel } = useSession();
   // const [language, languageSet] = useState("en");
   // const [fetched, fetchedSet] = useState(false);
-  // const history = useHistory();
+  // const navigate = useNavigate();
   const { weight_token } = useParams<{ weight_token: string }>();
 
   const {
@@ -46,7 +46,7 @@ export default function WeightEditPage() {
     languageTag,
     writeStatus,
     // status
-  } = useWeightFetch({ token: weight_token });
+  } = useWeightFetch({ token: weight_token! });
 
   const basePath =
     weight?.cover_image?.maybe_cover_image_public_bucket_path || "";

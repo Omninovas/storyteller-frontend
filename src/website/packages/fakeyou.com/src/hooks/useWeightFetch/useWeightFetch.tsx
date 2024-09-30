@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { FetchStatus } from "@storyteller/components/src/api/_common/SharedFetchTypes";
 import {
   GetWeight,
@@ -36,7 +36,7 @@ export default function useWeightFetch({
   const isLoading =
     status === FetchStatus.ready || status === FetchStatus.in_progress;
   const fetchError = status === FetchStatus.error;
-  const history = useHistory();
+  const navigate = useNavigate();
   const coverImg = useCoverImgUpload();
 
   const onChange = ({ target }: { target: { name: string; value: any } }) => {
@@ -65,7 +65,7 @@ export default function useWeightFetch({
     })
       .then((res: any) => {
         writeStatusSet(FetchStatus.success);
-        history.replace(`/weight/${token}`);
+        navigate(`/weight/${token}`, { replace: true });
       })
       .catch(err => {
         writeStatusSet(FetchStatus.error);

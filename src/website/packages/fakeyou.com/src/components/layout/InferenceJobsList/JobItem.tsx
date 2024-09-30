@@ -19,7 +19,7 @@ import {
   jobStateCanChange,
 } from "@storyteller/components/src/jobs/JobStates";
 import { Button } from "components/common";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { STYLES_BY_KEY } from "common/StyleOptions";
 import JobResultPreview from "./JobResultPreview";
 import { faArrowDownToLine } from "@fortawesome/pro-solid-svg-icons";
@@ -113,7 +113,7 @@ export default function JobItem({
   t = (key: string) => key,
   ...rest
 }: JobListItem) {
-  const history = useHistory();
+  const navigate = useNavigate();
   const [hover, hoverSet = {}] = useHover({});
   const [hasBounced, hasBouncedSet] = useState(false);
   const [bounce, bounceSet] = useState(false);
@@ -196,7 +196,7 @@ export default function JobItem({
     }`,
     onClick: () => {
       if (success) {
-        history.push(`${resultPath}/${maybeResultToken}`);
+        navigate(`${resultPath}/${maybeResultToken}`);
         onSelect();
       }
     },

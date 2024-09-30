@@ -23,7 +23,7 @@ enum UploadType {
 
 interface DevUploadProps {}
 
-export default function DevUpload(props: DevUploadProps) {
+export function Component(props: DevUploadProps) {
   const { studioAccessCheck } = useSession();
 
   const [file, setFile] = useState<File | null>(null);

@@ -44,7 +44,7 @@ import { useSession } from "hooks";
 import "./TtsResult.scss";
 
 function TtsResultViewPage() {
-  const { token }: { token: string } = useParams();
+  const { token } = useParams<{ token: string }>();
   const { sessionWrapper } = useSession();
   PosthogClient.recordPageview();
 
@@ -74,7 +74,7 @@ function TtsResultViewPage() {
         } TTS says ${ttsInferenceResult.raw_inference_text.substring(0, 50)}`;
   usePrefixedDocumentTitle(documentTitle);
 
-  const shareLink = `https://fakeyou.com${WebUrl.ttsResultPage(token)}`;
+  const shareLink = `https://fakeyou.com${WebUrl.ttsResultPage(token!)}`;
   const shareTitle = `I just used FakeYou to generate speech as ${
     ttsInferenceResult?.tts_model_title || "one of my favorite characters"
   }!`;
@@ -293,7 +293,7 @@ function TtsResultViewPage() {
       <>
         <Link
           className="btn btn-secondary w-100"
-          to={WebUrl.ttsResultEditPage(token)}
+          to={WebUrl.ttsResultEditPage(token!)}
         >
           <FontAwesomeIcon icon={faEdit} className="me-2" />
           Edit Result Visibility
@@ -312,7 +312,7 @@ function TtsResultViewPage() {
       <>
         <Link
           className={deleteButtonCss}
-          to={WebUrl.ttsResultDeletePage(token)}
+          to={WebUrl.ttsResultDeletePage(token!)}
         >
           <FontAwesomeIcon icon={faTrash} className="me-2" />
           {deleteButtonTitle}

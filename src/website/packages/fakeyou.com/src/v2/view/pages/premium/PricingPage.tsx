@@ -1,6 +1,6 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { faCheck, faHeart } from "@fortawesome/free-solid-svg-icons";
 import { FAKEYOU_PRICES as FYP } from "../../../../data/PriceTiers";
 import {
@@ -21,7 +21,7 @@ import { faStar } from "@fortawesome/pro-solid-svg-icons";
 import { useSession } from "hooks";
 
 function PricingPage() {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { sessionSubscriptions, sessionWrapper } = useSession();
   PosthogClient.recordPageview();
 
@@ -59,7 +59,7 @@ function PricingPage() {
       Analytics.premiumBounceToSignup();
 
       const signupUrl = WebUrl.signupPageWithPurchaseIntent(internal_plan_key);
-      history.push(signupUrl);
+      navigate(signupUrl);
 
       return false;
     } else if (sessionSubscriptions?.hasPaidFeatures()) {

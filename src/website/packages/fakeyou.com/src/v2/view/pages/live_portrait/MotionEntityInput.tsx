@@ -7,7 +7,7 @@ interface MotionEntityInputProps {
   onChange: ({ target }: { target: any }) => void;
 }
 
-export default function MotionEntityInput({
+export function Component({
   onChange,
 }: MotionEntityInputProps) {
   const { close } = useModal();

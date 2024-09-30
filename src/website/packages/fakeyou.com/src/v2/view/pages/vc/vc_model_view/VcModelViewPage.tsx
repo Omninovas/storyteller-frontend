@@ -16,10 +16,10 @@ import { RatingButtons } from "v2/view/_common/ratings/RatingButtons";
 import { RatingStats } from "v2/view/_common/ratings/RatingStats";
 import ShareButton from "components/common/ShareButton/ShareButton";
 import Container from "components/common/Container/Container";
-import VcGenerateAudioPanel from "../VcGenerateAudioPanel";
+import { Component as VcGenerateAudioPanel } from "../VcGenerateAudioPanel";
 import { useSession } from "hooks";
 
-export default function VcModelViewPage() {
+export function Component() {
   const { sessionWrapper } = useSession();
   // let { token } = useParams() as { token: string };
 

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Redirect, useHistory, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import {
   faPenToSquare,
   faPlus,
@@ -14,8 +14,8 @@ import Panel from "components/common/Panel";
 import PageHeader from "components/layout/PageHeader";
 import Container from "components/common/Container";
 import { NavLink } from "react-router-dom";
-import ListItems from "./components/NewList";
-import Modal from "components/common/Modal";
+import { Component as ListItems } from "./components/NewList";
+import  Modal  from "components/common/Modal";
 import { Button } from "components/common";
 import useVoiceRequests from "./useVoiceRequests";
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
@@ -45,11 +45,12 @@ function VoiceDesignerMainPage() {
     title: "",
     text: "",
   });
-  const history = useHistory();
+  const navigate = useNavigate();
   const { user } = useSession();
 
   if (pathname === "/voice-designer" || pathname === "/voice-designer/") {
-    return <Redirect to="/voice-designer/voices" />;
+    navigate("/voice-designer/voices");
+    // return <Redirect to="/voice-designer/voices" />;
   }
   const openDeleteModal = (token: string, type: string) => {
     setDeleteItem(token);
@@ -74,11 +75,11 @@ function VoiceDesignerMainPage() {
   };
 
   const navToEdit = (token: string, type: string) => {
-    history.push(`/voice-designer/${type}/${token}/edit`);
+    navigate(`/voice-designer/${type}/${token}/edit`);
   };
 
   const navToUseVoice = (token: string, type: string) => {
-    history.push(`/voice-designer/voice/${token}`);
+    navigate(`/voice-designer/voice/${token}`);
   };
 
   const DataBadge = () => <span className="dataset-badge mb-0">Dataset</span>;
@@ -207,8 +208,7 @@ function VoiceDesignerMainPage() {
               <li className="nav-item">
                 <NavLink
                   to="/voice-designer/voices"
-                  className="nav-link fs-6 px-3 px-lg-4"
-                  activeClassName="active"
+                  className={({ isActive }) =>isActive ? "nav-link fs-6 px-3 px-lg-4 active" : "nav-link fs-6 px-3 px-lg-4"}
                 >
                   My Voices
                 </NavLink>
@@ -216,8 +216,9 @@ function VoiceDesignerMainPage() {
               <li className="nav-item">
                 <NavLink
                   to="/voice-designer/datasets"
-                  className="nav-link fs-6"
-                  activeClassName="active"
+                  className={({ isActive }) =>isActive ? "nav-link fs-6 px-3 px-lg-4 active" : "nav-link fs-6 px-3 px-lg-4"}
+                  // className="nav-link fs-6"
+                  // activeClassName="active"
                 >
                   My Datasets
                 </NavLink>

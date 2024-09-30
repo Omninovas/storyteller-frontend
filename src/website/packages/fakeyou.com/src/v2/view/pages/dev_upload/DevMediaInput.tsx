@@ -31,7 +31,7 @@ interface Yank {
   [key: string]: any[];
 }
 
-export default function DevMediaInput({ value }: Props) {
+export function Component({ value }: Props) {
   // const { studioAccessCheck } = useSession();
   const { create } = useNotifications();
   const [mediaToken, mediaTokenSet] = useState();

@@ -13,13 +13,13 @@ import {
 } from "components/common";
 import { Gravatar } from "@storyteller/components/src/elements/Gravatar";
 import { CommentComponent } from "v2/view/_common/comments/CommentComponent";
-import MediaVideoComponent from "./MediaVideoComponent";
+import { Component as MediaVideoComponent } from "./MediaVideoComponent";
 import {
   RenameMedia,
   RenameMediaResponse,
 } from "@storyteller/components/src/api/media_files/RenameMedia";
 import { GetWebsiteLink } from "@storyteller/components/src/env/GetWebsiteLink";
-import PromptViewer from "./PromptViewer";
+import { Component as PromptViewer } from "./PromptViewer";
 import { MediaSubViewProps } from "./MediaPageSwitch";
 import { a, useTransition } from "@react-spring/web";
 import { basicTransition } from "resources";
@@ -40,7 +40,7 @@ export enum EditingTitleState {
   saving,
 }
 
-export default function VideoMediaPage({
+export function Component({
   bookmarkButtonProps,
   bucketUrl,
   canAccessStudio,

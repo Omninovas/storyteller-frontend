@@ -1,1 +1,1 @@
-export { default } from "./InferenceJobsPage";
+export { Component as default } from "./InferenceJobsPage";

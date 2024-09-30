@@ -57,7 +57,7 @@ function SessionTtsInferenceResultList(props: Props) {
     });
 
   const [mediaSrc, setMediaSrc] = useState<{ [key: string]: string }>({});
-  // const history = useHistory();
+  // const navigate = useNavigate();
 
   const fetchMedia = async (token: string) => {
     try {
@@ -103,7 +103,7 @@ function SessionTtsInferenceResultList(props: Props) {
   }, [inferenceJobsByCategory]);
 
   // const handleLipSyncClick = () => {
-  //   history.push("/beta/lip-sync");
+  //   navigate("/beta/lip-sync");
   // };
 
   let results: Array<JSX.Element> = [];

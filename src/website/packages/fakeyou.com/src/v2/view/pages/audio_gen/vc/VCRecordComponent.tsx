@@ -22,7 +22,7 @@ interface Props {
   setIsRecordingAudio: (isRecordingAudio: boolean) => void;
 }
 
-export default function VCRecordComponent(props: Props) {
+export function Component(props: Props) {
   const { t } = useLocalize("NewVC");
   const [uploadLoading, setUploadLoading] = useState(false);
   const { startRecording, stopRecording, recordingBlob, isRecording } =

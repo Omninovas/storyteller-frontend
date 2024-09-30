@@ -19,7 +19,7 @@ interface SdBatchMediaPanelProps {
   onActiveSlideChange: (image: ImageWithToken) => void;
 }
 
-export default function SdBatchMediaPanel({
+export function Component({
   images,
   onActiveSlideChange,
 }: SdBatchMediaPanelProps) {

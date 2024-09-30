@@ -1,15 +1,15 @@
 import React, { useReducer, useEffect } from "react";
-import { Redirect, useLocation } from "react-router-dom";
+import { redirect, useLocation } from "react-router-dom";
 
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 
 import { Button, Container, Panel, Tabs } from "components/common";
 import { useInferenceJobs, useLocalize, useSession } from "hooks";
 
-import TabContentUpload from "./components/tabContentUpload";
-import TabContentLibrary from "./components/tabContentLibrary";
-import PageVideoMocapProgress from "./components/pageVideoMocapProgress";
-import VideoMocapJobList from "./components/videoMocapJobList";
+import { Component as TabContentUpload } from "./components/tabContentUpload";
+import { Component as TabContentLibrary } from "./components/tabContentLibrary";
+import { Component as PageVideoMocapProgress } from "./components/pageVideoMocapProgress";
+import { Component as VideoMocapJobList } from "./components/videoMocapJobList";
 import { states, reducer } from "./videoMocapReducer";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -20,7 +20,7 @@ import {
 import PageHeaderWithImage from "components/layout/PageHeaderWithImage";
 import { StudioNotAvailable } from "v2/view/_common/StudioNotAvailable";
 
-export default function VideoMotionCapture() {
+export default function Component() {
   const { sessionWrapper } = useSession();
   const { t } = useLocalize("VideoMotionCapture");
   const { NO_FILE, FILE_UPLOADING, MOCAPNET_ENQUEUED } = states;
@@ -56,7 +56,8 @@ export default function VideoMotionCapture() {
   }
 
   if (pathname === `/video-mocap` || pathname === `/video-mocap/`) {
-    return <Redirect to={`/video-mocap/upload`} />;
+    redirect(`/video-mocap/upload`);
+    // return <Redirect to={`/video-mocap/upload`} />;
   }
 
   const tabs = [

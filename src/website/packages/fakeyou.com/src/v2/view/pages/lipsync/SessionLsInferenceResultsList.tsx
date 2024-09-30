@@ -22,7 +22,7 @@ interface SessionLpInferenceResultsListProps {
   onJobProgress?: (progressPercentage: number | null) => void;
 }
 
-export default function SessionLpInferenceResultsList({
+export function Component({
   onJobTokens,
   onJobClick,
   onJobProgress,

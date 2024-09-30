@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Link, useHistory, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   CreateSession,
   CreateSessionIsError,
@@ -12,7 +12,7 @@ import { Analytics } from "../../../../common/Analytics";
 import { usePrefixedDocumentTitle } from "../../../../common/UsePrefixedDocumentTitle";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import Panel from "components/common/Panel";
-import ScrollingSceneCarousel from "../landing/storyteller/PostlaunchLanding/ScrollingSceneCarousel";
+import {Component as ScrollingSceneCarousel} from "../landing/storyteller/PostlaunchLanding/ScrollingSceneCarousel";
 import { GOOGLE_AUTH_SIGN_IN_SCRIPT, InjectScript } from "common/InjectScript";
 import { AppStateContext } from "components/providers/AppStateProvider";
 import {
@@ -21,10 +21,10 @@ import {
 } from "@storyteller/components/src/env/GetWebsite";
 import GoogleSSO from "components/common/GoogleSSO";
 import { useModal } from "hooks";
-import SetUsernameModal from "../signup/SetUsernameModal";
+import { Component as SetUsernameModal } from "../signup/SetUsernameModal";
 
 function LoginPage() {
-  let history = useHistory();
+  let navigate = useNavigate();
   const { open } = useModal();
   const domain = GetWebsite();
   const { sessionWrapper, queryAppState } = useContext(AppStateContext);
@@ -44,7 +44,7 @@ function LoginPage() {
   };
 
   if (sessionWrapper.isLoggedIn()) {
-    history.push("/");
+    navigate("/");
   }
 
   PosthogClient.recordPageview();
@@ -102,7 +102,7 @@ function LoginPage() {
     } else if (CreateSessionIsSuccess(response)) {
       queryAppState();
       Analytics.accountLoginSuccess();
-      history.push(redirectUrl);
+      navigate(redirectUrl);
     }
 
     return false;
@@ -123,7 +123,7 @@ function LoginPage() {
         openModal();
       }
 
-      history.push(redirectUrl);
+      navigate(redirectUrl);
     } else {
       console.error("Google account creation failed");
     }

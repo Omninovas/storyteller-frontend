@@ -7,7 +7,7 @@ interface SourceEntityInputProps {
   onChange: ({ target }: { target: any }) => void;
 }
 
-export default function SourceEntityInput({
+export function Component({
   onChange,
 }: SourceEntityInputProps) {
   const { close } = useModal();

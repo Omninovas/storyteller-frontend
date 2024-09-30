@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { FetchStatus } from "@storyteller/components/src/api/_common/SharedFetchTypes";
-import { useHistory, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 interface Props {
   addQueries?: any;
@@ -30,7 +30,7 @@ export default function useLazyLists({
   urlUpdate = true,
 }: Props) {
   const { pathname, search: locSearch } = useLocation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const urlQueries = new URLSearchParams(locSearch);
   const urlCursor = urlQueries.get("cursor");
   const [next, nextSet] = useState(urlCursor || "");
@@ -92,7 +92,7 @@ export default function useLazyLists({
     if (status === FetchStatus.ready && !goingtToTop) {
       let search = new URLSearchParams(queries).toString();
       statusSet(FetchStatus.in_progress);
-      if (urlUpdate) { history.replace({ pathname, search }); }
+      if (urlUpdate) { navigate(`${pathname}?${search}`, {replace: true}) }
 
       fetcher("", {}, queries).then((res: any) => {
         if (debug)
@@ -128,8 +128,8 @@ export default function useLazyLists({
     debug,
     fetcher,
     goingtToTop,
-    history,
     listKeys,
+    navigate,
     listSet,
     next,
     onSuccess,
@@ -147,6 +147,7 @@ export default function useLazyLists({
     isLoading,
     list: Object.values(list).flat(), // format as an array, eventually the input list will live within this hook. Eventually
     listKeys,
+    navigate,
     next,
     onChange,
     previous,

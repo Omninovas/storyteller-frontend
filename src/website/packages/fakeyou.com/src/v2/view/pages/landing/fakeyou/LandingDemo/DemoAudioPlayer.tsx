@@ -7,7 +7,7 @@ interface Props {
   onFinish?: () => void;
 }
 
-export default function DemoTtsAudioPlayer(props: Props) {
+export function Component(props: Props) {
   const [position, setPosition] = useState(0);
 
   const handleFinish = useCallback(() => {

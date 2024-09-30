@@ -2,14 +2,15 @@ import React from "react";
 import { usePrefixedDocumentTitle } from "../../../../common/UsePrefixedDocumentTitle";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import { Container } from "components/common";
-import FakeYouLandingHeader from "./fakeyou/FakeYouLandingHeader";
-import Dashboard from "./Dashboard";
+// import { AIFaceMirrorCTA } from "components/marketing";
+import { Component as FakeYouLandingHeader } from "./fakeyou/FakeYouLandingHeader";
+import { Component as Dashboard } from "./Dashboard";
 import "./LandingPage.scss";
 import {
   Website,
   GetWebsite,
 } from "@storyteller/components/src/env/GetWebsite";
-import PostlaunchLanding from "./storyteller/PostlaunchLanding/PostlaunchLanding";
+import { Component as PostlaunchLanding } from "./storyteller/PostlaunchLanding/PostlaunchLanding";
 import MentionsSection from "components/common/MentionsSection";
 import { useSession } from "hooks";
 

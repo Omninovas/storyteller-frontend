@@ -7,7 +7,7 @@ import {
   GetCategoryIsOk,
 } from "@storyteller/components/src/api/category/GetCategory";
 import { WebUrl } from "../../../../../common/WebUrl";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import {
   EditCategory,
@@ -26,9 +26,9 @@ import { useSession } from "hooks";
 
 function ModerationTtsCategoryEditPage() {
   const { sessionWrapper } = useSession();
-  const { token }: { token: string } = useParams();
+  const { token } = useParams<{ token: string }>();
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [category, setCategory] = useState<Category | undefined>(undefined);
 
@@ -85,7 +85,7 @@ function ModerationTtsCategoryEditPage() {
   }, []);
 
   useEffect(() => {
-    getCategory(token);
+    getCategory(token!);
     listTtsCategories();
   }, [token, getCategory, listTtsCategories]);
 
@@ -166,12 +166,13 @@ function ModerationTtsCategoryEditPage() {
       is_mod_approved: isModApproved,
     };
 
-    const response = await EditCategory(token, request);
+    const response = await EditCategory(token!, request);
 
     if (EditCategoryIsError(response)) {
       setErrorMessage("there was an error with the request"); // TODO: Fix error serialization
     } else if (EditCategoryIsSuccess(response)) {
-      history.go(0); // NB: Force reload
+      navigate(WebUrl.moderationTtsCategoryList());
+      // history.go(0); // NB: Force reload
     }
 
     return false;
@@ -236,7 +237,7 @@ function ModerationTtsCategoryEditPage() {
     );
   }
 
-  const categoryHierarchy = recursiveBuildHierarchy(allTtsCategories, token);
+  const categoryHierarchy = recursiveBuildHierarchy(allTtsCategories, token!);
 
   return (
     <div className="container pt-5">
@@ -382,7 +383,7 @@ function ModerationTtsCategoryEditPage() {
           <button className="btn btn-primary w-100">Save Changes</button>
           <Link
             className={deleteButtonCss}
-            to={WebUrl.moderationCategoryDeletePage(token)}
+            to={WebUrl.moderationCategoryDeletePage(token!)}
           >
             {deleteButtonTitle}
           </Link>

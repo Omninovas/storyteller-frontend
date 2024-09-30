@@ -53,7 +53,7 @@ const ItemRow = ({ badge: Badge, buttons, index, isCreating, name, ...rest }: Li
   </div>;
 };
 
-export default function NewList({ data, dataPlaceholder, isLoading }: ListItemsProps) {
+export function Component({ data, dataPlaceholder, isLoading }: ListItemsProps) {
   const DataPlaceholder = dataPlaceholder || null;
 
   return isLoading ? <LoaderView /> :

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import SceneCard from "./SceneCard";
+import {Component as SceneCard} from "./SceneCard";
 import Marquee from "react-fast-marquee";
 import {
   MediaFile,
@@ -14,7 +14,7 @@ interface ScrollingSceneCarouselProps {
   className?: string;
 }
 
-export default function ScrollingSceneCarousel({
+export function Component({
   small,
   showGradient = true,
   gradientColor,

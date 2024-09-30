@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { FetchStatus } from "@storyteller/components/src/api/_common/SharedFetchTypes";
-import { useHistory, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 interface Props {
   addQueries?: any;
@@ -38,7 +38,7 @@ export default function useListContent({
   urlUpdate = true,
 }: Props) {
   const { pathname, search: locSearch } = useLocation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const urlQueries = new URLSearchParams(locSearch);
   const [page, pageSet] = useState(
     parseInt(urlQueries.get("page_index") || "") || pagePreset
@@ -85,7 +85,7 @@ export default function useListContent({
       if (status === FetchStatus.ready) {
         let search = new URLSearchParams(queries).toString();
 
-        if (urlUpdate) { history.replace({ pathname, search }); }
+        if (urlUpdate) { navigate(`${pathname}?${search}`, {replace: true} ); }
         statusSet(FetchStatus.in_progress);
 
         fetcher(urlParam, request, queries).then((res: any) => {
@@ -102,10 +102,10 @@ export default function useListContent({
     addQueries,
     debug,
     fetcher,
-    history,
     listSet,
     onSuccess,
     pathname,
+    navigate,
     page,
     sort,
     request,

@@ -20,7 +20,7 @@ import InferenceJobsList from "components/layout/InferenceJobsList";
 import useLoraUpload from "hooks/useLoraUpload";
 import { useSession } from "hooks";
 
-export default function UploadLoraWeightPage() {
+export function Component() {
   usePrefixedDocumentTitle("Edit Voice");
   const { sessionWrapper } = useSession();
 

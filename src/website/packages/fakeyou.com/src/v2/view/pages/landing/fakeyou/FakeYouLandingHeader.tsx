@@ -2,14 +2,14 @@ import { faArrowRight } from "@fortawesome/pro-solid-svg-icons";
 // import Alert from "components/common/Alert/Alert";
 import { useLocalize } from "hooks";
 import React from "react";
-import LandingDemo from "./LandingDemo/FakeYouLandingDemo";
+import { Component as LandingDemo } from "./LandingDemo/FakeYouLandingDemo";
 import { Button, Panel } from "components/common";
 
 interface FakeYouLandingHeaderProps {
   experimental?: boolean;
 }
 
-export default function FakeYouLandingHeader({
+export function Component({
   experimental,
 }: FakeYouLandingHeaderProps) {
   const { t } = useLocalize("LandingPage");

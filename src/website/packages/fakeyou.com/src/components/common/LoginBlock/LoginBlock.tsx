@@ -1,6 +1,6 @@
 import { Button, Container, Panel } from "components/common";
 import React from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 interface LoginBlockProps {
   title?: string;
@@ -13,7 +13,7 @@ export default function LoginBlock({
   message = "Please login or create an account to proceed.",
   redirect,
 }: LoginBlockProps) {
-  const history = useHistory();
+  const navigate = useNavigate();
 
   return (
     <div
@@ -54,7 +54,7 @@ export default function LoginBlock({
                 label="Login"
                 className="mt-3"
                 onClick={() => {
-                  history.push(
+                  navigate(
                     `/login${redirect ? `?redirect=${redirect}` : ""}`.trim()
                   );
                 }}
@@ -64,7 +64,7 @@ export default function LoginBlock({
                 label="Sign Up"
                 className="mt-3"
                 onClick={() => {
-                  history.push(
+                  navigate(
                     `/signup${redirect ? `?redirect=${redirect}` : ""}`.trim()
                   );
                 }}

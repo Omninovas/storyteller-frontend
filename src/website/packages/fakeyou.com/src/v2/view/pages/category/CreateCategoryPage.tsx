@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
 import {
   CreateCategory,
@@ -19,7 +19,7 @@ const DEFAULT_CAN_ONLY_MODS_APPLY = false;
 
 function CreateCategoryPage() {
   const { sessionWrapper } = useSession();
-  const history = useHistory();
+  const navigate = useNavigate();
   PosthogClient.recordPageview();
 
   // Request
@@ -120,7 +120,7 @@ function CreateCategoryPage() {
     if (CreateCategoryIsError(response)) {
       setErrorMessage("there was an error with the request"); // TODO: Fix error serialization
     } else if (CreateCategoryIsSuccess(response)) {
-      history.push("/");
+      navigate("/");
     }
 
     return false;

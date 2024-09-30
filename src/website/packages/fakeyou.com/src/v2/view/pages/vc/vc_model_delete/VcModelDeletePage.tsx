@@ -16,7 +16,7 @@ const handleSave = (e: React.MouseEvent<HTMLButtonElement>) => {
 
 const savebtn = <button className="btn btn-primary">Save Changes</button>;
 
-export default function VcModelDeletePage() {
+export function Component() {
   // let { token } = useParams() as { token: string };
   return (
     <PageContainer>

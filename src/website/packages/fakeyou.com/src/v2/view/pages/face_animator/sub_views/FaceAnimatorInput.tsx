@@ -11,7 +11,7 @@ import {
 } from "components/common";
 import { FaceAnimatorSlide } from "../FaceAnimatorTypes";
 
-export default function FaceAnimatorInput({
+export function Component({
   audioProps,
   imageProps,
   frameDimensions,

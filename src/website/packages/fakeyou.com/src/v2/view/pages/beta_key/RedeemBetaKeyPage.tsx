@@ -4,7 +4,7 @@ import "./BetaKey.scss";
 import { faArrowLeft, faKey } from "@fortawesome/pro-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { RedeemBetaKey } from "@storyteller/components/src/api/beta_key/RedeemBetaKey";
-import { Link, useHistory, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useSession } from "hooks";
 import LoadingSpinner from "components/common/LoadingSpinner";
 import StorytellerStudioCTA from "components/common/StorytellerStudioCTA";
@@ -12,12 +12,12 @@ import { isMobile } from "react-device-detect";
 import useModal from "hooks/useModal";
 import EmailSignUp from "v2/view/pages/landing/storyteller/PostlaunchLanding/EmailSignUp";
 
-export default function RedeemBetaKeyPage() {
+export function Component() {
   const { token: pageToken } = useParams<{ token: string }>();
   const [key, setKey] = useState(pageToken || "");
   const [loading, setLoading] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
-  const history = useHistory();
+  const navigate = useNavigate();
   const { loggedIn, sessionFetched } = useSession();
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function RedeemBetaKeyPage() {
   }, [loggedIn]);
 
   const handleGoToSuccess = () => {
-    history.push("/beta-key/redeem/success");
+    navigate("/beta-key/redeem/success");
   };
 
   const { open } = useModal();
@@ -107,7 +107,7 @@ export default function RedeemBetaKeyPage() {
                     const signUpPath = pageToken
                       ? `/signup?redirect=/beta-key/redeem/${pageToken}`
                       : "/signup?redirect=/beta-key/redeem/";
-                    history.push(signUpPath);
+                    navigate(signUpPath);
                   }}
                 />
                 <Button
@@ -118,7 +118,7 @@ export default function RedeemBetaKeyPage() {
                     const loginPath = pageToken
                       ? `/login?redirect=/beta-key/redeem/${pageToken}`
                       : "/login?redirect=/beta-key/redeem/";
-                    history.push(loginPath);
+                    navigate(loginPath);
                   }}
                   variant="secondary"
                 />

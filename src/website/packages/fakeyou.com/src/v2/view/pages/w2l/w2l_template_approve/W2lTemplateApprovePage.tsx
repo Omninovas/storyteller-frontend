@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { ApiConfig } from "@storyteller/components";
 import { WebUrl } from "../../../../../common/WebUrl";
-import { useParams, Link, useHistory } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   GetW2lTemplate,
   GetW2lTemplateIsOk,
@@ -15,11 +15,11 @@ import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClie
 const DEFAULT_APPROVED_STATE = true;
 
 function W2lTemplateApprovePage() {
-  const history = useHistory();
+  const navigate = useNavigate();
 
   PosthogClient.recordPageview();
 
-  let { templateToken }: { templateToken: string } = useParams();
+  let { templateToken } = useParams<{ templateToken: string }>();
 
   const [w2lTemplate, setW2lTemplate] = useState<W2lTemplate | undefined>(
     undefined
@@ -46,7 +46,7 @@ function W2lTemplateApprovePage() {
     setW2lTemplateUseCount(count || 0);
   }, []);
 
-  const templateLink = WebUrl.w2lTemplatePage(templateToken);
+  const templateLink = WebUrl.w2lTemplatePage(templateToken!);
 
   useEffect(() => {
     getTemplate(templateToken);
@@ -64,7 +64,7 @@ function W2lTemplateApprovePage() {
   ): boolean => {
     ev.preventDefault();
 
-    const endpointUri = new ApiConfig().moderateW2l(templateToken);
+    const endpointUri = new ApiConfig().moderateW2l(templateToken!);
 
     const request = {
       is_approved: approvedState || false,
@@ -82,7 +82,7 @@ function W2lTemplateApprovePage() {
       .then(res => res.json())
       .then(res => {
         if (res.success) {
-          history.push(templateLink);
+          navigate(templateLink);
         }
       })
       .catch(e => {});

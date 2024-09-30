@@ -13,7 +13,7 @@ import {
 import RemixScenes from "components/common/RemixScenes";
 import { isMobile } from "react-device-detect";
 
-export default function RedeemSuccessPage() {
+export function Component() {
   const handleWatchTutorial = () => {
     window.location.href = "/welcome-to-studio";
   };

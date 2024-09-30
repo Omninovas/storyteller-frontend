@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { SessionTtsModelUploadResultList } from "../../_common/SessionTtsModelUploadResultsList";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
 import { BackLink } from "../../_common/BackLink";
 import { Link } from "react-router-dom";
@@ -11,7 +11,7 @@ import { useInferenceJobs, useSession } from "hooks";
 import { EnqueueGsvModelDownload } from "@storyteller/components/src/api/model_downloads/EnqueueGsvModelDownload";
 
 function UploadNewTtsModelPage() {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { sessionWrapper } = useSession();
   const { enqueueInferenceJob } = useInferenceJobs();
 
@@ -72,7 +72,7 @@ function UploadNewTtsModelPage() {
           res.job_token,
           FrontendInferenceJobType.TextToSpeech
         );
-        history.push("/");
+        navigate("/");
       }
     });
 

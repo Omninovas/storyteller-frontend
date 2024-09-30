@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { ApiConfig } from "@storyteller/components";
-import { useParams, useHistory, Link } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { WebUrl } from "../../../../../common/WebUrl";
 import { VisibleIconFc } from "../../../_icons/VisibleIcon";
 import { HiddenIconFc } from "../../../_icons/HiddenIcon";
@@ -49,7 +49,7 @@ function TtsModelEditPage() {
   const { sessionWrapper } = useSession();
   PosthogClient.recordPageview();
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   // Model lookup
   const [ttsModel, setTtsModel] = useState<TtsModel | undefined>(undefined);
@@ -288,7 +288,7 @@ function TtsModelEditPage() {
           return; // Endpoint error?
         }
 
-        history.push(modelLink);
+        navigate(modelLink);
       })
       .catch(e => {});
 

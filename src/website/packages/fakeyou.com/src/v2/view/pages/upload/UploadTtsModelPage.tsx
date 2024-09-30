@@ -3,7 +3,7 @@ import { ApiConfig } from "@storyteller/components";
 import { SessionTtsModelUploadResultList } from "../../_common/SessionTtsModelUploadResultsList";
 import { DiscordLink } from "@storyteller/components/src/elements/DiscordLink";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
 import { BackLink } from "../../_common/BackLink";
 import { Link } from "react-router-dom";
@@ -21,7 +21,7 @@ interface TtsModelUploadJobResponsePayload {
 }
 
 function UploadTtsModelPage() {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { sessionWrapper } = useSession();
   const { enqueueInferenceJob } = useInferenceJobs();
 
@@ -112,7 +112,7 @@ function UploadTtsModelPage() {
           FrontendInferenceJobType.TextToSpeech
         );
 
-        history.push("/");
+        navigate("/");
       })
       .catch(e => {
         //this.props.onSpeakErrorCallback();

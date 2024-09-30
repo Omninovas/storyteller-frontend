@@ -1,9 +1,9 @@
 import { Button, Container, Panel } from "components/common";
 import React from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export function StyleVideoNotAvailable() {
-  const history = useHistory();
+  const navigate = useNavigate();
 
   return (
     <div
@@ -27,14 +27,14 @@ export function StyleVideoNotAvailable() {
                 label="Sign Up"
                 className="mt-3"
                 onClick={() => {
-                  history.push("/signup");
+                  navigate("/signup");
                 }}
               />
               <Button
                 label="Login"
                 className="mt-3"
                 onClick={() => {
-                  history.push("/login");
+                  navigate("/login");
                 }}
                 variant="secondary"
               />

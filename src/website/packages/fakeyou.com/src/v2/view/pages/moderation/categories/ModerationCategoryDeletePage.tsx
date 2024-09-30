@@ -7,7 +7,7 @@ import {
   GetCategoryIsOk,
 } from "@storyteller/components/src/api/category/GetCategory";
 import { WebUrl } from "../../../../../common/WebUrl";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import {
   SetCategoryDeletionState,
@@ -18,9 +18,9 @@ import { useSession } from "hooks";
 
 function ModerationCategoryDeletePage() {
   const { sessionWrapper } = useSession();
-  const { token }: { token: string } = useParams();
+  const { token } = useParams<{ token: string }>();
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [category, setCategory] = useState<Category | undefined>(undefined);
 
@@ -40,14 +40,14 @@ function ModerationCategoryDeletePage() {
   }, []);
 
   useEffect(() => {
-    getCategory(token);
+    getCategory(token!);
   }, [token, getCategory]);
 
   if (!sessionWrapper.canBanUsers()) {
     return <h1>Unauthorized</h1>;
   }
 
-  if (category === undefined) {
+  if (category === undefined || !token) {
     return <div />;
   }
 
@@ -74,7 +74,7 @@ function ModerationCategoryDeletePage() {
     if (SetCategoryDeletionStateIsError(response)) {
       setErrorMessage("there was an error with the request"); // TODO: Fix error serialization
     } else if (SetCategoryDeletionStateIsSuccess(response)) {
-      history.push(WebUrl.moderationTtsCategoryEdit(token));
+      navigate(WebUrl.moderationTtsCategoryEdit(token));
     }
 
     return false;

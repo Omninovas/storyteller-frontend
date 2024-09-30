@@ -17,7 +17,7 @@ import { Analytics } from "common/Analytics";
 import UploadComponent from "../../vc/vc_model_list/components/UploadComponent";
 import PitchEstimateMethodComponent from "../../vc/vc_model_list/components/PitchEstimateMethodComponent";
 import PitchShiftComponent from "../../vc/vc_model_list/components/PitchShiftComponent";
-import RecordComponent from "../../vc/vc_model_list/components/RecordComponent";
+import { Component as RecordComponent } from "../../vc/vc_model_list/components/RecordComponent";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useInferenceJobs } from "hooks";
 
@@ -25,7 +25,7 @@ interface VcInferencePanelProps {
   voiceToken: string;
 }
 
-export default function VcInferencePanel({
+export function Component({
   voiceToken,
 }: VcInferencePanelProps) {
   const [convertLoading, setConvertLoading] = useState(false);

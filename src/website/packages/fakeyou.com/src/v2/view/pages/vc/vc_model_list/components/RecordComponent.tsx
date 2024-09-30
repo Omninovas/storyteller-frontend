@@ -22,7 +22,7 @@ interface Props {
   changeConvertIdempotencyToken: () => void;
 }
 
-export default function RecordComponent(props: Props) {
+export function Component(props: Props) {
   const { t } = useLocalize("RecordComponent");
   const [uploadLoading, setUploadLoading] = useState(false);
   const [isUploadDisabled, setIsUploadDisabled] = useState<boolean>(false);

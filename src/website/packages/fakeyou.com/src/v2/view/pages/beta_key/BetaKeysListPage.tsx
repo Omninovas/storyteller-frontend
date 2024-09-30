@@ -30,7 +30,7 @@ import LoadingSpinner from "components/common/LoadingSpinner";
 
 const columnHelper = createColumnHelper<BetaKey>();
 
-export default function BetaKeysListPage() {
+export function Component() {
   const [loading, setLoading] = useState(true);
   const { pathname: search } = useLocation();
   const urlQueries = new URLSearchParams(search);

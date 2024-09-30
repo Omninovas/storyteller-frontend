@@ -7,7 +7,7 @@ interface SdCoverImagePanelProps {
   alt?: string;
 }
 
-export default function SdCoverImagePanel({
+export function Component({
   src,
   alt,
 }: SdCoverImagePanelProps) {

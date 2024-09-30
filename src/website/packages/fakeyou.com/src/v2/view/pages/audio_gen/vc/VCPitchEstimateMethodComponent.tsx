@@ -24,7 +24,7 @@ const dropdownFieldClass = {
     state.isFocused ? "select-separator" : "select-separator",
 };
 
-export default function VCPitchEstimateMethodComponent(props: PitchShiftProps) {
+export function Component(props: PitchShiftProps) {
   const handleMethodChange = (option: any, actionMeta: any) => {
     const pitchMethodName = option?.value;
     let pitchMethod = undefined;

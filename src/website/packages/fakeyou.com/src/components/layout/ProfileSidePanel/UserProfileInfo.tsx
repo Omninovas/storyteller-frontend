@@ -33,6 +33,7 @@ export default function UserProfileInfo() {
   const { sessionSubscriptions, sessionWrapper } = useSession();
   const location = useLocation();
   const pathSegments = location.pathname.split("/");
+  console.log(location);
   const username = pathSegments[2];
   const [userData, setUserData] = useState<User | undefined>(undefined);
   const [notFoundState, setNotFoundState] = useState<boolean>(false);

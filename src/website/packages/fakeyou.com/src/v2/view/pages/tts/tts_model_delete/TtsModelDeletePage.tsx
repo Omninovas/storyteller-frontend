@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { ApiConfig } from "@storyteller/components";
 import { WebUrl } from "../../../../../common/WebUrl";
-import { useParams, Link, useHistory } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { BackLink } from "../../../_common/BackLink";
 import { useSession } from "hooks";
 
@@ -42,7 +42,7 @@ interface TtsModelModeratorFields {
 
 function TtsModelDeletePage() {
   PosthogClient.recordPageview();
-  const history = useHistory();
+  const navigate = useNavigate();
   const { token } = useParams() as { token: string };
   const { sessionWrapper } = useSession();
 
@@ -130,9 +130,9 @@ function TtsModelDeletePage() {
       .then(res => {
         if (res.success) {
           if (sessionWrapper.canDeleteOtherUsersTtsResults()) {
-            history.push(modelLink); // Mods can perform further actions
+            navigate(modelLink); // Mods can perform further actions
           } else {
-            history.push("/");
+            navigate("/");
           }
         }
       })

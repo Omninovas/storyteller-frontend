@@ -40,7 +40,7 @@ import {
   InferenceJob,
 } from "@storyteller/components/src/jobs/InferenceJob";
 import { AITools } from "components/marketing";
-import SessionLpInferenceResultsList from "./SessionLpInferenceResultsList";
+import { Component as SessionLpInferenceResultsList } from "./SessionLpInferenceResultsList";
 import {
   GetMedia,
   MediaLinks,
@@ -48,8 +48,8 @@ import {
 import { useLocation } from "react-router-dom";
 import { LivePortraitDetails } from "@storyteller/components/src/api/model_inference/GetModelInferenceJobStatus";
 import { useDocumentTitle } from "@storyteller/components/src/hooks/UseDocumentTitle";
-import SourceEntityInput from "./SourceEntityInput";
-import { useHistory } from "react-router-dom";
+import { Component as SourceEntityInput } from "./SourceEntityInput";
+import { useNavigate } from "react-router-dom";
 import { JobState } from "@storyteller/components/src/jobs/JobStates";
 
 interface GeneratedVideo {
@@ -86,7 +86,7 @@ const PRECOMPUTED_DRIVER_TOKENS: string[] = [
   "m_ar300kqxy3ez8znq9p40y2qejfhsc2", // Slight Smile
 ];
 
-export default function LivePortrait() {
+export function Component() {
   useDocumentTitle("Live Portrait AI. Free Video Animation");
   const { enqueueInferenceJob } = useInferenceJobs();
   const { loggedIn, loggedInOrModal, sessionFetched, sessionSubscriptions } =
@@ -125,7 +125,7 @@ export default function LivePortrait() {
   const [cameraInputToken, cameraInputTokenSet] = useState("");
 
   const location = useLocation();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const handleJobClick = (job: InferenceJob) => {
     const livePortraitDetails = job.maybeLivePortraitDetails;
@@ -602,13 +602,13 @@ export default function LivePortrait() {
               label="Login"
               variant="action"
               onClick={() => {
-                history.push("/login?redirect=/ai-live-portrait");
+                navigate("/login?redirect=/ai-live-portrait");
               }}
             />
             <Button
               label="Sign up now"
               onClick={() => {
-                history.push("/signup?redirect=/ai-live-portrait");
+                navigate("/signup?redirect=/ai-live-portrait");
               }}
             />
           </div>
@@ -691,7 +691,7 @@ export default function LivePortrait() {
                         onClick: loggedIn
                           ? enqueueClick
                           : () =>
-                              history.push(
+                              navigate(
                                 "/signup?redirect=/ai-live-portrait"
                               ),
                         isLoading: isEnqueuing || isGenerating,

@@ -43,10 +43,10 @@ import {
 } from "@storyteller/components/src/api/media_files";
 import { useLocation } from "react-router-dom";
 import { useDocumentTitle } from "@storyteller/components/src/hooks/UseDocumentTitle";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import PremiumLock from "components/PremiumLock";
 import OutputThumbnailImage from "../live_portrait/OutputThumbnailImage";
-import SessionLsInferenceResultsList from "./SessionLsInferenceResultsList";
+import { Component as SessionLsInferenceResultsList } from "./SessionLsInferenceResultsList";
 import ThumbnailMediaPicker from "../live_portrait/ThumbnailMediaPicker";
 import { GenerateTts } from "./GenerateTts";
 import { LipsyncTokenMap } from "./LipsyncTokens";
@@ -58,7 +58,7 @@ const PRECOMPUTED_SOURCE_TOKENS: string[] = [
   "m_7ap2qssd4y5ew51dkx4awnng2key32", // Wednesday Addams
 ];
 
-export default function Lipsync() {
+export function Component() {
   useDocumentTitle("Lip Sync AI. Free Video Animation");
   const { enqueueInferenceJob } = useInferenceJobs();
   const { loggedIn, sessionFetched } = useSession();
@@ -92,7 +92,7 @@ export default function Lipsync() {
   const [audioToken, setAudioToken] = useState<string | null>(null);
   const [jobPercentage, setJobPercentage] = useState<number | null>(null);
   const location = useLocation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const sourceVideoRef = useRef<HTMLVideoElement | null>(null);
   const [loadingSelectedAudioResult, setLoadingSelectedAudioResult] =
     useState(false);
@@ -398,13 +398,13 @@ export default function Lipsync() {
               label="Login"
               variant="action"
               onClick={() => {
-                history.push("/login?redirect=/ai-live-portrait");
+                navigate("/login?redirect=/ai-live-portrait");
               }}
             />
             <Button
               label="Sign up now"
               onClick={() => {
-                history.push("/signup?redirect=/ai-live-portrait");
+                navigate("/signup?redirect=/ai-live-portrait");
               }}
             />
           </div>
@@ -424,7 +424,7 @@ export default function Lipsync() {
 
       const queryParams = new URLSearchParams(location.search);
       queryParams.delete("source");
-      history.push({ search: queryParams.toString() });
+      navigate({ search: queryParams.toString() });
       setSelectedSourceIndex(0);
     }
   };
@@ -451,7 +451,7 @@ export default function Lipsync() {
     if (image_or_video_source_token) {
       queryParams.set("source", image_or_video_source_token);
     }
-    history.push({ search: queryParams.toString() });
+    navigate({ search: queryParams.toString() });
 
     if (jobResult) {
       const response = await GetMedia(jobResult, {});
@@ -619,7 +619,7 @@ export default function Lipsync() {
                       onClick={
                         loggedIn
                           ? enqueueClick
-                          : () => history.push("/signup?redirect=/ai-lip-sync")
+                          : () => navigate("/signup?redirect=/ai-lip-sync")
                       }
                       className="flex-grow-1"
                       // disabled={!isUserContent}

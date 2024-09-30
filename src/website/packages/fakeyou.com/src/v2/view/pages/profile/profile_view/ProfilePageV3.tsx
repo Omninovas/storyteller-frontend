@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import React, { useCallback, useEffect, useState } from "react";
-import { Link, Redirect, useLocation } from "react-router-dom";
+import { Link, redirect, useLocation } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import {
   GetUserByUsername,
@@ -23,16 +23,16 @@ import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClie
 import { Panel } from "components/common";
 import Container from "components/common/Container";
 import Tabs from "components/common/Tabs";
-import MediaTab from "./tabs/MediaTab";
-import WeightsTab from "./tabs/WeightsTab";
-import BookmarksTab from "./tabs/BookmarksTab";
+import { Component as MediaTab } from "./tabs/MediaTab";
+import { Component as WeightsTab } from "./tabs/WeightsTab";
+import { Component as BookmarksTab } from "./tabs/BookmarksTab";
 import { CommentComponent } from "v2/view/_common/comments/CommentComponent";
-import VideosTab from "./tabs/VideosTab";
-import AudiosTab from "./tabs/AudiosTab";
+import { Component as VideosTab } from "./tabs/VideosTab";
+import { Component as AudiosTab } from "./tabs/AudiosTab";
 import UserProfileInfo from "components/layout/ProfileSidePanel/UserProfileInfo";
 
 function ProfilePageV3() {
-  const { username }: { username: string } = useParams();
+  const { username } = useParams<{ username: string }>();
   const { pathname } = useLocation();
   PosthogClient.recordPageview();
 
@@ -52,6 +52,7 @@ function ProfilePageV3() {
     }
   }, []);
 
+
   useEffect(() => {
     getUser(username);
   }, [username, getUser]);
@@ -66,7 +67,8 @@ function ProfilePageV3() {
     pathname === `/profile/${username}` ||
     pathname === `/profile/${username}/`
   ) {
-    return <Redirect to={`/profile/${username}/video`} />;
+    // return <Redirect to={`/profile/${username}/video`} />;
+    redirect(`/profile/${username}/video`);
   }
 
   if (notFoundState) {
@@ -84,43 +86,40 @@ function ProfilePageV3() {
     );
   }
 
-  if (!userData) {
-    return <div />;
-  }
 
   const tabs = [
     {
       to: `/profile/${username}/video`,
       label: "Video",
-      content: <VideosTab username={username} />,
+      content: <VideosTab username={username!} />,
       icon: faFilm,
       padding: true,
     },
     {
       to: `/profile/${username}/audio`,
       label: "Audio",
-      content: <AudiosTab username={username} />,
+      content: <AudiosTab username={username!} />,
       icon: faVolume,
       padding: true,
     },
     {
       to: `/profile/${username}/media`,
       label: "All Media",
-      content: <MediaTab username={username} />,
+      content: <MediaTab username={username!} />,
       icon: faPhotoFilmMusic,
       padding: true,
     },
     {
       to: `/profile/${username}/weights`,
       label: "Weights",
-      content: <WeightsTab username={username} />,
+      content: <WeightsTab username={username!} />,
       icon: faLayerGroup,
       padding: true,
     },
     {
       to: `/profile/${username}/bookmarks`,
       label: "Bookmarks",
-      content: <BookmarksTab username={username} />,
+      content: <BookmarksTab username={username!} />,
       icon: faBookmark,
       padding: true,
     },
@@ -128,7 +127,7 @@ function ProfilePageV3() {
       to: `/profile/${username}/comments`,
       label: "Comments",
       content: (
-        <CommentComponent entityType="user" entityToken={userData.user_token} />
+        <CommentComponent entityType="user" entityToken={userData?.user_token!} />
       ),
       icon: faComment,
       padding: true,

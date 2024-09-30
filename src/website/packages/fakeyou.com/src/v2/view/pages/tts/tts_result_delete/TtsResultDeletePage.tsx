@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { ApiConfig } from "@storyteller/components";
-import { useParams, Link, useHistory } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { Gravatar } from "@storyteller/components/src/elements/Gravatar";
 import { WebUrl } from "../../../../../common/WebUrl";
 import { useSession } from "hooks";
@@ -48,11 +48,11 @@ interface TtsInferenceResultModeratorFields {
 }
 
 function TtsResultDeletePage() {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { sessionWrapper } = useSession();
   PosthogClient.recordPageview();
 
-  let { token }: { token: string } = useParams();
+  let { token } = useParams<{ token: string }>();
 
   const [ttsInferenceResult, setTtsInferenceResult] = useState<
     TtsInferenceResult | undefined
@@ -60,7 +60,7 @@ function TtsResultDeletePage() {
 
   useEffect(() => {
     const api = new ApiConfig();
-    const endpointUrl = api.viewTtsInferenceResult(token);
+    const endpointUrl = api.viewTtsInferenceResult(token!);
 
     fetch(endpointUrl, {
       method: "GET",
@@ -87,7 +87,7 @@ function TtsResultDeletePage() {
     !!ttsInferenceResult?.maybe_moderator_fields?.mod_deleted_at ||
     !!ttsInferenceResult?.maybe_moderator_fields?.user_deleted_at;
 
-  const resultLink = WebUrl.ttsResultPage(token);
+  const resultLink = WebUrl.ttsResultPage(token!);
 
   const handleDeleteFormSubmit = (
     ev: React.FormEvent<HTMLFormElement>
@@ -95,7 +95,7 @@ function TtsResultDeletePage() {
     ev.preventDefault();
 
     const api = new ApiConfig();
-    const endpointUrl = api.deleteTtsInferenceResult(token);
+    const endpointUrl = api.deleteTtsInferenceResult(token!);
 
     const request = {
       set_delete: !currentlyDeleted,
@@ -117,9 +117,9 @@ function TtsResultDeletePage() {
       .then(res => {
         if (res.success) {
           if (sessionWrapper.canDeleteOtherUsersTtsResults()) {
-            history.push(resultLink); // Mods can perform further actions
+            navigate(resultLink); // Mods can perform further actions
           } else {
-            history.push("/");
+            navigate("/");
           }
         }
       })

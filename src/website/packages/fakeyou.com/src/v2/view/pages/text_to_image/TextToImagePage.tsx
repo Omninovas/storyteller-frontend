@@ -6,7 +6,7 @@ import { faMessageImage } from "@fortawesome/pro-solid-svg-icons";
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 //import { StudioNotAvailable } from "v2/view/_common/StudioNotAvailable";
 
-export default function TextToImagePage() {
+export function Component() {
   //if (!sessionWrapper.canAccessStudio()) {
   //  return <StudioNotAvailable />;
   //}

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { ApiConfig } from "@storyteller/components";
 import { WebUrl } from "../../../../../common/WebUrl";
-import { useParams, Link, useHistory } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   GetW2lTemplate,
   GetW2lTemplateIsOk,
@@ -14,12 +14,13 @@ import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClie
 import { useSession } from "hooks";
 
 function W2lTemplateDeletePage() {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { sessionWrapper } = useSession();
 
   PosthogClient.recordPageview();
 
-  let { templateToken }: { templateToken: string } = useParams();
+  let { templateToken } = useParams<{ templateToken: string }>();
+
 
   const [w2lTemplate, setW2lTemplate] = useState<W2lTemplate | undefined>(
     undefined
@@ -41,7 +42,7 @@ function W2lTemplateDeletePage() {
     setW2lTemplateUseCount(count || 0);
   }, []);
 
-  const templateLink = WebUrl.w2lTemplatePage(templateToken);
+  const templateLink = WebUrl.w2lTemplatePage(templateToken!);
 
   useEffect(() => {
     getTemplate(templateToken);
@@ -54,7 +55,7 @@ function W2lTemplateDeletePage() {
     ev.preventDefault();
 
     const api = new ApiConfig();
-    const endpointUrl = api.deleteW2lTemplate(templateToken);
+    const endpointUrl = api.deleteW2lTemplate(templateToken!);
 
     const request = {
       set_delete: !currentlyDeleted,
@@ -76,9 +77,9 @@ function W2lTemplateDeletePage() {
       .then(res => {
         if (res.success) {
           if (sessionWrapper.canDeleteOtherUsersTtsResults()) {
-            history.push(templateLink); // Mods can perform further actions
+            navigate(templateLink); // Mods can perform further actions
           } else {
-            history.push("/");
+            navigate("/");
           }
         }
       })

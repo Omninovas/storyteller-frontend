@@ -4,7 +4,7 @@ import PageHeader from "components/layout/PageHeader";
 import Panel from "components/common/Panel";
 import { SearchWeights } from "@storyteller/components/src/api/weights/SearchWeights";
 import { Weight } from "@storyteller/components/src/api/weights/GetWeight";
-import { useHistory, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import debounce from "lodash.debounce";
 import MasonryGrid from "components/common/MasonryGrid/MasonryGrid";
 import WeightsCards from "components/common/Card/WeightsCards";
@@ -19,7 +19,7 @@ import Select from "components/common/Select";
 import { AVAILABLE_TTS_LANGUAGE_CATEGORY_MAP } from "_i18n/AvailableLanguageMap";
 import { Button } from "components/common";
 
-export default function SearchPage() {
+export function Component() {
   const [foundWeights, setFoundWeights] = useState<Weight[]>([]);
   const [weightType, setWeightType] = useState<string>("all");
   const [weightCategory, setWeightCategory] = useState<string>("all");
@@ -31,7 +31,7 @@ export default function SearchPage() {
 
   const bookmarks = useBookmarks();
   const ratings = useRatings();
-  const history = useHistory();
+  const navigate = useNavigate();
   const location = useLocation();
 
   const gridContainerRef = useRef<HTMLDivElement | null>(null);
@@ -208,7 +208,7 @@ export default function SearchPage() {
         searchParams.set(key, params[key]);
       }
     });
-    history.push({
+    navigate({
       pathname: location.pathname,
       search: searchParams.toString(),
     });
@@ -244,7 +244,7 @@ export default function SearchPage() {
     const updatedSearchParams = new URLSearchParams();
     if (urlSearchTerm !== "") updatedSearchParams.set("query", urlSearchTerm);
 
-    history.push({
+    navigate({
       pathname: location.pathname,
       search: updatedSearchParams.toString(),
     });

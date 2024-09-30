@@ -20,7 +20,7 @@ import {
   EnqueueVSTResponse,
 } from "@storyteller/components/src/api/workflows/EnqueueVST";
 import { Prompt } from "@storyteller/components/src/api/prompts/GetPrompts";
-import { Link, useHistory, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { STYLE_OPTIONS, STYLES_BY_KEY } from "common/StyleOptions";
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 import { StyleSelectionButton } from "./StyleSelection/StyleSelectionButton";
@@ -32,7 +32,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLock } from "@fortawesome/pro-solid-svg-icons";
 import PremiumLock from "components/PremiumLock";
 
-export default function StyleVideo() {
+export default function Component() {
   const { mediaToken: pageMediaToken } = useParams<{ mediaToken: string }>();
   const { loggedIn, loggedInOrModal, sessionFetched, sessionSubscriptions } =
     useSession();
@@ -50,7 +50,7 @@ export default function StyleVideo() {
   const { setSelectedStyles, setCurrentImages, selectedStyleValues } =
     useStyleStore();
   const { open, modalOpen } = useModal();
-  const history = useHistory();
+  const navigate = useNavigate();
   const [enableSignUpBlock] = useState(false);
 
   const openStyleSelection = () =>
@@ -238,13 +238,13 @@ export default function StyleVideo() {
               label="Login"
               variant="action"
               onClick={() => {
-                history.push("/login?redirect=/style-video");
+                navigate("/login?redirect=/style-video");
               }}
             />
             <Button
               label="Sign up now"
               onClick={() => {
-                history.push("/signup?redirect=/style-video");
+                navigate("/signup?redirect=/style-video");
               }}
             />
           </div>
@@ -317,7 +317,7 @@ export default function StyleVideo() {
                   <Button
                     label="Sign up now to Generate Styled Video"
                     onClick={() => {
-                      history.push("/signup?redirect=/style-video");
+                      navigate("/signup?redirect=/style-video");
                     }}
                   />
                 ) : (
@@ -530,7 +530,7 @@ export default function StyleVideo() {
           <Button
             label="Sign up now to Generate Styled Video"
             onClick={() => {
-              history.push("/signup?redirect=/style-video");
+              navigate("/signup?redirect=/style-video");
             }}
           />
         ) : (

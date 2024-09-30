@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useHistory } from "react-router-dom";
+import { Link, redirect, useLocation, useNavigate } from "react-router-dom";
 import { ApiConfig } from "@storyteller/components";
 import { formatDistance } from "date-fns";
 import { BackLink } from "../../../_common/BackLink";
@@ -26,7 +26,8 @@ interface IpBanListItem {
 }
 
 function ModerationIpBanListFc() {
-  const history = useHistory();
+  const navigate = useNavigate();
+  const location = useLocation();
   const { sessionWrapper } = useSession();
 
   const [ipBanList, setIpBanList] = useState<Array<IpBanListItem>>([]);
@@ -91,7 +92,7 @@ function ModerationIpBanListFc() {
       .then(res => res.json())
       .then(res => {
         if (res.success) {
-          history.go(0); // NB: Force reload
+          redirect(location.pathname);
         }
       })
       .catch(e => {});

@@ -44,7 +44,7 @@ import {
   MediaLinks,
 } from "@storyteller/components/src/api/media_files";
 import { SessionTtsInferenceResultList } from "v2/view/_common/SessionTtsInferenceResultsList";
-import { useHistory, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { GetWeight } from "@storyteller/components/src/api/weights/GetWeight";
 import { MediaBrowser } from "components/modals";
 import ExploreVoices from "../audio_gen/ExploreVoices";
@@ -80,7 +80,7 @@ export const GenerateTts = memo(function GenerateTts({
   const [voiceToken, setVoiceToken] = useState(weightToken);
   const [progress, setProgress] = useState(0);
   const { enqueueInferenceJob, inferenceJobs } = useInferenceJobs();
-  const history = useHistory();
+  const navigate = useNavigate();
   const [transcript, setTranscript] = useState<string | null>(null);
   const handleChangeText = (ev: React.FormEvent<HTMLTextAreaElement>) => {
     const textValue = (ev.target as HTMLTextAreaElement).value;
@@ -185,7 +185,7 @@ export const GenerateTts = memo(function GenerateTts({
 
     const queryParams = new URLSearchParams(location.search);
     queryParams.delete("audio");
-    history.push({ search: queryParams.toString() });
+    navigate({ search: queryParams.toString() });
 
     if (onResultToken) {
       onResultToken(null);
@@ -197,7 +197,7 @@ export const GenerateTts = memo(function GenerateTts({
   }, [
     setCurrentAudioUrl,
     location.search,
-    history,
+    navigate,
     onResultToken,
     onAudioDelete,
   ]);
@@ -336,7 +336,7 @@ export const GenerateTts = memo(function GenerateTts({
 
       const newUrl = `${url.pathname}?${searchParams.toString()}`;
 
-      history.push(newUrl);
+      navigate(newUrl);
 
       try {
         const response = await GetMedia(resultToken, {});
@@ -388,7 +388,7 @@ export const GenerateTts = memo(function GenerateTts({
       }
 
       const newUrl = `${url.pathname}?${searchParams.toString()}`;
-      history.push(newUrl);
+      navigate(newUrl);
 
       close();
     }

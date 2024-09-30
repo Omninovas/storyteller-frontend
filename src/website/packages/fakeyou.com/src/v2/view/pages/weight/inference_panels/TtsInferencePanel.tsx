@@ -25,7 +25,7 @@ interface TtsInferencePanelProps {
   // enqueueTtsJob: (jobToken: string) => void;
 }
 
-export default function TtsInferencePanel({
+export function Component({
   voiceToken,
 }: TtsInferencePanelProps) {
   const { enqueueInferenceJob, inferenceJobsByCategory } = useInferenceJobs();

@@ -15,7 +15,7 @@ interface PromptViewerProps {
   prompt: Prompt;
 }
 
-export default function PromptViewer({
+export function Component({
   isModerator,
   mediaFile,
   prompt,

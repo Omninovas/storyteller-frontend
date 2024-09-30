@@ -1,6 +1,6 @@
 import { Weight } from "@storyteller/components/src/api/weights/GetWeight";
 import React from "react";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Badge from "../Badge";
 import useWeightTypeInfo from "hooks/useWeightTypeInfo";
 
@@ -17,20 +17,20 @@ export default function SearchResultsDropdown({
   isLoading,
   searchTerm,
 }: SearchResultsDropdownProps) {
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const handleInnerClick = (event: any) => {
     event.stopPropagation();
   };
 
   const handleMouseDown = (event: any, url: string) => {
-    history.push(url);
+    navigate(url);
   };
 
   const handleUrlPush = (event: React.MouseEvent) => {
     event.stopPropagation();
     if (searchTerm) {
-      history.push(`/search/weights?query=${encodeURIComponent(searchTerm)}`);
+      navigate(`/search/weights?query=${encodeURIComponent(searchTerm)}`);
     }
   };
 

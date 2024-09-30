@@ -12,7 +12,7 @@ interface FeatureTitleProps {
   position?: "left" | "right";
 }
 
-export default function FeatureTitle({
+export function Component({
   title,
   description,
   icon,

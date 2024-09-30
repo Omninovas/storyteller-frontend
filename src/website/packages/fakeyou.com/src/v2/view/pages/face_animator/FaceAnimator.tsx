@@ -20,7 +20,7 @@ import {
   // EnqueueFaceAnimationRequest,
 } from "@storyteller/components/src/api/face_animation/EnqueueFaceAnimation";
 import FaceAnimatorSubViews from "./sub_views";
-import FaceAnimatorTitle from "./FaceAnimatorTitle";
+import { Component as FaceAnimatorTitle } from "./FaceAnimatorTitle";
 import InferenceJobsList from "components/layout/InferenceJobsList";
 import { Container, Panel, VideoBasic } from "components/common";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
@@ -30,7 +30,7 @@ import "./FaceAnimator.scss";
 import PremiumLock from "components/PremiumLock";
 import { AITools } from "components/marketing";
 
-export default function FaceAnimator() {
+export default function Component() {
   const { mediaToken } = useParams<{ mediaToken: string }>();
   const { media: presetAudio } = useMedia({ mediaToken });
   const { t } = useLocalize("Lipsync");

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { ApiConfig } from "@storyteller/components";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import {
   GetUserByUsername,
@@ -13,10 +13,10 @@ import { useSession } from "hooks";
 
 function ProfileBanFc() {
   const { sessionWrapper } = useSession();
-  const { username }: { username: string } = useParams();
+  const { username } = useParams<{ username: string }>();
   const userProfilePage = `/profile/${username}`;
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   // From endpoint
   const [userData, setUserData] = useState<User | undefined>(undefined);
@@ -63,7 +63,7 @@ function ProfileBanFc() {
       .then(res => res.json())
       .then(res => {
         if (res.success) {
-          history.push(userProfilePage);
+          navigate(userProfilePage);
         }
       })
       .catch(e => {});
@@ -76,9 +76,9 @@ function ProfileBanFc() {
     return <span />;
   }
 
-  if (!!userData && !sessionWrapper.canEditUserProfile(username)) {
+  if (!!userData && !sessionWrapper.canEditUserProfile(username!)) {
     // Loading and we don't have access.
-    history.push(userProfilePage);
+    navigate(userProfilePage);
   }
 
   const handleModCommentsChange = (ev: React.FormEvent<HTMLInputElement>) => {

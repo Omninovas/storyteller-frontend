@@ -22,7 +22,7 @@ const visibility = [
   { value: "hidden", label: "Hidden" },
 ];
 
-export default function VcModelEditPage() {
+export function Component() {
   // let { token } = useParams() as { token: string };
   return (
     <PageContainer>

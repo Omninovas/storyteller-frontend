@@ -41,7 +41,7 @@ import {
 } from "@storyteller/components/src/jobs/InferenceJob";
 import { AITools } from "components/marketing";
 import LoadingSpinner from "components/common/LoadingSpinner";
-import SessionLpInferenceResultsList from "./SessionLpInferenceResultsList";
+import { Component as SessionLpInferenceResultsList } from "./SessionLpInferenceResultsList";
 import {
   GetMedia,
   MediaLinks,
@@ -49,10 +49,10 @@ import {
 import { useLocation } from "react-router-dom";
 import { LivePortraitDetails } from "@storyteller/components/src/api/model_inference/GetModelInferenceJobStatus";
 import { useDocumentTitle } from "@storyteller/components/src/hooks/UseDocumentTitle";
-import SourceEntityInput from "./SourceEntityInput";
-import MotionEntityInput from "./MotionEntityInput";
+import { Component as SourceEntityInput } from "./SourceEntityInput";
+import { Component as MotionEntityInput } from "./MotionEntityInput";
 import OutputThumbnailImage from "./OutputThumbnailImage";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { JobState } from "@storyteller/components/src/jobs/JobStates";
 import PremiumLock from "components/PremiumLock";
 
@@ -90,7 +90,7 @@ const PRECOMPUTED_DRIVER_TOKENS: string[] = [
   "m_ar300kqxy3ez8znq9p40y2qejfhsc2", // Slight Smile
 ];
 
-export default function LivePortrait() {
+export function Component() {
   useDocumentTitle("Live Portrait AI. Free Video Animation");
   const { enqueueInferenceJob } = useInferenceJobs();
   const { loggedIn, loggedInOrModal, sessionFetched } = useSession();
@@ -135,7 +135,7 @@ export default function LivePortrait() {
     `s${sourceIndex}_m${motionIndex}`;
 
   const location = useLocation();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const { t, language } = useLocalize("LivePortrait");
 
@@ -840,13 +840,13 @@ export default function LivePortrait() {
               label="Login"
               variant="action"
               onClick={() => {
-                history.push("/login?redirect=/ai-live-portrait");
+                navigate("/login?redirect=/ai-live-portrait");
               }}
             />
             <Button
               label="Sign up now"
               onClick={() => {
-                history.push("/signup?redirect=/ai-live-portrait");
+                navigate("/signup?redirect=/ai-live-portrait");
               }}
             />
           </div>
@@ -973,7 +973,7 @@ export default function LivePortrait() {
                         icon={faLips}
                         label={t("button.useWithLipsync")}
                         onClick={() =>
-                          history.push(
+                          navigate(
                             `/ai-lip-sync?source=${resultTokens[combinationKey]}`
                           )
                         }
@@ -1000,7 +1000,7 @@ export default function LivePortrait() {
                           loggedIn
                             ? enqueueClick
                             : () =>
-                                history.push(
+                                navigate(
                                   "/signup?redirect=/ai-live-portrait"
                                 )
                         }

@@ -6,7 +6,7 @@ import { Weight } from "@storyteller/components/src/api/weights/GetWeight";
 import SearchResultsDropdown from "./SearchResultsDropdown";
 import SearchField from "./SearchField";
 import "./SearchBar.scss";
-import { useHistory, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import debounce from "lodash.debounce";
 import useGlobalSearchStore from "hooks/useGlobalSearchStore";
 
@@ -23,7 +23,7 @@ export default function SearchBar({
   onFocus,
   isFocused,
 }: SearchBarProps) {
-  let history = useHistory();
+  let navigate = useNavigate();
   let location = useLocation();
 
   const { searchTerm, setSearchTerm } = useGlobalSearchStore();
@@ -86,14 +86,14 @@ export default function SearchBar({
 
   useEffect(() => {
     if (isOnSearchPage) {
-      history.push(`/search/weights?query=${encodeURIComponent(searchTerm)}`);
+      navigate(`/search/weights?query=${encodeURIComponent(searchTerm)}`);
     } else {
       debouncedDoSearch(searchTerm);
     }
   }, [
     searchTerm,
-    history,
-    location.pathname,
+    location,
+    navigate,
     isOnSearchPage,
     debouncedDoSearch,
   ]);
@@ -106,10 +106,10 @@ export default function SearchBar({
 
   const handleSearchButtonClick = useCallback(() => {
     if (searchTerm !== "") {
-      history.push(`/search/weights?query=${encodeURIComponent(searchTerm)}`);
+      navigate(`/search/weights?query=${encodeURIComponent(searchTerm)}`);
       previousSearchTerm.current = searchTerm;
     }
-  }, [searchTerm, history]);
+  }, [searchTerm, location, navigate]);
 
   const handleKeyPress = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {

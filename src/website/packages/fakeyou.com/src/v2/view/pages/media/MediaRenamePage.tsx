@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useHistory, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { faCircleExclamation, faEdit } from "@fortawesome/pro-solid-svg-icons";
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 import PageHeader from "components/layout/PageHeader";
@@ -11,9 +11,9 @@ import {
 } from "@storyteller/components/src/api/media_files/GetMedia";
 import { RenameMedia } from "@storyteller/components/src/api/media_files/RenameMedia";
 
-export default function MediaRenamePage() {
+export function Component() {
   const { media_file_token } = useParams<{ media_file_token: string }>();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const { canEditMediaFile } = useSession();
   const [mediaFile, setMediaFile] = useState<MediaFile | undefined>(undefined);
@@ -23,25 +23,31 @@ export default function MediaRenamePage() {
   usePrefixedDocumentTitle("Rename Media");
 
   useEffect(() => {
-    GetMedia(media_file_token, {}).then(res => {
-      if (res.success && res.media_file) {
-        let currentTitle =
-          res.media_file.maybe_title ||
-          res.media_file.maybe_original_filename ||
-          "";
-        setMediaFile(res.media_file);
-        setMediaTitle(currentTitle);
-      }
-    });
-  }, [setMediaFile, media_file_token]);
+    if (!media_file_token) {
+      navigate("/", { replace: true });
+    } else {
+      GetMedia(media_file_token, {}).then(res => {
+        if (res.success && res.media_file) {
+          let currentTitle =
+            res.media_file.maybe_title ||
+            res.media_file.maybe_original_filename ||
+            "";
+          setMediaFile(res.media_file);
+          setMediaTitle(currentTitle);
+        }
+      });
+    }
+  }, [setMediaFile, media_file_token, navigate]);
 
   const performRename = async () => {
     const newTitle = mediaTitle.trim();
-
+    if (!media_file_token) {
+      return;
+    }
     RenameMedia(media_file_token, {
       name: newTitle,
     }).then((res: any) => {
-      history.replace(`/media/${media_file_token}`);
+      navigate(`/media/${media_file_token}`, {replace: true});
     });
   };
 

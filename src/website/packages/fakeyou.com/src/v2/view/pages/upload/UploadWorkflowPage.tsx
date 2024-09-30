@@ -19,7 +19,7 @@ import InferenceJobsList from "components/layout/InferenceJobsList";
 import useWorkflowUpload from "hooks/useWorkflowUpload";
 import { useSession } from "hooks";
 
-export default function UploadWorkflowPage() {
+export function Component() {
   usePrefixedDocumentTitle("Edit Voice");
   const { sessionWrapper } = useSession();
 

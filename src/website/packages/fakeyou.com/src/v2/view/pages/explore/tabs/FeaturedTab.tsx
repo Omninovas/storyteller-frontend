@@ -25,7 +25,7 @@ import {
   EntityFilterOptions,
 } from "components/entities/EntityTypes";
 
-export default function MediaTab() {
+export function Component() {
   const { pathname: source, search } = useLocation();
   const urlQueries = new URLSearchParams(search);
   const bookmarks = useBookmarks();

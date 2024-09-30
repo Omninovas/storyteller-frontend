@@ -6,7 +6,7 @@ import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 import { Button } from "components/common";
 import React, { useEffect, useRef, useState } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
-import FeatureTitle from "./FeatureTitle";
+import { Component as FeatureTitle } from "./FeatureTitle";
 import { FeatureVideo } from "./FeatureCard";
 import {
   faArrowRight,
@@ -19,14 +19,14 @@ import {
   faPersonRunning,
   faRetweet,
 } from "@fortawesome/pro-solid-svg-icons";
-import ScrollingSceneCarousel from "./ScrollingSceneCarousel";
+import { Component as ScrollingSceneCarousel } from "./ScrollingSceneCarousel";
 import EmailSignUp from "./EmailSignUp";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useModal, useSession } from "hooks";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons";
 import { isMobile as isMobileDevice } from "react-device-detect";
 
-export default function PostlaunchLanding() {
+export function Component() {
   const { sessionWrapper } = useSession();
   const [imageHeight, setImageHeight] = useState("100vh");
   const domain = GetWebsite();

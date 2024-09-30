@@ -12,7 +12,7 @@ import Container from "components/common/Container";
 import TempInput from "components/common/TempInput";
 import { Button, TempSelect } from "components/common";
 import useVoiceRequests from "./useVoiceRequests";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function VoiceDesignerVoiceEditPage() {
   const [language, languageSet] = useState("en");
@@ -21,7 +21,7 @@ function VoiceDesignerVoiceEditPage() {
 
   const [fetched, fetchedSet] = useState(false);
 
-  const history = useHistory();
+  const navigate = useNavigate();
   const { voice_token } = useParams();
 
   const { inputCtrl, languages, visibilityOptions, voices } = useVoiceRequests(
@@ -32,14 +32,14 @@ function VoiceDesignerVoiceEditPage() {
 
   const onClick = () =>
     voices
-      .update(voice_token, {
+      .update(voice_token!, {
         title,
         creator_set_visibility: visibility,
         ietf_language_tag: language,
       })
       .then((res: any) => {
         if (res && res.success) {
-          history.push("/voice-designer");
+          navigate("/voice-designer");
         }
       });
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { ApiConfig } from "@storyteller/components";
-import { useParams, Link, useHistory } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { WebUrl } from "../../../../../common/WebUrl";
 import { VisibleIconFc } from "../../../_icons/VisibleIcon";
 import { HiddenIconFc } from "../../../_icons/HiddenIcon";
@@ -52,19 +52,20 @@ interface W2lInferenceResultModeratorFields {
 }
 
 function W2lResultEditPage() {
-  let { token }: { token: string } = useParams();
+  let { token } = useParams<{ token: string }>();
   PosthogClient.recordPageview();
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [w2lInferenceResult, setW2lInferenceResult] = useState<
     W2lInferenceResult | undefined
   >(undefined);
   const [visibility, setVisibility] = useState<string>(DEFAULT_VISIBILITY);
 
+
   const getW2lResult = useCallback(token => {
     const api = new ApiConfig();
-    const endpointUrl = api.viewW2lInferenceResult(token);
+    const endpointUrl = api.viewW2lInferenceResult(token!);
 
     fetch(endpointUrl, {
       method: "GET",
@@ -96,7 +97,7 @@ function W2lResultEditPage() {
     setVisibility((ev.target as HTMLSelectElement).value);
   };
 
-  const resultLink = WebUrl.w2lResultPage(token);
+  const resultLink = WebUrl.w2lResultPage(token!);
 
   const handleFormSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
@@ -129,7 +130,7 @@ function W2lResultEditPage() {
           return; // Endpoint error?
         }
 
-        history.push(resultLink);
+        navigate(resultLink);
       })
       .catch(e => {});
 

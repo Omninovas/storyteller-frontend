@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { usePrefixedDocumentTitle } from "../../../../common/UsePrefixedDocumentTitle";
 import Container from "components/common/Container";
 import PageHeader from "components/layout/PageHeader";
@@ -14,7 +14,7 @@ import {
 import { useSession } from "hooks";
 
 function PasswordResetEmailPage() {
-  let history = useHistory();
+  let navigate = useNavigate();
   const { user } = useSession();
 
   usePrefixedDocumentTitle("Reset Password");
@@ -23,7 +23,7 @@ function PasswordResetEmailPage() {
   const [isSent, setIsSent] = useState(false);
 
   if (user) {
-    history.push("/");
+    navigate("/");
   }
 
   const handleChange = (ev: React.FormEvent<HTMLInputElement>) => {

@@ -12,7 +12,7 @@ import {
   faPersonWalkingArrowRight,
 } from "@fortawesome/pro-solid-svg-icons";
 
-export default function PageVideoMocapProgress({
+export function Component({
   t,
   pageState,
   dispatchPageState,

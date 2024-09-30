@@ -7,12 +7,12 @@ import {
   EditCoverImageResponse,
 } from "@storyteller/components/src/api/media_files/EditCoverImage";
 import "./EditCoverImage.scss";
-import { useHistory, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
-export default function EditCoverImagePage() {
+export function Component() {
   const { token: targetToken } = useParams<{ token: string }>();
   const { studioAccessCheck } = useSession();
-  const history = useHistory();
+  const navigate = useNavigate();
   const [coverToken, coverTokenSet] = useState("");
   const {
     media,
@@ -21,10 +21,10 @@ export default function EditCoverImagePage() {
 
   const onClick = () => {
     if (coverToken) {
-      EditCoverImage(targetToken, {
+      EditCoverImage(targetToken!, {
         cover_image_media_file_token: coverToken,
       }).then((res: EditCoverImageResponse) => {
-        history.push(`/media/${targetToken}`);
+        navigate(`/media/${targetToken}`);
       });
     }
   };

@@ -11,7 +11,7 @@ interface ListItemsProps {
   handleDeleteDataset?: () => void;
 }
 
-export default function ListItems({
+export default function Component({
   data,
   type,
   handleDeleteDataset,

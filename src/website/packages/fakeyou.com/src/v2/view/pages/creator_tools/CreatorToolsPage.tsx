@@ -17,7 +17,7 @@ import { AIToolsRow } from "components/marketing";
 import "./CreatorTools.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-export default function CreatorToolsPage() {
+export function Component() {
   const { t } = useLocalize("LandingPage");
 
   usePrefixedDocumentTitle("Creator Tools");

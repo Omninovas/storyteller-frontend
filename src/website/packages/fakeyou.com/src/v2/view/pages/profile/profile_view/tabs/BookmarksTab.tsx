@@ -14,7 +14,7 @@ import { GetBookmarksByUser } from "@storyteller/components/src/api/bookmarks/Ge
 import BookmarksCards from "components/common/Card/BookmarksCards";
 import prepFilter from "resources/prepFilter";
 
-export default function BookmarksTab({ username }: { username: string }) {
+export function Component({ username }: { username: string }) {
   const { pathname: source, search } = useLocation();
   const urlQueries = new URLSearchParams(search);
   const bookmarks = useBookmarks();

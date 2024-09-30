@@ -14,7 +14,7 @@ import {
 } from "@storyteller/components/src/api/tts/GenerateTtsAudio";
 import { Analytics } from "common/Analytics";
 import { BucketConfig } from "@storyteller/components/src/api/BucketConfig";
-import DemoTtsAudioPlayer from "./DemoAudioPlayer";
+import { Component as DemoTtsAudioPlayer } from "./DemoAudioPlayer";
 import { RandomTexts, PlaceholderTexts } from "./RandomTexts";
 import "./LandingDemo.scss";
 import { isMobile } from "react-device-detect";
@@ -25,7 +25,7 @@ interface TtsInferencePanelProps {
   autoFocusTextBox?: boolean;
 }
 
-export default function LandingDemo({
+export function Component({
   showHanashi = true,
   autoFocusTextBox = true,
 }: TtsInferencePanelProps) {

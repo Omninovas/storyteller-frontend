@@ -37,15 +37,15 @@ import { useVcStore } from "hooks";
 import ExploreVoices from "../ExploreVoices";
 import { AITools } from "components/marketing";
 import VoicePickerPreview from "../VoicePickerPreview";
-import VCRecordComponent from "./VCRecordComponent";
+import {Component as VCRecordComponent} from "./VCRecordComponent";
 import VCUploadComponent from "./VCUploadComponent";
-import VCPitchShiftComponent from "./VCPitchShiftComponent";
-import VCPitchEstimateMethodComponent from "./VCPitchEstimateMethodComponent";
+import {Component as VCPitchShiftComponent} from "./VCPitchShiftComponent";
+import {Component as VCPitchEstimateMethodComponent} from "./VCPitchEstimateMethodComponent";
 import { SessionVoiceConversionResultsList } from "v2/view/_common/SessionVoiceConversionResultsList";
 import { getLocalStorageItem, setLocalStorageItem } from "utils/localStorage";
 import { FeaturedVideos } from "components/marketing/AITools/FeaturedVideos";
 
-export default function NewVC() {
+export function Component() {
   const { enqueueInferenceJob } = useInferenceJobs();
   const { modalState, open, close } = useModal();
   const { loggedIn, loggedInOrModal } = useSession();

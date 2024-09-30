@@ -7,7 +7,7 @@ import { useFile } from "hooks";
 import VideoInput from "components/common/VideoInput";
 import { states, Action, State } from "../videoMocapReducer";
 
-export default function TabContentUpload({t, pageState, dispatchPageState}: {
+export function Component({t, pageState, dispatchPageState}: {
   t: Function;
   pageState: State;
   dispatchPageState: (action: Action) => void;

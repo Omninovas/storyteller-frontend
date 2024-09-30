@@ -37,8 +37,9 @@ function Tab({
     <li className="nav-item">
       <NavLink
         to={to}
-        className={"nav-link fs-6 padding" + (disabled ? " disabled" : "")}
-        activeClassName="active"
+        className={({ isActive }) => `nav-link fs-6 padding ${isActive ? "active" : ""}`}
+        // className={"nav-link fs-6 padding" + (disabled ? " disabled" : "")}
+        // activeClassName="active"
         onClick={onClick}
       >
         {icon && <FontAwesomeIcon icon={icon} className="me-2" />}

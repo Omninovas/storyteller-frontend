@@ -8,18 +8,19 @@ import {
   faLayerGroup,
   faPhotoFilmMusic,
 } from "@fortawesome/pro-solid-svg-icons";
-import FeaturedTab from "./tabs/FeaturedTab";
-import WeightsTab from "./tabs/WeightsTab";
-import MediaTab from "./tabs/MediaTab";
-import { Redirect, useLocation } from "react-router-dom";
+import {Component as FeaturedTab} from "./tabs/FeaturedTab";
+import { Component as WeightsTab } from "./tabs/WeightsTab";
+import { Component as MediaTab } from "./tabs/MediaTab";
+import { redirect, useLocation } from "react-router-dom";
 
 interface ExplorePageProps {}
 
-export default function ExplorePage(props: ExplorePageProps) {
+export function Component(props: ExplorePageProps) {
   const { pathname } = useLocation();
 
   if (pathname === `/explore` || pathname === `/explore/`) {
-    return <Redirect to={`/explore/featured`} />;
+    redirect(`/explore/featured`);
+    // return <Redirect to={`/explore/featured`} />;
   }
 
   const tabs = [

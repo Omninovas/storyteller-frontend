@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ApiConfig } from "@storyteller/components";
-import { Link, useHistory, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { formatDistance } from "date-fns";
 import { useSession } from "hooks";
 
@@ -27,7 +27,7 @@ function ModerationViewIpBanFc() {
   const { sessionWrapper } = useSession();
   const { ipAddress } = useParams() as { ipAddress: string };
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [ipBan, setIpBan] = useState<IpBan | undefined>(undefined);
 
@@ -78,7 +78,7 @@ function ModerationViewIpBanFc() {
       .then(res => res.json())
       .then(res => {
         if (res.success) {
-          history.push("/moderation/ip_bans");
+          navigate("/moderation/ip_bans");
         }
       })
       .catch(e => {});
