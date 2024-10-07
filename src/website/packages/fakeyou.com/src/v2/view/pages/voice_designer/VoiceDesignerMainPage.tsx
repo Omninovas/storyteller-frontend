@@ -22,7 +22,6 @@ import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { FrontendInferenceJobType } from "@storyteller/components/src/jobs/InferenceJob";
 import "./VoiceDesigner.scss";
-import MentionsSection from "components/common/MentionsSection";
 import StorytellerStudioCTA from "components/common/StorytellerStudioCTA";
 
 export default function VoiceDesignerMainPage() {
@@ -294,7 +293,6 @@ export default function VoiceDesignerMainPage() {
       </Container>
 
       <Container type="panel" className="py-5 mt-5 d-flex flex-column gap-5">
-        <MentionsSection />
         <StorytellerStudioCTA />
       </Container>
     </>

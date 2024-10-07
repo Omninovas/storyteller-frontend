@@ -10,7 +10,6 @@ import {
   GetWebsite,
 } from "@storyteller/components/src/env/GetWebsite";
 import PostlaunchLanding from "./storyteller/PostlaunchLanding/PostlaunchLanding";
-import MentionsSection from "components/common/MentionsSection";
 import { useSession } from "hooks";
 
 export default function LandingPage() {
