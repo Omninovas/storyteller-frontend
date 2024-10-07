@@ -3,13 +3,13 @@ import { Switch, Route } from "react-router-dom";
 import ProfileSidePanel from "components/layout/ProfileSidePanel/ProfileSidePanel";
 import TopNav from "components/layout/TopNav/TopNav";
 import ScrollToTop from "./_common/ScrollToTop";
+import LandingPage from "./pages/landing/LandingPage";
 import { Spinner } from "components/common";
 
 const routes = [
   {
     path: "/",
-    component: lazy(() => import("./pages/landing/LandingPage")),
-    exact: true,
+    component: LandingPage,
   },
   {
     path: "/about",

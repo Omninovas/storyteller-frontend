@@ -42,11 +42,11 @@ export default function LandingPage() {
               <FakeYouLandingHeader {...{ experimental: true }} />
             )}
           </Container>
-          {!isLoggedIn && (
+          {/* {!isLoggedIn && (
             <Container type="panel">
               <MentionsSection />
             </Container>
-          )}
+          )} */}
         </>
       )}
     </>
