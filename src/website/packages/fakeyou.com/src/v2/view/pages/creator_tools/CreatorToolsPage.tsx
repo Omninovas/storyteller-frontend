@@ -20,8 +20,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export default function CreatorToolsPage() {
   const { t } = useLocalize("LandingPage");
+  const domain = GetWebsite();
 
-  usePrefixedDocumentTitle("Creator Tools");
+  usePrefixedDocumentTitle(
+    domain.website === Website.FakeYou ? "Creator Tools" : "AI Video Tools"
+  );
 
   type Item = {
     to?: string;
@@ -39,8 +42,6 @@ export default function CreatorToolsPage() {
     };
     videoPosition?: "top" | "center";
   };
-
-  const domain = GetWebsite();
 
   const videoProducts: Item[] = [
     // {
