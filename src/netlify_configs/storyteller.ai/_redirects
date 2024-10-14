@@ -24,6 +24,7 @@
 /about*                /website/index.html   200
 /acting-face*          /website/index.html   200
 /ai-live-portrait*     /website/index.html   200
+/beta*                 /website/index.html   200
 /beta-key*             /website/index.html   200
 /beta-keys*            /website/index.html   200
 /category*             /website/index.html   200
@@ -65,6 +66,7 @@
 /video-style*          /website/index.html   200
 /voice-conversion*     /website/index.html   200
 /waitlist-next-steps*  /website/index.html   200
+/webcam-acting*        /website/index.html   200
 /weight*               /website/index.html   200
 /welcome               /website/index.html   200
 /welcome-to-studio*    /website/index.html   200
