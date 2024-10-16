@@ -74,6 +74,7 @@
   background-color: rgba($secondary, 0.8);
   border-radius: 12px;
   padding: 3rem;
+  padding-bottom: 2rem;
   margin-top: 4rem;
   margin-bottom: 4rem;
   max-width: 1100px !important;
@@ -106,6 +107,7 @@
 @media (max-width: 768px) {
   .faq-section {
     padding: 20px;
+    padding-top: 2.5rem;
     border-radius: 0px;
 
     .faq-item {
