@@ -201,6 +201,8 @@ export default function AppStateProvider({
 
           i18n2.changeLanguage(preferredLanguage.languageCode);
         }
+      } else {
+        stateAndWrappersSet(prevState => ({ ...prevState, isLoading: false }));
       }
     });
   };
