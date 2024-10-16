@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import "./VoiceDesignerV2.scss";
 import { Button, Container, Panel } from "components/common";
 import {
@@ -7,6 +7,7 @@ import {
 } from "@fortawesome/pro-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
+import { AppStateContext } from "components/providers/AppStateProvider";
 
 const endDate = new Date("2024-10-18T12:00:00-04:00");
 
@@ -36,6 +37,7 @@ function calculateTimeLeft(): TimeLeft {
 export default function VoiceDesignerV2(): JSX.Element {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(calculateTimeLeft());
   const [localEndTime, setLocalEndTime] = useState<string>("");
+  const { sessionWrapper } = useContext(AppStateContext);
 
   usePrefixedDocumentTitle("F5-TTS Zero-Shot Voice Cloning");
 
@@ -121,13 +123,15 @@ export default function VoiceDesignerV2(): JSX.Element {
               <small>Countdown ends local time: {localEndTime}</small>
             </div>
 
-            <Button
-              label="Sign up before launch"
-              className="mt-4"
-              icon={faArrowRight}
-              iconFlip={true}
-              to="/signup"
-            />
+            {!sessionWrapper.isLoggedIn() && (
+              <Button
+                label="Sign up before launch"
+                className="mt-4"
+                icon={faArrowRight}
+                iconFlip={true}
+                to="/signup"
+              />
+            )}
           </div>
         </Panel>
       </Container>
