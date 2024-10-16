@@ -26,7 +26,6 @@ interface CurrentAppState {
   appState: GetAppStateResponse;
   sessionWrapper: SessionWrapper;
   sessionSubscriptions: SessionSubscriptionsWrapper;
-  isLoading: boolean;
 }
 
 interface AppStateUtilities extends CurrentAppState {
@@ -81,7 +80,6 @@ const emptyState: CurrentAppState = {
   appState: emptyAppState,
   sessionWrapper: SessionWrapper.emptySession(),
   sessionSubscriptions: SessionSubscriptionsWrapper.emptySubscriptions(),
-  isLoading: true,
 };
 
 export const AppStateContext = createContext<AppStateUtilities>({
@@ -101,7 +99,6 @@ export default function AppStateProvider({
     if (debug) {
       console.log("💾 App State Loop", stateAndWrappers);
     }
-    stateAndWrappersSet(prevState => ({ ...prevState, isLoading: true }));
     GetAppState("", {}).then((res: GetAppStateResponse) => {
       if (res.success) {
         if (debug) {
@@ -155,7 +152,6 @@ export default function AppStateProvider({
             appState: res,
             sessionWrapper: newSessionWrapper,
             sessionSubscriptions: newSubsciptions,
-            isLoading: false,
           });
 
           keepAliveSet(false);
@@ -175,10 +171,6 @@ export default function AppStateProvider({
               user_id: res.maybe_user_info.username,
             });
           } else {
-            stateAndWrappersSet(prevState => ({
-              ...prevState,
-              isLoading: false,
-            }));
             if (debug) {
               console.log("🥀 Logged out", res);
             }
@@ -201,8 +193,6 @@ export default function AppStateProvider({
 
           i18n2.changeLanguage(preferredLanguage.languageCode);
         }
-      } else {
-        stateAndWrappersSet(prevState => ({ ...prevState, isLoading: false }));
       }
     });
   };
