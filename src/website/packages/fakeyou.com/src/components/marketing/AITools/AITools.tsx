@@ -101,6 +101,13 @@ export default function AITools() {
       imgAlt: "Voice Conversion",
     },
     {
+      to: "/f5-tts",
+      title: "F5-TTS Voice Cloning",
+      text: "Coming soon...",
+      imgSrc: "/images/landing/select-vd.webp",
+      imgAlt: "Voice Cloning",
+    },
+    {
       to: "/voice-designer",
       title: t("productVdTitle"),
       text: t("productVdText"),
