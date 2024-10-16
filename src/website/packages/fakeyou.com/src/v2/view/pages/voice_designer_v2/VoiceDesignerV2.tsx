@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext } from "react";
 import "./VoiceDesignerV2.scss";
-import { Button, Container, Panel } from "components/common";
+import { Button, Container, LoadingSpinner, Panel } from "components/common";
 import {
   faArrowRight,
   faMicrophoneAlt,
@@ -37,7 +37,7 @@ function calculateTimeLeft(): TimeLeft {
 export default function VoiceDesignerV2(): JSX.Element {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(calculateTimeLeft());
   const [localEndTime, setLocalEndTime] = useState<string>("");
-  const { sessionWrapper } = useContext(AppStateContext);
+  const { sessionWrapper, isLoading } = useContext(AppStateContext);
 
   usePrefixedDocumentTitle("F5-TTS Zero-Shot Voice Cloning");
 
@@ -123,14 +123,24 @@ export default function VoiceDesignerV2(): JSX.Element {
               <small>Countdown ends local time: {localEndTime}</small>
             </div>
 
-            {!sessionWrapper.isLoggedIn() && (
-              <Button
-                label="Sign up before launch"
-                className="mt-4"
-                icon={faArrowRight}
-                iconFlip={true}
-                to="/signup"
+            {isLoading ? (
+              <LoadingSpinner
+                padding={false}
+                className="mt-4 opacity-50"
+                size={46.5}
               />
+            ) : (
+              <>
+                {!sessionWrapper.isLoggedIn() && (
+                  <Button
+                    label="Sign up before launch"
+                    className="mt-4"
+                    icon={faArrowRight}
+                    iconFlip={true}
+                    to="/signup"
+                  />
+                )}
+              </>
             )}
           </div>
         </Panel>
