@@ -78,9 +78,9 @@ export default function VCRecordComponent(props: Props) {
     } else {
       // @ts-ignore
       window.dataLayer.push({
-        "event": "upload_failure",
-        "page": "/voice-conversion",
-        "user_id": "$user_id"
+        event: "upload_failure",
+        page: "/voice-conversion",
+        user_id: "$user_id",
       });
     }
 
