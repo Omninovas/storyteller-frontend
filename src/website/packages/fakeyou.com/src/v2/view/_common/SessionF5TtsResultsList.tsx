@@ -72,7 +72,8 @@ function SessionF5TtsResultsList() {
 
   inferenceJobsByCategory
     .get(FrontendInferenceJobType.F5Tts)
-    .forEach((job: InferenceJob) => {
+    .forEach((job: InferenceJob, index: number, array: InferenceJob[]) => {
+      const reverseIndex = array.length - index;
       if (!job.maybeResultToken) {
         let cssStyle = "alert alert-secondary mb-0";
         let stateDescription = "Pending...";
@@ -165,7 +166,7 @@ function SessionF5TtsResultsList() {
                 <div>
                   <div className="d-flex align-items-center gap-1 mb-2">
                     <h6 className="mb-0 fw-semibold flex-grow-1">
-                      {job.maybeModelTitle}
+                      Audio #{reverseIndex}
                     </h6>
                     <Button
                       iconFlip={true}
@@ -176,6 +177,7 @@ function SessionF5TtsResultsList() {
                       to={audioPermalink}
                     />
                   </div>
+                  <p className="mb-0 fs-7 pt-1">{job.maybeRawInferenceText}</p>
                 </div>
 
                 <div className="d-flex gap-3 align-items-center">

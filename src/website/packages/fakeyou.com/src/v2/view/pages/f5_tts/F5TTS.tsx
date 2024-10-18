@@ -1,8 +1,8 @@
 import {
+  faArrowDownToLine,
   faFlask,
   faMicrophoneAlt,
   faTextSize,
-  faUpload,
   faWaveformLines,
 } from "@fortawesome/pro-solid-svg-icons";
 import {
@@ -31,6 +31,7 @@ import { AITools } from "components/marketing";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router-dom";
 import { AppStateContext } from "components/providers/AppStateProvider";
+import { usePrefixedDocumentTitle } from "common/UsePrefixedDocumentTitle";
 
 export default function F5TTS() {
   const { sessionWrapper } = useContext(AppStateContext);
@@ -50,6 +51,8 @@ export default function F5TTS() {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [isRecordingAudio, setIsRecordingAudio] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
+
+  usePrefixedDocumentTitle("F5-TTS Zero-Shot Voice Cloning");
 
   const textChange = ({ target }: { target: any }) => {
     setText(target.value);
@@ -218,7 +221,10 @@ export default function F5TTS() {
               </p>
             </div>
             <div className="col-md-4 how-to-use-item">
-              <FontAwesomeIcon icon={faUpload} className="how-to-use-icon" />
+              <FontAwesomeIcon
+                icon={faArrowDownToLine}
+                className="how-to-use-icon"
+              />
               <h3>Step 3: Generate and Save</h3>
               <p>
                 With your audio and text prepared, click 'Generate Speech' to
