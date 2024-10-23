@@ -72,8 +72,8 @@ export default function SeedVC() {
 
     const request: GenerateSeedVcAudioRequest = {
       uuid_idempotency_token: uuidv4(),
-      source_media_file_token: mediaUploadTokenSource,
       reference_media_file_token: mediaUploadTokenReference,
+      source_media_file_token: mediaUploadTokenSource,
       creator_set_visibility: "public",
     };
 
@@ -269,7 +269,7 @@ const howToUseSteps = [
     icon: faMicrophoneAlt,
     title: "Step 2: Add Source Audio",
     description:
-      "Next, add your source audio. You can either record your own voice directly or upload an audio file. This is the voice that will be transformed into the target voice from step 1.",
+      "Next, add your source audio. You can either record your own voice directly or upload an audio file. This is the voice that will be transformed into the target voice from step 1. For both fields, don't forget to click 'Upload Audio' after you've added your audio!",
   },
   {
     icon: faArrowDownToLine,
