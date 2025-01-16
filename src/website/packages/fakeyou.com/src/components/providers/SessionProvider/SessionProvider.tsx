@@ -147,19 +147,38 @@ export default function SessionProvider({ children }: SessionProviderProps) {
     const shouldShowAds = () => {
       const isLoggedIn = !!user;
       const hasPaidFeatures = sessionSubscriptions?.hasPaidFeatures();
-      return !isLoggedIn || !hasPaidFeatures;
+      const shouldShow = !isLoggedIn || !hasPaidFeatures;
+
+      // console.log("Ad Debug:", {
+      //   isLoggedIn,
+      //   hasPaidFeatures,
+      //   shouldShowAds: shouldShow,
+      //   user,
+      //   sessionSubscriptions,
+      // });
+
+      return shouldShow;
     };
 
+    let timeoutId: NodeJS.Timeout;
+
     // Only run if session is fully loaded
-    if (sessionResponse && appState.success) {
-      if (shouldShowAds()) {
-        // @ts-ignore - window.loadAdsense is defined in HTML
-        window.loadAdsense?.();
-      } else {
-        // @ts-ignore - window.removeAdsense will be defined in HTML
-        window.removeAdsense?.();
-      }
+    if (sessionResponse && appState.success && !shouldShowAds()) {
+      // @ts-ignore
+      window.removeAdsense?.();
+
+      // Remove the padding that was added for ads
+      timeoutId = setTimeout(() => {
+        document.body.style.paddingBottom = "0";
+        document.body.style.paddingTop = "0";
+      }, 150);
     }
+
+    return () => {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
+    };
   }, [sessionResponse, sessionSubscriptions, user, appState.success]);
 
   return (
