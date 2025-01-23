@@ -1,7 +1,8 @@
 import React from "react";
 import Button from "../Button";
 import { faBan } from "@fortawesome/pro-solid-svg-icons";
-import { useSession } from "hooks";
+import { usePageLocation, useSession } from "hooks";
+import { isMobile } from "react-device-detect";
 
 interface RemoveAdsButtonProps {
   small?: boolean;
@@ -9,6 +10,8 @@ interface RemoveAdsButtonProps {
 
 export default function RemoveAdsButton({ small }: RemoveAdsButtonProps) {
   const { loggedIn, sessionSubscriptions } = useSession();
+  const { isOnLandingPage } = usePageLocation();
+  const text = isMobile && !isOnLandingPage ? "Ads" : "Remove Ads";
 
   if (loggedIn && sessionSubscriptions?.hasPaidFeatures()) {
     return null;
@@ -19,7 +22,7 @@ export default function RemoveAdsButton({ small }: RemoveAdsButtonProps) {
       iconClassName="text-red"
       variant="secondary"
       icon={faBan}
-      label="Remove Ads"
+      label={text}
       to="/pricing"
       className="border"
       small={small}
