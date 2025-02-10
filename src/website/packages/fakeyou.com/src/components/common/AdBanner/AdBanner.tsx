@@ -24,8 +24,20 @@ export function AdBanner({
   const [adFailed, setAdFailed] = useState(false);
 
   const { loggedIn, sessionSubscriptions } = useSession();
+  const hasPremium = loggedIn && sessionSubscriptions?.hasPaidFeatures();
 
   useEffect(() => {
+    if (hasPremium) {
+      // Disable auto ads for premium users
+      (window as any).adsbygoogle = [];
+      document.querySelectorAll("ins.adsbygoogle").forEach(ad => {
+        ad.remove();
+      });
+      // Remove padding added by auto ads
+      document.body.style.paddingBottom = "0";
+      return;
+    }
+
     // Check if adsbygoogle is blocked or not loaded
     if (typeof window === "undefined" || !(window as any).adsbygoogle) {
       setAdFailed(true);
@@ -51,9 +63,9 @@ export function AdBanner({
     }
 
     return () => clearTimeout(timeoutId);
-  }, []);
+  }, [hasPremium]);
 
-  if (loggedIn && sessionSubscriptions?.hasPaidFeatures()) {
+  if (hasPremium) {
     return null;
   }
 
