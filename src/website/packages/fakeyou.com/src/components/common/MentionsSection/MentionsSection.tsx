@@ -5,14 +5,14 @@ import "swiper/css";
 import "swiper/css/autoplay";
 import "swiper/css/pagination";
 import "./MentionsSection.scss";
-import { AdHorizontal } from "../AdBanner";
+// import { AdHorizontal } from "../AdBanner";
 
 interface MentionsSectionProps {}
 
 const MentionsSection: React.FC<MentionsSectionProps> = () => {
   return (
     <>
-      <AdHorizontal format="horizontal" />
+      {/* <AdHorizontal format="horizontal" /> */}
 
       <div className="mentions-section text-center px-4 px-lg-0">
         <h1 className="fw-bold pb-5 mb-3 fs-4">

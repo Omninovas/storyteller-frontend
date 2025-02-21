@@ -4,7 +4,7 @@ import { useLocalize } from "hooks";
 import React from "react";
 import LandingDemo from "./LandingDemo/FakeYouLandingDemo";
 import { Button, Panel } from "components/common";
-import RemoveAdsButton from "components/common/RemoveAdsButton";
+// import RemoveAdsButton from "components/common/RemoveAdsButton";
 
 export default function FakeYouLandingHeader() {
   const { t } = useLocalize("LandingPage");
@@ -35,7 +35,7 @@ export default function FakeYouLandingHeader() {
                   icon={faArrowRight}
                   iconFlip={true}
                 />
-                <RemoveAdsButton />
+                {/* <RemoveAdsButton /> */}
               </div>
             </Panel>
           </div>

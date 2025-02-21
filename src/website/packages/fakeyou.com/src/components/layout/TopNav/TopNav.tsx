@@ -38,7 +38,7 @@ import {
   GetWebsite,
   Website,
 } from "@storyteller/components/src/env/GetWebsite";
-import RemoveAdsButton from "components/common/RemoveAdsButton";
+// import RemoveAdsButton from "components/common/RemoveAdsButton";
 import { useFeatureFlags } from "hooks/useFeatureFlags";
 
 export default function TopNav() {
@@ -442,9 +442,9 @@ export default function TopNav() {
               )}
 
             <div className="d-flex align-items-center gap-2">
-              {domain.website === Website.FakeYou && (
+              {/* {domain.website === Website.FakeYou && (
                 <RemoveAdsButton small={true} />
-              )}
+              )} */}
 
               <div className="d-none d-lg-flex gap-2">
                 {(domain.website === Website.FakeYou ||

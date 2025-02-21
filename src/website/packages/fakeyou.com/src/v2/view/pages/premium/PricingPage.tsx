@@ -282,7 +282,8 @@ export default function PricingPage() {
                     );
                   })}
 
-                  <li className="fw-semibold">{FYP.plus.ads.title}</li>
+                  {/* Plus tier ads section */}
+                  {/* <li className="fw-semibold">{FYP.plus.ads.title}</li>
                   {FYP.plus.ads.features.map((e: any) => {
                     return (
                       <li key={e}>
@@ -293,7 +294,7 @@ export default function PricingPage() {
                         {e}
                       </li>
                     );
-                  })}
+                  })} */}
 
                   {isVideoToolsEnabled() && (
                     <>
@@ -505,7 +506,8 @@ export default function PricingPage() {
                     </>
                   )}
 
-                  <li className="fw-semibold">{FYP.pro.ads.title}</li>
+                  {/* Pro tier ads section */}
+                  {/* <li className="fw-semibold">{FYP.pro.ads.title}</li>
                   {FYP.pro.ads.features.map((e: any) => {
                     return (
                       <li key={e}>
@@ -516,7 +518,7 @@ export default function PricingPage() {
                         {e}
                       </li>
                     );
-                  })}
+                  })} */}
                 </ul>
                 <hr className="my-4" />
                 <h6 className="text-center fw-normal opacity-50">
@@ -661,20 +663,8 @@ export default function PricingPage() {
                     </>
                   )}
 
-                  <li className="fw-semibold">{FYP.elite.commercial.title}</li>
-                  {FYP.elite.commercial.features.map((e: any) => {
-                    return (
-                      <li key={e}>
-                        <FontAwesomeIcon
-                          icon={faCheck}
-                          className="text-red me-3"
-                        />
-                        {e}
-                      </li>
-                    );
-                  })}
-
-                  <li className="fw-semibold">{FYP.elite.ads.title}</li>
+                  {/* Elite tier ads section */}
+                  {/* <li className="fw-semibold">{FYP.elite.ads.title}</li>
                   {FYP.elite.ads.features.map((e: any) => {
                     return (
                       <li key={e}>
@@ -685,7 +675,7 @@ export default function PricingPage() {
                         {e}
                       </li>
                     );
-                  })}
+                  })} */}
                 </ul>
                 <hr className="my-4" />
                 <h6 className="text-center fw-normal opacity-50">
