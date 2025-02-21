@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo } from "react";
+import React, { createContext, useContext, useMemo } from "react";
 import ModalLayer from "components/providers/ModalProvider/ModalLayer";
 import { ModalConfig, useModalState } from "hooks";
 import AccountModal from "components/layout/AccountModal";
@@ -12,14 +12,14 @@ import {
   AppStateContext,
   emptyAppState,
 } from "components/providers/AppStateProvider";
-import { isDevelopment } from "utils/environment";
+// import { isDevelopment } from "utils/environment";
 
-declare global {
-  interface Window {
-    removeAdsense?: () => void;
-    adsbygoogle?: any[];
-  }
-}
+// declare global {
+//   interface Window {
+//     removeAdsense?: () => void;
+//     adsbygoogle?: any[];
+//   }
+// }
 
 export interface AccountModalMessages {
   loginMessage?: string;
@@ -151,43 +151,43 @@ export default function SessionProvider({ children }: SessionProviderProps) {
   const modal = { close, open };
 
   // Adsense logic for paid users
-  useEffect(() => {
-    const shouldShowAds = () => {
-      if (isDevelopment()) return false;
-      const isLoggedIn = !!user;
-      const hasPaidFeatures =
-        sessionSubscriptions?.hasPaidFeatures?.() ?? false;
-      return !isLoggedIn || !hasPaidFeatures;
-    };
+  // useEffect(() => {
+  //   const shouldShowAds = () => {
+  //     if (isDevelopment()) return false;
+  //     const isLoggedIn = !!user;
+  //     const hasPaidFeatures =
+  //       sessionSubscriptions?.hasPaidFeatures?.() ?? false;
+  //     return !isLoggedIn || !hasPaidFeatures;
+  //   };
 
-    let timeoutId: NodeJS.Timeout;
+  //   let timeoutId: NodeJS.Timeout;
 
-    try {
-      // Only run if session is fully loaded
-      if (sessionResponse && appState.success && !shouldShowAds()) {
-        // Safely remove adsense script and ads
-        if (typeof window !== "undefined" && window?.removeAdsense) {
-          window.removeAdsense();
-        }
+  //   try {
+  //     // Only run if session is fully loaded
+  //     if (sessionResponse && appState.success && !shouldShowAds()) {
+  //       // Safely remove adsense script and ads
+  //       if (typeof window !== "undefined" && window?.removeAdsense) {
+  //         window.removeAdsense();
+  //       }
 
-        // Remove the padding that was added for ads
-        timeoutId = setTimeout(() => {
-          if (document?.body) {
-            document.body.style.paddingBottom = "0";
-            document.body.style.paddingTop = "0";
-          }
-        }, 150);
-      }
-    } catch (error) {
-      console.error("Error in ads effect:", error);
-    }
+  //       // Remove the padding that was added for ads
+  //       timeoutId = setTimeout(() => {
+  //         if (document?.body) {
+  //           document.body.style.paddingBottom = "0";
+  //           document.body.style.paddingTop = "0";
+  //         }
+  //       }, 150);
+  //     }
+  //   } catch (error) {
+  //     console.error("Error in ads effect:", error);
+  //   }
 
-    return () => {
-      if (timeoutId) {
-        clearTimeout(timeoutId);
-      }
-    };
-  }, [sessionResponse, sessionSubscriptions, user, appState.success]);
+  //   return () => {
+  //     if (timeoutId) {
+  //       clearTimeout(timeoutId);
+  //     }
+  //   };
+  // }, [sessionResponse, sessionSubscriptions, user, appState.success]);
 
   return (
     <SessionContext.Provider

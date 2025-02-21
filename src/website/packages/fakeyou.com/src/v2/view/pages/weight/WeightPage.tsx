@@ -52,7 +52,7 @@ import {
   LanguageTag,
 } from "@storyteller/components/src/api/Languages";
 import "./WeightTags.scss";
-import { AdHorizontal } from "components/common/AdBanner";
+// import { AdHorizontal } from "components/common/AdBanner";
 
 export default function WeightPage() {
   const { canEditTtsModel, canBanUsers, user } = useSession();
@@ -574,7 +574,7 @@ export default function WeightPage() {
           </div>
           <div className="col-12 col-xl-4">
             <div className="panel panel-clear d-flex flex-column gap-3">
-              <AdHorizontal format="square" tall={true} />
+              {/* <AdHorizontal format="square" tall={true} /> */}
 
               {callToAction() && (
                 <div className="d-flex gap-2 flex-wrap">{callToAction()}</div>
