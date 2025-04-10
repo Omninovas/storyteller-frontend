@@ -148,6 +148,9 @@ export default function MediaPage({
       pageTitle = mediaFile?.maybe_title || "Video File";
       break;
     case MediaFileType.Image:
+    case MediaFileType.Png:
+    case MediaFileType.Jpg:
+    case MediaFileType.Gif:
       pageTitle = mediaFile?.maybe_title || "Image File";
       break;
     default:
@@ -185,6 +188,9 @@ export default function MediaPage({
         );
 
       case MediaFileType.Image:
+      case MediaFileType.Png:
+      case MediaFileType.Jpg:
+      case MediaFileType.Gif:
         let sdMediaImage = [
           { url: "/images/avatars/default-pfp.png", token: "default" },
         ];

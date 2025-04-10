@@ -100,6 +100,9 @@ export default function MediaPageSwitch() {
       pageTitle = mediaFile?.maybe_title || "Video File";
       break;
     case MediaFileType.Image:
+    case MediaFileType.Png:
+    case MediaFileType.Jpg:
+    case MediaFileType.Gif:
       pageTitle = mediaFile?.maybe_title || "Image File";
       break;
     default:
