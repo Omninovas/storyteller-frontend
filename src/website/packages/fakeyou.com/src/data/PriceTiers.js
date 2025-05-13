@@ -51,10 +51,12 @@ const FAKEYOU_PRICES = {
   plus: {
     internal_plan_key: {
       development: "development_fakeyou_plus",
-      production: "fakeyou_plus",
+      //production: "fakeyou_plus", // Old price ($7)
+      production: "fakeyou_plus_plan", // New price ($12)
     },
     tier: "Plus",
-    price: 7,
+    //price: 7, // Old price
+    price: 12, // New price
     priority: {
       title: "Processing Priority",
       features: ["Normal"],
@@ -111,10 +113,12 @@ const FAKEYOU_PRICES = {
   pro: {
     internal_plan_key: {
       development: "development_fakeyou_pro",
-      production: "fakeyou_pro",
+      //production: "fakeyou_pro", // Old price ($15)
+      production: "fakeyou_pro_plan", // New price ($25)
     },
     tier: "Pro",
-    price: 15,
+    //price: 15, // Old price
+    price: 25, // New price
     priority: {
       title: "Processing Priority",
       features: ["Faster"],
@@ -199,10 +203,12 @@ const FAKEYOU_PRICES = {
   elite: {
     internal_plan_key: {
       development: "development_fakeyou_elite",
-      production: "fakeyou_elite",
+      //production: "fakeyou_elite", // Old price ($25)
+      production: "fakeyou_elite_plan", // New price ($40)
     },
     tier: "Elite",
-    price: 25,
+    //price: 25, // Old price
+    price: 40, // New price
     priority: {
       title: "Processing Priority",
       features: ["Fastest"],
