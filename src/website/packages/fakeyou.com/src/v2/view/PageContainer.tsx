@@ -1,12 +1,11 @@
 import React, { lazy, Suspense } from "react";
-import { Switch, Route, Link } from "react-router-dom";
+import { Switch, Route } from "react-router-dom";
 import ProfileSidePanel from "components/layout/ProfileSidePanel/ProfileSidePanel";
 import TopNav from "components/layout/TopNav/TopNav";
 import ScrollToTop from "./_common/ScrollToTop";
-import { Container, Panel, Spinner } from "components/common";
+import { Spinner } from "components/common";
 import LandingPage from "./pages/landing/LandingPage";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faInfoCircle } from "@fortawesome/pro-solid-svg-icons";
+import ArtCraftPromoBanner from "./ArtCraftPromoBanner";
 // import { AdHorizontal } from "components/common/AdBanner";
 
 const routes = [
@@ -606,23 +605,8 @@ export default function PageContainer() {
       <ScrollToTop />
       <div id="wrapper" className="no-padding">
         <TopNav />
+        <ArtCraftPromoBanner />
         {/* {shouldShowAd && <AdHorizontal container={true} />} */}
-        <Container type="panel">
-          <Panel clear={true}>
-            {/* Alert to upgrade */}
-            <div className="alert alert-info d-flex align-items-center justify-content-center gap-2 mt-4">
-              <FontAwesomeIcon icon={faInfoCircle} className="fs-6" />
-              <span>
-                FakeYou service is under heavy load. Premium users will get
-                priority queue. Free users can{" "}
-                <Link to="/pricing" className="fw-bold">
-                  Upgrade now
-                </Link>{" "}
-                to get in the queue faster.
-              </span>
-            </div>
-          </Panel>
-        </Container>
         <ProfileSidePanel />
         <Switch>{routes}</Switch>
       </div>
