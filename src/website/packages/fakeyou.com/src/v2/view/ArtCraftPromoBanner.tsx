@@ -39,7 +39,7 @@ export default function ArtCraftPromoBanner() {
                     </p>
 
                     <a 
-                        href="https://getartcraft.com" 
+                        href="https://getartcraft.com/?utm_source=fakeyou.com" 
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="artcraft-btn"
