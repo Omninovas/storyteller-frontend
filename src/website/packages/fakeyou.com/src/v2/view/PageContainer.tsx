@@ -6,6 +6,7 @@ import ScrollToTop from "./_common/ScrollToTop";
 import { Spinner } from "components/common";
 import LandingPage from "./pages/landing/LandingPage";
 import ArtCraftPromoBanner from "./ArtCraftPromoBanner";
+import { RegionSpecificPromoModal } from "./RegionSpecificPromoModal";
 // import { AdHorizontal } from "components/common/AdBanner";
 
 const routes = [
@@ -606,6 +607,7 @@ export default function PageContainer() {
       <div id="wrapper" className="no-padding">
         <TopNav />
         <ArtCraftPromoBanner />
+        <RegionSpecificPromoModal />
         {/* {shouldShowAd && <AdHorizontal container={true} />} */}
         <ProfileSidePanel />
         <Switch>{routes}</Switch>
