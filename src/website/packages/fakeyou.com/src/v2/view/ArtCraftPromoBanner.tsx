@@ -12,13 +12,13 @@ export default function ArtCraftPromoBanner() {
             <div className="artcraft-inner">
                 {/* 16:9 Video Box on the left (or top on mobile) */}
                 <div className="artcraft-video-wrapper">
-                    <video 
+                    <iframe
                         className="artcraft-video"
-                        src="https://getartcraft.com/videos/hero-video.mp4"
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
+                        src="https://player.vimeo.com/video/1154588813?autoplay=1&loop=1&background=1&muted=1"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                        title="ArtCraft Preview"
+                        style={{ border: 0 }}
                     />
                 </div>
 
