@@ -1,6 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faSparkles, faVolumeLow, faVolumeXmark } from "@fortawesome/pro-solid-svg-icons";
+import {
+  faArrowRight,
+  faSparkles,
+  faVolumeLow,
+  faVolumeXmark,
+} from "@fortawesome/pro-solid-svg-icons";
 
 import "./SeedanceBanner.scss";
 
@@ -8,8 +13,15 @@ const THUMBNAIL =
   "https://i.vimeocdn.com/video/2127993182-ed49a2e4eb3f16aa248031f15f5abd1d5c7b05009a7701570994240c8dd3c3c8-d_1280?region=us";
 const VIMEO_ORIGIN = "https://player.vimeo.com";
 
-function sendVimeoCommand(iframe: HTMLIFrameElement, method: string, value?: unknown) {
-  iframe.contentWindow?.postMessage(JSON.stringify({ method, value }), VIMEO_ORIGIN);
+function sendVimeoCommand(
+  iframe: HTMLIFrameElement,
+  method: string,
+  value?: unknown
+) {
+  iframe.contentWindow?.postMessage(
+    JSON.stringify({ method, value }),
+    VIMEO_ORIGIN
+  );
 }
 
 export default function SeedanceBanner() {
@@ -47,7 +59,11 @@ export default function SeedanceBanner() {
         <div className="seedance-video-wrapper">
           {!loaded && (
             <div className="seedance-video-loading">
-              <img src={THUMBNAIL} className="seedance-video-thumbnail" alt="" />
+              <img
+                src={THUMBNAIL}
+                className="seedance-video-thumbnail"
+                alt=""
+              />
               <div className="seedance-spinner" />
             </div>
           )}
@@ -58,12 +74,18 @@ export default function SeedanceBanner() {
             allow="autoplay; fullscreen; picture-in-picture"
             allowFullScreen
             title="Seedance 2.0 Preview"
-            style={{ border: 0, opacity: loaded ? 1 : 0, transition: "opacity 0.4s ease" }}
+            style={{
+              border: 0,
+              opacity: loaded ? 1 : 0,
+              transition: "opacity 0.4s ease",
+            }}
             onLoad={() => setLoaded(true)}
           />
           {loaded && (
             <button
-              className={`seedance-mute-btn${muted ? "" : " seedance-mute-btn--active"}`}
+              className={`seedance-mute-btn${
+                muted ? "" : " seedance-mute-btn--active"
+              }`}
               onClick={toggleMute}
               aria-label={muted ? "Unmute video" : "Mute video"}
             >
@@ -89,8 +111,6 @@ export default function SeedanceBanner() {
 
           <a
             href="https://getartcraft.com/?utm_source=fakeyou.com&utm_campaign=seedance2"
-            target="_blank"
-            rel="noopener noreferrer"
             className="seedance-btn"
           >
             Try ArtCraft Now
