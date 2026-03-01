@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faArrowRight,
+  faCoins,
+  faDownload,
   faSparkles,
   faVolumeLow,
   faVolumeXmark,
@@ -98,24 +99,32 @@ export default function SeedanceBanner() {
           <div className="seedance-label">
             <span className="seedance-label-badge">NEW</span>
             <FontAwesomeIcon icon={faSparkles} />
-            <span>From the FakeYou team</span>
+            <span>Seedance 2.0 — exclusively on ArtCraft</span>
           </div>
 
-          <h2 className="seedance-title">Seedance 2.0 - Now in ArtCraft</h2>
+          <h2 className="seedance-title">You can make movies just like this!</h2>
 
           <p className="seedance-desc">
-            The most cinematic AI video model yet. Generate breathtaking motion,
-            fluid characters, and Hollywood-level scenes - right inside
-            ArtCraft.
+            Seedance 2.0 is live on ArtCraft before anywhere else. Create
+            cinematic AI video with fluid motion and Hollywood-level scenes.
           </p>
 
-          <a
-            href="https://getartcraft.com/?utm_source=fakeyou.com&utm_campaign=seedance2"
-            className="seedance-btn"
-          >
-            Try ArtCraft Now
-            <FontAwesomeIcon icon={faArrowRight} />
-          </a>
+          <div className="seedance-btns">
+            <a
+              href="https://getartcraft.com/?utm_source=fakeyou.com&utm_campaign=seedance2"
+              className="seedance-btn"
+            >
+              <FontAwesomeIcon icon={faDownload} />
+              Download ArtCraft
+            </a>
+            <a
+              href="https://getartcraft.com/pricing?utm_source=fakeyou.com&utm_campaign=seedance2&ref=sd2fakeyou"
+              className="seedance-btn seedance-btn--secondary"
+            >
+              <FontAwesomeIcon icon={faCoins} />
+              Buy Seedance Credits
+            </a>
+          </div>
         </div>
       </div>
     </div>
