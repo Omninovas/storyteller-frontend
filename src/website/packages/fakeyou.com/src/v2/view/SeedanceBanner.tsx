@@ -99,15 +99,16 @@ export default function SeedanceBanner() {
           <div className="seedance-label">
             <span className="seedance-label-badge">NEW</span>
             <FontAwesomeIcon icon={faSparkles} />
-            <span>Seedance 2.0 — now on ArtCraft</span>
+            <span>ArtCraft · by the FakeYou Team</span>
           </div>
 
           <h2 className="seedance-title">
-            You can make movies just like this!
+            <span className="seedance-title-highlight">Seedance 2.0</span> — you
+            can make movies just like this!
           </h2>
 
           <p className="seedance-desc">
-            Seedance 2.0 is live on ArtCraft before anywhere else. Create
+            Seedance 2.0 model is live on ArtCraft before anywhere else. Create
             cinematic AI video with fluid motion and Hollywood-level scenes.
           </p>
 
