@@ -86,6 +86,42 @@
     to { transform: rotate(360deg); }
 }
 
+.seedance-mute-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    z-index: 3;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+    font-size: 0.75rem;
+
+    &:hover {
+        background: rgba(13, 148, 136, 0.75);
+        color: #fff;
+    }
+
+    // Always visible when unmuted so user can re-mute
+    &.seedance-mute-btn--active {
+        opacity: 1;
+        color: #2dd4bf;
+        border-color: rgba(20, 184, 166, 0.4);
+    }
+}
+
+.seedance-video-wrapper:hover .seedance-mute-btn {
+    opacity: 1;
+}
+
 /* Content Section */
 .seedance-content {
     flex: 1;
