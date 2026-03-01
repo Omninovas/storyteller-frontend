@@ -5,7 +5,7 @@ import TopNav from "components/layout/TopNav/TopNav";
 import ScrollToTop from "./_common/ScrollToTop";
 import { Spinner } from "components/common";
 import LandingPage from "./pages/landing/LandingPage";
-import ArtCraftPromoBanner from "./ArtCraftPromoBanner";
+import SeedanceBanner from "./SeedanceBanner";
 import { RegionSpecificPromoModal } from "./RegionSpecificPromoModal";
 // import { AdHorizontal } from "components/common/AdBanner";
 
@@ -606,7 +606,7 @@ export default function PageContainer() {
       <ScrollToTop />
       <div id="wrapper" className="no-padding">
         <TopNav />
-        <ArtCraftPromoBanner />
+        <SeedanceBanner />
         <RegionSpecificPromoModal />
         {/* {shouldShowAd && <AdHorizontal container={true} />} */}
         <ProfileSidePanel />
