@@ -14,7 +14,7 @@ export default function ArtCraftPromoBanner() {
                 <div className="artcraft-video-wrapper">
                     <iframe
                         className="artcraft-video"
-                        src="https://player.vimeo.com/video/1154588813?autoplay=1&loop=1&background=1&muted=1"
+                        src="https://player.vimeo.com/video/1170882965?autoplay=1&loop=1&background=1&muted=1"
                         allow="autoplay; fullscreen; picture-in-picture"
                         allowFullScreen
                         title="ArtCraft Preview"
