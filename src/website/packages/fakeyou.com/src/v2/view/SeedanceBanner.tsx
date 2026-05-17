@@ -1,6 +1,7 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faArrowRight,
   faCoins,
   faDownload,
   faSparkles,
@@ -34,13 +35,17 @@ export default function SeedanceBanner() {
           </div>
 
           <div className="seedance-promo-row">
-            <span className="seedance-promo-badge">🏷️ 30% off with code <strong>FAKEYOU</strong></span>
+            <span className="seedance-promo-badge">
+              🏷️ 30% off with code <strong>FAKEYOU</strong>
+            </span>
           </div>
 
           <h2 className="seedance-title">
             Make movies like this with{" "}
             <span className="seedance-title-highlight">Seedance 2.0</span> -{" "}
-            <span className="seedance-title-cheapest">the cheapest anywhere.</span>
+            <span className="seedance-title-cheapest">
+              cheaper than anywhere else.
+            </span>
           </h2>
 
           <p className="seedance-desc">
@@ -53,8 +58,8 @@ export default function SeedanceBanner() {
               href="https://getartcraft.com/?utm_source=fakeyou.com&utm_campaign=seedance2"
               className="seedance-btn"
             >
-              <FontAwesomeIcon icon={faDownload} />
-              Download ArtCraft
+              Try ArtCraft Now
+              <FontAwesomeIcon icon={faArrowRight} />
             </a>
             <a
               href="https://getartcraft.com/pricing?utm_source=fakeyou.com&utm_campaign=seedance2&ref=sd2fakeyou"
