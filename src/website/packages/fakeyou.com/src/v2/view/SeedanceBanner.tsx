@@ -33,9 +33,14 @@ export default function SeedanceBanner() {
             <span>ArtCraft · by the FakeYou Team</span>
           </div>
 
+          <div className="seedance-promo-row">
+            <span className="seedance-promo-badge">🏷️ 30% off with code <strong>FAKEYOU</strong></span>
+          </div>
+
           <h2 className="seedance-title">
-            <span className="seedance-title-highlight">Seedance 2.0</span> — you
-            can make movies just like this!
+            Make movies like this with{" "}
+            <span className="seedance-title-highlight">Seedance 2.0</span> -{" "}
+            <span className="seedance-title-cheapest">the cheapest anywhere.</span>
           </h2>
 
           <p className="seedance-desc">
