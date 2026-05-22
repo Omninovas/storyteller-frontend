@@ -1,13 +1,21 @@
 import React, { lazy, Suspense } from "react";
-import { Switch, Route } from "react-router-dom";
+import { Switch, Route, useLocation } from "react-router-dom";
 import ProfileSidePanel from "components/layout/ProfileSidePanel/ProfileSidePanel";
 import TopNav from "components/layout/TopNav/TopNav";
 import ScrollToTop from "./_common/ScrollToTop";
 import { Spinner } from "components/common";
 import LandingPage from "./pages/landing/LandingPage";
+import LegacyLandingPage from "./pages/landing/LegacyLandingPage";
 import SeedanceBanner from "./SeedanceBanner";
+import {
+  GetWebsite,
+  Website,
+} from "@storyteller/components/src/env/GetWebsite";
 import { RegionSpecificPromoModal } from "./RegionSpecificPromoModal";
 // import { AdHorizontal } from "components/common/AdBanner";
+
+// The legacy Storyteller landing only exists on the Storyteller domain.
+const isStorytellerDomain = GetWebsite().website === Website.StorytellerAi;
 
 const routes = [
   {
@@ -15,6 +23,15 @@ const routes = [
     fixedComponent: LandingPage,
     exact: true,
   },
+  ...(isStorytellerDomain
+    ? [
+        {
+          path: "/legacy",
+          fixedComponent: LegacyLandingPage,
+          exact: true,
+        },
+      ]
+    : []),
   {
     path: "/about",
     component: lazy(() => import("./pages/about/about_page/AboutPage")),
@@ -596,17 +613,20 @@ const routes = [
 );
 
 export default function PageContainer() {
-  // const location = useLocation();
+  const location = useLocation();
 
-  // const hideAdPaths = ["/login", "/signup"];
-  // const shouldShowAd = !hideAdPaths.includes(location.pathname);
+  // The Storyteller landing pages (new ArtCraft "/" and the old "/legacy") are
+  // their own landing experiences, so hide the ArtCraft/Seedance promo banner there.
+  const isStorytellerLanding =
+    isStorytellerDomain &&
+    (location.pathname === "/" || location.pathname === "/legacy");
 
   return (
     <>
       <ScrollToTop />
       <div id="wrapper" className="no-padding">
         <TopNav />
-        <SeedanceBanner />
+        {!isStorytellerLanding && <SeedanceBanner />}
         <RegionSpecificPromoModal />
         {/* {shouldShowAd && <AdHorizontal container={true} />} */}
         <ProfileSidePanel />

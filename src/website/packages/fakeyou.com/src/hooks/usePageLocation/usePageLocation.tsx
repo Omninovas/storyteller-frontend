@@ -1,11 +1,19 @@
 import { useLocation } from "react-router-dom";
+import {
+  GetWebsite,
+  Website,
+} from "@storyteller/components/src/env/GetWebsite";
 
 export default function usePageLocation() {
   const location = useLocation();
   const pathname = location.pathname;
 
+  // /legacy is a Storyteller-only landing page.
+  const isStorytellerDomain = GetWebsite().website === Website.StorytellerAi;
+
   return {
-    isOnLandingPage: pathname === "/",
+    isOnLandingPage:
+      pathname === "/" || (isStorytellerDomain && pathname === "/legacy"),
     isOnLoginPage: pathname.includes("/login"),
     isOnSignUpPage: pathname.includes("/signup"),
     isOnStudioPage: pathname.includes("/studio"),

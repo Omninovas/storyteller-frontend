@@ -1,5 +1,5 @@
 import React from "react";
-import { usePrefixedDocumentTitle } from "../../../../common/UsePrefixedDocumentTitle";
+import { useDocumentTitle } from "@storyteller/components/src/hooks/UseDocumentTitle";
 import { PosthogClient } from "@storyteller/components/src/analytics/PosthogClient";
 import { Container } from "components/common";
 import FakeYouLandingHeader from "./fakeyou/FakeYouLandingHeader";
@@ -10,23 +10,34 @@ import {
   GetWebsite,
 } from "@storyteller/components/src/env/GetWebsite";
 import PostlaunchLanding from "./storyteller/PostlaunchLanding/PostlaunchLanding";
+import ArtcraftLanding from "./artcraft/ArtcraftLanding";
 import MentionsSection from "components/common/MentionsSection";
 import { useSession } from "hooks";
 import { useFeatureFlags } from "hooks/useFeatureFlags";
 
-export default function LandingPage() {
+interface LandingPageProps {
+  // When true, render the original ("legacy") Storyteller landing instead of
+  // the new ArtCraft promo. Used by the /legacy route.
+  legacy?: boolean;
+}
+
+export default function LandingPage({ legacy = false }: LandingPageProps) {
   PosthogClient.recordPageview();
 
   const { sessionWrapper } = useSession();
 
   const domain = GetWebsite();
 
+  // The new ArtCraft landing uses an exact title (no "| Storyteller.ai" suffix)
+  // since we're rebranding. FakeYou/legacy keep their prefixed titles.
   const webpageTitle =
     domain.website === Website.FakeYou
-      ? "FakeYou Celebrity Voice Generator"
-      : "AI Creation Engine";
+      ? "FakeYou Celebrity Voice Generator | FakeYou"
+      : legacy
+        ? "AI Creation Engine | Storyteller.ai"
+        : "We're Now ArtCraft";
 
-  usePrefixedDocumentTitle(webpageTitle);
+  useDocumentTitle(webpageTitle);
 
   const isLoggedIn = sessionWrapper.isLoggedIn();
 
@@ -34,7 +45,8 @@ export default function LandingPage() {
 
   return (
     <>
-      {domain.website === Website.StorytellerAi && <PostlaunchLanding />}
+      {domain.website === Website.StorytellerAi &&
+        (legacy ? <PostlaunchLanding /> : <ArtcraftLanding />)}
       {domain.website === Website.FakeYou && (
         <>
           <Container type="panel">
