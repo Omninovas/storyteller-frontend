@@ -3,7 +3,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowRight,
   faCoins,
-  faDownload,
   faSparkles,
 } from "@fortawesome/pro-solid-svg-icons";
 
