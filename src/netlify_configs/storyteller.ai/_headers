@@ -1,3 +1,14 @@
-# This is to allow Storyteller Studio to use Web Workers to call the engine
-/*
-  Cross-Origin-Embedder-Policy: require-corp
+# NB: Cross-Origin-Embedder-Policy: require-corp was REMOVED on 2026-05-23.
+#
+# It cross-origin-isolated the entire storyteller.ai site, which blocked all
+# cross-origin embeds and subresources that don't send CORP/COEP headers —
+# notably the Vimeo player on the landing page and some cross-origin avatar
+# images.
+#
+# It was originally added so Storyteller Studio could use SharedArrayBuffer /
+# Web Workers, but Studio now runs on the separate studio.storyteller.ai
+# deploy, and nothing served from storyteller.ai (this repo) uses
+# SharedArrayBuffer or cross-origin isolation. If a future feature here needs
+# SharedArrayBuffer again, prefer scoping COEP to that route, or use
+# `Cross-Origin-Embedder-Policy: credentialless` so cross-origin embeds still
+# load.
