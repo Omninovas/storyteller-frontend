@@ -15,7 +15,7 @@ export default function SeedanceBanner() {
 
       <div className="seedance-inner">
         {/* 16:9 Video Box on the left (or top on mobile) */}
-        <div className="seedance-video-wrapper">
+        {/* <div className="seedance-video-wrapper">
           <iframe
             className="seedance-video"
             src="https://player.vimeo.com/video/1170882965?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0"
@@ -24,7 +24,7 @@ export default function SeedanceBanner() {
             title="Seedance 2.0 Preview"
             style={{ border: 0 }}
           />
-        </div>
+        </div> */}
 
         <div className="seedance-content">
           <div className="seedance-label">
@@ -40,7 +40,7 @@ export default function SeedanceBanner() {
           </div>
 
           <h2 className="seedance-title">
-            Make movies like this with{" "}
+            Make movies with{" "}
             <span className="seedance-title-highlight">Seedance 2.0</span> -{" "}
             <span className="seedance-title-cheapest">
               cheaper than anywhere else.
