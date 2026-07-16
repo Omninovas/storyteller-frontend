@@ -1,0 +1,756 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap");
+
+$acp-primary: #2d81ff;
+$acp-primary-300: #8ec7ff;
+$acp-primary-600: #1b63f5;
+$acp-strike: #f05951;
+$acp-bg: #101014;
+
+// Card color schemes: gradient stops, border, hover glow, solid (tab/button/hover).
+$acp-schemes: (
+  "green": (
+    from: rgba(#002d23, 0.8),
+    via: rgba(#006b54, 0.5),
+    to: rgba(#00d28b, 0.1),
+    border: rgba(#00a873, 0.5),
+    border-hover: #00a873,
+    glow: rgba(0, 210, 139, 0.2),
+    solid: #00a873,
+    solid-hover: #008a5e,
+  ),
+  "purple": (
+    from: rgba(#2d004d, 0.8),
+    via: rgba(#6400a8, 0.5),
+    to: rgba(#c03fff, 0.1),
+    border: rgba(#9d4cff, 0.5),
+    border-hover: #9d4cff,
+    glow: rgba(192, 63, 255, 0.2),
+    solid: #9d4cff,
+    solid-hover: #8633f2,
+  ),
+  "orange": (
+    from: rgba(#332100, 0.8),
+    via: rgba(#b35c00, 0.5),
+    to: rgba(#ffb347, 0.1),
+    border: rgba(#ff8c00, 0.5),
+    border-hover: #ff8c00,
+    glow: rgba(255, 179, 71, 0.2),
+    solid: #d97700,
+    solid-hover: #b86400,
+  ),
+  "enterprise": (
+    from: rgba(#0d1f4a, 0.9),
+    via: rgba(#183878, 0.6),
+    to: rgba(#2456b8, 0.15),
+    border: rgba(#3568c9, 0.4),
+    border-hover: #3568c9,
+    glow: rgba(53, 104, 201, 0.25),
+    solid: #3568c9,
+    solid-hover: #2a55a8,
+  ),
+);
+
+.acp {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: $acp-bg;
+  color: #fff;
+  padding: 40px 16px 80px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140%;
+    height: 700px;
+    background: radial-gradient(
+      ellipse 60% 50% at 50% 0%,
+      rgba($acp-primary, 0.18),
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  button {
+    font-family: inherit;
+  }
+}
+
+.acp-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.acp-serif {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+// =============== Promo banner ===============
+
+.acp-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba($acp-primary, 0.3);
+  background: linear-gradient(
+    to right,
+    rgba($acp-primary-600, 0.35),
+    rgba($acp-primary, 0.15),
+    rgba($acp-primary, 0.1)
+  );
+  padding: 24px;
+  margin-bottom: 56px;
+
+  @media (min-width: 640px) {
+    padding: 32px 40px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -64px;
+    width: 256px;
+    height: 256px;
+    border-radius: 50%;
+    background: rgba($acp-primary, 0.25);
+    filter: blur(48px);
+    pointer-events: none;
+  }
+}
+
+.acp-banner-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.acp-banner-pill {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: $acp-primary;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fff;
+
+  svg {
+    font-size: 10px;
+  }
+}
+
+.acp-banner-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+
+  span {
+    color: $acp-primary-300;
+  }
+}
+
+.acp-banner-sub {
+  max-width: 42rem;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+// =============== Hero ===============
+
+.acp-hero {
+  text-align: center;
+  margin-bottom: 40px;
+
+  .acp-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 6px 14px;
+    border: 1px solid rgba($acp-primary, 0.35);
+    border-radius: 999px;
+    background: rgba($acp-primary, 0.12);
+    color: $acp-primary-300;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    color: #fff;
+    margin: 0 0 16px;
+
+    .acp-serif {
+      font-size: 1.06em;
+    }
+  }
+}
+
+.acp-hero-sub {
+  max-width: 36rem;
+  margin: 0 auto;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.acp-hero-note {
+  max-width: 36rem;
+  margin: 16px auto 0;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.7);
+
+  a {
+    color: $acp-primary-300;
+    text-decoration: underline;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+// =============== Billing toggle ===============
+
+.acp-toggle-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto 56px;
+}
+
+.acp-toggle {
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px;
+
+  button {
+    width: 6rem;
+    padding: 6px 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+
+    &.active {
+      background: rgba($acp-primary, 0.3);
+      border-color: $acp-primary;
+      color: #fff;
+    }
+  }
+}
+
+.acp-toggle-badge {
+  position: absolute;
+  top: -12px;
+  right: -40px;
+  transform: rotate(12deg);
+  background: $acp-primary;
+  color: #fff;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  pointer-events: none;
+
+  @media (min-width: 768px) {
+    left: -24px;
+    right: auto;
+    transform: rotate(-12deg);
+  }
+}
+
+// =============== Plan grid ===============
+
+.acp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 1rem;
+  // Extra row gap leaves room for the Most Popular / Best Value tabs.
+  row-gap: 2.5rem;
+  align-items: stretch;
+  margin-top: 2rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// =============== Cards ===============
+
+.acp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 24px;
+  border: 1px solid;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+
+  @media (min-width: 768px) {
+    padding: 32px;
+  }
+}
+
+@each $name, $s in $acp-schemes {
+  .acp-card--#{$name} {
+    background-image: linear-gradient(
+      to bottom,
+      map-get($s, from),
+      map-get($s, via),
+      map-get($s, to)
+    );
+    border-color: map-get($s, border);
+
+    &:hover {
+      border-color: map-get($s, border-hover);
+      box-shadow: 0 0 30px map-get($s, glow);
+    }
+  }
+
+  .acp-frame--#{$name} {
+    .acp-frame-tab {
+      background: map-get($s, solid);
+    }
+
+    .acp-card {
+      border-width: 2px;
+      border-color: map-get($s, solid);
+    }
+
+    .acp-card-btn--solid {
+      background: map-get($s, solid);
+      color: #fff;
+
+      &:hover:not(:disabled) {
+        background: map-get($s, solid-hover);
+      }
+    }
+  }
+}
+
+// Highlighted plans: the solid label tab sits above the card (out of flow) and
+// tucks behind the card top so it reads as one continuous frame.
+.acp-frame {
+  position: relative;
+
+  .acp-card {
+    position: relative;
+    z-index: 10;
+    // Solid base under the (semi-transparent) gradient so the tab color
+    // never bleeds through — the gradient itself stays visible on top.
+    background-color: $acp-bg;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.acp-frame-tab {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1.75rem);
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 24px 24px 0 0;
+  padding: 8px 0 32px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fff;
+
+  svg {
+    font-size: 12px;
+    padding-bottom: 2px;
+  }
+}
+
+.acp-card-current {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #fff;
+  color: #000;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.acp-card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+
+    @media (min-width: 768px) {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.acp-discount-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  border: 1px solid rgba($acp-primary, 0.3);
+  background: rgba($acp-primary, 0.8);
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: #fff;
+}
+
+.acp-card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.acp-price-old {
+  color: rgba($acp-strike, 0.8);
+  text-decoration: line-through;
+  text-decoration-color: rgba($acp-strike, 0.8);
+  font-size: 1.125rem;
+
+  @media (min-width: 768px) {
+    font-size: 1.25rem;
+  }
+}
+
+.acp-price-current {
+  font-size: 1.875rem;
+  font-weight: 700;
+
+  @media (min-width: 768px) {
+    font-size: 2.25rem;
+  }
+}
+
+.acp-price-period {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.acp-card-cadence {
+  min-height: 1rem;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.4);
+
+  @media (min-width: 768px) {
+    margin-bottom: 24px;
+  }
+}
+
+.acp-card-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  margin-bottom: 24px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: #000;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+
+  @media (min-width: 768px) {
+    margin-bottom: 32px;
+  }
+
+  &:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.8);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &--current {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+.acp-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: acp-spin 0.8s linear infinite;
+}
+
+@keyframes acp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// =============== Feature list ===============
+
+.acp-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 768px) {
+    gap: 16px;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+.acp-feature-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+
+  svg {
+    font-size: 12px;
+  }
+
+  .acp-features--highlighted & {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+}
+
+.acp-feature-text {
+  margin-top: 3px;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+
+  .acp-features--highlighted & {
+    color: #fff;
+  }
+}
+
+// =============== Enterprise ===============
+
+.acp-enterprise-lead {
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.acp-contact {
+  position: relative;
+  width: 100%;
+  margin-bottom: 24px;
+
+  @media (min-width: 768px) {
+    margin-bottom: 32px;
+  }
+}
+
+.acp-contact-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.acp-contact-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: #1b1b20;
+  box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.7);
+
+  button,
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.875rem;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    svg {
+      width: 16px;
+      color: $acp-primary;
+    }
+  }
+
+  a {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+// =============== Below-grid extras ===============
+
+.acp-error {
+  margin: 32px auto 0;
+  max-width: 40rem;
+  border: 1px solid rgba($acp-strike, 0.4);
+  border-radius: 12px;
+  background: rgba($acp-strike, 0.1);
+  padding: 14px 20px;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: #ffb4ad;
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+  }
+}
+
+.acp-manage {
+  margin-top: 32px;
+  text-align: center;
+
+  button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.2s;
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.acp-footnote {
+  margin: 40px auto 0;
+  max-width: 44rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.4);
+
+  a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: underline;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}

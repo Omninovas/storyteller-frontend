@@ -7,6 +7,7 @@ import {
 import { FakeYouFrontendEnvironment } from "../env/FakeYouFrontendEnvironment";
 
 const FAKEYOU_NAMESPACE = "fakeyou";
+const ARTCRAFT_NAMESPACE = "artcraft";
 
 export class SessionSubscriptionsWrapper {
   listActiveSubscriptionResponse?: ListActiveSubscriptionsSuccessResponse;
@@ -108,6 +109,18 @@ export class SessionSubscriptionsWrapper {
       return "fakeyou_plus";
     }
     return undefined;
+  }
+
+  public getActiveArtCraftProductSlug(): string | undefined {
+    const subs =
+      this.listActiveSubscriptionResponse?.active_subscriptions || [];
+    return subs.find(sub => sub.namespace === ARTCRAFT_NAMESPACE)?.product_slug;
+  }
+
+  public hasActiveFakeYouSubscription(): boolean {
+    const subs =
+      this.listActiveSubscriptionResponse?.active_subscriptions || [];
+    return subs.some(sub => sub.namespace === FAKEYOU_NAMESPACE);
   }
 
   private findActiveSubscription(

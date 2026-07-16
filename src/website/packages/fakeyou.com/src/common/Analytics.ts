@@ -77,6 +77,18 @@ class Analytics {
     Analytics.sendCategorizedEvent(this.PREMIUM, 'bounce_to_signup');
   }
 
+  static premiumSelectArtCraftPlan(planSlug: string, cadence: string) {
+    Analytics.sendCategorizedEvent(this.PREMIUM, `select_plan_${planSlug}`, cadence);
+  }
+
+  static premiumArtCraftEnterpriseContact() {
+    Analytics.sendCategorizedEvent(this.PREMIUM, 'artcraft_enterprise_contact');
+  }
+
+  static premiumArtCraftCheckoutError() {
+    Analytics.sendCategorizedEvent(this.PREMIUM, 'artcraft_checkout_error');
+  }
+
   // ========== TTS ==========
 
   static ttsGenerate(modelToken: string, ttsLength: number) {

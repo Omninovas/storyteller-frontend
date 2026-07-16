@@ -524,6 +524,22 @@ class ApiConfig {
     return `${this.getApiOrigin()}/v1/stripe/portal/create_redirect`;
   }
 
+  artcraftSubscriptionCheckout(): string {
+    return `${this.getApiOrigin()}/v1/stripe_artcraft/checkout/subscription`;
+  }
+
+  artcraftSignupSubscriptionCheckout(): string {
+    return `${this.getApiOrigin()}/v1/stripe_artcraft/user_signup_subscription_checkout`;
+  }
+
+  artcraftPortalSwitchPlan(): string {
+    return `${this.getApiOrigin()}/v1/stripe_artcraft/portal/switch_plan`;
+  }
+
+  artcraftPortalManagePlan(): string {
+    return `${this.getApiOrigin()}/v1/stripe_artcraft/portal/manage_plan`;
+  }
+
   // =============== Helper ===============
 
   private getScheme(): string {
